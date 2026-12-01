@@ -90899,7 +90899,9 @@ window.P2_ART = {
     //   limMove = 재고 한도만큼 사고팔 때 값이 움직이는 몫 · decayDay = 하루마다 값이 제자리로 돌아오는 몫(남는 몫) · expMove = 한 번 닿을 때 동료 경험
     //   spMin · bonusCap = 사고파는 값 차의 바닥 · 눈썰미와 값 깎기를 합친 덤의 상한 · susCustoms = 의심 1마다 세관 검사 확률이 느는 몫
     //   evMul = 소문으로 미리 알린 「다음 보름」 값 배수(오름 · 내림) · keepCash = 「최대」가 남겨 두는 급료 보름 수
-    fk: 1.4, limProd: 1.5, limMove: 0.14, decayDay: 0.955, expMove: 0.4, spMin: 0.02, bonusCap: 0.025, susCustoms: 0.08, evUp: 1.35, evDown: 0.75, keepCash: 1 };
+    fk: 1.4, limProd: 1.5, limMove: 0.14, decayDay: 0.955, expMove: 0.4, spMin: 0.02, bonusCap: 0.025, susCustoms: 0.08, evUp: 1.35, evDown: 0.75, keepCash: 1,
+    // [v1 12-02 라] drop = 항구에 닿았을 때 건물이 위에서 퉁퉁 내려앉는 꾸밈(p2v_scenes 「건물 내려앉기」)이 뜨는 확률. 꾸밈용 난수라 장사 · 바다 결과와 상관없다. 시험: 주소 ?drop=1(늘) · ?drop=0(안 뜸)
+    drop: 0.10 };
   // [v1 12-01] 달력(날): 0 = 6월 1일. 보름이 바뀌는 날(6월 16일 · 7월 1일 · 7월 16일 · 8월 1일 · 8월 16일) · 기한 9월 5일(96)
   P2.CAL = { start: [6, 1], bounds: [15, 30, 45, 61, 76], end: 96, mdays: { 6: 30, 7: 31, 8: 31, 9: 30 } };
   // [넷째 11-26] cardSeenW = 앞 판들에서 본 카드(S.seenCards)를 고를 때 무게 · 뜰 몫(odds)에 곱하는 수(판마다 다른 카드를 만나게)
@@ -90938,7 +90940,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-02 다 (바다 2차 · 벽에 걸린 간판)';
+  P2.BUILD = '연습판 v1 · 12-02 라 (간판 멈춤 · 건물 내려앉기 시험)';
   // 소문 사슬(docs/gdd2/05 SCN-RU-01): 술집 소문이 고리를 거쳐 명품으로 이어진다. 고리마다 within턴 안에 닿지 못하면 식어서 끊긴다
   // [연습판 11-25] 지도에 맞는 둘만. 문구는 임시(사용자가 고른다). gain = 끝 보상의 효과도 연습판용 임시 — 본편에서 명품은 장비·선물로 쓴다
   // steps[0] = 첫 소문(from부터 to까지의 턴에 사람이 탄 무리가 그곳에 닿으면 듣는다). who: 'count' = 백작이 탄 무리(상단)가 가야 한다. later = 앞 고리보다 뒤 턴이어야 한다
@@ -92298,7 +92300,7 @@ window.P2_ART = {
   function animTick() {
     const a = V.anim; if (!a) return; const S = V.S;
     if (a.cd && a.cd.st === 'go' && performance.now() - a.t0 >= ANIM_MS * CARD_F) { a.cd.st = 'wait'; a.tw = performance.now(); }
-    if (animF(a) >= 1 && (!a.cd || a.cd.st === 'on')) { V.anim = null; P2.sail(S, a.to); save(); V.scr = S.phase === 'end' ? 'end' : 'city'; V.bld = null; V.cityT = performance.now(); }
+    if (animF(a) >= 1 && (!a.cd || a.cd.st === 'on')) { V.anim = null; P2.sail(S, a.to); save(); V.scr = S.phase === 'end' ? 'end' : 'city'; V.bld = null; V.cityT = performance.now(); dropArrive(a.to); }
   }
   function pickCard(i) { const a = V.anim, S = V.S; if (!a || !a.cd || a.cd.st !== 'wait') return; const r = a.cd.sea ? P2.seaPick(S, i ^ (S.voy ? S.voy.ord : 0)) : P2.cardPick(S, i); if (!r) return; a.cd.st = 'on'; a.pause += performance.now() - a.tw; a.cdRes = r; }
   // [v1 12-02 바다] 작은 고를 일 — 큰 사건 카드 화면을 그대로(이름 · 상황 줄 · 단추 둘 + 단추 밑 실제 숫자). 인물 한마디 줄은 없다. 단추 자리는 뜰 때마다 섞인다(S.voy.ord)
@@ -92361,7 +92363,7 @@ window.P2_ART = {
   }
   for (const pt in (P2.CITY_ART || {})) artImg(pt);
   // [v1 12-02 나 벽에 걸린 간판] 건물 벽에 걸린 간판(monte2_v1/art/sign_<f>.png — 원본 간판을 걸이 · 사슬 · 판째 잘라 초록만 뺀 것, 58×65, 위 SIGN_SPLIT줄 = 걸이 · 사슬).
-  //   글씨 없음. 자리 · 방향은 P2.CITY_ART[pt].sg(곳별 · 건물별), 색은 그 도시 tint를 곱해 벽 색 쪽으로 누른다. 판만 바람에 1px 흔들린다(걸이는 고정).
+  //   글씨 없음. 자리 · 방향은 P2.CITY_ART[pt].sg(곳별 · 건물별), 색은 그 도시 tint를 곱해 벽 색 쪽으로 누른다. 판은 움직이지 않는다(12-02 사용자: 멈춤).
   //   몬테크리스토 동굴은 간판 대신 상자 그림(sign_chest_item.png)만 입구 바닥에. 그림을 못 읽으면 예전 글씨 이름표로 되돌아간다. 배 · 닻은 아직 쓰는 건물 없음
   const SIGN = { trade: 'scale', tavern: 'tankard', morrel: 'ledger', vault: 'chest_item' }, SIGN_SPLIT = 15, SIGN_BOARD_PX = 54.6, SIM = {}, STINT = {};
   function signImg(id) {
@@ -92379,6 +92381,72 @@ window.P2_ART = {
       c.naturalWidth = c.width; c.naturalHeight = c.height; } catch (_) { c = im; }
     return (STINT[key] = c);
   }
+  /* ---------- [v1 12-02 라] 건물 내려앉기(팝업 그림책) — 시험 ----------
+     항해해서 닿았을 때 P2.TUNE.drop 확률(주소 ?drop=1 늘 · ?drop=0 안 뜸)로: 도시 그림이 밑그림(색을 빼고 누른 것)으로 먼저 보이고,
+     건물 자리(CITY_ART.b)마다 그 자리의 제 색 조각이 위에서 떨어져 「퉁」 앉는다(눌림 → 되튐 · 먼지 · 그림 1px 흔들림 · 낮은 소리).
+     마지막 건물이 앉으면 제 색이 번져 보통 화면이 된다. 누르면 바로 건너뛴다(누름 수는 세지 않는다 — 단추를 누른 것만 센다).
+     꾸밈 난수(decoR)만 쓴다 — 판의 난수(S.rng)와 카드 굴림을 건드리지 않는다. 움직임 줄이기 설정이면 뜨지 않는다. 같은 도시에서 연달아 뜨지 않는다.
+     조각 가장자리: 둥근 모서리(그림 12px) + 안쪽 4px로 부드럽게 사라짐 — 밑그림 위에서 네모 테가 보이지 않고, 앉은 뒤 안쪽은 원본과 픽셀이 같다 */
+  const DROP = { lead: 200, fall: 300, gap: 190, squash: 240, settle: 300, bloom: 260, R: 12, F: 4, dust: 290 };
+  let drs = ((Date.now() * 2654435761) ^ 0x2545f491) >>> 0 || 7;
+  const decoR = () => { drs ^= drs << 13; drs >>>= 0; drs ^= drs >>> 17; drs ^= drs << 5; drs >>>= 0; return drs / 4294967296; };
+  const DROPQ = (() => { try { const m = /[?&]drop=([01])(?!\d)/.exec(location.search); return m ? +m[1] : -1; } catch (_) { return -1; } })();
+  const lessMotion = () => { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (_) { return false; } };
+  const DGRAY = {}, DPIECE = {};
+  // 밑그림: 밝기만 남겨 어둡게 누르고 종이 쪽으로 아주 조금 데운다(원본 크기 그대로 — 화면에 얹을 땐 색 그림과 같은 자리 · 같은 배율)
+  function dropGray(pt, im) {
+    if (DGRAY[pt]) return DGRAY[pt];
+    const w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+    x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, w, h), p = d.data;
+    for (let i = 0; i < p.length; i += 4) { const l = (p[i] * 0.3 + p[i + 1] * 0.59 + p[i + 2] * 0.11) * 0.6 + 16; p[i] = l + 8; p[i + 1] = l + 3; p[i + 2] = l - 6; }
+    x.putImageData(d, 0, 0); c.naturalWidth = w; c.naturalHeight = h;
+    return (DGRAY[pt] = c);
+  }
+  // 조각: 건물 네모를 원본에서 그대로 오려(같은 원본 px), 둥근 모서리 + 가장자리 F px만 알파를 낮춘다. 안쪽은 알파 255 그대로
+  function dropPiece(pt, id, im, r) {
+    const key = pt + ':' + id; if (DPIECE[key]) return DPIECE[key];
+    const w = r[2], h = r[3], c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+    x.drawImage(im, r[0], r[1], w, h, 0, 0, w, h); const d = x.getImageData(0, 0, w, h), p = d.data, R = DROP.R, F = DROP.F, hw = w / 2 - R, hh = h / 2 - R;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      const qx = Math.abs(i + 0.5 - w / 2) - hw, qy = Math.abs(j + 0.5 - h / 2) - hh;
+      const sd = Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - R;   // 둥근 네모까지의 거리(안쪽 음수)
+      const a = clamp(-sd / F, 0, 1); if (a < 1) p[(j * w + i) * 4 + 3] = Math.round(p[(j * w + i) * 4 + 3] * a);
+    }
+    x.putImageData(d, 0, 0);
+    return (DPIECE[key] = c);
+  }
+  function dropMake(pt) {
+    const A = P2.CITY_ART && P2.CITY_ART[pt], im = artImg(pt); if (!A || !im) return null;
+    try {
+      const gray = dropGray(pt, im), pcs = [];
+      for (const b of buildings(pt)) { const r = A.b[b.id]; if (r) pcs.push({ id: b.id, r, cv: dropPiece(pt, b.id, im, r) }); }
+      if (!pcs.length) return null;
+      pcs.sort((p, q) => p.r[0] - q.r[0]);
+      pcs.forEach((p, i) => { p.start = DROP.lead + i * DROP.gap; p.land = p.start + DROP.fall; p.dust = []; for (let j = 0; j < 8; j++) p.dust.push([decoR(), decoR(), decoR()]); });
+      const last = pcs[pcs.length - 1].land, b0 = last + DROP.settle;
+      return { pt, t0: performance.now(), pcs, gray, b0, end: b0 + DROP.bloom, snd: 0 };
+    } catch (e) { return null; }   // 그림을 못 읽으면(오려 낼 수 없으면) 효과 없이 보통 화면
+  }
+  // 닿았을 때(animTick에서 한 번): 뜰지 정한다. 꾸밈 난수는 늘 한 번 굴린다(뜨든 안 뜨든 — 판의 난수와 따로)
+  function dropArrive(pt) {
+    const r = decoR();
+    if (DROPQ === 0 || lessMotion() || V.scr !== 'city' || !V.S || V.S.phase !== 'arrive') return false;
+    if (DROPQ !== 1 && (r >= (P2.TUNE.drop || 0) || V.dropLast === pt)) return false;
+    const D = dropMake(pt); if (!D) return false;
+    V.drop = D; V.dropLast = pt; return true;
+  }
+  // 앉을 때마다 낮은 「퉁」(1부 효과음 thud를 낮게). 손으로 시각을 넣는 시험 중(dropClock)엔 소리 없음
+  function dropSound(D, t) {
+    if (V.dropClock != null) return;
+    while (D.snd < D.pcs.length && t >= D.pcs[D.snd].land) { const late = t - D.pcs[D.snd].land; D.snd++; if (late < 120) try { MC.sfx && MC.sfx.play && MC.sfx.play('thud', { pitch: 0.78, gain: 0.8 }); } catch (_) {} }
+  }
+  // 눌림 → 되튐: 0에서 1(가장 눌림), 한 번 크게 늘어났다가 작게 한 번 더, 끝은 정확히 0
+  const squashV = tl => { if (tl < 0 || tl >= DROP.squash) return 0; const q = tl / DROP.squash; return (1 - q) * (1 - q) * Math.cos(2.5 * Math.PI * q); };
+  // 그림 흔들림(두 배 판 px): 앉은 뒤 0.13초 — 2 → −1 → 1 → 0
+  function dropShake(D, t) { let y = 0; for (const p of D.pcs) { const tl = t - p.land; if (tl >= 0 && tl < 130) y = tl < 45 ? 2 : tl < 90 ? -1 : 1; } return y; }
+  // 그림 좌표 네모 → 화면(두 배 판 px)
+  const pieceBox = (A, r) => { const s = A.w / A.im.naturalWidth; return [A.x + r[0] * s, A.y + r[1] * s, r[2] * s, r[3] * s]; };
+
   // 그림은 두 배 판이 아니라 화면 캔버스에 기기 해상도로 얹는다(present) — 두 배 판의 그 칸은 비워 두고, 이름표만 그 위에 그린다
   function cityArt(pt, x0, y0, W, h, im) {
     const A = P2.CITY_ART[pt], iw = P2.CITY_ART_W, ih = P2.CITY_ART_H, s = Math.max(W / iw, h / ih), dw = iw * s, dh = ih * s;
@@ -92397,7 +92465,7 @@ window.P2_ART = {
         const u = (item ? sg[3] / iw0 : sg[3] / SIGN_BOARD_PX) * s, w2 = iw0 * u, h2 = ih0 * u;
         const ax = ox + sg[0] * s, ay = oy + sg[1] * s;
         px = item ? ax - w2 / 2 : sg[2] < 0 ? ax - w2 : ax; py = item ? ay - h2 : ay; tw = w2; th = h2;
-        V.art.signs.push({ im: tinted(SIGN[b.id], si, A.tint), iw: iw0, ih: ih0, x: px, y: py, w: w2, h: h2, flip: sg[2] < 0, split: item ? 0 : SIGN_SPLIT, sway: !item, ph: (sg[0] % 7) });
+        V.art.signs.push({ id: b.id, im: tinted(SIGN[b.id], si, A.tint), iw: iw0, ih: ih0, x: px, y: py, w: w2, h: h2, flip: sg[2] < 0, split: item ? 0 : SIGN_SPLIT, sway: false /* 12-02 사용자: 간판 움직임 멈춤 */, ph: (sg[0] % 7) });
       } else {
         tw = U.w(b.name, 'bold') + 10; th = 18;
         px = Math.round(clamp(bx + (bw - tw) / 2, x0 + 2, x0 + W - tw - 2)); py = Math.round(clamp(by - 10, y0 + 2, y0 + h - th - 2));
@@ -92407,6 +92475,9 @@ window.P2_ART = {
       const hr = [Math.round(L), Math.round(Tp), Math.round(R - L), Math.round(B - Tp)]; V.bRects.push(hr);
       U.hit(hr[0], hr[1], hr[2], hr[3], () => openBld(b.id));
     }
+    // [v1 12-02 라] 건물 내려앉기 중이면 이 프레임의 시각을 그림에 붙인다(그리기는 artOn — 한 프레임에 두 번 불려도 같은 시각)
+    const D = V.drop;
+    if (D && D.pt === pt) { const t = V.dropClock != null ? V.dropClock : performance.now() - D.t0; if (t >= D.end) V.drop = null; else { V.art.drop = { D, t }; dropSound(D, t); } }
   }
   function cityPic(pt, x0, y0, W, h) {
     const im = artImg(pt); if (im) { cityArt(pt, x0, y0, W, h, im); return; }
@@ -92628,6 +92699,7 @@ window.P2_ART = {
   function drawAll() {
     const g = G(), W = g.W, H = g.H; U.begin(); U.smooth = []; G().clear(C.DARK); if (!V.S) return;
     animTick();
+    if (V.drop && (V.scr !== 'city' || V.anim)) V.drop = null;   // 도시를 떠나면(건물 안 · 지도) 내려앉기는 끝
     if (V.S.phase === 'end') { if (V.scr !== 'end') V.msg = ''; V.scr = 'end'; }
     if (V.scr === 'end') endView(W, H);
     else if (V.scr === 'map' || V.anim) { mapView(W, H); if (V.anim && V.anim.cd && V.anim.cd.st === 'wait') { if (V.anim.cd.sea) seaBox(W, H); else cardBox(W, H); } }
@@ -92643,19 +92715,67 @@ window.P2_ART = {
   // 도시 그림 얹기: k = 대상 캔버스 px / 두 배 판 px. 늘릴 땐 가장 가까운 이웃(도트 그대로), 줄일 땐 부드럽게(선이 빠지지 않게)
   function artOn(cx, A, k) {
     cx.save(); cx.beginPath(); cx.rect(A.clip[0] * k, A.clip[1] * k, A.clip[2] * k, A.clip[3] * k); cx.clip();
+    if (A.drop) { dropOn(cx, A, k); cx.restore(); cx.imageSmoothingEnabled = false; return; }
     cx.imageSmoothingEnabled = A.w * k < A.im.naturalWidth - 0.5; cx.drawImage(A.im, A.x * k, A.y * k, A.w * k, A.h * k);
-    // 벽 간판: 3배 판을 줄여 얹는다(부드럽게). 자리는 정수 기기 px. 걸이(위 split줄)는 고정, 판만 1.3초 주기로 1px 좌우
-    if (A.signs) { const t = performance.now() / 1300 * 2 * Math.PI;
-      for (const g of A.signs) {
-        cx.imageSmoothingEnabled = g.w * k < g.iw - 0.5;
-        const X = Math.round(g.x * k), Y = Math.round(g.y * k), Wd = Math.round(g.w * k), Hd = Math.round(g.h * k), sp = g.split ? Math.round(g.split / g.ih * Hd) : 0;
-        const dx = g.sway ? Math.round(Math.round(Math.sin(t + g.ph) * 0.8) * k) : 0;
-        cx.save(); if (g.flip) { cx.translate(X + Wd, 0); cx.scale(-1, 1); } else cx.translate(X, 0);
-        if (sp) cx.drawImage(g.im, 0, 0, g.iw, g.split, 0, Y, Wd, sp);
-        cx.drawImage(g.im, 0, g.split, g.iw, g.ih - g.split, dx, Y + sp, Wd, Hd - sp);
-        cx.restore();
-      } }
+    if (A.signs) for (const g of A.signs) signOn(cx, g, k);
     cx.restore(); cx.imageSmoothingEnabled = false;
+  }
+  // 벽 간판: 3배 판을 줄여 얹는다(부드럽게). 자리는 정수 기기 px. 걸이와 판 모두 고정(12-02 — 흔들림 끔, sway가 참일 때만 움직임)
+  function signOn(cx, g, k) {
+    const t = performance.now() / 1300 * 2 * Math.PI;
+    cx.imageSmoothingEnabled = g.w * k < g.iw - 0.5;
+    const X = Math.round(g.x * k), Y = Math.round(g.y * k), Wd = Math.round(g.w * k), Hd = Math.round(g.h * k), sp = g.split ? Math.round(g.split / g.ih * Hd) : 0;
+    const dx = g.sway ? Math.round(Math.round(Math.sin(t + g.ph) * 0.8) * k) : 0;
+    cx.save(); if (g.flip) { cx.translate(X + Wd, 0); cx.scale(-1, 1); } else cx.translate(X, 0);
+    if (sp) cx.drawImage(g.im, 0, 0, g.iw, g.split, 0, Y, Wd, sp);
+    cx.drawImage(g.im, 0, g.split, g.iw, g.ih - g.split, dx, Y + sp, Wd, Hd - sp);
+    cx.restore();
+  }
+  // [v1 12-02 라] 건물 내려앉기 한 프레임: 밑그림 → 조각(떨어짐 · 눌림) + 제 건물이 앉은 간판 → 먼지 → 끝에 제 색이 번짐. 앉아서 멈춘 조각은 원본과 같은 자리 · 같은 배율
+  function dropOn(cx, A, k) {
+    const D = A.drop.D, t = A.drop.t, sm = A.w * k < A.im.naturalWidth - 0.5, cl = A.clip;
+    const sy = Math.round(dropShake(D, t) * k);
+    cx.fillStyle = C.DARK; cx.fillRect(cl[0] * k, cl[1] * k, cl[2] * k, cl[3] * k);
+    cx.translate(0, sy);
+    cx.imageSmoothingEnabled = sm; cx.drawImage(D.gray, A.x * k, A.y * k, A.w * k, A.h * k);
+    const landed = {};
+    for (const p of D.pcs) {
+      if (t < p.start) continue;
+      const bx = pieceBox(A, p.r), cxm = bx[0] + bx[2] / 2, bot = bx[1] + bx[3];
+      if (t < p.land) {
+        // 떨어지는 중: 화면 칸 위에서 출발, 가속(제곱). 바닥에 그림자가 점점 짙게
+        const u = (t - p.start) / DROP.fall, drop0 = bot - cl[1] + 24, off = -drop0 * (1 - u * u);
+        cx.save(); cx.globalAlpha = 0.18 + 0.3 * u; cx.fillStyle = '#000'; cx.beginPath(); cx.ellipse(cxm * k, (bot - 2) * k, bx[2] * (0.25 + 0.25 * u) * k, 5 * k, 0, 0, 2 * Math.PI); cx.fill(); cx.restore();
+        cx.imageSmoothingEnabled = sm; cx.drawImage(p.cv, bx[0] * k, (bx[1] + off) * k, bx[2] * k, bx[3] * k);
+        continue;
+      }
+      landed[p.id] = true;
+      const v = squashV(t - p.land);
+      cx.imageSmoothingEnabled = sm;
+      if (v === 0) cx.drawImage(p.cv, bx[0] * k, bx[1] * k, bx[2] * k, bx[3] * k);
+      else { cx.save(); cx.translate(cxm * k, bot * k); cx.scale(1 + 0.09 * v, 1 - 0.13 * v); cx.drawImage(p.cv, -bx[2] / 2 * k, -bx[3] * k, bx[2] * k, bx[3] * k); cx.restore(); }
+      p.v = v; p.cxm = cxm; p.bot = bot;
+    }
+    // 다 앉은 뒤: 원본 색이 밑그림 위로 번진다(간판 밑에 깔리게 간판보다 먼저)
+    if (t >= D.b0) { const f = clamp((t - D.b0) / DROP.bloom, 0, 1); cx.save(); cx.globalAlpha = f * f * (3 - 2 * f); cx.imageSmoothingEnabled = sm; cx.drawImage(A.im, A.x * k, A.y * k, A.w * k, A.h * k); cx.restore(); }
+    // 간판: 제 건물이 앉을 때 함께 — 눌리는 동안은 건물과 같이 눌린다
+    if (A.signs) for (const g of A.signs) {
+      if (!landed[g.id]) continue; const p = D.pcs.find(q => q.id === g.id);
+      if (p && p.v) { cx.save(); cx.translate(p.cxm * k, p.bot * k); cx.scale(1 + 0.09 * p.v, 1 - 0.13 * p.v); cx.translate(-p.cxm * k, -p.bot * k); signOn(cx, g, k); cx.restore(); }
+      else signOn(cx, g, k);
+    }
+    // 먼지: 앉은 자리 양쪽 밑에서 바깥으로 흩어지며 옅어진다
+    for (const p of D.pcs) {
+      const tl = t - p.land; if (tl < 0 || tl >= DROP.dust) continue;
+      const e = tl / DROP.dust, bx = pieceBox(A, p.r), bot = bx[1] + bx[3];
+      cx.save(); cx.fillStyle = '#efe3c6';
+      p.dust.forEach((r, j) => {
+        const side = j & 1 ? 1 : -1, x0 = side > 0 ? bx[0] + bx[2] - 6 : bx[0] + 6, dist = (10 + 26 * r[0]) * (1 - (1 - e) * (1 - e));
+        const x = x0 + side * dist, y = bot - 2 - (6 + 12 * r[1]) * Math.sin(Math.PI * Math.min(1, e * 1.3)) * 0.9, sz = (2 + Math.round(3 * r[2])) * (1 - e * 0.5);
+        cx.globalAlpha = 0.85 * (1 - e); cx.fillRect(Math.round((x - sz / 2) * k), Math.round((y - sz / 2) * k), Math.max(1, Math.round(sz * k)), Math.max(1, Math.round(sz * k)));
+      });
+      cx.restore();
+    }
   }
   // [12-01 나안] 고딕 본문 얹기: 두 배 판 좌표(글 칸 위쪽 y — 도트 글꼴과 같은 칸)를 k배 해서 대상 캔버스에 매끈하게 쓴다. 기준선 = 칸 위 + 12
   function sansOn(cx, k) {
@@ -92694,7 +92814,10 @@ window.P2_ART = {
     onInput(ev) {
       if ((ev.type === 'tap' || ev.type === 'down' || ev.type === 'up' || ev.type === 'move') && ev.x != null) ev = Object.assign({}, ev, { x: ev.x * 2, y: ev.y * 2 });
       if (ev.type === 'tap') {
-        const now = performance.now(); if (now < (V.lockUntil || 0)) return true;
+        const now = performance.now();
+        // [v1 12-02 라] 건물 내려앉기 중: 누르면 바로 보통 화면. 그 누름은 그대로 단추에도 간다(막지 않음 · 빈 곳을 눌러 건너뛴 것은 누름 수에 넣지 않는다)
+        if (V.drop) V.drop = null;
+        if (now < (V.lockUntil || 0)) return true;
         // 항해 중: 카드가 아니면 누름 = 빨리 가기(카드 앞까지 또는 끝까지)
         if (V.anim && !(V.anim.cd && V.anim.cd.st === 'wait')) { V.anim.t0 -= ANIM_MS; return true; }
         const key = () => [V.scr, V.bld, V.sel, !!V.anim, V.S ? V.S.cash : 0].join('|'); const k0 = key();
@@ -92708,6 +92831,15 @@ window.P2_ART = {
   };
   // 검사용(콘솔): 지금 화면에서 글로 누를 수 있는 단추 이름은 화면에 없으므로, 누를 자리를 좌표로 돌려준다
   P2.hits = () => U.hits.map(h => [h.x, h.y, h.w, h.h]);
+  // [v1 12-02 라] 검사용(콘솔): 건물 내려앉기를 지금 도시에서 바로 띄우기 · 시각을 손으로 넣기(ms, null = 실제 시계) · 닿음 처리(확률 포함) 그대로 부르기
+  window.P2V = {
+    drop() { const S = V.S, g = S && cg(); if (!g || V.scr !== 'city') return false; const D = dropMake(g.at); if (!D) return false; V.drop = D; return true; },
+    dropAt(ms) { V.dropClock = ms == null ? null : +ms; return !!V.drop; },
+    arrive(pt) { return dropArrive(pt); },
+    depart(pt, pace) { return depart(pt, pace); }, pick(i) { return pickCard(i); },   // 화면 길 그대로 한 걸음(봇 견줌용)
+    state() { const D = V.drop; return D ? { pt: D.pt, n: D.pcs.length, lands: D.pcs.map(p => [p.id, p.land]), b0: D.b0, end: D.end } : null; },
+    q: DROPQ
+  };
 })(window.MC);
 
 </script>
