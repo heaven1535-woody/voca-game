@@ -90930,7 +90930,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-01 나 (빚 문서 나눠 사기)';
+  P2.BUILD = '연습판 v1 · 12-01 다 (도시 그림 · 글꼴 정돈)';
   // 소문 사슬(docs/gdd2/05 SCN-RU-01): 술집 소문이 고리를 거쳐 명품으로 이어진다. 고리마다 within턴 안에 닿지 못하면 식어서 끊긴다
   // [연습판 11-25] 지도에 맞는 둘만. 문구는 임시(사용자가 고른다). gain = 끝 보상의 효과도 연습판용 임시 — 본편에서 명품은 장비·선물로 쓴다
   // steps[0] = 첫 소문(from부터 to까지의 턴에 사람이 탄 무리가 그곳에 닿으면 듣는다). who: 'count' = 백작이 탄 무리(상단)가 가야 한다. later = 앞 고리보다 뒤 턴이어야 한다
@@ -91832,10 +91832,42 @@ window.P2_ART = {
   U.hit = (x, y, w, h, fn) => { U.hits.push({ x, y, w, h, fn }); };
   U.tap = ev => { for (let i = U.hits.length - 1; i >= 0; i--) { const h = U.hits[i]; if (ev.x >= h.x && ev.x < h.x + h.w && ev.y >= h.y && ev.y < h.y + h.h) { try { h.fn(ev); } catch (e) { MC.core.error(e, 'p2.tap'); } return true; } } return false; };
   U.num = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  U.text = (s, x, y, o) => MC.text.draw(String(s), x, y, Object.assign({ font: U.F, color: C.CREAM }, o || {}));
-  U.w = (s, f) => MC.text.width(String(s), f || U.F);
+  /* ---------- [12-01 글꼴 시안] 글 모양표 — 주소 ?type=0(지금 그대로) · a(도트 정돈) · b(도트 정돈 + 본문 고딕) ----------
+     글을 그리는 곳은 모두 U.text · U.w · U.fit를 지난다. 부르는 쪽은 글꼴 이름(small · body · bold · big)을 그대로 넘기고,
+     필요하면 역할 r('title' 제목 · 'strong' 머리말 · 'num' 돈 · 숫자 · 'btn' 단추 · 'tag' 이름표 · 'body' 설명 · 소식)을 덧붙인다.
+     type 0에서는 역할을 보지 않는다(글꼴 · 색 · 자리 모두 예전 그대로). */
+  U.TYPE = (function () { try { const m = /[?&]type=([^&#]*)/.exec(location.search); const v = m ? decodeURIComponent(m[1]).toLowerCase() : 'a'; return v === '0' || v === 'b' ? v : 'a'; } catch (_) { return 'a'; } })(); // 12-01 사용자가 가안(a)을 고름 — 기본값
+  U.TY = U.TYPE !== '0';
+  // 제목 글꼴: 'p2big' = 보통 굵기(Galmuri11) 2배. 1부 엔진 글꼴표에 v1 쪽에서 이름 하나만 더한다(엔진 파일은 그대로)
+  try { if (U.TY && MC.text.FONTS && !MC.text.FONTS.p2big) MC.text.FONTS.p2big = { src: 'body', line: 32, rows: 32, scale: 2 }; } catch (_) {}
+  U.TITLE = 'p2big';
+  U.SANS = "system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif";
+  U.SANS_PX = 13;
+  U.DIM2 = '#aea893';                                                   // 흐린 글(어두운 바탕 #15161c에서 대비 약 8:1)
+  const ROLE = {
+    a: { title: U.TITLE, bignum: 'big', strong: 'bold', num: 'bold', btn: 'bold', tag: 'bold', body: 'body' },
+    b: { title: U.TITLE, bignum: 'big', strong: 'bold', num: 'bold', btn: 'bold', tag: 'bold', body: 'sans' }
+  };
+  const roleOf = f => (f === 'big' ? 'title' : f === 'bold' ? 'strong' : f === 'body' ? 'btn' : 'body');
+  // 글꼴 이름 + 역할 → 실제로 쓸 글꼴(type 0은 넘긴 이름 그대로)
+  U.res = (f, r) => { f = f || U.F; if (!U.TY) return f; return ROLE[U.TYPE][r || roleOf(f)] || f; };
+  U.col = c => (U.TY && (c === C.DIM || c === '#9a9482') ? U.DIM2 : c);
+  // 고딕 본문(type b): 두 배 판에는 그리지 않고 자리만 모아 두었다가, 화면 캔버스에 기기 해상도로 얹는다(p2v_scenes present)
+  U.smooth = [];
+  let mcx = null;
+  const sansW = s => { if (!mcx) mcx = document.createElement('canvas').getContext('2d'); mcx.font = U.SANS_PX + 'px ' + U.SANS; return Math.ceil(mcx.measureText(s).width); };
+  U.text = (s, x, y, o) => {
+    if (!U.TY) return MC.text.draw(String(s), x, y, Object.assign({ font: U.F, color: C.CREAM }, o || {}));
+    o = o || {}; s = String(s); const f = U.res(o.font, o.r), col = U.col(o.color || C.CREAM);
+    if (f !== 'sans') return MC.text.draw(s, x, y, Object.assign({}, o, { font: f, color: col }));
+    const w = sansW(s); let dx = x; if (o.align === 'center') dx = x - w / 2; else if (o.align === 'right') dx = x - w;
+    if (s) U.smooth.push({ s, x: dx, y, w, col }); return dx + w;
+  };
+  // 덮개(사건 카드 · 떠오르는 숫자 · 알림): 그 아래 고딕 글은 빼야 위에 비치지 않는다
+  U.cover = (x, y, w, h) => { if (U.smooth.length) U.smooth = U.smooth.filter(t => t.x + t.w <= x || t.x >= x + w || t.y + 16 <= y || t.y >= y + h); };
+  U.w = (s, f, r) => { const ff = U.res(f, r); return ff === 'sans' ? sansW(String(s)) : MC.text.width(String(s), ff); };
   // 너비에 맞게 줄임(끝에 …)
-  U.fit = (s, w, f) => { s = String(s); if (U.w(s, f) <= w) return s; while (s.length > 1 && U.w(s + '…', f) > w) s = s.slice(0, -1); return s + '…'; };
+  U.fit = (s, w, f, r) => { s = String(s); if (U.w(s, f, r) <= w) return s; while (s.length > 1 && U.w(s + '…', f, r) > w) s = s.slice(0, -1); return s + '…'; };
   U.rect = (x, y, w, h, c) => g().rect(x, y, w, h, c);
   U.box = (x, y, w, h, fill, edge) => { const G = g(); G.rect(x, y, w, h, fill); if (edge) { G.rect(x, y, w, 1, edge); G.rect(x, y + h - 1, w, 1, edge); G.rect(x, y, 1, h, edge); G.rect(x + w - 1, y, 1, h, edge); } };
   U.bar = (x, y, w, h, f, col, bg) => { const G = g(); G.rect(x, y, w, h, bg || '#0a0b0e'); const n = Math.round((w - 2) * Math.max(0, Math.min(1, f))); if (n > 0) G.rect(x + 1, y + 1, n, h - 2, col); };
@@ -91923,6 +91955,9 @@ window.P2_ART = {
   const V = P2.view = { S: null, scr: 'city', sel: null, bld: null, anim: null, msg: '', fx: [], taps: 0, stepTaps: [], curTaps: 0 };
   const K = 2;
   const TOP = 46, LINE2 = '#2a2c36', DGOLD = '#8a6414';
+  // [12-01 글꼴 시안] TY = 가안 · 나안(?type=a · b). 아래 L은 줄 높이 · 왼쪽 여백 모양표 — type 0은 예전 숫자 그대로
+  const TY = U.TY;
+  const L = TY ? { lh: 20, lhp: 20, news: 20, gap: 4, mx: 12, tagH: 18 } : { lh: 17, lhp: 19, news: 17, gap: 0, mx: 10, tagH: 15 };
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const pname = pt => P2.PORTS[pt].name, gname = gd => P2.GOODS[gd].name;
   const cg = () => P2.countGroup(V.S);
@@ -91938,11 +91973,12 @@ window.P2_ART = {
     o = o || {}; const dis = !!o.disabled, pri = !!o.primary && !dis, f = o.font || 'body', fh = f === 'big' ? 24 : 12;
     U.box(x, y, w, h, pri ? '#3a2f18' : o.dark ? '#191a21' : C.DARK2, dis ? '#2d2f38' : pri ? C.GOLD : '#5a5c68');
     if (pri) U.rect(x + 1, y + 1, w - 2, 1, '#5a4a26');
-    const s = U.w(label, f) > w - 8 ? U.fit(label, w - 8, f) : label;
-    T(s, x + (w >> 1), y + ((h - fh) >> 1) - (f === 'big' ? 2 : 1), { font: f, color: dis ? '#5a5c68' : pri ? C.GOLD : C.CREAM, align: 'center' });
+    const r = TY && f === 'body' ? 'btn' : undefined;
+    const s = U.w(label, f, r) > w - 8 ? U.fit(label, w - 8, f, r) : label;
+    T(s, x + (w >> 1), y + ((h - fh) >> 1) - (f === 'big' ? 2 : 1), { font: f, r, color: dis ? '#5a5c68' : pri ? C.GOLD : C.CREAM, align: 'center' });
     if (!dis && fn) U.hit(x, y, w, h, fn);
   }
-  function wrap(s, w, f) { const out = []; let cur = ''; for (const word of String(s).split(' ')) { const t = cur ? cur + ' ' + word : word; if (U.w(t, f) <= w) { cur = t; continue; } if (cur) out.push(cur); cur = word; while (U.w(cur, f) > w && cur.length > 1) { let i = cur.length - 1; while (i > 1 && U.w(cur.slice(0, i), f) > w) i--; out.push(cur.slice(0, i)); cur = cur.slice(i); } } if (cur) out.push(cur); return out; }
+  function wrap(s, w, f, r) { const out = []; let cur = ''; for (const word of String(s).split(' ')) { const t = cur ? cur + ' ' + word : word; if (U.w(t, f, r) <= w) { cur = t; continue; } if (cur) out.push(cur); cur = word; while (U.w(cur, f, r) > w && cur.length > 1) { let i = cur.length - 1; while (i > 1 && U.w(cur.slice(0, i), f, r) > w) i--; out.push(cur.slice(0, i)); cur = cur.slice(i); } } if (cur) out.push(cur); return out; }
   function tri(x, y, n, up, col) { for (let j = 0; j < n; j++) { const w = up ? 2 * j + 1 : 2 * (n - j) - 1, o = up ? n - 1 - j : j; G().rect(x + o, y + j, w, 1, col); } }
 
   /* ---------- 위 띠(두 줄): 날짜 · 돈 / 빚 진행 · 다음 큰 일 ---------- */
@@ -91955,11 +91991,12 @@ window.P2_ART = {
   }
   function topBar(W) {
     const S = V.S; U.rect(0, 0, W, TOP, '#0e0f14'); U.rect(0, TOP - 2, W, 2, C.LINE);
-    const r = T(U.num(S.cash) + '프랑', W - 8, 6, { font: 'bold', color: C.GOLD, align: 'right' });
-    T('1829년 ' + P2.dayDate(S.day) + ' · ' + P2.daysLeft(S) + '일 남음', 8, 6, { font: 'bold', color: C.CREAM });
+    const y1 = TY ? 4 : 6, y2 = TY ? 24 : 25, lm = TY ? L.mx : 8;
+    const r = T(U.num(S.cash) + '프랑', W - lm, y1, { font: 'bold', r: 'num', color: C.GOLD, align: 'right' });
+    T('1829년 ' + P2.dayDate(S.day) + ' · ' + P2.daysLeft(S) + '일 남음', lm, y1, { font: 'bold', color: C.CREAM });
     const nb = nextBig(S), debt = '빚 ' + U.num(S.goalPaid) + '/' + U.num(P2.GOAL);
-    const x2 = T(debt, 8, 25, { color: S.goalPaid >= P2.GOAL ? C.OK : C.DIM }) + 6;
-    T(U.fit('· ' + nb.t, W - x2 - 8), x2, 25, { color: nb.up === true ? C.GOLD : nb.up === false ? C.BLUE : C.DIM });
+    const x2 = T(debt, lm, y2, { color: S.goalPaid >= P2.GOAL ? C.OK : C.DIM }) + 6;
+    T(U.fit('· ' + nb.t, W - x2 - lm), x2, y2, { color: nb.up === true ? C.GOLD : nb.up === false ? C.BLUE : C.DIM });
   }
 
   /* ---------- 지도 화면 ---------- */
@@ -91977,9 +92014,9 @@ window.P2_ART = {
   const offOf = pt => { const o = SHIPO[pt] || [0, 0]; return [o[0] * K, o[1] * K]; };
   const tripPts = (a, b) => { const q0 = at(a), q1 = at(b), o0 = offOf(a), o1 = offOf(b); return [[q0[0] + o0[0], q0[1] + o0[1]]].concat(U.routePts(MP, a, b), [[q1[0] + o1[0], q1[1] + o1[1]]]); };
   function label(pt, W, mx, my) {
-    const q = at(pt), lb = LABEL_D[pt], s = pname(pt), w = U.w(s), lh = 15; let lx = lb[2] === 'center' ? q[0] + lb[0] - (w >> 1) : lb[2] === 'right' ? q[0] + lb[0] - w : q[0] + lb[0];
+    const q = at(pt), lb = LABEL_D[pt], s = pname(pt), w = U.w(s, null, 'tag'), lh = L.tagH; let lx = lb[2] === 'center' ? q[0] + lb[0] - (w >> 1) : lb[2] === 'right' ? q[0] + lb[0] - w : q[0] + lb[0];
     lx = clamp(lx, 4, W - w - 4); const ly = Math.max(my + 2, q[1] + lb[1]); const sel = V.sel === pt;
-    U.rect(lx - 2, ly - 1, w + 4, lh + 1, sel ? C.GOLD : '#e9dcb8'); T(s, lx, ly, { color: pt === 'mc' ? C.RED : C.INK }); V.lab[pt] = [lx - 2, ly - 1, w + 4, lh + 1];
+    U.rect(lx - 2, ly - 1, w + 4, lh + 1, sel ? C.GOLD : '#e9dcb8'); T(s, lx, ly + (TY ? 1 : 0), { r: 'tag', color: pt === 'mc' ? C.RED : C.INK }); V.lab[pt] = [lx - 2, ly - 1, w + 4, lh + 1];
   }
   // 지도 아래 판 높이: 지도가 화면 세로의 55% 이상(660 기준 지도 400)
   const panelH = H => clamp(Math.round(H * 0.33), 200, 236);
@@ -91999,13 +92036,13 @@ window.P2_ART = {
       G().rect(x - 2 * K, y - 2 * K, 5 * K, 5 * K, C.INK); G().rect(x - K, y - K, 3 * K, 3 * K, pt === 'mc' ? C.GOLD : A.kind === 'land' ? '#c79a55' : '#d9523c');
     }
     // 보케르 큰 장 깃발(큰 장 보름까지)
-    const ft = P2.fairTurn(); if (S.turn <= ft) { const b = at('bea'), t = S.turn < ft ? P2.dateOf(ft) + ' 장' : '큰 장!', tw = U.w(t), ty = Math.max(TOP + 2, b[1] - 50); G().rect(b[0] - K, ty + 15, K, b[1] - 10 - ty - 15, C.INK); G().rect(b[0], ty + 15, 12, 8, C.GOLD); U.rect(clamp(b[0] - (tw >> 1), 2, W - tw - 6) - 2, ty - 1, tw + 4, 16, '#f1e6c4'); T(t, clamp(b[0] - (tw >> 1), 2, W - tw - 6), ty, { color: C.INK }); }
+    const ft = P2.fairTurn(); if (S.turn <= ft) { const b = at('bea'), t = S.turn < ft ? P2.dateOf(ft) + ' 장' : '큰 장!', tw = U.w(t, null, 'tag'), ty = Math.max(TOP + 2, b[1] - 50), fh = TY ? 18 : 16; G().rect(b[0] - K, ty + 15, K, b[1] - 10 - ty - 15, C.INK); G().rect(b[0], ty + 15, 12, 8, C.GOLD); U.rect(clamp(b[0] - (tw >> 1), 2, W - tw - 6) - 2, ty - 1, tw + 4, fh, '#f1e6c4'); T(t, clamp(b[0] - (tw >> 1), 2, W - tw - 6), ty + (TY ? 1 : 0), { r: 'tag', color: C.INK }); }
     // 우리 배
     const bob = Math.floor(now / 600) % 2;
     if (a) { const pts = tripPts(a.from, a.to), f = ease(animF(a)), p = along(pts, f), flip = pts[pts.length - 1][0] < pts[0][0] - 2; if (a.land) drawCart(p[0], p[1], 2, flip); else drawShip(p[0], p[1] + bob * K, 2, flip); }
     else { const q = at(g.at), o = offOf(g.at); if (g.veh === 'wagon') drawCart(q[0] + 13 * K, q[1] + 4 * K, 2, false); else drawShip(q[0] + o[0], q[1] + o[1] + bob * K, 2, false); }
     for (const pt in P2.PORTS) label(pt, W, 0, TOP);
-    for (const e of evs) { const r = V.lab[e.pt]; if (!r) continue; const x = r[0] + r[2] + 1, y = r[1]; U.rect(x, y, 14, 16, '#e9dcb8'); tri(x + 2, y + (e.up ? 4 : 5), 6, e.up, e.up ? DGOLD : '#2f5f8a'); }
+    for (const e of evs) { const r = V.lab[e.pt]; if (!r) continue; const x = r[0] + r[2] + 1, y = r[1]; U.rect(x, y, 14, r[3], '#e9dcb8'); tri(x + 2, y + (e.up ? 4 : 5) + (TY ? 1 : 0), 6, e.up, e.up ? DGOLD : '#2f5f8a'); }
     // 지도 누르기: 가장 가까운 곳을 고른다
     U.hit(0, TOP, W, mh, ev => { if (V.anim) return; const pt = nearest(ev); V.sel = pt && pt !== V.sel ? pt : pt === V.sel ? pt : null; });
     // 아래 판
@@ -92026,21 +92063,21 @@ window.P2_ART = {
   }
   function panel(W, H, y0, PH) {
     const S = V.S, g = cg(), m = 10; U.rect(0, y0, W, PH, C.DARK); U.rect(0, y0, W, 2, C.GOLD); U.hit(0, y0, W, PH, () => {});
-    const by = H - 54, bw = W - 2 * m;
-    if (V.anim) { const a = V.anim; T(pname(a.from) + ' → ' + pname(a.to), m, y0 + 10, { font: 'big', color: C.CREAM }); T(P2.legDays(a.from, a.to) + '일 항해 · ' + P2.dayDate(S.day + P2.legDays(a.from, a.to)) + ' 닿음', m, y0 + 44, { color: C.DIM }); T('누르면 빨리 간다', m, y0 + 64, { color: C.DIM }); return; }
+    const by = H - 54, bw = W - 2 * m, tm = L.mx, tw2 = W - 2 * tm, l1 = TY ? 48 : 44, l2 = TY ? 68 : 64;
+    if (V.anim) { const a = V.anim; T(pname(a.from) + ' → ' + pname(a.to), tm, y0 + 10, { font: 'big', color: C.CREAM }); T(P2.legDays(a.from, a.to) + '일 항해 · ' + P2.dayDate(S.day + P2.legDays(a.from, a.to)) + ' 닿음', tm, y0 + l1, { color: C.DIM }); T('누르면 빨리 간다', tm, y0 + l2, { color: C.DIM }); return; }
     const pt = V.sel;
     if (!pt || pt === g.at) {
-      T('지금 ' + pname(g.at), m, y0 + 10, { font: 'big', color: C.CREAM });
+      T('지금 ' + pname(g.at), tm, y0 + 10, { font: 'big', color: C.CREAM });
       const used = P2.cargoUsed(g), list = Object.keys(g.cargo).map(gd => gname(gd) + ' ' + g.cargo[gd].q).join(' · ');
-      T(U.fit('짐 ' + used + '/' + P2.cap(g) + (list ? ' · ' + list : ' · 비었다'), bw), m, y0 + 44, { color: C.CREAM });
-      T('갈 곳을 지도에서 누른다 · 흰 고리 = 바로 갈 수 있는 곳', m, y0 + 64, { color: C.DIM });
+      T(U.fit('짐 ' + used + '/' + P2.cap(g) + (list ? ' · ' + list : ' · 비었다'), tw2), tm, y0 + l1, { color: C.CREAM });
+      T('갈 곳을 지도에서 누른다 · 흰 고리 = 바로 갈 수 있는 곳', tm, y0 + l2, { color: C.DIM });
       if (P2.PORTS[g.at].kind !== 'base' || true) btn(m, by, bw, 46, pname(g.at) + ' 도시로 들어가기', () => { V.scr = 'city'; V.sel = null; });
       return;
     }
     const reach = P2.reach(S, g).indexOf(pt) >= 0, days = P2.legDays(g.at, pt), arrD = S.day + days;
-    const tx = T(pname(pt), m, y0 + 8, { font: 'big', color: C.CREAM });
-    T(reach ? days + '일 · ' + P2.dayDate(arrD) + ' 닿음' : '바로 갈 수 없다', tx + 10, y0 + 18, { color: reach ? C.CREAM : C.UP });
-    let ly = y0 + 42; const line = (s, col) => { T(U.fit(s, bw), m, ly, { color: col || C.CREAM }); ly += 19; };
+    const tx = T(pname(pt), tm, y0 + 8, { font: 'big', color: C.CREAM });
+    T(reach ? days + '일 · ' + P2.dayDate(arrD) + ' 닿음' : '바로 갈 수 없다', tx + (TY ? 12 : 10), y0 + (TY ? 20 : 18), { color: reach ? C.CREAM : C.UP });
+    let ly = y0 + (TY ? 48 : 42); const line = (s, col) => { T(U.fit(s, tw2), tm, ly, { color: col || C.CREAM }); ly += L.lhp; };
     line(P2.PORTS[pt].note, C.DIM);
     const cd = cheapDear(S, pt), kn = S.known[pt];
     if (P2.PORTS[pt].kind === 'base') line('장터가 없다 · 보물 동굴', C.DIM);
@@ -92072,18 +92109,20 @@ window.P2_ART = {
   function fxText(e) { const a = []; if (!e) return a; if (e.cash) a.push('돈 ' + sg(e.cash)); if (e.dump) a.push('싼 짐을 버린다'); if (e.salvage) a.push('포도주 ' + e.salvage + '통'); if (e.sus) a.push('의심 ' + sg(e.sus)); if (e.credit) a.push('신용 ' + sg(e.credit)); if (e.loyal) a.push(e.loyal.all ? '모두 충성 ▲' : '자코포 충성 ▲'); if (e.rumor) a.push('소문 하나'); return a; }
   function cardBox(W, H) {
     const S = V.S, c = S.card, D = c && P2.CARDS[c.id]; if (!D) return; const PH = panelH(H) + 70, y0 = H - PH, m = 10;
+    U.cover(0, y0, W, PH);
     U.rect(0, y0, W, PH, '#efe6cf'); U.rect(0, y0, W, 2, C.GOLD); U.hit(0, y0, W, PH, () => {});
-    T(D.name, m, y0 + 8, { font: 'big', color: C.INK });
-    let y = y0 + 42; for (const t of D.t) for (const l of wrap(t, W - 2 * m)) { T(l, m, y, { color: C.INK }); y += 17; }
-    const wh = P2.cardWho(S); if (wh) { for (const l of wrap(wh.p.name + ' ' + wh.say, W - 2 * m)) { T(l, m, y, { color: '#6b3a2a' }); y += 17; } }
+    const tm = L.mx;
+    T(D.name, tm, y0 + 8, { font: 'big', color: C.INK });
+    let y = y0 + (TY ? 48 : 42); for (const t of D.t) for (const l of wrap(t, W - 2 * tm)) { T(l, tm, y, { color: C.INK }); y += L.lh; }
+    const wh = P2.cardWho(S); if (wh) { for (const l of wrap(wh.p.name + ' ' + wh.say, W - 2 * tm)) { T(l, tm, y, { color: '#6b3a2a' }); y += L.lh; } }
     const os = P2.cardOpts(S), bh = 58, bw = (W - 3 * m) >> 1, by = H - bh - 10;
     os.forEach((o, i) => {
       const x = m + i * (bw + m); let sub;
       if (o.p == null) sub = fxText(o.eff).join(' · ') || '아무 일 없다';
       else sub = '10번에 ' + pct10(o.show) + '번 ' + (o.pt || '') + ' · ' + (o.lw || '되면') + ' ' + (fxText(Object.assign({}, o.eff || {}, o.win || {})).join(' ') || '그대로');
       U.box(x, by, bw, bh, o.off ? '#d8ccaa' : '#f8f0d8', C.INK);
-      T(U.fit(o.b, bw - 8, 'bold'), x + (bw >> 1), by + 8, { font: 'bold', color: o.off ? '#9a8a6a' : C.INK, align: 'center' });
-      wrap(sub, bw - 10).slice(0, 2).forEach((l, j) => T(l, x + (bw >> 1), by + 27 + j * 15, { color: C.INK2, align: 'center' }));
+      T(U.fit(o.b, bw - 8, 'bold'), x + (bw >> 1), by + (TY ? 6 : 8), { font: 'bold', color: o.off ? '#9a8a6a' : C.INK, align: 'center' });
+      wrap(sub, bw - 10).slice(0, 2).forEach((l, j) => T(l, x + (bw >> 1), by + (TY ? 24 : 27) + j * (TY ? 16 : 15), { color: C.INK2, align: 'center' }));
       if (!o.off) U.hit(x, by, bw, bh, () => pickCard(i));
     });
   }
@@ -92169,17 +92208,26 @@ window.P2_ART = {
   function openBld(id) { V.scr = 'bld'; V.bld = id; V.sel = null; }
   function newsOf(S) { const rank = l => (l.k === 'warn' ? -1 : l.k === 'bad' ? 0 : l.k === 'card' ? 1 : l.k === 'debt' ? 2 : l.k === 'rumor' || l.k === 'item' || l.k === 'story' ? 3 : 4); return S.log.filter(l => !(l.k === 'move' && /닿았다$/.test(l.t))).sort((a, b) => rank(a) - rank(b)); }
   const logT = s => String(s).replace(/\d{4,}(?![\d년])/g, m => U.num(+m)).replace(/(\d)을 잃었다/, '$1개를 잃었다');
+  const newsDot = l => (l.k === 'bad' || l.k === 'warn' ? C.UP : l.k === 'good' || l.k === 'card' || l.k === 'item' ? C.OK : l.k === 'rumor' ? C.BLUE : l.k === 'story' || l.k === 'debt' ? C.GOLD : U.DIM2);
   const newsCol = l => (l.k === 'bad' || l.k === 'warn' ? C.UP : l.k === 'good' || l.k === 'card' || l.k === 'item' ? C.OK : l.k === 'story' || l.k === 'rumor' || l.k === 'debt' ? C.GOLD : C.CREAM);
   function cityView(W, H) {
     const S = V.S, g = cg(), pt = g.at, m = 10, picH = clamp(Math.round((H - TOP) * 0.42), 200, 330);
     cityPic(pt, 0, TOP, W, picH);
-    let y = TOP + picH + 8; const tx = T(pname(pt), m, y, { font: 'big', color: C.CREAM }); T(P2.dayDate(S.day), tx + 10, y + 10, { color: C.DIM }); y += 32;
-    T(U.fit(P2.PORTS[pt].note, W - 2 * m), m, y, { color: C.DIM }); y += 19;
+    const tm = L.mx;
+    let y = TOP + picH + 8; const tx = T(pname(pt), tm, y, { font: 'big', color: C.CREAM }); T(P2.dayDate(S.day), tx + (TY ? 12 : 10), y + (TY ? 12 : 10), { color: C.DIM }); y += TY ? 36 : 32;
+    T(U.fit(P2.PORTS[pt].note, W - 2 * tm), tm, y, { color: C.DIM }); y += L.lhp;
     const cl = Object.keys(g.cargo).map(gd => gname(gd) + ' ' + g.cargo[gd].q).join(' · ');
-    T(U.fit('짐 ' + P2.cargoUsed(g) + '/' + P2.cap(g) + (cl ? ' · ' + cl : ''), W - 2 * m), m, y, { color: C.CREAM }); y += 23;
+    T(U.fit('짐 ' + P2.cargoUsed(g) + '/' + P2.cap(g) + (cl ? ' · ' + cl : ''), W - 2 * tm), tm, y, { color: C.CREAM }); y += TY ? 28 : 23;
     // 닿은 소식(카드 결과 · 급료 · 소문 · 세관 · 빚 한 줄) — 닫는 단추 없이 그대로 보인다
     const bottom = H - 2 * 50 - 14; const ns = newsOf(S);
-    for (const l of ns) { const ls = wrap(logT(l.t), W - 2 * m); if (y + ls.length * 17 > bottom) break; for (const s of ls) { T(s, m, y, { color: newsCol(l) }); y += 17; } }
+    if (!TY) { for (const l of ns) { const ls = wrap(logT(l.t), W - 2 * m); if (y + ls.length * 17 > bottom) break; for (const s of ls) { T(s, m, y, { color: newsCol(l) }); y += 17; } } }
+    else {
+      // 가안 · 나안: 항목마다 작은 네모 점(색 = 소식 갈래) + 항목 사이 간격. 글은 크림(경고 · 나쁜 일만 붉게)
+      const bx = tm, ix = tm + 12, iw = W - ix - tm;
+      for (const l of ns) { const ls = wrap(logT(l.t), iw); if (y + ls.length * L.news > bottom) break; const warn = l.k === 'bad' || l.k === 'warn';
+        U.rect(bx, y + 6, 4, 4, newsDot(l));
+        for (const s of ls) { T(s, ix, y, { color: warn ? C.UP : C.CREAM }); y += L.news; } y += L.gap; }
+    }
     // 한 번에 팔기(여기서 팔면 남는 짐만) · 출항
     const gl = P2.sells(S, pt).length ? P2.gainList(S, g) : []; let gain = 0; for (const gd of gl) gain += P2.sellValue(S, g, gd, g.cargo[gd].q) - g.cargo[gd].cost;
     const y1 = H - 108, y2 = H - 56;
@@ -92192,7 +92240,7 @@ window.P2_ART = {
   }
 
   /* ---------- 건물 안 ---------- */
-  function bldHead(W, title, right) { U.rect(0, TOP, W, 44, '#191a21'); U.rect(0, TOP + 43, W, 1, C.LINE); T(U.fit(title, W - 130, 'big'), 10, TOP + 9, { font: 'big', color: C.CREAM }); if (right) T(right, W - 10, TOP + 15, { color: C.CREAM, align: 'right' }); }
+  function bldHead(W, title, right) { U.rect(0, TOP, W, 44, '#191a21'); U.rect(0, TOP + 43, W, 1, C.LINE); T(U.fit(title, W - 130, 'big'), L.mx, TOP + (TY ? 6 : 9), { font: 'big', color: C.CREAM }); if (right) T(right, W - L.mx, TOP + (TY ? 18 : 15), { color: C.CREAM, align: 'right' }); }
   function bldBottom(W, H, extra) {
     const m = 10, y = H - 56, bw = (W - 3 * m) >> 1;
     btn(m, y, bw, 46, '바로 출항', () => { V.scr = 'map'; V.bld = null; V.sel = null; }, { primary: true });
@@ -92213,7 +92261,7 @@ window.P2_ART = {
       if (ban) { T('여기선 금지품', m, y + 36, { color: C.UP }); if (c) T('실음 ' + c.q, bx0, y + 20, { color: C.CREAM }); return; }
       const pb = P2.quote(S, g, gd, 1, 1), ps = P2.quote(S, g, gd, 1, -1), left = P2.supplyLeft(S, pt, gd), mx = P2.maxBuy(S, g, gd);
       const nx = Math.max(m + U.w(gname(gd), 'big') + 12, 122);
-      T(U.num(pb), nx, y + 2, { font: 'big', color: C.GOLD });
+      if (TY) T(U.num(pb), Math.max(bx0 - 12, nx + U.w(U.num(pb), 'big', 'bignum')), y + 2, { font: 'big', r: 'bignum', color: C.GOLD, align: 'right' }); else T(U.num(pb), nx, y + 2, { font: 'big', color: C.GOLD });
       const two = !!c && rh >= 56, l2 = two ? y + 29 : y + 36;
       T(U.fit('팔 ' + U.num(ps) + ' · 남은 ' + left + (c && !two ? ' · 실음 ' + c.q : ''), bx0 - m - 4), m, l2, { color: C.DIM });
       if (two) T(U.fit('실음 ' + c.q + ' · 산 값 ' + Math.round(c.cost / c.q) + (P2.hereQ(S, g, gd) ? ' · 되팔면 산 값' : ''), bx0 - m - 4), m, y + 44, { color: C.CREAM });
@@ -92231,17 +92279,18 @@ window.P2_ART = {
     const y0 = TOP + 50, nameW = 74, cw = Math.floor((W - nameW - m) / pts.length);
     pts.forEach((pt, j) => { const x = nameW + j * cw, k = S.known[pt], ds = k ? Object.values(k).filter(e => P2.knownOk(S, e)).map(e => e.day || 0) : []; const here = pt === g.at;
       if (here) U.rect(x, y0 - 4, cw - 2, 8 * 30 + 44, '#2a2618');
-      T(SHORTP[pt], x + (cw >> 1), y0, { font: 'bold', color: here ? C.GOLD : C.CREAM, align: 'center' });
-      T(ds.length ? (S.day - Math.max(...ds)) + '일' : '-', x + (cw >> 1), y0 + 17, { color: C.DIM, align: 'center' }); });
+      if (TY) { T(SHORTP[pt], x + cw - 6, y0, { font: 'bold', r: 'tag', color: here ? C.GOLD : C.CREAM, align: 'right' }); T(ds.length ? (S.day - Math.max(...ds)) + '일' : '-', x + cw - 6, y0 + 18, { color: C.DIM, align: 'right' }); }
+      else { T(SHORTP[pt], x + (cw >> 1), y0, { font: 'bold', color: here ? C.GOLD : C.CREAM, align: 'center' });
+      T(ds.length ? (S.day - Math.max(...ds)) + '일' : '-', x + (cw >> 1), y0 + 17, { color: C.DIM, align: 'center' }); } });
     P2.GOOD_ORDER.forEach((gd, i) => {
       const y = y0 + 40 + i * 30; U.rect(0, y - 6, W, 1, LINE2); T(gname(gd), m, y, { color: C.CREAM });
       pts.forEach((pt, j) => { const x = nameW + j * cw, e = S.known[pt] && S.known[pt][gd]; let s = '·', col = '#5a5c68';
         if (P2.banAt(gd, pt)) { s = '금지'; col = C.UP; } else if (e && P2.knownOk(S, e)) { s = (e.sure ? '' : '~') + e.p; const r = e.p / P2.GOODS[gd].base; col = r <= 0.85 ? C.OK : r >= 1.2 ? C.GOLD : C.CREAM; }
-        T(s, x + (cw >> 1), y, { color: col, align: 'center' }); });
+        if (TY) T(s, x + cw - 6, y, { r: 'num', color: col, align: 'right' }); else T(s, x + (cw >> 1), y, { color: col, align: 'center' }); });
     });
     let y = y0 + 40 + 8 * 30 + 4;
     T('~ = 소문 값 · 초록 = 평소보다 싸다 · 금빛 = 비싸다', m, y, { color: C.DIM }); y += 20;
-    for (const e of P2.eventsFor(S, S.turn).concat(P2.eventsFor(S, S.turn + 1))) { if (y > H - 80) break; T(U.fit((e.turn === S.turn ? '지금 ' : '소문 · ' + P2.dateOf(e.turn) + ' ') + pname(e.pt) + ' ' + gname(e.gd) + ' 값 ' + (e.up ? '오름' : '내림'), W - 2 * m), m, y, { color: e.up ? C.GOLD : C.BLUE }); y += 18; }
+    for (const e of P2.eventsFor(S, S.turn).concat(P2.eventsFor(S, S.turn + 1))) { if (y > H - 80) break; T(U.fit((e.turn === S.turn ? '지금 ' : '소문 · ' + P2.dateOf(e.turn) + ' ') + pname(e.pt) + ' ' + gname(e.gd) + ' 값 ' + (e.up ? '오름' : '내림'), W - 2 * m), m, y, { color: e.up ? C.GOLD : C.BLUE }); y += TY ? L.lh : 18; }
     bldBottom(W, H, ['교역소로', () => { V.bld = 'trade'; }]);
   }
   const CLS_T = p => P2.title(p) + ' Lv' + p.lv;
@@ -92255,12 +92304,12 @@ window.P2_ART = {
     for (const c of P2.chainList(S)) rs.push({ t: c.name + ' · ' + (c.hint || pname(c.at)) + ' · ' + (c.left > 0 ? P2.dateOf(S.turn + c.left) + '까지' : '곧 식는다'), c: C.CREAM });
     const kn = []; for (const p2 in S.known) for (const gd in S.known[p2]) { const e = S.known[p2][gd]; if (!e.sure && P2.knownOk(S, e) && S.day - (e.day || 0) <= 15) kn.push({ t: pname(p2) + ' ' + gname(gd) + ' ' + e.p + '쯤이라고 한다', c: C.CREAM }); }
     rs.push(...kn.slice(0, 3)); if (!rs.length) rs.push({ t: '들리는 소문이 없다', c: C.DIM });
-    for (const r of rs.slice(0, 5)) { for (const l of wrap(r.t, W - 2 * m).slice(0, 2)) { T(l, m, y, { color: r.c }); y += 17; } }
+    for (const r of rs.slice(0, 5)) { for (const l of wrap(r.t, W - 2 * m).slice(0, 2)) { T(l, m, y, { color: r.c }); y += TY ? 18 : 17; } }
     y += 8; U.rect(0, y, W, 1, LINE2); y += 8;
     T('사람 구함 · 고용비 = 급료 두 보름치', m, y, { font: 'bold', color: C.GOLD }); y += 22;
     const cand = S.tavern[pt] || [], full = Object.keys(S.people).length >= P2.seats(g);
     if (!cand.length) { T('지금은 없다', m, y, { color: C.DIM }); y += 20; }
-    cand.forEach((p, i) => { U.face(p, m, y, 1); T(p.name + ' · ' + CLS_T(p), m + 40, y, { color: C.CREAM }); T(U.fit(p.trait + ' · 급료 ' + p.wage, W - m - 40 - 110), m + 40, y + 17, { color: C.DIM });
+    cand.forEach((p, i) => { U.face(p, m, y, 1); T(p.name + ' · ' + CLS_T(p), m + 40, y, { color: C.CREAM }); T(U.fit(p.trait + ' · 급료 ' + p.wage, W - m - 40 - 110), m + 40, y + (TY ? 18 : 17), { color: C.DIM });
       btn(W - m - 100, y, 100, 34, '고용 ' + U.num(p.wage * 2), () => { const e = P2.hire(S, pt, i, g.id); if (e) say(e); else { floatNum(-p.wage * 2, p.name); save(); } }, { disabled: full || S.cash < p.wage * 2 }); y += 42; });
     y += 4; U.rect(0, y, W, 1, LINE2); y += 8;
     T('우리 사람', m, y, { font: 'bold', color: C.GOLD }); y += 22;
@@ -92273,14 +92322,14 @@ window.P2_ART = {
   }
   function morrelView(W, H) {
     const S = V.S, m = 10; bldHead(W, '모렐 상회', '빚 문서');
-    let y = TOP + 56; T(U.num(S.goalPaid) + ' / ' + U.num(P2.GOAL), m, y, { font: 'big', color: S.goalPaid >= P2.GOAL ? C.OK : C.CREAM }); y += 34;
+    let y = TOP + 56; T(U.num(S.goalPaid) + ' / ' + U.num(P2.GOAL), m, y, { font: 'big', r: 'bignum', color: S.goalPaid >= P2.GOAL ? C.OK : C.CREAM }); y += 34;
     U.bar(m, y, W - 2 * m, 12, S.goalPaid / P2.GOAL, C.GOLD); y += 24;
-    const line = (s, c) => { for (const l of wrap(s, W - 2 * m)) { T(l, m, y, { color: c || C.CREAM }); y += 18; } };
+    const line = (s, c) => { for (const l of wrap(s, W - 2 * m)) { T(l, m, y, { color: c || C.CREAM }); y += TY ? L.lh : 18; } };
     line('장사로 번 깨끗한 돈 ' + U.num(P2.clean(S)) + ' · 그중 남은 몫 ' + U.num(P2.cleanLeft(S)), C.CREAM);
     line('빚 문서는 깨끗한 돈으로만 산다. 보물에서 꺼낸 돈은 밑천과 급료로만 쓴다.', C.DIM);
     if (P2.watched(S)) line(P2.payBlocked(S) ? '마르세유 세관이 지켜본다 — 의심 ' + S.suspicion + ' · 이번 보름엔 빚 문서를 못 산다' : '마르세유 세관이 지켜본다 — 빚 문서는 뒷돈 ' + P2.TUNE.susBribe + '을 내고 산다', C.UP);
     line('9월 5일에 마르세유에 있으면 남은 깨끗한 돈으로 빚 문서를 저절로 산다.', C.DIM);
-    if (S.debtNote && P2.DEBT_LINES[S.debtNote.i]) { y += 8; U.box(m, y, W - 2 * m, 52, C.PAPER, C.INK); wrap(P2.DEBT_LINES[S.debtNote.i].t, W - 4 * m).slice(0, 2).forEach((l, i) => T(l, m + 10, y + 9 + i * 18, { color: C.INK })); y += 60; }
+    if (S.debtNote && P2.DEBT_LINES[S.debtNote.i]) { y += 8; U.box(m, y, W - 2 * m, 52, C.PAPER, C.INK); wrap(P2.DEBT_LINES[S.debtNote.i].t, W - 4 * m).slice(0, 2).forEach((l, i) => T(l, m + 10, y + (TY ? 8 : 9) + i * (TY ? 20 : 18), { color: C.INK })); y += 60; }
     // [12-01 나] 살 몫을 고른다: 1,000어치 · 절반 · 살 수 있는 만큼(= P2.payable — 의심 제동 · 급료 남김은 core 그대로). 빚 한 줄은 P2.pay 안의 debtLine이 그대로 띄운다
     const amt = P2.payable(S), by = H - 116;
     if (amt <= 0) btn(m, by, W - 2 * m, 50, S.goalPaid >= P2.GOAL ? '다 모았다' : '지금 살 수 있는 몫이 없다', null, { disabled: true });
@@ -92291,14 +92340,14 @@ window.P2_ART = {
       const opts = [['1,000어치', Math.min(1000, amt)], ['절반', half], ['살 수 있는 만큼', amt]], g = 8, bw = Math.floor((W - 2 * m - 2 * g) / 3);
       opts.forEach(([name, a], i) => { const x = m + i * (bw + g), pri = i === 2 && S.turn >= P2.TURNS.length - 1;
         btn(x, by, bw, 50, '', () => { const c0 = S.cash; if (P2.pay(S, a)) { floatNum(S.cash - c0, '빚 문서'); save(); } }, { primary: pri });
-        T(U.fit(name, bw - 6), x + (bw >> 1), by + 10, { color: pri ? C.GOLD : C.CREAM, align: 'center' });
-        T(U.num(a), x + (bw >> 1), by + 28, { color: C.GOLD, align: 'center' }); });
+        T(U.fit(name, bw - 6, null, 'btn'), x + (bw >> 1), by + (TY ? 8 : 10), { r: 'btn', color: pri ? C.GOLD : C.CREAM, align: 'center' });
+        T(U.num(a), x + (bw >> 1), by + 28, { r: 'num', color: C.GOLD, align: 'center' }); });
     }
     bldBottom(W, H);
   }
   function vaultView(W, H) {
     const S = V.S, m = 10; bldHead(W, '보물 동굴', '신용 ' + S.credit);
-    let y = TOP + 56; const line = (s, c) => { for (const l of wrap(s, W - 2 * m)) { T(l, m, y, { color: c || C.CREAM }); y += 18; } };
+    let y = TOP + 56; const line = (s, c) => { for (const l of wrap(s, W - 2 * m)) { T(l, m, y, { color: c || C.CREAM }); y += TY ? L.lh : 18; } };
     const left = Math.max(0, P2.drawLimit(S) - S.drawn), can = P2.canDraw(S) && S.phase === 'arrive';
     line('남은 보물 ' + U.num(S.treasure), C.GOLD); line('이번 보름 조용히 꺼낼 수 있는 몫 ' + U.num(left) + ' (신용 × ' + P2.TUNE.drawMul + ')');
     line('꺼낸 돈은 밑천과 급료로만 쓴다. 빚 문서에는 못 쓴다.', C.DIM); line('한도를 넘기면 출처 모를 큰돈 — 의심이 오른다.', C.DIM);
@@ -92316,25 +92365,25 @@ window.P2_ART = {
     T('1829년 9월 5일', cx, yy, { font: 'big', color: C.INK, align: 'center' }); yy += 40;
     T(r.ok ? '붉은 비단 지갑이 전해졌다.' : '빚 문서를 다 모으지 못했다.', cx, yy, { font: 'bold', color: r.ok ? C.GREEN : C.RED, align: 'center' }); yy += 24;
     const note = r.ok ? ['새 파라옹호가 항구로 들어온다.'] : wrap('본편에서는 모자란 몫을 보물로 채우고 의심이 오른다.', w - 30);
-    for (const l of note) { T(l, cx, yy, { color: C.INK2, align: 'center' }); yy += 18; }
+    for (const l of note) { T(l, cx, yy, { color: C.INK2, align: 'center' }); yy += TY ? L.lh : 18; }
     yy += 12;
     const rows = [['빚 문서', U.num(r.paid || 0) + ' / ' + U.num(P2.GOAL)], ['그중 기한에 저절로 산 몫', U.num(r.auto || 0)], ['깨끗한 돈', U.num(r.clean != null ? r.clean : P2.clean(S))], ['남은 자금', U.num(r.cash || 0)], ['장사 이익', U.num(r.profit || 0)], ['항해', (r.steps || 0) + '번'], ['신용 · 의심', r.credit + ' · ' + r.suspicion], ['함께한 사람', (r.people || 0) + '명'], ['끝난 곳', r.at ? pname(r.at) : '바다 위']];
-    for (const kv of rows) { T(kv[0], x + 14, yy, { color: C.INK2 }); T(kv[1], x + w - 14, yy, { color: C.INK, align: 'right' }); yy += 21; }
+    for (const kv of rows) { T(kv[0], x + (TY ? 16 : 14), yy, { color: C.INK2 }); T(kv[1], x + w - (TY ? 16 : 14), yy, { r: 'num', color: C.INK, align: 'right' }); yy += TY ? 24 : 21; }
     btn(x + 14, y + h - 64, w - 28, 48, '처음부터 다시', () => { P2.clearSave(); V.S = P2.newGame(Date.now() >>> 0, P2.seenLoad()); V.scr = 'city'; V.sel = null; V.bld = null; V.anim = null; V.stepTaps = []; V.curTaps = 0; save(); }, { primary: true });
   }
 
   /* ---------- 떠오르는 숫자 · 알림 ---------- */
   function drawFx(W, H) {
     const now = performance.now(); V.fx = V.fx.filter(f => now - f.t0 < 900);
-    V.fx.forEach((f, i) => { const k = (now - f.t0) / 900, y = Math.round(H * 0.42 - k * 30 - i * 40), s = f.s + (f.s2 ? ' ' + f.s2 : ''), w = U.w(s, 'bold') + 16; U.rect((W - w) >> 1, y, w, 26, 'rgba(14,15,20,0.88)'); T(s, W >> 1, y + 7, { font: 'bold', color: f.col, align: 'center' }); });
-    if (V.msg && now - (V.msgT || 0) < 2600) { const w = Math.min(W - 16, U.w(V.msg) + 20); U.rect((W - w) >> 1, TOP + 6, w, 24, 'rgba(14,15,20,0.92)'); U.box((W - w) >> 1, TOP + 6, w, 24, 'rgba(0,0,0,0)', C.GOLD); T(U.fit(V.msg, w - 12), W >> 1, TOP + 11, { color: C.GOLD, align: 'center' }); }
+    V.fx.forEach((f, i) => { const k = (now - f.t0) / 900, y = Math.round(H * 0.42 - k * 30 - i * 40), s = f.s + (f.s2 ? ' ' + f.s2 : ''), w = U.w(s, 'bold') + 16; U.cover((W - w) >> 1, y, w, 26); U.rect((W - w) >> 1, y, w, 26, 'rgba(14,15,20,0.88)'); T(s, W >> 1, y + 7, { font: 'bold', color: f.col, align: 'center' }); });
+    if (V.msg && now - (V.msgT || 0) < 2600) { const w = Math.min(W - 16, U.w(V.msg) + 20); U.cover((W - w) >> 1, TOP + 6, w, 24); U.rect((W - w) >> 1, TOP + 6, w, 24, 'rgba(14,15,20,0.92)'); U.box((W - w) >> 1, TOP + 6, w, 24, 'rgba(0,0,0,0)', C.GOLD); T(U.fit(V.msg, w - 12), W >> 1, TOP + 11, { color: C.GOLD, align: 'center' }); }
   }
 
   // 한 걸음의 누름 수 세기: 도착(도시가 열림)부터 다음 출발까지. V.stepTaps = 걸음마다의 누름 수
   function endStep() { V.stepTaps.push(V.curTaps + 1); V.curTaps = 0; }
 
   function drawAll() {
-    const g = G(), W = g.W, H = g.H; U.begin(); G().clear(C.DARK); if (!V.S) return;
+    const g = G(), W = g.W, H = g.H; U.begin(); U.smooth = []; G().clear(C.DARK); if (!V.S) return;
     animTick();
     if (V.S.phase === 'end') { if (V.scr !== 'end') V.msg = ''; V.scr = 'end'; }
     if (V.scr === 'end') endView(W, H);
@@ -92353,6 +92402,13 @@ window.P2_ART = {
     cx.save(); cx.beginPath(); cx.rect(A.clip[0] * k, A.clip[1] * k, A.clip[2] * k, A.clip[3] * k); cx.clip();
     cx.imageSmoothingEnabled = A.w * k < A.im.naturalWidth - 0.5; cx.drawImage(A.im, A.x * k, A.y * k, A.w * k, A.h * k); cx.restore(); cx.imageSmoothingEnabled = false;
   }
+  // [12-01 나안] 고딕 본문 얹기: 두 배 판 좌표(글 칸 위쪽 y — 도트 글꼴과 같은 칸)를 k배 해서 대상 캔버스에 매끈하게 쓴다. 기준선 = 칸 위 + 12
+  function sansOn(cx, k) {
+    if (!U.smooth || !U.smooth.length) return;
+    cx.save(); cx.font = (U.SANS_PX * k) + 'px ' + U.SANS; cx.textBaseline = 'alphabetic'; cx.textAlign = 'left';
+    for (const t of U.smooth) { cx.fillStyle = t.col; cx.fillText(t.s, Math.round(t.x * k), Math.round((t.y + 12) * k)); }
+    cx.restore();
+  }
   (function wrapPresent() {
     const g = G(); if (!g || g.__p2hi) return; g.__p2hi = true; const orig = g.present;
     g.present = function () {
@@ -92363,6 +92419,7 @@ window.P2_ART = {
         if (S >= 3 && (S & 1)) { const m = (S + 1) >> 1; if (!HI.up) { const c = document.createElement('canvas'); HI.up = { c, x: c.getContext('2d') }; } const up = HI.up; if (up.c.width !== HI.cv.width * m) up.c.width = HI.cv.width * m; if (up.c.height !== HI.cv.height * m) up.c.height = HI.cv.height * m; up.x.imageSmoothingEnabled = false; up.x.clearRect(0, 0, up.c.width, up.c.height); up.x.drawImage(HI.cv, 0, 0, up.c.width, up.c.height); src = up.c; smooth = true; }
         if (V.art) artOn(s, V.art, dw / HI.cv.width);
         s.imageSmoothingEnabled = smooth; s.drawImage(src, 0, 0, dw, dh); s.imageSmoothingEnabled = false;
+        sansOn(s, dw / HI.cv.width);
       } catch (e) { HI.on = false; MC.core && MC.core.error && MC.core.error(e, 'p2.hi'); }
     };
   })();
@@ -92376,6 +92433,7 @@ window.P2_ART = {
       try { drawAll(); } finally { g.ctx = ctx0; g.W = W0; g.H = H0; g.ox = ox; g.oy = oy; }
       if (V.art) artOn(ctx0, V.art, 0.5);
       ctx0.imageSmoothingEnabled = true; ctx0.drawImage(HI.cv, 0, 0, W0, H0); ctx0.imageSmoothingEnabled = false;
+      sansOn(ctx0, 0.5);
       HI.on = true; HI.id = g.renderId;
     },
     onInput(ev) {
