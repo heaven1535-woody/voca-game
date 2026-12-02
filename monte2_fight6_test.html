@@ -292,7 +292,7 @@
   F.OURS_V2 = OURS_V2;
   // 균형 손잡이(시험에서 바꿈). raid = BAT-TN-02 습격당함(적이 한 번 먼저), hard = 03 범위 밖 안(?hard=1)
   // breakP = 나무 엄폐 덕에 빗나간 사격이 그 엄폐를 1 깎을 확률
-  F.BALANCE = { foeCount: 7, raid: true, raidFloor: false, reinf: false, foeHp2: false, breakP: 0.5, breakHitP: 0.25, autoLazy: 0.8 }; // autoLazy: 맡긴 우리 편이 제자리에서만 싸우는 몫(12-02: 0.5 → 88% · 0.7 → 83% · 0.8 → 72%)
+  F.BALANCE = { foeCount: 7, raid: true, raidFloor: false, reinf: false, foeHp2: false, breakP: 0.5, breakHitP: 0.25, autoLazy: 0.8, eyeBase: 25, nearFree: true, adjPen: 0, nearStep: 5, nearRef: 4 } /* 12-02 명중 손질: 가까울수록 오름(4칸 0, 칸마다 +5) · 가까운 거리 감점과 맞닿은 적 감점 없앰. 바탕은 25 그대로(올리는 몫은 장비로) */; // autoLazy: 맡긴 우리 편이 제자리에서만 싸우는 몫(12-02: 0.5 → 88% · 0.7 → 83% · 0.8 → 72%)
 
   const LOOK_FOE = { bandit: ['sword'], gunman: ['gun'], boss: ['boss'] }; // [3차] 2부 사람 그림
   const FOE_NAME = { bandit: '칼잡이', gunman: '총잡이', boss: '두목' };
@@ -574,10 +574,11 @@
     C.list.forEach(c => {
       const q = Object.assign({}, r, { d: c.d, peek: c.peek ? { x: c.px, y: c.py } : null });
       const P = [];
-      P.push({ n: '눈 바탕', v: Math.round(25 + a.eye * 60) });   // HT-01 바탕 = 25 + 눈×60
+      P.push({ n: '눈 바탕', v: Math.round((F.BALANCE.eyeBase != null ? F.BALANCE.eyeBase : 25) + a.eye * 60) });   // HT-01 바탕 = 25 + 눈×60
       const lo = w.opt[0], hi = w.opt[1];
-      const off = c.d < lo ? lo - c.d : (c.d > hi ? c.d - hi : 0);
+      const off = c.d < lo ? (F.BALANCE.nearFree ? 0 : lo - c.d) : (c.d > hi ? c.d - hi : 0);
       if (off) P.push({ n: '거리 ' + c.d + '(알맞은 ' + lo + '~' + hi + ')', v: -8 * off }); // 벗어난 칸마다 −8
+      const nS = F.BALANCE.nearStep || 0, nR = F.BALANCE.nearRef || 4; if (nS && c.d < nR) P.push({ n: '가까운 거리 ' + c.d, v: nS * (nR - c.d) }); // 12-02: 가까울수록 오른다(4칸에서 0, 한 칸 가까워질 때마다 +5)
       if (w.fireBonus) P.push({ n: '명사수', v: w.fireBonus });  // CL-01 백작
       if (c.peek) P.push({ n: '몸 내밀기', v: 0 });
       const cv = F.cover(st, tx, ty, c.px, c.py, fx, fy); // 기댄 엄폐물은 제자리 기준
@@ -594,7 +595,7 @@
       if (cv.flank) P.push({ n: '옆 치기', v: 10 });             // TC-03
       if (o.reaction) P.push({ n: '경계', v: -10 });             // TC-04
       if (a.mor <= 25) P.push({ n: '흔들림', v: -10 });            // MR-01
-      if (tAdj && !w.pistol) P.push({ n: '맞닿은 적', v: -15 });   // CM-01 (권총은 감점 없음)
+      if (tAdj && !w.pistol && (F.BALANCE.adjPen != null ? F.BALANCE.adjPen : 15)) P.push({ n: '맞닿은 적', v: -(F.BALANCE.adjPen != null ? F.BALANCE.adjPen : 15) });   // CM-01 (권총은 감점 없음)
       if (!o.reaction && w.movePen && moved) P.push({ n: '움직인 뒤', v: -w.movePen }); // EQ-01 긴 사냥총
       if (!o.reaction && a.skill === 'sk_hunter_3a' && !moved) P.push({ n: '숨 고른 사격', v: 10 }); // CL-03
       if (o.skill) P.push({ n: '겨눔(재주)', v: 25 });              // CL-04 백작 3
@@ -1652,6 +1653,7 @@
   // 12-02 규칙 시험: 자리와 기대값을 손으로 적은 경우들(눈 0.5 호위 → 바탕 55, 소총 알맞은 2~4 · 최대 6, 피해 4~6)
   B.ruleTests = function () {
     const E8 = '........', out = [];
+    const BAL0 = Object.assign({}, F.BALANCE); Object.assign(F.BALANCE, { eyeBase: 25, nearFree: false, adjPen: 15, nearStep: 0 }); // 아래 1~32는 엄폐 값만 보려고 옛 바탕(25)으로 잰다. 끝에서 되돌림
     const rows = (over) => { const m = [E8, E8, E8, E8, E8, E8, E8, E8]; Object.keys(over || {}).forEach(y => { m[y] = over[y]; }); return m; };
     const S = (x, y) => ({ cls: 'guard', eye: 0.5, x, y });
     const Tg = (x, y, o) => Object.assign({ side: 'foe', cls: 'bandit', w: 'bsword', ammo: 0, x, y }, o || {});
@@ -1717,6 +1719,10 @@
     // 베기
     st = blank(rows(), [Object.assign(S(3, 3), { w: 'bsword' }), Tg(3, 2)], highN);
     c = F.cutCalc(st, st.units[0], st.units[1]); add('23 높은 돌담 너머는 못 벰', '못 벰', c.ok ? c.p + '%' : c.why, !c.ok);
+    // 12-02 명중 손질: 지금 기본값(가까울수록 오름)으로 두 가지를 더 본다
+    Object.assign(F.BALANCE, BAL0);
+    c = fire(rows(), [], S(3, 3), Tg(3, 0)); add('33 지금 기본값 · 트인 표적(거리 3)', '60 (가까움 +5)', desc(c), c.p === 60);
+    c = fire(rows(), [], S(3, 3), Tg(3, 2)); add('34 지금 기본값 · 맞닿은 트인 표적', '70 (가까움 +15)', desc(c), c.p === 70 && !c.parts.some(p => p.v < 0));
     return out;
   };
 
