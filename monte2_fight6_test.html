@@ -23,7 +23,7 @@
   html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #0b0c10; color: var(--cream);
     font-family: "G11", "Malgun Gothic", sans-serif; font-size: 16px; line-height: 20px; overflow: hidden; }
   body { display: flex; align-items: flex-start; justify-content: center; }
-  #shell { width: 360px; max-width: 100vw; height: 100vh; max-height: 760px; background: var(--dark); display: flex; flex-direction: column; overflow: hidden; position: relative; touch-action: manipulation; }
+  #shell { width: 360px; max-width: 100vw; height: 100vh; height: 100dvh; max-height: 760px; background: var(--dark); display: flex; flex-direction: column; overflow: hidden; position: relative; touch-action: manipulation; }
   button { font-family: inherit; font-size: 16px; color: var(--cream); }
   .ic { image-rendering: pixelated; display: inline-block; vertical-align: middle; }
   .dim { color: var(--dim); } .gold { color: var(--gold); } .okc { color: var(--ok); } .upc { color: var(--up); } .bluec { color: var(--blue); }
@@ -142,6 +142,34 @@
 </head>
 <body>
 <div id="shell" role="application" aria-label="프랑스 길 수레 지키기 싸움"></div>
+<script>
+/* [12-02] 폰 브라우저의 주소 띠 때문에 맨 아래 「차례 끝내기」가 가려지던 것: 보이는 높이에 틀을 맞추고, 모자라면 판을 줄인다 */
+(function () {
+  var NEED = 644;
+  function fit() {
+    var vv = window.visualViewport, h = Math.min(760, Math.floor(vv ? vv.height : window.innerHeight)), s = document.getElementById('shell');
+    if (!s || !h) return;
+    s.style.height = h + 'px';
+    var bw = document.getElementById('bw');
+    if (!bw) return;
+    var k = h < NEED ? Math.max(0.6, (356 - (NEED - h)) / 356) : 1;
+    bw.style.transformOrigin = 'top center';
+    bw.style.transform = k < 1 ? 'scale(' + k.toFixed(4) + ')' : '';
+    bw.style.marginBottom = k < 1 ? (-Math.round(356 * (1 - k))) + 'px' : '';
+  }
+  window.__fitH = fit;
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+  document.addEventListener('DOMContentLoaded', function () {
+    fit();
+    var s = document.getElementById('shell');
+    if (s && window.MutationObserver) new MutationObserver(fit).observe(s, { childList: true });
+  });
+  setTimeout(fit, 0); setTimeout(fit, 400); setTimeout(fit, 1500);
+})();
+</script>
+
 
 <script>
 /* ==== f_rules.js ==== */
@@ -236,16 +264,16 @@
       g: ['....^^..', '....^^..', '......."', '========', '========', '..."....', '........', '........'],
       o: ['T......H', '.C......', '....r.R.', '...o....', '.WW..o..', '......x.', 'T...LL..', '.......U'],
       w: [[2, 1, 'S', 'high'], [3, 1, 'S', 'high'], [1, 2, 'E', 'high'],
-          [0, 2, 'S', 'low'], [2, 2, 'S', 'fence'], [3, 2, 'S', 'fence'], [5, 2, 'S', 'low'],
+          [0, 2, 'S', 'low'], [2, 2, 'S', 'fence'], [3, 2, 'S', 'fence'], // 12-02 엄폐 손질: 적이 내려오는 길의 낮은 돌담 f3 뺌
           [3, 4, 'S', 'low'], [4, 4, 'S', 'low'], [5, 3, 'E', 'fence']],
       ours: { hero: [3, 5], mathieu: [1, 5], gaspard: [4, 5], etienne: [4, 7], baptiste: [5, 7] },
       foes: [ { cls: 'gunman', at: [3, 1] }, { cls: 'boss', at: [6, 1] }, { cls: 'gunman', at: [5, 2] },
               { cls: 'bandit', at: [7, 2] }, { cls: 'bandit', at: [6, 0] }, { cls: 'bandit', at: [4, 1] }, { cls: 'bandit', at: [7, 1] } ] },
     { name: 'B', // 왼쪽 언덕, 오른쪽 위 양 우리 모서리 + 높은 돌담 · 우물이 길 위쪽을 막아 산적은 c열로 내려온다, 수레는 길 오른쪽, 아래 우리 쪽에 나무 울타리
       g: ['........', '^^......', '^^......', '========', '========', '...."...', '........', '."......'],
-      o: ['..H...T.', '........', '...RU..C', '...o...x', '..o..WW.', '........', '..xT..LL', '........'],
+      o: ['..H...T.', '........', '...RU..C', '...o...x', '.....WW.', '........', '...T..LL', '........'], // 12-02 엄폐 손질: 길 아래 통 c5 · 우리 쪽 궤짝 c7 뺌
       w: [[5, 1, 'S', 'high'], [6, 1, 'S', 'high'],
-          [5, 2, 'S', 'low'], [1, 2, 'S', 'fence'], [6, 2, 'S', 'fence'],
+          [5, 2, 'S', 'low'], [6, 2, 'S', 'fence'], // 12-02 엄폐 손질: 왼쪽 언덕 앞 울타리 b3 뺌
           [3, 4, 'S', 'low'], [4, 4, 'S', 'low'], [7, 4, 'S', 'low'],
           [4, 5, 'E', 'fence'], [4, 6, 'E', 'fence']],
       ours: { hero: [4, 5], mathieu: [6, 5], gaspard: [3, 5], etienne: [7, 5], baptiste: [6, 7] },
@@ -454,27 +482,43 @@
     const t = terAt(st, x, y), s = DIRS.map((_, d) => sideCover(st, x, y, d));
     return { dirs: s.map(v => v.h), names: s.map(v => v.n), bush: !!(t && t.bush) };
   };
-  // 쏘는 칸 (sx, sy)에서 맞는 칸 (tx, ty)를 볼 때의 엄폐.
-  //   변 d는 쏘는 사람이 그 변의 바깥쪽에 있을 때만 막아 준다. 변의 정면에서 45° 안이면 온전히(반 15 · 온 30), 더 비스듬하면 절반(올림: 8 · 15).
-  //   두 변이 걸리면 좋은 쪽 하나. 걸리는 변이 없는데 맞닿은 엄폐가 있으면 옆 치기(TC-03), 아예 없으면 드러남.
-  F.cover = function (st, tx, ty, sx, sy) {
+  // 쏘는 사람이 기댄 엄폐물인가(12-02 엄폐 손질): 제자리 (ax, ay)의 네 변에 놓인 담, 제자리와 위 · 아래 · 옆으로 맞닿은 칸의 물체
+  function leanOn(st, src, ax, ay) {
+    if (!src || ax == null) return false;
+    if (src.t === 'w') { const w = st.walls[src.i]; return (w.x === ax && w.y === ay) || (w.d === 'E' ? (w.x + 1 === ax && w.y === ay) : (w.x === ax && w.y + 1 === ay)); }
+    return st.objs[src.i].cells.some(c => Math.abs(c[0] - ax) + Math.abs(c[1] - ay) === 1);
+  }
+  F.leanOn = leanOn;
+  // 쏘는 칸 (sx, sy)에서 맞는 칸 (tx, ty)를 볼 때의 엄폐. (ax, ay) = 쏘는 사람의 제자리(몸 내밀기면 내민 칸이 아니라 제자리, 없으면 sx, sy)
+  //   변 d는 쏘는 사람이 그 변의 바깥쪽에 있을 때만 막아 준다. 변의 정면에서 45° 안(변 방향 ≥ 옆 방향)이면 온전히(반 15 · 온 30),
+  //   약 63°(옆 방향 ≤ 변 방향 × 2)까지는 절반(올림: 8 · 15), 그보다 비스듬하면 그 변은 엄폐가 아니다.
+  //   쏘는 사람이 기댄 엄폐물(leanOn)은 표적의 엄폐로 치지 않는다(양쪽 같은 규칙 — 같은 엄폐물을 사이에 두면 둘 다 드러난다).
+  //   두 변이 걸리면 좋은 쪽 하나. 걸리는 변이 없고, 남은 엄폐 변마다 쏘는 사람이 그 변의 안쪽 · 옆 · 뒤에 있으면 옆 치기(TC-03). 그 밖은 드러남.
+  F.cover = function (st, tx, ty, sx, sy, ax, ay) {
+    if (ax == null) { ax = sx; ay = sy; }
     const vx = sx - tx, vy = sy - ty;
-    let best = null, any = false;
+    let best = null, any = false, front = false, mine = null, flankRef = null;
     for (let d = 0; d < 4; d++) {
       const s = sideCover(st, tx, ty, d); if (!s.h) continue;
+      const along = vx * DIRS[d][0] + vy * DIRS[d][1], perp = Math.abs(vx * DIRS[d][1] - vy * DIRS[d][0]);
+      const base = s.h === 2 ? 30 : 15, full = along >= perp, half = !full && along > 0 && perp <= along * 2;
+      const v = full ? base : half ? Math.ceil(base / 2) : 0;
+      if (leanOn(st, s.src, ax, ay)) { if (v && along > 0 && (!mine || v > mine.v)) mine = { v, n: s.n, src: s.src, d }; continue; } // 내가 기댄 것
       any = true;
-      const along = vx * DIRS[d][0] + vy * DIRS[d][1];
-      if (along <= 0) continue;
-      const perp = Math.abs(vx * DIRS[d][1] - vy * DIRS[d][0]);
-      const base = s.h === 2 ? 30 : 15, full = along >= perp, v = full ? base : Math.ceil(base / 2);
+      if (along > 0) front = true;
+      else if (!flankRef) flankRef = s.src;
+      if (!v) continue;
       if (!best || v > best.v) best = { v, lvl: s.h, obl: !full, n: s.n, src: s.src, d };
     }
     const tt = terAt(st, tx, ty);
     return { cov: best ? best.lvl : 0, v: best ? best.v : 0, obl: !!(best && best.obl), src: best ? best.n : null, ref: best ? best.src : null, side: best ? best.d : -1,
-      flank: !best && any, bush: !!(tt && tt.bush), any };
+      flank: !best && any && !front, flankRef: !best && any && !front ? flankRef : null, bush: !!(tt && tt.bush), any,
+      mine: mine && (!best || best.v < mine.v) ? mine : null };
   };
   const hasAdjCover = (st, x, y) => DIRS.some((_, d) => sideCover(st, x, y, d).h > 0);
   F.hasAdjCover = hasAdjCover;
+  // 「엄폐」 명령은 기댈 엄폐물(제자리 네 변 가운데 반/온)이 있을 때만(12-02 엄폐 손질)
+  F.canHunker = (st, u) => hasAdjCover(st, u.x, u.y);
 
   // ---------------------------------------------------------------- 쏘는 자리 (12-02: 몸 내밀기)
   // 높은 엄폐(칸 물체 · 높은 돌담)와 맞닿은 사람은 제자리에서 안 보여도, 그 엄폐의 양옆 한 칸(비어 있고 설 수 있고 담이 없는 칸)에서
@@ -536,12 +580,14 @@
       if (off) P.push({ n: '거리 ' + c.d + '(알맞은 ' + lo + '~' + hi + ')', v: -8 * off }); // 벗어난 칸마다 −8
       if (w.fireBonus) P.push({ n: '명사수', v: w.fireBonus });  // CL-01 백작
       if (c.peek) P.push({ n: '몸 내밀기', v: 0 });
-      const cv = F.cover(st, tx, ty, c.px, c.py);
-      q.flank = cv.flank; q.cov = cv.v ? cv.cov : 0; q.obl = cv.obl; q.ref = cv.ref; q.covName = cv.src; q.bush = cv.bush && !cv.v;
-      if (cv.v) P.push({ n: cv.src + '(' + (cv.cov === 2 ? '온' : '반') + ')' + (cv.obl ? ' · 비스듬' : ''), v: -cv.v });
-      else if (cv.bush) P.push({ n: '덤불 속', v: -10 });       // 덤불: 방향 없이 −10, 통하는 엄폐가 없을 때만
-      if (t.hunker) P.push({ n: '엄폐 중', v: cv.v ? -15 : -10 });   // CM-01: 엄폐 변이 통할 때만 큰 쪽
-      if (t.cls === 'guard' && (cv.v > 0 || t.hunker) && t.side === 'us') P.push({ n: '호위 특기', v: -5 }); // CL-01
+      const cv = F.cover(st, tx, ty, c.px, c.py, fx, fy); // 기댄 엄폐물은 제자리 기준
+      q.flank = cv.flank; q.cov = cv.v ? cv.cov : 0; q.obl = cv.obl; q.ref = cv.ref; q.covName = cv.src; q.bush = cv.bush && !cv.v; q.side = cv.side; q.flankRef = cv.flankRef;
+      q.mine = cv.mine ? { n: cv.mine.n, ref: cv.mine.src, side: cv.mine.d } : null;
+      if (cv.v) P.push({ n: '표적 ' + (cv.ref.t === 'w' ? '앞 ' : '옆 ') + cv.src + '(' + (cv.cov === 2 ? '온' : '반') + ')' + (cv.obl ? ' · 비스듬' : ''), v: -cv.v });
+      else if (cv.bush) P.push({ n: '표적이 덤불 속', v: -10 });  // 덤불: 방향 없이 −10, 통하는 엄폐가 없을 때만
+      if (cv.mine) P.push({ n: (cv.mine.src.t === 'w' ? '담' : OBJ[st.objs[cv.mine.src.i].k].n) + ' 너머로 쏨', v: 0 }); // 내가 기댄 엄폐물: 표적 엄폐 아님(값 0, 알림만)
+      if (t.hunker && cv.v) P.push({ n: '표적이 몸을 낮춤', v: -15 }); // CM-01(12-02 엄폐 손질): 통하는 엄폐 변이 있을 때만, 없으면 0
+      if (t.cls === 'guard' && cv.v > 0 && t.side === 'us') P.push({ n: '호위 특기', v: -5 }); // CL-01 엄폐 효과 −5 더
       const hiA = !!terAt(st, c.px, c.py).high, hiT = !!terAt(st, tx, ty).high;
       if (hiA && !hiT) P.push({ n: '높은 곳', v: a.cls === 'hunter' ? 25 : 15 }); // TC-02 / 사냥꾼 +25
       else if (!hiA && hiT) P.push({ n: '낮은 곳에서', v: -10 });
@@ -584,7 +630,7 @@
     st.units.forEach(v => { if (v.side === a.side && isUp(v)) { const vx = v === a ? fx : v.x, vy = v === a ? fy : v.y; if (dist(vx, vy, tx, ty) === 1) n++; } });
     if (o.flankers != null) n = o.flankers;
     if (n >= 2) P.push({ n: '협공', v: 10 });
-    if (t.hunker) P.push({ n: '맞는 쪽 엄폐 중', v: -10 });
+    if (t.hunker) P.push({ n: '표적이 몸을 낮춤', v: -10 });
     if (o.reaction) P.push({ n: '경계 베기', v: -10 });
     if (a.mor <= 25) P.push({ n: '흔들림', v: -10 });
     if (a.side === 'us' && st.auto) P.push({ n: '맡김', v: -5 });
@@ -707,7 +753,8 @@
     st.stats.shots++; if (hit) st.stats.hits++;
     let dmg = 0, kill = false;
     if (hit) dmg = rint(st, c.lo, c.hi);
-    const e = ev(st, { t: 'shot', id: a.id, tid: t.id, p: c.p, hit, dmg, flank: c.flank, kind: kind || 'fire', kill: false, fx: a.x, fy: a.y, tx: t.x, ty: t.y, peek: c.peek || null, obl: !!c.obl, cov: c.cov || 0 });
+    const e = ev(st, { t: 'shot', id: a.id, tid: t.id, p: c.p, hit, dmg, flank: c.flank, kind: kind || 'fire', kill: false, fx: a.x, fy: a.y, tx: t.x, ty: t.y, peek: c.peek || null, obl: !!c.obl, cov: c.cov || 0,
+      parts: c.parts, ref: c.ref || null, covN: c.covName || null, fref: c.flankRef || null, hp0: t.hp, hk: !!(t.hunker && c.cov) }); // 12-02 싸움 장면용 보기 자료(셈에 안 씀)
     if (hit) { kill = hurt(st, t, dmg, a); e.kill = kill; e.hpAfter = t.hp; }
     else if (c.ref && c.cov) chipCover(st, c.ref); // 12-02: 그 엄폐 덕에 빗나간 사격은 나무 엄폐를 깎을 수 있다
     if (hit && c.ref && c.cov) chipCover(st, c.ref, st.bal && st.bal.breakHitP != null ? st.bal.breakHitP : 0.25); // 2차: 맞았어도 그 엄폐가 통했으면
@@ -736,7 +783,8 @@
     const hit = roll < c.p;
     let dmg = 0, kill = false;
     if (hit) dmg = rint(st, c.lo, c.hi);
-    const e = ev(st, { t: 'cut', id: a.id, tid: t.id, p: c.p, hit, dmg, kind: kind || 'cut', kill: false, charge: c.charge });
+    const e = ev(st, { t: 'cut', id: a.id, tid: t.id, p: c.p, hit, dmg, kind: kind || 'cut', kill: false, charge: c.charge,
+      parts: c.parts, hp0: t.hp, hk: !!t.hunker, fx: a.x, fy: a.y, tx: t.x, ty: t.y }); // 12-02 싸움 장면용 보기 자료(셈에 안 씀)
     if (hit) { kill = hurt(st, t, dmg, a); e.kill = kill; e.hpAfter = t.hp; }
     return { hit, kill };
   }
@@ -865,13 +913,20 @@
     if (escortCheck(st, u, t)) resolveCut(st, u, t, F.cutCalc(st, u, t), 'cut');
     return finish(st);
   };
-  F.doHunker = function (st, u) { // 엄폐: 다음 우리 차례까지 받는 사격 −10(엄폐물과 맞닿으면 −15), 사기 +10
+  F.doHunker = function (st, u) { // 엄폐(12-02 엄폐 손질): 엄폐물과 맞닿았을 때만. 다음 우리 차례까지 통하는 엄폐 변이 있는 사격 −15 더, 사기 +10
     begin(st);
     if (!F.canAct(u)) return finish(st);
+    if (!F.canHunker(st, u)) { ev(st, { t: 'bad', why: '기댈 엄폐물이 없다' }); return finish(st); }
     act(st, u); u.hunker = true;
     ev(st, { t: 'hunker', id: u.id, adj: hasAdjCover(st, u.x, u.y) });
     addMor(st, u, 10, '엄폐');
     return finish(st);
+  };
+  // 「차례 끝내기」: 행동이 남은 사람 가운데 엄폐물에 붙은 사람만 저절로 엄폐(없는 사람은 그대로 끝)
+  F.endHunkerAll = function (st, side) {
+    const out = [];
+    st.units.filter(u => u.side === side && F.canAct(u) && F.canHunker(st, u)).forEach(u => { out.push.apply(out, F.doHunker(st, u)); });
+    return out;
   };
   F.doWatch = function (st, u) {
     begin(st);
@@ -1038,7 +1093,15 @@
     F.foesOf(st, u).forEach(t => { const d = dist(x, y, t.x, t.y); if (d < bd) { bd = d; best = t; } });
     return { t: best, d: bd };
   };
-  const coverScore = (st, x, y) => { const s = F.cellShields(st, x, y); return Math.max(s.bush ? 1 : 0, ...s.dirs); };
+  // [12-02 엄폐 손질] 그 칸의 엄폐 값: 총을 가진 상대마다 실제로 통하는 엄폐(각도 · 상대가 기댄 엄폐물은 뺌)의 평균. 총 든 상대가 없으면 칸의 가장 좋은 변
+  const coverScore = (st, u, x, y) => {
+    const s = F.cellShields(st, x, y), guns = F.foesOf(st, u).filter(o => hasGun(o) && !o.flee);
+    if (!guns.length) return Math.max(s.bush ? 1 : 0, ...s.dirs);
+    let sum = 0; guns.forEach(o => { const c = F.cover(st, x, y, o.x, o.y, o.x, o.y); sum += c.v ? c.v / 15 : (c.bush ? 0.6 : 0); });
+    return sum / guns.length;
+  };
+  // 마지막 선택: 기댈 엄폐물이 있으면 엄폐, 없으면 경계
+  const restAct = (st, u) => F.canHunker(st, u) ? F.doHunker(st, u) : F.doWatch(st, u);
 
   // 그 칸에서 받을 확률: 총이 있는 상대 가운데 가장 높은 값
   function threat(st, u, x, y) {
@@ -1076,7 +1139,7 @@
   // 다가갈 칸의 값: 가까워짐 · 엄폐 · 그 칸에서 받을 확률 · 가는 길의 경계 사선 (EN-02 5 「엄폐 칸을 거쳐」)
   function safeScore(st, u, R, c, near) {
     const path = c.stay ? [] : F.pathTo(R, c.x, c.y);
-    return -near * 10 + coverScore(st, c.x, c.y) * 4 - threat(st, u, c.x, c.y) / 10 - owRisk(st, u, path) / 6;
+    return -near * 10 + coverScore(st, u, c.x, c.y) * 4 - threat(st, u, c.x, c.y) / 10 - owRisk(st, u, path) / 6;
   }
 
   // 다음에 움직일 사람: 표적에 가까운 사람부터(BAT-EN-02)
@@ -1149,7 +1212,7 @@
     cells.forEach(c => {
       const moved = !c.stay || u.moved;
       const ow = c.stay ? 0 : owRisk(st, u, F.pathTo(R, c.x, c.y));
-      const thr = threat(st, u, c.x, c.y), cov = coverScore(st, c.x, c.y);
+      const thr = threat(st, u, c.x, c.y), cov = coverScore(st, u, c.x, c.y);
       const safe = cov * F.AI.cov - thr * F.AI.thr - ow * F.AI.ow * bait;
       const sh = shotValue(st, u, c, moved, memo);
       if (sh && sh.p > F.AI_SHOOT) { const sc = sh.v + safe; if (!best || sc > best.sc) best = { sc, c, sh, ow }; }
@@ -1177,14 +1240,15 @@
     if (!F.canAct(u)) return out;
     // 쏠 데가 없으면 경계(맡긴 우리 편은 엄폐 — DF-02). 경계 범위에 닿는 상대가 없으면 엄폐
     const reach = F.foesOf(st, u).some(t => dist(u.x, u.y, t.x, t.y) <= W[u.w].max + 2);
-    out.push.apply(out, (st.auto && u.side === 'us') || !reach ? F.doHunker(st, u) : F.doWatch(st, u));
+    // [12-02 엄폐 손질] 맡긴 우리 편은 엄폐물이 있으면 엄폐(DF-02), 적은 닿는 상대가 없고 엄폐물에 붙었을 때만 엄폐 — 그 밖은 경계
+    out.push.apply(out, (st.auto && u.side === 'us') ? restAct(st, u) : (!reach && F.canHunker(st, u) ? F.doHunker(st, u) : F.doWatch(st, u)));
     return out;
   }
   // 칼잡이의 다가가기: 가까워짐 · 엄폐 · 받을 확률 · 경계 사선. 열린 땅은 닿는 차례에만 — 엄폐 없는 칸은 크게 뺀다
   function meleeScore(st, u, R, c, near, memo) {
     const path = c.stay ? [] : F.pathTo(R, c.x, c.y);
     const bait = !memo.bait && liveWatch(st, u) ? 0 : 1;
-    const cov = coverScore(st, c.x, c.y);
+    const cov = coverScore(st, u, c.x, c.y);
     return -near * F.AI.mNear + cov * F.AI.mCov - (cov || near <= 1 ? 0 : F.AI.mOpen) - threat(st, u, c.x, c.y) / F.AI.mThr - owRisk(st, u, path) / 5 * bait;
   }
   // 길 값 지도: goals(칸들)까지 지형 · 담을 따라 가는 값(사람은 무시). 담 · 우리 터에 갇혀 「가까워 보이지만 못 가는」 일을 막는다
@@ -1239,7 +1303,7 @@
           if (ts.length) { fireBest(st, u, out); return out; }
           out.push.apply(out, F.doWatch(st, u)); return out;
         }
-        out.push.apply(out, F.doHunker(st, u)); return out;
+        out.push.apply(out, restAct(st, u)); return out;
       }
     }
     // EN-02 4 「칼잡이 절반은 짐」: 짐 뜯던 사람이 쓰러지면 남은 칼잡이 가운데서 채운다(늘 절반)
@@ -1263,7 +1327,7 @@
       }
       if (F.canTear(st, u)) { out.push.apply(out, F.doTear(st, u)); return out; }
       if (F.adjFoes(st, u.side, u.x, u.y).length && cutBest(st, u, out)) return out;
-      out.push.apply(out, F.doHunker(st, u)); return out;
+      out.push.apply(out, !u.moved ? restAct(st, u) : F.doWatch(st, u)); return out; // 옮겼으면 경계(엄폐 남발 없앰)
     }
     // 3. 총잡이: 좋은 칸으로 가서 쏜다
     if (hasGun(u)) return gunAct(st, u, out);
@@ -1277,7 +1341,7 @@
         const memo = turnMemo(st), bait = !memo.bait && liveWatch(st, u) ? 0 : 1;
         b = pickRnd(st, adjCells, c => { // 묶기: 총 든 사람 · 다친 사람과 맞닿는 칸, 엄폐가 있으면 더
           let m = -99; foes.forEach(t => { if (dist(c.x, c.y, t.x, t.y) === 1 && F.cutCalc(st, u, t, { fx: c.x, fy: c.y }).ok) m = Math.max(m, bindValue(t)); });
-          return m * 10 + coverScore(st, c.x, c.y) * 3 - c.cost * 0.1 - owRisk(st, u, F.pathTo(R, c.x, c.y)) / 6 * bait;
+          return m * 10 + coverScore(st, u, c.x, c.y) * 3 - c.cost * 0.1 - owRisk(st, u, F.pathTo(R, c.x, c.y)) / 6 * bait;
         });
         if (b && owRisk(st, u, F.pathTo(R, b.x, b.y)) > 0) memo.bait = true;
       } else if (foes.length) {
@@ -1292,8 +1356,8 @@
       if (b && !moveTo(st, u, b.x, b.y, out, R)) return out;
     }
     if (cutBest(st, u, out)) return out;
-    // 6. 그 밖에는 엄폐(칼 갈래는 경계 베기)
-    out.push.apply(out, F.doHunker(st, u));
+    // 6. 그 밖에는 경계 베기. 옮길 칸도 없었고 엄폐물에 붙었으면 엄폐(마지막 선택)
+    out.push.apply(out, !u.moved ? restAct(st, u) : F.doWatch(st, u));
     return out;
   };
 
@@ -1304,7 +1368,7 @@
     if (ts.length) { ts.sort((a, b) => a.c.d - b.c.d || b.c.p - a.c.p); return F.doFire(st, u, ts[0].t); }
     const cs = F.cutTargets(st, u);
     if (cs.length) { cs.sort((a, b) => b.c.p - a.c.p); return F.doCut(st, u, cs[0].t); }
-    return F.doHunker(st, u);
+    return restAct(st, u);
   }
   F.aiAct = function (st, u) {
     const lz = F.BALANCE.autoLazy || 0;
@@ -1373,7 +1437,7 @@
       if (ts.length) { ts.sort((a, b) => a.c.d - b.c.d || b.c.p - a.c.p); F.doFire(st, u, ts[0].t); return; }
       const cs = F.cutTargets(st, u);
       if (cs.length) { cs.sort((a, b) => b.c.p - a.c.p); F.doCut(st, u, cs[0].t); return; }
-      F.doHunker(st, u);
+      if (F.canHunker(st, u)) F.doHunker(st, u); // 기댈 엄폐물이 없으면 그대로 끝
     });
   };
 
@@ -1389,7 +1453,7 @@
       const opts = [];
       F.fireTargets(st, u).forEach(x => opts.push(() => F.doFire(st, u, x.t)));
       F.cutTargets(st, u).forEach(x => opts.push(() => F.doCut(st, u, x.t)));
-      opts.push(() => F.doHunker(st, u));
+      if (F.canHunker(st, u)) opts.push(() => F.doHunker(st, u));
       opts.push(() => F.doWatch(st, u));
       opts[Math.floor(F.rnd(st) * opts.length)]();
     });
@@ -1467,7 +1531,7 @@
       // 경계: 이 칸에서 닿는 적이 있으면 쓸모
       const reachable = F.foesOf(st, u).filter(t => W[u.w].cutOnly || u.ammo <= 0 ? dist(c.x, c.y, t.x, t.y) <= 3 : dist(c.x, c.y, t.x, t.y) <= W[u.w].max);
       consider({ a: 'watch' }, reachable.length ? 1.6 : 0.3);
-      consider({ a: 'hunker' }, 0.9 + (thr / 100) * 1.2);
+      if (F.hasAdjCover(st, c.x, c.y)) consider({ a: 'hunker' }, 0.9 + (thr / 100) * 1.2); // 엄폐물에 붙은 칸에서만
       if (u.skill === 'sk_guard_3a' && u.ammo > 0) {
         const mates = F.alliesOf(st, u).filter(m => !m.flee);
         mates.forEach(m => { const th = F.threat(st, m, m.x, m.y); consider({ a: 'escort', m }, 0.6 + th / 100 * 1.8); });
@@ -1572,13 +1636,15 @@
     const rows = (over) => { const m = [E8, E8, E8, E8, E8, E8, E8, E8]; Object.keys(over || {}).forEach(y => { m[y] = over[y]; }); return m; };
     const S = (x, y) => ({ cls: 'guard', eye: 0.5, x, y });
     const Tg = (x, y, o) => Object.assign({ side: 'foe', cls: 'bandit', w: 'bsword', ammo: 0, x, y }, o || {});
+    let st;
     const fire = (m, w, a, t) => { const st = blank(m, [a, t], w); return F.fireCalc(st, st.units[0], st.units[1]); };
     const desc = c => c.ok ? c.p + '%' + (c.peek ? ' 내밀기(' + c.peek.x + ',' + c.peek.y + ')' : '') + ' [' + c.parts.slice(1).map(p => p.n + (p.v ? ' ' + p.v : '')).join(', ') + ']' : '못 쏨: ' + c.why;
     const add = (name, want, got, ok) => out.push({ case: name, want, got, ok: !!ok });
     const lowN = [[3, 2, 'S', 'low']], highN = [[3, 2, 'S', 'high']];
     let c;
     c = fire(rows(), lowN, S(3, 0), Tg(3, 3)); add('1 낮은 돌담 · 정면(d4에서 d1)', '40 (−15)', desc(c), c.p === 40);
-    c = fire(rows(), lowN, S(0, 2), Tg(3, 3)); add('2 낮은 돌담 · 비스듬(a3에서)', '47 (−8)', desc(c), c.p === 47 && c.obl);
+    c = fire(rows(), lowN, S(1, 2), Tg(3, 3)); add('2 낮은 돌담 · 절반 구역(b3에서, 가로세로 2:1)', '47 (−8)', desc(c), c.p === 47 && c.obl);
+    c = fire(rows(), lowN, S(0, 2), Tg(3, 3)); add('2b 낮은 돌담 · 그 밖(a3에서, 3:1) — 엄폐 없음 · 옆 치기도 아님', '55', desc(c), c.p === 55 && !c.cov && !c.flank);
     c = fire(rows(), lowN, S(0, 3), Tg(3, 3)); add('3 낮은 돌담 · 옆(a4에서)', '65 옆 · 피해 5~7', desc(c) + ' 피해 ' + c.lo + '~' + c.hi, c.p === 65 && c.flank && c.lo === 5);
     c = fire(rows(), lowN, S(3, 6), Tg(3, 3)); add('4 낮은 돌담 · 뒤(d7에서)', '65 옆', desc(c), c.p === 65 && c.flank);
     c = fire(rows(), highN, S(3, 0), Tg(3, 3)); add('5 높은 돌담 · 정면', '25 (−30)', desc(c), c.p === 25);
@@ -1591,9 +1657,23 @@
     c = fire(rows({ 3: '..."....' }), lowN, S(3, 0), Tg(3, 3)); add('12 덤불 + 정면 낮은 돌담', '40 (좋은 하나)', desc(c), c.p === 40);
     c = fire(rows({ 3: '..R.....' }), lowN, S(0, 0), Tg(3, 3)); add('13 두 변(북 낮은 담 · 서 바위), 대각 45°', '25 (바위 −30)', desc(c), c.p === 25);
     c = fire(rows(), lowN, S(3, 0), Tg(3, 3, { hunker: true })); add('14 엄폐 중 + 정면', '25 (−15 −15)', desc(c), c.p === 25);
-    c = fire(rows(), lowN, S(0, 3), Tg(3, 3, { hunker: true })); add('15 엄폐 중 + 옆', '55 (+10 −10)', desc(c), c.p === 55);
+    c = fire(rows(), lowN, S(0, 3), Tg(3, 3, { hunker: true })); add('15 엄폐 중 + 옆(통하는 변 없음 → 엄폐 덤 0)', '65 (+10)', desc(c), c.p === 65);
+    // 12-02 엄폐 손질: 내가 기댄 엄폐물 · 트인 곳의 엄폐 · 차례 끝
+    c = fire(rows(), [[3, 2, 'S', 'low']], S(3, 3), Tg(3, 0)); add('24 내 앞 낮은 담 + 멀리 트인 표적', '55 (감점 0)', desc(c), c.p === 55 && !c.cov && !c.parts.some(p => p.v < 0));
+    c = fire(rows(), lowN, S(3, 3), Tg(3, 2)); add('25 내 담 건너편에 붙은 적(담 엄폐 없음)', '32 (거리 −8 · 맞닿음 −15) · 담 너머로 쏨', desc(c), c.p === 32 && !c.cov && c.parts.some(p => p.n === '담 너머로 쏨'));
+    c = fire(rows({ 2: '...o....' }), [], S(3, 3), Tg(3, 1)); add('26 나 – 통 – 적 한 줄(통 엄폐 없음)', '55 · 통 너머로 쏨', desc(c), c.p === 55 && !c.cov && c.parts.some(p => p.n === '통 너머로 쏨'));
+    c = fire(rows({ 2: '...o....' }), [], S(3, 0), Tg(3, 3)); add('27 같은 통 · 표적 쪽에서만 붙음(정면)', '40 (표적 옆 통 −15)', desc(c), c.p === 40 && c.parts.some(p => p.n === '표적 옆 통(반)'));
+    st = blank(rows(), [S(3, 3)]); F.doHunker(st, st.units[0]);
+    add('28 트인 곳의 「엄폐」', '못 씀', st.units[0].hunker || st.units[0].acted ? '씀' : '못 씀', !st.units[0].hunker && !st.units[0].acted);
+    c = fire(rows(), [], S(3, 0), Tg(3, 3, { hunker: true })); add('29 엄폐 표시만 남은 트인 표적', '55 (몸 낮춤 0)', desc(c), c.p === 55);
+    st = blank(rows(), [S(3, 3), Tg(3, 0), Tg(0, 3)], lowN); F.doHunker(st, st.units[0]);
+    const hk = st.units[0].hunker; st.units[0].side = 'foe'; st.units[1].side = 'us'; st.units[2].side = 'us';
+    const cF = F.fireCalc(st, Object.assign(st.units[1], { w: 'rifle', ammo: 4, eye: 0.5 }), st.units[0]), cS = F.fireCalc(st, Object.assign(st.units[2], { w: 'rifle', ammo: 4, eye: 0.5 }), st.units[0]);
+    add('30 엄폐물에 붙은 「엄폐」 — 통하는 쪽 · 안 통하는 쪽', '정면 25 (−15 −15) · 옆 65 (+10, 덤 0)', (hk ? '엄폐함, ' : '못 함, ') + desc(cF) + ' / ' + desc(cS), hk && cF.p === 25 && cS.p === 65);
+    st = blank(rows(), [S(3, 3), S(6, 6), Tg(0, 0)], lowN); const evH = F.endHunkerAll(st, 'us');
+    add('31 차례 끝의 저절로 엄폐(붙은 사람만)', 'd4 엄폐 · g7 그대로', (st.units[0].hunker ? 'd4 엄폐' : 'd4 안 함') + ' · ' + (st.units[1].hunker || st.units[1].acted ? 'g7 엄폐' : 'g7 그대로') + ' (' + evH.filter(e => e.t === 'hunker').length + ')', st.units[0].hunker && !st.units[1].hunker && !st.units[1].acted);
     // 이동 값
-    let st = blank(rows(), [S(3, 3)], lowN); let R = F.reach(st, st.units[0]);
+    st = blank(rows(), [S(3, 3)], lowN); let R = F.reach(st, st.units[0]);
     add('16 낮은 돌담 넘기(d4 → d3)', '이동 값 2', '이동 값 ' + R.best[2 * 8 + 3], R.best[2 * 8 + 3] === 2);
     st = blank(rows(), [S(3, 3)], highN); R = F.reach(st, st.units[0]);
     add('17 높은 돌담은 못 넘음(d4 → d3, 돌아감)', '이동 값 3', '이동 값 ' + R.best[2 * 8 + 3], R.best[2 * 8 + 3] === 3);
@@ -1673,9 +1753,11 @@
   V.T = T; V.GX = GX; V.GY = GY; V.BW = BW; V.BH = BH;
   const FONT = "'G11', 'Malgun Gothic', sans-serif";
 
-  // ---------------------------------------------------------------- 설정(이 기기에만: 소리 · 가까이 보기 · 움직임 줄이기 · 보는 법 본 것)
-  const SET = V.set = { mute: false, cutin: true, reduce: false, help: false };
+  // ---------------------------------------------------------------- 설정(이 기기에만: 소리 · 싸움 장면 · 움직임 줄이기 · 보는 법 본 것)
+  //   scene: 'all' 늘(공격마다) · 'big' 큰 때만 · 'off' 끔. 옛 「가까이 보기(cutin)」 값은 버린다(기본 늘)
+  const SET = V.set = { mute: false, scene: 'all', reduce: false, help: false };
   try { Object.assign(SET, JSON.parse(localStorage.getItem('p2f6.set') || '{}')); } catch (_) {}
+  delete SET.cutin; if (['all', 'big', 'off'].indexOf(SET.scene) < 0) SET.scene = 'all';
   try { if (!localStorage.getItem('p2f6.set') && root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches) SET.reduce = true; } catch (_) {}
   V.saveSet = () => { try { localStorage.setItem('p2f6.set', JSON.stringify(SET)); } catch (_) {} };
 
@@ -1874,7 +1956,7 @@
   const OB = {}; // 갈래 → [그림, 배율]
   const OBS = {
     rock: ['boulder_big', 1.25], olive: ['olive_tree', 1.25], hay: ['haystack', 1.25], pillar: ['ruin_stones', 1], cart: ['cart_loaded', 1.25],
-    lrock: ['boulder_low', 1], barrel: ['barrel', 0.75], crate: ['crate', 0.75], log: ['log', 1.25], well: ['well', 1]
+    lrock: ['boulder_low', 1], barrel: ['barrel', 1], crate: ['crate', 1], log: ['log', 1.25], well: ['well', 1] // 12-02 엄폐 손질: 통 · 궤짝 0.75 → 1(엄폐물로 보이게)
   };
   V.OBS = OBS;
   const q4 = v => Math.round(v * PX) / PX; // 판 속 화소에 맞춤
@@ -1902,7 +1984,11 @@
     blit(x, im, sx, cap, sw, h - cap, X, by - (h - cap) * s, s);
   }
   // 나무 금(버팀 1): 그림 위에 금 한 줄과 밝은 나뭇결(형태는 그대로)
-  function crackWood(x, X, Y, w, h) { R(x, X + w * 0.45, Y + 1, 1.5, h * 0.6, '#2a1a0c'); R(x, X + w * 0.45 + 1, Y + h * 0.5, 4, 1.5, '#2a1a0c'); R(x, X + w * 0.2, Y + h * 0.3, 3, 2, '#d8b07a'); }
+  function crackWood(x, X, Y, w, h) { // 12-02 엄폐 손질: 1배 그림에 맞춰 금을 굵고 또렷하게(어두운 금 + 꺾인 가지 + 드러난 밝은 나뭇결)
+    const k = '#1e1208', lt = '#e6c088';
+    R(x, X + w * 0.45, Y + 1, 2, h * 0.62, k); R(x, X + w * 0.45 + 2, Y + h * 0.5, 6, 2, k); R(x, X + w * 0.45 - 5, Y + h * 0.28, 5, 2, k);
+    R(x, X + w * 0.45 + 2, Y + 2, 1, h * 0.4, lt); R(x, X + w * 0.2, Y + h * 0.3, 4, 2, lt); R(x, X + w * 0.7, Y + h * 0.7, 3, 2, lt);
+  }
   const BASE = 42; // 물체 밑(칸 위에서): 사람 발(38~39)보다 조금 앞
 
   const OD = V.OBJDRAW = {};
@@ -1933,7 +2019,7 @@
     return r;
   };
   // 부서진 잔해(엄폐 아님): 흐리게 바닥에 깔림 — 땅 그림에 넣는다
-  const WRECK = { barrel: ['barrel_smashed', 0.75], crate: ['crate_broken', 0.75] };
+  const WRECK = { barrel: ['barrel_smashed', 1], crate: ['crate_broken', 1] };
 
   // 담: S = 칸 아래 변(가로), E = 칸 오른쪽 변(세로)
   //   가로: *_h 조각을 칸 너비(44)로 — 이웃 담이 없는 끝에만 그림의 끝(마감돌 · 말뚝)을 쓰고, 이어지는 쪽은 가운데 몸을 잘라 붙인다
@@ -2027,16 +2113,27 @@
   // ---------------------------------------------------------------- 줄(움직임)과 입자
   const Q = []; let cur = null;
   const FX = V.FX = [];
-  V.speed = 1; V.activeId = null; V.banner = null; V.cut = null; V.skillBar = null; V.shake = 0;
+  V.speed = 1; V.activeId = null; V.banner = null; V.scene = null; V.skillBar = null; V.shake = 0;
   const onIdle = [];
   V.busy = () => !!(cur || Q.length);
   V.curTask = () => cur;
   V.whenIdle = fn => { if (!V.busy()) fn(); else onIdle.push(fn); };
   V.push = t => Q.push(t);
-  V.fast = () => { if (V.busy()) V.speed = 5; if (V.cut) V.cut.skip = true; };
+  // 누르기: 싸움 장면이 떠 있으면 그 장면만 넘긴다(같은 차례에 두 번 넘기면 남은 장면은 짧은 판). 아니면 지금 움직임을 빨리
+  V.sceneSkips = 0; V.sceneFast = false;
+  V.fast = () => {
+    const sc = V.scene;
+    if (sc && cur && cur.sc === sc) {
+      if (!sc.skipped) { sc.skipped = true; if (++V.sceneSkips >= 2) V.sceneFast = true; }
+      const tEnd = (sc.Dn - 0.15) / sc.Dn * cur.d;
+      if (cur.t < tEnd) cur.t = tEnd;
+      return;
+    }
+    if (V.busy()) V.speed = 5;
+  };
   V.mul = 1; // 맡겼을 때 2배
   const base = () => (SET.reduce ? 2.6 : 1) * V.mul;
-  V.clear = () => { V.mul = 1; Q.length = 0; cur = null; FX.length = 0; V.banner = null; V.cut = null; V.skillBar = null; V.speed = 1; };
+  V.clear = () => { V.mul = 1; Q.length = 0; cur = null; FX.length = 0; V.banner = null; V.scene = null; V.skillBar = null; V.speed = 1; V.sceneSkips = 0; V.sceneFast = false; };
   function tickQ(dt) {
     let left = dt * V.speed * base();
     let guard = 0;
@@ -2118,9 +2215,16 @@
   const nm = id => { const u = F.unit(ST, id); return u ? u.name : ''; };
   const uOf = id => F.unit(ST, id);
   function pause(d) { V.push({ d }); }
-  function cutinWanted(e) {
-    if (!SET.cutin || SET.reduce) return false;
-    return e.kill || e.kind === 'ow' || e.kind === 'escort' || (e.hit && e.p <= 40);
+  // 싸움 장면을 띄울까: 늘 = 사격 · 베기마다(우리 · 적 모두), 큰 때만 = 쓰러뜨림 · 경계 · 엄호 · 낮은 확률로 맞음, 끔 · 움직임 줄이기 = 없음
+  function sceneWanted(e) {
+    if (SET.reduce || SET.scene === 'off') return false;
+    if (SET.scene === 'all') return true;
+    return !!(e.kill || e.kind === 'ow' || e.kind === 'escort' || (e.hit && e.p <= 40));
+  }
+  V.sceneWanted = sceneWanted;
+  function nextAtk(evs, i) { // 이 일 바로 뒤의 사격 · 베기(그 사이에 다른 사람의 움직임이 없을 때)
+    for (let j = i + 1; j < evs.length; j++) { const t = evs[j].t; if (t === 'shot' || t === 'cut') return evs[j]; if (t === 'move' || t === 'turn') return null; }
+    return null;
   }
 
   V.play = function (evs) {
@@ -2145,27 +2249,47 @@
     });
     V.push({ d: 0.01, e: () => { d.pose = 'stand'; d.f = 0; } });
   };
-  H.ow = function (e) {
+  H.ow = function (e, evs, i) {
     const w = DU[e.id], m = DU[e.tid];
-    V.push({ d: 0.5, s: () => {
+    const nx = nextAtk(evs, i), sc = nx && sceneWanted(nx); // 장면이 뜨면 장면 안에서 「경계!」가 먼저 번쩍 — 판에서는 짧게
+    V.push({ d: sc ? 0.2 : 0.5, s: () => {
       S.alert(); const c = ctr(w.x, w.y); fxText('경계!', c.x, c.y - 30, '#ffe08a', 16, 0.9);
       const c2 = ctr(m.x, m.y); fxText('!', c2.x + 10, c2.y - 30, '#ff6a50', 20, 0.6);
       addFx({ k: 'eye', x: c.x, y: c.y - 46, life: 0.8 });
     }, u: k => { m.ox = Math.sin(k * 30) * 1.2 * (1 - k); }, e: () => { m.ox = 0; } });
   };
-  H.escort = function (e) {
+  H.escort = function (e, evs, i) {
     const w = DU[e.id];
-    V.push({ d: 0.45, s: () => { S.alert(); const c = ctr(w.x, w.y); fxText('엄호!', c.x, c.y - 30, '#ffe08a', 16, 0.9); } });
+    const nx = nextAtk(evs, i), sc = nx && sceneWanted(nx);
+    V.push({ d: sc ? 0.2 : 0.45, s: () => { S.alert(); const c = ctr(w.x, w.y); fxText('엄호!', c.x, c.y - 30, '#ffe08a', 16, 0.9); } });
   };
-  H.shot = function (e) {
+  // 장면을 띄운 공격: 판에서는 겨누는 몸짓만 짧게 → 싸움 장면 → 판에서 결과만 짧게(숫자 · 번쩍) — 쓰러짐 · 사기 · 달아남은 판의 다음 일로 이어진다
+  function sceneShort(e, a, t, evs, i, kind) {
+    markFollow(e, evs, i);
+    V.push({ d: 0.12, s: () => { faceTo(a, e.tx != null ? e.tx : t.x); faceTo(t, a.x); a.pose = kind === 'shot' ? 'aim' : 'stand'; a.crouch = false; } });
+    V.push(sceneTask(e, kind, evs, i));
+    V.push({ d: 0.3, s: () => {
+      a.pose = 'stand';
+      const c = ctr(t.x, t.y);
+      if (e.hit) { t.flash = 0.8; num('-' + e.dmg, c.x, c.y - 26, e.kill ? '#ff8a70' : '#ffe9df'); if (e.flank) fxText('옆', c.x + 16, c.y - 4, '#ffe08a', 14, 0.8); }
+      else fxText('빗나감', c.x, c.y - 28, '#cfc8b4', 16, 0.7);
+    }, u: k => { t.flash = e.hit ? Math.max(0, 0.8 - k * 2) : 0; }, e: () => { t.flash = 0; if (e.hpAfter != null) t.hp = e.hpAfter; } });
+  }
+  function markFollow(e, evs, i) { // 이 공격이 낳은 엄폐 깎임 · 부서짐 · 쓰러짐은 장면이 보여 주므로 판에서는 짧게
+    for (let j = i + 1; j < evs.length; j++) {
+      const f = evs[j]; if (f.t === 'shot' || f.t === 'cut' || f.t === 'move' || f.t === 'turn' || f.t === 'ow' || f.t === 'escort') break;
+      if ((f.t === 'chip' || f.t === 'break') && e.ref && f.ref.t === e.ref.t && f.ref.i === e.ref.i) { f._sc = true; if (f.t === 'chip') e._chip = f.left; else e._brk = true; }
+      if (f.t === 'down' && f.id === e.tid) f._sc = true;
+    }
+  }
+  H.shot = function (e, evs, i) {
     const a = DU[e.id], t = DU[e.tid];
-    const cin = cutinWanted(e);
-    const kq = cin ? 0.6 : 1;
+    if (sceneWanted(e)) { sceneShort(e, a, t, evs, i, 'shot'); return; }
+    const kq = 1;
     let tx0, ty0;
     const pk = e.peek; // 몸 내밀기: 높은 엄폐 옆 칸으로 한 걸음 나가 쏘고 제자리로
     if (pk) V.push({ d: 0.16, s: () => { a.pose = 'walk'; faceTo(a, pk.x); fxText('몸 내밀기', ctr(e.fx, e.fy).x, ctr(e.fx, e.fy).y - 34, '#9cc8ef', 14, 0.9); }, u: k => { a.x = lerp(e.fx, pk.x, k); a.y = lerp(e.fy, pk.y, k); a.f = k < 0.5 ? 1 : 0; }, e: () => { a.x = pk.x; a.y = pk.y; a.pose = 'stand'; } });
     V.push({ d: 0.3 * kq, s: () => { faceTo(a, e.tx); faceTo(t, e.fx); a.pose = 'aim'; a.crouch = false; V.aimLine = { a: e.id, t: e.tid }; } });
-    if (cin) V.push(cutinTask(e, 'shot'));
     V.push({ d: 0.1, s: () => {
       V.aimLine = null;
       const m = muzzle(a), dir = a.face;
@@ -2200,13 +2324,12 @@
       } });
     }
   }
-  H.cut = function (e) {
+  H.cut = function (e, evs, i) {
     const a = DU[e.id], t = DU[e.tid];
-    const cin = cutinWanted(e);
-    const kq = cin ? 0.6 : 1;
+    if (sceneWanted(e)) { sceneShort(e, a, t, evs, i, 'cut'); return; }
+    const kq = 1;
     let dx = 0, dy = 0;
     V.push({ d: 0.12 * kq, s: () => { faceTo(a, t.x); faceTo(t, a.x); a.pose = 'walk'; a.crouch = false; dx = (t.x - a.x) * T * 0.45; dy = (t.y - a.y) * T * 0.45; if (e.charge) { const c = ctr(a.x, a.y); fxText('돌격', c.x, c.y - 30, '#ffe08a', 16, 0.8); } } });
-    if (cin) V.push(cutinTask(e, 'cut'));
     const melee = !!F.WEAP[(uOf(e.id) || {}).w || 'knife'].cutOnly; // 칼 · 기병도는 벰 그림, 총 든 사람은 걷는 그림으로 달려듦
     V.push({ d: 0.14, s: () => { S.sword(); }, u: k => { a.ox = dx * ease(k); a.oy = dy * ease(k); if (melee && k > 0.35) a.pose = 'attack'; else a.f = k > 0.5 ? 1 : 0; },
       e: () => { const c = ctr(a.x, a.y); addFx({ k: 'arc', x: c.x + dx, y: c.y + dy - 10, dir: a.face, life: 0.25 }); } });
@@ -2215,7 +2338,7 @@
   };
   H.down = function (e) {
     const d = DU[e.id];
-    V.push({ d: 0.45, s: () => { S.fall(); d.pose = 'down'; d.crouch = false; const c = ctr(d.x, d.y); dust(c.x, footY(d.y) + 2, 7); fxText('쓰러짐', c.x, c.y + 4, '#ff8a70', 16, 1.0); },
+    V.push({ d: e._sc ? 0.3 : 0.45, s: () => { if (!e._sc) S.fall(); d.pose = 'down'; d.crouch = false; const c = ctr(d.x, d.y); dust(c.x, footY(d.y) + 2, 7); fxText('쓰러짐', c.x, c.y + 4, '#ff8a70', 16, 1.0); },
       u: k => { d.oy = k < 0.5 ? -4 * Math.sin(k * Math.PI * 2) : 0; } });
   };
   H.retreat = function (e) {
@@ -2250,8 +2373,9 @@
     const d = DU[e.id];
     V.push({ d: 0.45, s: () => { S.click(); if (!e.melee) d.pose = 'aim'; const c = ctr(d.x, d.y); addFx({ k: 'eye', x: c.x, y: c.y - 40, life: 0.9 }); fxText('경계', c.x, c.y - 14, '#ffe08a', 14, 0.8); } });
   };
-  H.skill = function (e) {
-    V.push({ d: 0.85, s: () => { S.chime(); V.skillBar = { s: '재주 · ' + e.name, who: nm(e.id), t: 0 }; if (e.aid) { const d = DU[e.aid]; if (d) { const c = ctr(d.x, d.y); addFx({ k: 'ring', x: c.x, y: c.y, life: 0.8, col: '#e3c36a' }); } } },
+  H.skill = function (e, evs, i) {
+    const nx = evs && evs[i + 1], sc = nx && (nx.t === 'shot' || nx.t === 'cut') && nx.id === e.id && sceneWanted(nx); // 장면이 이름 띠를 다시 보여 준다
+    V.push({ d: sc ? 0.3 : 0.85, s: () => { S.chime(); V.skillBar = { s: '재주 · ' + e.name, who: nm(e.id), t: 0 }; if (e.aid) { const d = DU[e.aid]; if (d) { const c = ctr(d.x, d.y); addFx({ k: 'ring', x: c.x, y: c.y, life: 0.8, col: '#e3c36a' }); } } },
       u: k => { if (V.skillBar) V.skillBar.t = k; }, e: () => { V.skillBar = null; } });
   };
   H.tear = function (e) {
@@ -2275,7 +2399,7 @@
     V.push({ d: 0.8, s: () => { S.shout(); const c = ctr(d.x, d.y); fxText('외침', c.x, c.y - 30, '#ff8a70', 18, 1.0); addFx({ k: 'ring', x: c.x, y: c.y, life: 0.8, col: '#ff8a70', big: 1 }); } });
   };
   H.turn = function (e) {
-    V.push({ d: e.raid ? 1.4 : 1.05, s: () => { S.band(e.side === 'us'); V.banner = { s: e.raid ? '습격!' : (e.side === 'us' ? '우리 차례' : '적 차례'), sub: e.raid ? '적이 먼저 움직인다' : e.turn + '/' + ST.maxTurn + '차례', foe: e.side !== 'us', k: 0 }; },
+    V.push({ d: e.raid ? 1.4 : 1.05, s: () => { V.sceneSkips = 0; V.sceneFast = false; S.band(e.side === 'us'); V.banner = { s: e.raid ? '습격!' : (e.side === 'us' ? '우리 차례' : '적 차례'), sub: e.raid ? '적이 먼저 움직인다' : e.turn + '/' + ST.maxTurn + '차례', foe: e.side !== 'us', k: 0 }; },
       u: k => { if (V.banner) V.banner.k = k; }, e: () => { V.banner = null; } });
   };
   H.spawn = function (e) { // [03 밖 · ?hard=2] 더 온 산적
@@ -2292,70 +2416,271 @@
   }
   function splinters(p, n) { for (let i = 0; i < n; i++) addFx({ k: 'chip', x: p.x + (Math.random() - 0.5) * 12, y: p.y - Math.random() * 8, vx: (Math.random() - 0.5) * 70, vy: -40 - Math.random() * 50, r: 1 + Math.random() * 1.5, rot: Math.random() * 6, life: 0.6 + Math.random() * 0.3 }); }
   H.chip = function (e) {
-    V.push({ d: 0.35, s: () => { const p = coverAt(e); S.wood(false); splinters(p, 7); const dv = (e.ref.t === 'o' ? DV.o : DV.w)[e.ref.i]; if (dv) dv.hp = e.left; fxText(e.n + ' 버팀 ' + e.left, p.x, p.y - 30, '#d8b07a', 14, 1.0); } });
+    V.push({ d: e._sc ? 0.15 : 0.35, s: () => { const p = coverAt(e); if (!e._sc) S.wood(false); splinters(p, 7); const dv = (e.ref.t === 'o' ? DV.o : DV.w)[e.ref.i]; if (dv) dv.hp = e.left; fxText(e.n + ' 버팀 ' + e.left, p.x, p.y - 30, '#d8b07a', 14, 1.0); } });
   };
   H.break = function (e) {
-    V.push({ d: 0.6, s: () => { const p = coverAt(e); S.wood(true); splinters(p, 18); dust(p.x, p.y, 8); V.shake = SET.reduce ? 0 : 0.12; const dv = (e.ref.t === 'o' ? DV.o : DV.w)[e.ref.i]; if (dv) { dv.gone = true; dv.hp = 0; } buildGround(ST); fxText(e.n + ' 부서짐', p.x, p.y - 30, '#ff8a70', 16, 1.2); } });
+    V.push({ d: e._sc ? 0.3 : 0.6, s: () => { const p = coverAt(e); if (!e._sc) S.wood(true); splinters(p, 18); dust(p.x, p.y, 8); V.shake = SET.reduce ? 0 : 0.12; const dv = (e.ref.t === 'o' ? DV.o : DV.w)[e.ref.i]; if (dv) { dv.gone = true; dv.hp = 0; } buildGround(ST); fxText(e.n + ' 부서짐', p.x, p.y - 30, '#ff8a70', 16, 1.2); } });
   };
 
-  // ---------------------------------------------------------------- 가까이 보기(컷인): 판 위 가로 띠에 쏘는 사람과 맞는 사람을 크게
-  function cutinTask(e, kind) {
-    const A = uOf(e.id), B2 = uOf(e.tid);
-    return {
-      d: 0.85,
-      s: () => { V.cut = { e, kind, A, B: B2, k: 0, skip: false }; },
-      u: k => { if (!V.cut) return; V.cut.k = k; if (V.cut.skip && k < 0.88) { cur.t = cur.d * 0.88; } },
-      e: () => { V.cut = null; }
-    };
+  // ---------------------------------------------------------------- 싸움 장면(12-02): 공격할 때마다 판을 거의 덮는 큰 판에서 두 사람이 마주 선다
+  //   우리 편은 늘 왼쪽(오른쪽을 봄), 적은 늘 오른쪽(왼쪽을 봄) — 누가 치는지는 동작으로. 위아래에서 닫히며 들어오고 열리며 나간다.
+  //   바탕(하늘 · 먼 언덕 · 들 · 두 사람이 선 칸의 땅)은 땅 짝마다 한 장 미리 그려 둔다. 사람 · 엄폐물 그림은 배율 · 뒤집기 · 자르기만.
+  //   흩어지는 조각은 정해진 셈(hs)으로 그린다 — 게임 난수를 쓰지 않는다. 시간은 「보통 판」 초(Dn)로 재고, 빠르게(0.5초)면 눌러 담는다.
+  const SH = 252, SY0 = Math.round((BH - SH) / 2), CS = 2.75, BASEY = SY0 + SH - 16, HILL = 14, SC_OPEN = 0.15;
+  const SCN = V.SCN = { shot: 1.25, cut: 1.35, foe: 0.85, fast: 0.5 }; // 보통 길이(꼬리표 +0.3 · 몸 내밀기 +0.2 · 쓰러뜨림 +0.3), 적이 칠 때 배율, 빠르게
+  const GC = { '.': ['#6c7a45', '#5f6d3c', '#7a8950'], '"': ['#6c7a45', '#5f6d3c', '#7a8950'], '=': ['#b39a68', '#a08656', '#c4ad7c'], '^': ['#8c9656', '#7c8749', '#9aa565'], '~': ['#4f7a8a', '#3f6a7a', '#7fa8b8'] };
+  const tileAt = (x, y) => (ST && F.inB(x, y) ? ST.map[y][x] : '.');
+  const bgCache = {};
+  function sceneBg(tL, tR) {
+    const key = tL + '|' + tR; if (bgCache[key]) return bgCache[key];
+    const c = document.createElement('canvas'); c.width = BW * PX; c.height = SH * PX;
+    const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.setTransform(PX, 0, 0, PX, 0, 0);
+    R(x, 0, 0, BW, SH, '#252c38'); R(x, 0, 44, BW, 28, '#35414f'); R(x, 0, 72, BW, 24, '#475565'); R(x, 0, 96, BW, 20, '#5d6a76'); // 하늘 띠(위는 글자 자리라 어둡게)
+    for (let X = 0; X < BW; X += 2) { const h = Math.round(108 - 13 * Math.sin(X / 47) - 7 * Math.sin(X / 19 + 1.3)); R(x, X, h, 2, SH - h, '#525c4e'); } // 먼 언덕
+    for (let X = 0; X < BW; X += 2) { const h = Math.round(124 - 9 * Math.sin(X / 61 + 2) - 5 * Math.sin(X / 23)); R(x, X, h, 2, SH - h, '#5b6947'); }
+    R(x, 0, 140, BW, SH - 140, '#63723f'); // 옅은 들
+    for (let i = 0; i < 70; i++) { const X = hs(i, 7, 3) % BW, Y = 142 + hs(i, 9, 4) % (SH - 34 - 146); R(x, X, Y, 3 + hs(i, 1, 1) % 6, 1, i % 2 ? '#748449' : '#56653a'); }
+    const gy = SH - 34;
+    [[0, tL, tR], [1, tR, tL]].forEach(([side, t, o]) => {
+      const g = GC[t] || GC['.'], X0 = side ? BW / 2 : 0, top = gy - (t === '^' ? HILL : 0);
+      R(x, X0, top, BW / 2, SH - top, g[0]); R(x, X0, top, BW / 2, 2, g[2]);
+      for (let i = 0; i < 46; i++) { const hx = X0 + hs(i, side, 21) % (BW / 2 - 4), hy = top + 4 + hs(i, side, 22) % (SH - top - 6); R(x, hx, hy, t === '=' ? 4 : 1, t === '=' ? 1 : 2, i % 3 ? g[1] : g[2]); }
+      if (t === '=') { R(x, X0, top + 11, BW / 2, 1, g[1]); R(x, X0, top + 23, BW / 2, 1, g[1]); } // 바퀴 자국
+      if (t === '^' && o !== '^') { const ex = side ? X0 : X0 + BW / 2 - 6; R(x, ex, top, 6, HILL + 2, '#5a4a30'); R(x, ex, top, 6, 1, '#a89a62'); R(x, ex + 1, top + 6, 3, 1, '#3f3322'); } // 언덕 끝 면
+      if (t !== '=' && t !== '~') for (let i = 0; i < 9; i++) { const hx = X0 + 8 + hs(i, side, 31) % (BW / 2 - 16); R(x, hx, top - 2, 1, 3, g[2]); R(x, hx + 2, top - 1, 1, 2, g[1]); } // 풀 끝
+    });
+    bgCache[key] = c; return c;
   }
-  function drawCut(x) {
-    const c = V.cut, k = c.k, e = c.e;
-    const h = 236, y0 = 60; // [3차] 그림을 원본의 3배(키 170쯤)로 — 띠를 넓힘
-    const CS = 3;
-    const slide = k < 0.14 ? (1 - k / 0.14) : (k > 0.88 ? -(k - 0.88) / 0.12 : 0);
-    const ox = slide * BW;
-    x.save(); x.translate(ox, 0);
-    R(x, 0, y0 - 3, BW, h + 6, '#e3c36a');
-    R(x, 0, y0, BW, h, '#1b1c23');
-    // 땅 띠와 바람 줄
-    R(x, 0, y0 + h - 30, BW, 30, e.kind === 'ow' ? '#4a3a2a' : '#5f6d3c');
-    R(x, 0, y0 + h - 30, BW, 2, '#7a8950');
-    for (let i = 0; i < 9; i++) { const yy = y0 + 30 + ((hs(i, 3, 1) % (h - 70))); const xx = ((hs(i, 5, 2) % BW) - k * 600 * (i % 3 + 1)) % BW; R(x, xx < 0 ? xx + BW : xx, yy, 26 + i * 3, 1, 'rgba(239,230,207,0.12)'); }
-    const Au = c.A, Bu = c.B;
-    const lk = k, phase = lk < 0.3 ? 0 : lk < 0.42 ? 1 : 2;
-    const foot = y0 + h - 14;
-    const melee = c.kind === 'cut', blade = melee && !!F.WEAP[Au.w].cutOnly;
-    // 쏘는 사람(왼쪽, 오른쪽을 봄): 공격 그림의 왼쪽 끝이 띠 왼쪽 8에 오게 발 자리를 잡는다
-    const aArt = artOf(Au.look), xA = 8 + FOOT[aArt + '_attack'] * CS;
-    const lunge = melee && phase >= 1 ? 26 : 0;
-    const poseA = melee ? (phase >= 1 ? (blade ? 'attack' : 'walk') : 'walk') : 'attack';
-    drawSprite(x, Au.look, poseA, melee && phase >= 1 ? 1 : 0, xA + lunge, foot, 1, CS / V.lookScale(Au.look), 1, 0);
-    // 맞는 사람(오른쪽, 왼쪽을 봄): 서 있는 그림의 오른쪽 끝이 띠 오른쪽 안(밀려남 12 몫을 남김)
-    const bArt = artOf(Bu.look), xB = BW - 22 - FOOT[bArt + '_stand'] * CS;
-    const hitNow = phase === 2 && e.hit;
-    const kb = hitNow ? Math.min(1, (lk - 0.42) / 0.12) * 12 * (1 - Math.max(0, (lk - 0.6) / 0.4)) : 0;
-    const downNow = e.kill && lk > 0.62;
-    if (downNow) { const imd = IMG[Bu.look + '_down'], wd = imd ? (imd.naturalWidth || imd.width) * CS : 0; drawSprite(x, Bu.look, 'down', 0, Math.min(xB, BW - 6 - wd / 2), foot, -1, CS / V.lookScale(Bu.look), 1, 0); }
-    else drawSprite(x, Bu.look, 'stand', 0, xB + kb, foot, -1, CS / V.lookScale(Bu.look), 1, hitNow && lk < 0.55 ? 0.85 * (1 - (lk - 0.42) / 0.13) : 0); // 맞은 순간 흰 번쩍임(크게 보이므로 빨리 걷힘)
-    const to = tipOff(Au.look, 1, CS), mx = xA + to.x, my = foot + to.y;
-    if (!melee && phase === 1) { // 불꽃(총구에서)
-      x.fillStyle = '#fff6c8'; x.beginPath(); x.arc(mx + 4, my, 10, 0, 7); x.fill();
-      x.fillStyle = '#ffb347'; x.beginPath(); x.arc(mx + 12, my, 6, 0, 7); x.fill();
+  // 엄폐물: 반 엄폐는 허리까지, 온 엄폐는 머리만 보이게(배율 0.25 단위 — 판 속 4배 해상도에서 도트가 고르게). 너무 넓으면 가운데를 잘라 씀
+  function coverOf(ref, lvl, mode, p, maxW, crop) {
+    if (!ref || !ST) return null;
+    const inst = ref.t === 'o' ? ST.objs[ref.i] : ST.walls[ref.i]; if (!inst) return null;
+    const n = ref.t === 'o' ? OBS[inst.k][0] : WIMG[inst.k][0], im = oim(n); if (!im) return null;
+    const wood = !!(ref.t === 'o' ? F.OBJ[inst.k].hp : F.WALL[inst.k].hp);
+    let s = Math.max(1, Math.round((lvl === 2 ? 0.8 : 0.5) * p.P / oh(im) * 4) / 4);
+    let sw = ow(im);
+    if (ref.t === 'o' && !crop) { if (sw * s > (maxW || 140)) s = Math.max(1, Math.floor((maxW || 140) / sw * 4) / 4); } // 물체는 줄여 맞춤(바위 · 나무를 자르지 않음)
+    else { maxW = maxW || 112; if (sw * s > maxW) sw = Math.floor(maxW / s); } // 담은 가운데를 잘라 씀
+    const W = sw * s, H = oh(im) * s;
+    let cx = mode === 'front' ? p.X + p.dir * Math.max(8, W / 2 - 30) : mode === 'obl' ? p.X + p.dir * (W / 2 + 2) : p.X - p.dir * (W / 2 + 14); // 옆 치기: 엄폐물이 사람 뒤로 빠짐
+    cx = Math.max(W / 2 - 6, Math.min(BW - W / 2 + 6, cx));
+    const wreck = ref.t === 'o' ? (WRECK[inst.k] ? WRECK[inst.k][0] : null) : (inst.k === 'fence' ? 'fence_broken_a' : null);
+    return { im, s, sx: Math.floor((ow(im) - sw) / 2), sw, W, H, cx, lvl, mode, wood, wreck, n: ref.t === 'o' ? F.OBJ[inst.k].n : F.WALL[inst.k].n, flip: p.dir < 0 };
+  }
+  function person(u, left, tile) {
+    const look = u.look, art = artOf(look), dir = left ? 1 : -1;
+    const im = IMG[art + '_stand'], P = (im ? oh(im) : 58) * CS;
+    const ext = Math.max(FOOT[art + '_attack'] || 16, FOOT[art + '_stand'] || 16) * CS; // 발 뒤로 뻗는 몫
+    const X = left ? Math.max(74, Math.ceil(ext + 4)) : Math.min(BW - 74, Math.floor(BW - ext - 4));
+    return { u, look, art, dir, P, X, Y: BASEY - (tile === '^' ? HILL : 0), tile, name: u.name, hpMax: u.hpMax, foe: u.side !== 'us' };
+  }
+  function sceneTags(e, sc) {
+    const P = (e.parts || []).slice(1).filter(p => p.v).sort((a, b) => Math.abs(b.v) - Math.abs(a.v));
+    const mineP = (e.parts || []).find(p => !p.v && / 너머로 쏨$/.test(p.n)); // [엄폐 손질] 내가 기댄 엄폐물: 감점 없이 꼬리표만(분해와 같은 말)
+    const out = P.slice(0, mineP ? 1 : 2).map(p => ({ s: p.n.replace(/\(.*?\)/g, '').replace(' · ', ' ').trim() + ' ' + (p.v > 0 ? '+' : '−') + Math.abs(p.v), c: p.v > 0 ? '#9fd08a' : '#ff9a80' }));
+    if (mineP) out.push({ s: mineP.n, c: '#9cc8ef' });
+    if (sc.peek) out.push({ s: '몸 내밀기', c: '#9cc8ef' });
+    if (e.charge) out.push({ s: '돌격 피해 +2', c: '#ffe08a' });
+    return out;
+  }
+  function sceneTask(e, kind, evs, i) {
+    const prev = evs && evs[i - 1];
+    const sc = { e, kind, t: 0, skipped: false, peek: kind === 'shot' && e.peek ? e.peek : null, snd: {} };
+    sc.sk = prev && prev.t === 'skill' && prev.id === e.id ? prev.name : null;
+    sc.tag = e.kind === 'ow' ? '경계!' : e.kind === 'escort' ? '엄호!' : null;
+    sc.lead = sc.tag ? 0.3 : 0; sc.pk = sc.peek ? 0.2 : 0;
+    sc.Dn = SCN[kind] + sc.lead + sc.pk + (e.kill ? 0.3 : 0);
+    const task = { d: 1, sc };
+    task.s = () => {
+      const A = uOf(e.id), B = uOf(e.tid);
+      const aT = tileAt(e.fx, e.fy), bT = tileAt(e.tx, e.ty);
+      const pa = person(A, A.side === 'us', aT), pb = person(B, B.side === 'us', bT);
+      pa.hp = DU[e.id] ? DU[e.id].hp : A.hp; pb.hp0 = e.hp0 != null ? e.hp0 : B.hp; pb.hp1 = e.hit && e.hpAfter != null ? e.hpAfter : pb.hp0;
+      sc.A = pa; sc.B = pb;
+      sc.bg = sceneBg(pa.dir > 0 ? aT : bT, pa.dir > 0 ? bT : aT);
+      sc.blade = kind === 'cut' && !!F.WEAP[A.w].cutOnly; sc.cav = kind === 'cut' && A.cls === 'cav';
+      sc.cv = null; sc.acv = null;
+      if (kind === 'shot') {
+        if (e.cov && e.ref) sc.cv = coverOf(e.ref, e.cov, e.obl ? 'obl' : 'front', pb);
+        else if (e.flank && e.fref) { const fi = e.fref.t === 'o' ? ST.objs[e.fref.i] : ST.walls[e.fref.i]; if (fi) sc.cv = coverOf(e.fref, (e.fref.t === 'o' ? F.OBJ[fi.k] : F.WALL[fi.k]).h, 'flank', pb); } // 옆 치기: 표적이 기댄(쏘는 사람이 기대지 않은) 엄폐물
+        if (sc.peek) for (let d = 0; d < 4; d++) { // 쏘는 쪽이 몸을 내미는 높은 엄폐
+          const s = F.sideCover(ST, e.fx, e.fy, d), dx = sc.peek.x - e.fx, dy = sc.peek.y - e.fy;
+          if (s.h === 2 && s.src && Math.abs(dx * F.DIRS[d][1] + dy * F.DIRS[d][0]) === 1) { sc.acv = coverOf(s.src, 2, 'front', pa, 100, true); break; } // 내 엄폐물은 높이를 지키고 가운데를 잘라 씀
+        }
+      }
+      sc.tags = sceneTags(e, sc);
+      sc.down = e.kill && IMG[B.look + '_down'];
+      task.d = V.sceneFast ? SCN.fast + (e.kill ? 0.15 : 0) : sc.Dn * (A.side === 'us' ? 1 : SCN.foe);
+      sc.fast = V.sceneFast;
+      V.scene = sc;
+    };
+    task.u = k => { sc.t = k * sc.Dn; if (!sc.skipped) sceneSounds(sc); };
+    task.e = () => { if (V.scene === sc) V.scene = null; };
+    return task;
+  }
+  // 장면의 때(보통 판 초): t0 = 꼬리표 뒤, tF = 쏨 · 휘두름, tI = 맞음
+  function sceneTimes(sc) {
+    const t0 = SC_OPEN + sc.lead;
+    if (sc.kind === 'shot') { const tF = t0 + sc.pk + 0.25; return { t0, tF, tI: tF + 0.1 }; }
+    if (sc.cav) return { t0, tF: t0 + 0.24, tI: t0 + 0.27 }; // 말이 표적 앞에 닿을 때
+    return { t0, tF: t0 + 0.3, tI: t0 + 0.35 };
+  }
+  function sceneSounds(sc) {
+    const T0 = sceneTimes(sc), t = sc.t, s = sc.snd, e = sc.e;
+    if (sc.tag && t >= SC_OPEN && !s.tag) { s.tag = 1; S.alert(); }
+    if (sc.kind === 'shot' && t >= T0.tF && !s.f) { s.f = 1; S.gun(); V.shake = 0.1; }
+    if (sc.kind === 'cut' && t >= T0.t0 && !s.f) { s.f = 1; S.step(); }
+    if (sc.kind === 'cut' && t >= T0.tF - 0.05 && !s.w) { s.w = 1; S.sword(); }
+    if (t >= T0.tI && !s.i) { s.i = 1; if (e.hit) S.hit(); else S.miss(); if (e._brk) S.wood(true); else if (e._chip != null) S.wood(false); }
+    if (sc.down && t >= T0.tI + 0.28 && !s.d) { s.d = 1; S.fall(); }
+  }
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const bump = (u, d) => (u < 0 || u > d ? 0 : Math.sin(Math.PI * u / d));
+  function bits(x, n, seed, ox, oy, t, life, spd, up, g, cols, size, floor) { // 정해진 셈으로 흩어지는 조각
+    if (t < 0 || t > life) return;
+    for (let i = 0; i < n; i++) {
+      const h1 = (hs(seed, i, 1) % 1000) / 1000, h2 = (hs(seed, i, 2) % 1000) / 1000, h3 = (hs(seed, i, 3) % 1000) / 1000;
+      const px = ox + (h1 - 0.5) * 2 * spd * t, py = Math.min(floor, oy - up * (0.4 + h2) * t + 0.5 * g * t * t);
+      x.globalAlpha = Math.max(0, 1 - t / life);
+      const z = size * (0.6 + h3); R(x, px - z / 2, py - z / 2, z, z, cols[i % cols.length]);
     }
-    if (!melee && phase >= 1 && lk < 0.5) { x.strokeStyle = 'rgba(255,240,200,0.9)'; x.lineWidth = 2; x.beginPath(); x.moveTo(mx + 6, my); x.lineTo(e.hit ? xB - 12 : BW, e.hit ? foot - 110 : my - 30); x.stroke(); }
-    if (!melee && phase >= 1) { for (let i = 0; i < 6; i++) { x.fillStyle = 'rgba(220,216,206,' + (0.55 - (lk - 0.3) * 0.6).toFixed(2) + ')'; x.beginPath(); x.arc(mx + i * 7 - (lk - 0.3) * 30, my - 4 - i * 2 - (lk - 0.3) * 20, 7 + i * 1.5 + (lk - 0.3) * 20, 0, 7); x.fill(); } }
-    if (melee && phase >= 1 && lk < 0.55) { x.strokeStyle = '#fff'; x.lineWidth = 3; x.beginPath(); x.arc(xA + lunge + 40, foot - 96, 62, -1.3, 0.6); x.stroke(); }
-    // 글
-    const head = (e.kind === 'ow' ? '경계 ' : e.kind === 'escort' ? '엄호 ' : '') + (melee ? '베기' : '사격') + ' · ' + e.p + '%';
-    txt(x, Au.name, 12, y0 + 16, '#efe6cf', 16, 'left');
-    txt(x, head, BW / 2, y0 + 16, '#e3c36a', 16, 'center');
-    txt(x, Bu.name, BW - 12, y0 + 16, '#ff8a70', 16, 'right');
-    if (phase === 2) {
-      const s = !e.hit ? '빗나감' : (e.kill ? '쓰러뜨림!' : '명중 −' + e.dmg);
-      txt(x, s, BW / 2, y0 + 44, !e.hit ? '#cfc8b4' : '#ffe9df', 24, 'center');
+    x.globalAlpha = 1;
+  }
+  function drawPerson(x, p, pose, f, cx, foot, flash, sink) {
+    if (sink) { x.save(); x.beginPath(); x.rect(0, 0, BW, p.Y + 3); x.clip(); }
+    drawSprite(x, p.look, pose, f, cx, foot + (sink || 0), p.dir, CS / V.lookScale(p.look), 1, flash);
+    if (sink) x.restore();
+  }
+  function drawCv(x, cv, Y, crack) {
+    const X = cv.cx - cv.W / 2, top = Y + 6 - cv.H;
+    blit(x, cv.im, cv.sx, 0, cv.sw, oh(cv.im), X, top, cv.s, cv.flip);
+    if (crack) { const c = '#1e140a'; R(x, X + cv.W * 0.46, top + cv.H * 0.12, 3, cv.H * 0.5, c); R(x, X + cv.W * 0.46, top + cv.H * 0.5, cv.W * 0.16, 3, c); R(x, X + cv.W * 0.3, top + cv.H * 0.3, cv.W * 0.16, 3, c); R(x, X + cv.W * 0.6, top + cv.H * 0.18, 5, 4, '#e0b880'); }
+  }
+  function hpBar(x, X, Y, w, hp, max, foe, alignR) {
+    R(x, X - 1, Y - 1, w + 2, 10, '#0a0b0e');
+    const f = Math.max(0, hp / max) * w;
+    R(x, alignR ? X + w - f : X, Y, f, 8, foe ? '#d0644e' : '#6fbf5a');
+    for (let i = 1; i < max; i++) R(x, X + Math.round(w * i / max), Y, 1, 8, 'rgba(10,11,14,0.55)');
+  }
+  function drawScene(x) {
+    const sc = V.scene; if (!sc || !sc.A) return;
+    const t = sc.t, Dn = sc.Dn, e = sc.e, A = sc.A, B = sc.B, TT = sceneTimes(sc), t0 = TT.t0, tF = TT.tF, tI = TT.tI;
+    const op = t < SC_OPEN ? ease(t / SC_OPEN) : t > Dn - SC_OPEN ? ease(clamp01((Dn - t) / SC_OPEN)) : 1;
+    const half = SH / 2 * op;
+    x.save();
+    x.beginPath(); x.rect(0, SY0, BW, half); x.rect(0, SY0 + SH - half, BW, half); x.clip();
+    x.drawImage(sc.bg, 0, SY0, BW, SH);
+    const outB = -B.dir, outA = -A.dir; // 바깥쪽(가운데에서 먼 쪽)
+    const cv = sc.cv, brkNow = e._brk && t >= tI + 0.02, cvGone = brkNow;
+    // ---- 쏘는 사람 · 베는 사람의 자리와 몸짓
+    let ax = A.X, apose = 'stand', af = 0;
+    const stepD = sc.acv ? Math.min(64, sc.acv.W / 2 + 34) : 0; let outK = 0; // 몸 내밀기: 내민 몫(0~1)
+    if (sc.kind === 'shot') {
+      if (sc.peek) {
+        const out = clamp01((t - t0) / Math.max(0.01, sc.pk)), back = clamp01((t - (tI + 0.3)) / 0.2);
+        outK = ease(out) * (1 - ease(back)); ax = A.X + A.dir * stepD * outK;
+        apose = t < t0 ? 'stand' : (out < 1 || (back > 0 && back < 1)) ? 'walk' : 'attack'; af = Math.floor(t * 12) % 2;
+        if (back >= 1) apose = 'stand';
+      } else apose = t < t0 ? 'stand' : 'attack';
+      if (t >= tF && t < tF + 0.1) ax += outA * 3 * (1 - (t - tF) / 0.1); // 반동
+    } else if (sc.cav) { // 기병: 말 탄 채 달려들어 지나가며 벤다
+      const endX = B.X + A.dir * 50, run = clamp01((t - t0) / 0.42);
+      ax = lerp(A.X, endX, run * run * (3 - 2 * run));
+      apose = t < t0 ? 'stand' : (run > 0.5 && run < 0.9) ? 'attack' : 'walk'; af = Math.floor(t * 14) % 2;
+    } else { // 달려들어 휘두르고 제자리로
+      const stop = B.X - A.dir * (sc.blade ? 62 : 52), go = clamp01((t - t0) / 0.3), back = clamp01((t - (tI + 0.25)) / 0.25);
+      ax = lerp(A.X, stop, ease(go) * (1 - ease(back)));
+      apose = t < t0 ? 'stand' : (go < 1 || back > 0) ? (back >= 1 ? 'stand' : 'walk') : (sc.blade ? 'attack' : 'walk'); af = go < 1 || back > 0 ? Math.floor(t * 12) % 2 : 1;
+    }
+    // ---- 맞는 사람
+    let bx = B.X, bsink = e.hk ? 0.16 * B.P : 0, bflash = 0;
+    const ui = t - tI;
+    if (e.hit) { bflash = ui >= 0 && ui < 0.22 ? 1 - ui / 0.22 : 0; bx += outB * 12 * bump(ui, 0.35); }
+    else if (cv && cv.mode !== 'flank' && !cvGone) bsink += 14 * bump(ui + 0.06, 0.42); // 엄폐 뒤로 숙임
+    else bx += outB * 10 * bump(ui + 0.05, 0.4); // 몸을 틂
+    const downNow = sc.down && ui >= 0.28;
+    // ---- 그리기: 옆으로 빠진 엄폐물(뒤) → 사람 → 앞의 엄폐물 → 덤불
+    if (cv && cv.mode === 'flank') drawCv(x, cv, B.Y);
+    if (sc.acv && outK > 0.5) drawCv(x, sc.acv, A.Y); // 내민 뒤면 엄폐물이 뒤
+    if (downNow) {
+      const imd = IMG[B.look + '_down'], wd = (imd ? ow(imd) : 60) * CS, u2 = ui - 0.28;
+      const dx = Math.max(wd / 2 + 4, Math.min(BW - wd / 2 - 4, B.X + outB * 18));
+      drawSprite(x, B.look, 'down', 0, dx, B.Y - (u2 < 0.08 ? 8 * (1 - u2 / 0.08) : 0), B.dir, CS / V.lookScale(B.look), 1, 0);
+    } else {
+      drawPerson(x, B, 'stand', 0, bx, B.Y, bflash * 0.9, bsink);
+      if (bsink && !(cv && cv.mode !== 'flank' && !cvGone) && B.tile !== '"') for (let i = 0; i < 16; i++) { const gx2 = bx - 34 + i * 4.5 + (hs(i, 4, 8) % 3); R(x, gx2, B.Y - 5 - (hs(i, 5, 9) % 7), 2, 8 + (hs(i, 5, 9) % 7), i % 2 ? (GC[B.tile] || GC['.'])[1] : (GC[B.tile] || GC['.'])[2]); } // 몸을 낮춤: 발치의 풀(땅 빛)
+    }
+    drawPerson(x, A, apose, af, ax, A.Y, 0, 0);
+    if (sc.acv && outK <= 0.5) drawCv(x, sc.acv, A.Y);
+    if (cv && cv.mode !== 'flank' && !cvGone) drawCv(x, cv, B.Y, e._chip != null && t >= tI);
+    if (cvGone && cv.wreck) { x.save(); x.globalAlpha = 0.85; put(x, cv.wreck, cv.cx, B.Y + 8, Math.max(1, cv.s - 0.5), cv.flip); x.restore(); }
+    [A, B].forEach(p => { if (p.tile === '"') put(x, 'bush', p === A ? ax : bx, p.Y + 12, 2.5, p.dir < 0); });
+    // ---- 쏨: 불꽃 · 화약 연기 · 탄 줄
+    if (sc.kind === 'shot' && t >= tF) {
+      const o = tipOff(A.look, A.dir, CS), mx = ax + o.x, my = A.Y + o.y;
+      let ex, ey;
+      if (e.hit) { ex = bx; ey = B.Y - B.P * 0.6 + bsink; }
+      else if (cv && cv.mode !== 'flank') { ex = cv.cx - B.dir * 6; ey = B.Y + 6 - cv.H + 10; }
+      else { ex = B.X + outB * 50; ey = B.Y + 2; }
+      if (t < tF + 0.09) { const k = (t - tF) / 0.09; x.fillStyle = 'rgba(255,246,200,' + (1 - k).toFixed(2) + ')'; x.beginPath(); x.arc(mx + A.dir * 6, my, 12 + k * 6, 0, 7); x.fill(); x.fillStyle = 'rgba(255,170,60,' + (1 - k).toFixed(2) + ')'; x.beginPath(); x.arc(mx + A.dir * 20, my, 8, 0, 7); x.fill(); }
+      for (let i = 0; i < 9; i++) { // 흑색 화약 연기
+        const u = t - tF - i * 0.012; if (u < 0 || u > 1.1) continue;
+        const a = 0.62 * (1 - u / 1.1) * Math.min(1, u / 0.05);
+        x.fillStyle = 'rgba(214,210,200,' + a.toFixed(3) + ')'; x.beginPath();
+        x.arc(mx + A.dir * (6 + i * 6 + 16 * u) + ((hs(i, 3, 5) % 9) - 4), my - 2 - i * 1.2 - 12 * u, 6 + i * 0.8 + 16 * u, 0, 7); x.fill();
+      }
+      if (t < tI + 0.05) { const k0 = clamp01((t - tF) / (tI - tF + 0.05)); x.strokeStyle = 'rgba(255,240,190,0.95)'; x.lineWidth = 2; x.beginPath(); x.moveTo(lerp(mx, ex, Math.max(0, k0 * 1.4 - 0.4)), lerp(my, ey, Math.max(0, k0 * 1.4 - 0.4))); x.lineTo(lerp(mx, ex, Math.min(1, k0 * 1.6)), lerp(my, ey, Math.min(1, k0 * 1.6))); x.stroke(); }
+      if (!e.hit) {
+        if (cv && cv.mode !== 'flank') bits(x, 18, 7, ex, ey, ui, 0.6, 80, 100, 260, cv.wood ? ['#c9945a', '#8a5a2c', '#e0b880'] : ['#a8a696', '#8a8a7a', '#d8d4c4'], 5, B.Y + 4); // 돌가루 · 나뭇조각
+        else bits(x, 12, 9, ex, ey, ui, 0.55, 50, 110, 300, ['#6a5236', '#8a7050', '#a08656'], 4, B.Y + 6); // 흙
+      }
+    }
+    if (sc.kind === 'cut' && t >= tF && t < tF + 0.22) { // 휘두르는 호
+      const k = (t - tF) / 0.22, hx = ax + A.dir * (sc.cav ? 40 : 46), hy = A.Y - A.P * (sc.cav ? 0.62 : 0.55);
+      x.strokeStyle = 'rgba(255,255,255,' + (1 - k).toFixed(2) + ')'; x.lineWidth = 4; x.beginPath();
+      if (A.dir > 0) x.arc(hx, hy, 52, -1.4 + k * 0.3, 0.7); else x.arc(hx, hy, 52, Math.PI - 0.7, Math.PI + 1.4 - k * 0.3); x.stroke();
+      if (!e.hit) bits(x, 8, 11, B.X + outB * 30, B.Y, ui, 0.5, 40, 70, 260, ['#6a5236', '#8a7050'], 4, B.Y + 6);
+    }
+    if (e.hit) bits(x, 8, 13, bx, B.Y - B.P * 0.6, ui, 0.35, 90, 60, 200, ['#ffe9df', '#ffd0a0'], 4, B.Y); // 맞은 번쩍 조각
+    if (cv && (e._chip != null || e._brk)) bits(x, e._brk ? 26 : 10, 17, cv.cx, B.Y - cv.H * 0.6, ui, 0.7, e._brk ? 120 : 70, 110, 260, cv.wood ? ['#c9945a', '#8a5a2c', '#e0b880'] : ['#a8a696', '#8a8a7a'], e._brk ? 6 : 4, B.Y + 6);
+    if (downNow) bits(x, 12, 19, B.X + outB * 18, B.Y, ui - 0.28, 0.5, 60, 30, 120, ['rgba(196,173,124,0.9)', 'rgba(160,140,100,0.9)'], 6, B.Y + 4);
+    // ---- 위: 이름 · 체력 · 한 줄 · 큰 항목
+    R(x, 0, SY0, BW, 54, 'rgba(14,15,20,0.62)');
+    const L = A.dir > 0 ? A : B, Rr = A.dir > 0 ? B : A;
+    const hpOf = p => p === B ? lerp(B.hp0, B.hp1, clamp01((t - tI) / 0.3)) : A.hp;
+    txt(x, L.name, 10, SY0 + 12, L.foe ? '#ff8a70' : '#efe6cf', 16, 'left');
+    txt(x, Rr.name, BW - 10, SY0 + 12, Rr.foe ? '#ff8a70' : '#efe6cf', 16, 'right');
+    hpBar(x, 10, SY0 + 24, 104, hpOf(L), L.hpMax, L.foe, false);
+    hpBar(x, BW - 114, SY0 + 24, 104, hpOf(Rr), Rr.hpMax, Rr.foe, true);
+    txt(x, Math.ceil(hpOf(L)) + '/' + L.hpMax, 120, SY0 + 29, '#cfc8b4', 14, 'left');
+    txt(x, Math.ceil(hpOf(Rr)) + '/' + Rr.hpMax, BW - 120, SY0 + 29, '#cfc8b4', 14, 'right');
+    const verb = sc.kind === 'cut' ? (e.kind === 'ow' ? '경계 베기' : '베기') : (e.kind === 'ow' ? '경계 사격' : e.kind === 'escort' ? '엄호 사격' : '사격');
+    txt(x, verb + ' ' + e.p + '%', BW / 2, SY0 + 12, '#e3c36a', 18);
+    if (sc.tags.length) { // 큰 항목 꼬리표(판 너비에 맞는 만큼)
+      x.font = '700 14px ' + FONT;
+      const ws = sc.tags.map(g => x.measureText(g.s).width + 12); let n = ws.length;
+      while (n > 1 && ws.slice(0, n).reduce((a, b) => a + b, 0) + (n - 1) * 6 > BW - 16) n--;
+      let X = BW / 2 - (ws.slice(0, n).reduce((a, b) => a + b, 0) + (n - 1) * 6) / 2;
+      for (let i = 0; i < n; i++) { R(x, X, SY0 + 37, ws[i], 16, '#0e0f14'); Fr(x, X, SY0 + 37, ws[i], 16, sc.tags[i].c, 1); txt(x, sc.tags[i].s, X + ws[i] / 2, SY0 + 45, sc.tags[i].c, 14); X += ws[i] + 6; }
+    }
+    let ry = SY0 + 74;
+    if (sc.sk) { R(x, 0, SY0 + 56, BW, 22, 'rgba(20,18,12,0.85)'); R(x, 0, SY0 + 56, BW, 1, '#e3c36a'); R(x, 0, SY0 + 77, BW, 1, '#e3c36a'); txt(x, '재주 · ' + sc.sk, BW / 2, SY0 + 67, '#e3c36a', 16); ry = SY0 + 96; }
+    if (sc.tag && t >= SC_OPEN && t < t0 + 0.15 && Math.floor(t * 14) % 2 === 0) txt(x, sc.tag, BW / 2, SY0 + 120, '#ffe08a', 26);
+    if (cv && cv.mode === 'flank') txt(x, '옆', cv.cx, B.Y + 6 - cv.H - 12, '#ffe08a', 18);
+    if (sc.acv && t >= t0 && t < tI + 0.4) txt(x, '몸 내밀기', A.X, A.Y - A.P - 10, '#9cc8ef', 14);
+    if (ui >= 0.02) {
+      const res = !e.hit ? '빗나감' : e.kill ? (B.u.cls === 'count' ? '물러남' : '쓰러뜨림!') : '명중 −' + e.dmg;
+      txt(x, res, BW / 2, ry, !e.hit ? '#cfc8b4' : e.kill ? '#ff8a70' : '#ffe9df', 24);
+      if (e.hit) { const u = clamp01(ui / 0.5); txt(x, '−' + e.dmg, Math.max(24, Math.min(BW - 24, bx)), Math.max(ry + 4, B.Y - B.P - 4 - 16 * ease(u) + bsink), e.kill ? '#ff8a70' : '#ffe9df', ui < 0.1 ? 28 : 24); }
+      if (e._brk && cv) txt(x, cv.n + ' 부서짐', cv.cx, B.Y + 7, '#ff8a70', 14);
+      else if (e._chip != null && cv) txt(x, cv.n + ' 버팀 ' + e._chip, cv.cx, B.Y + 7, '#d8b07a', 14);
     }
     x.restore();
+    // 닫히는 판의 금테(바깥 둘레 + 움직이는 가장자리)
+    R(x, 0, SY0 - 3, BW, 3, '#e3c36a'); R(x, 0, SY0 + SH, BW, 3, '#e3c36a');
+    if (op < 1) { R(x, 0, SY0 + half - 2, BW, 3, '#e3c36a'); R(x, 0, SY0 + SH - half - 1, BW, 3, '#e3c36a'); }
   }
+  V.drawScene = drawScene;
 
   // ---------------------------------------------------------------- 글 · 표지
   function txt(x, s, X, Y, col, size, align, outline) {
@@ -2380,6 +2705,27 @@
     const o = 2 + Math.sin(k * 6) * 1;
     const c = '#ffe08a';
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(s => { const cx = X + s[0] * (T / 2 - 2 + o), cy = Y + s[1] * (T / 2 - 2 + o); R(x, cx - (s[0] > 0 ? 6 : 0), cy - (s[1] > 0 ? 2 : 0), 6, 2, c); R(x, cx - (s[0] > 0 ? 2 : 0), cy - (s[1] > 0 ? 6 : 0), 2, 6, c); });
+  }
+
+  // 표적 엄폐물 빛내기: h = { ref: { t: 'o' | 'w', i }, id: 표적, side: 표적 칸의 변(0 위 · 1 오른쪽 · 2 아래 · 3 왼쪽), main }
+  function covHi(x, h) {
+    const t = uOf(h.id), d = DU[h.id]; if (!t || !d || !ST) return;
+    const inst = h.ref.t === 'o' ? ST.objs[h.ref.i] : ST.walls[h.ref.i]; if (!inst || inst.gone) return;
+    const p = 0.5 + 0.5 * Math.sin(tNow * 5), col = '#ffe98a', w = h.main ? 3 : 2;
+    if (h.ref.t === 'o') {
+      const c0 = inst.cells[0], n = inst.cells.length, X = GX + c0[0] * T, Y = GY + c0[1] * T;
+      R(x, X + 2, Y + 2, n * T - 4, T - 4, 'rgba(255,233,138,' + (0.10 + 0.12 * p).toFixed(2) + ')'); // 옅은 빛
+      Fr(x, X, Y, n * T, T, '#15161c', 1); Fr(x, X + 1, Y + 1, n * T - 2, T - 2, col, w);
+    } else {
+      const X = GX + inst.x * T, Y = GY + inst.y * T;
+      if (inst.d === 'S') { R(x, X - 1, Y + T - 3, T + 2, 6, '#15161c'); R(x, X, Y + T - 2, T, 4, col); }
+      else { R(x, X + T - 3, Y - 1, 6, T + 2, '#15161c'); R(x, X + T - 2, Y, 4, T, col); }
+    }
+    if (h.side >= 0) { // 표적 칸의 그 변 안쪽에 작은 방패
+      const c = ctr(d.x, d.y), q = [[0, -T / 2 + 6], [T / 2 - 6, 0], [0, T / 2 - 6], [-T / 2 + 6, 0]][h.side];
+      const lv = F.sideCover(ST, t.x, t.y, h.side).h;
+      x.save(); x.translate(c.x + q[0], c.y + q[1]); x.scale(1.3, 1.3); shield(x, 0, 0, lv === 2, '#fff0aa'); x.restore();
+    }
   }
 
   // ---------------------------------------------------------------- 한 장 그리기
@@ -2407,8 +2753,9 @@
     let ix = cx + T / 2 - 8;
     const iy = GY + d.y * T + 4 + d.oy;
     // 12-02 지금 엄폐 상태: 우리 편은 그 칸의 가장 좋은 변(온 = 꽉 찬 방패, 반 = 반쪽). 엄폐 중(몸 낮춤)이면 흰 방패
-    if (u.side === 'us') { const lv = Math.max.apply(null, F.cellShields(ST, u.x, u.y).dirs); if (lv || u.hunker) { shield(x, ix, iy + 2, lv === 2 || (!lv && u.hunker), u.hunker ? '#f4f8ff' : '#9cc8ef'); ix -= 11; } }
-    else if (u.hunker) { shield(x, ix, iy + 2, true, '#f4f8ff'); ix -= 11; }
+    //   [엄폐 손질] 방패는 실제로 엄폐 변이 있는 사람에게만(트인 곳에 선 사람은 우리 · 적 모두 없음). 적은 몸을 낮췄을 때만
+    { const lv = Math.max.apply(null, F.cellShields(ST, u.x, u.y).dirs);
+      if (lv && (u.side === 'us' || u.hunker)) { shield(x, ix, iy + 2, lv === 2, u.hunker ? '#f4f8ff' : '#9cc8ef'); ix -= 11; } }
     if (u.watch) { eyeIcon(x, ix, iy + 2); ix -= 11; }
     if (u.escort) { R(x, ix - 4, iy - 2, 8, 8, '#0e0f14'); R(x, ix - 3, iy - 1, 6, 6, '#e3c36a'); ix -= 11; }
     if (u.mor <= 25 && !u.flee) waveIcon(x, cx - T / 2 + 9, iy + 1);
@@ -2550,6 +2897,12 @@
         for (let i = 1; i < n; i++) R(x, ax + (b.x - ax) * i / n - 1, ay + (b.y - ay) * i / n - 1, 2, 2, (i + Math.floor(off)) % 2 ? '#ff6a50' : '#ffd0c0');
       }
     }
+    // [12-02 엄폐 손질] 겨눌 때: 그 사격에 통한 표적의 엄폐물(칸 물체 · 담 조각)을 밝은 테로, 표적 칸의 그 변에 작은 방패. 통하는 엄폐가 없으면 아무것도 안 빛남
+    { const hi = [];
+      if (ui.target && ui.target.ref) hi.push({ ref: ui.target.ref, id: ui.target.id, side: ui.target.side, main: true });
+      else if (ui.preview && ui.badges) ui.badges.forEach(b => { if (b.shot && b.ref) hi.push({ ref: b.ref, id: b.id, side: b.side }); });
+      hi.forEach(h => covHi(x, h));
+    }
     if (ui.badges) ui.badges.forEach(b => {
       const u = uOf(b.id), d = DU[b.id]; if (!u || !d) return;
       const c = ctr(d.x, d.y);
@@ -2599,7 +2952,7 @@
       txt(x, b.sub, BW / 2, y0 + 44, '#efe6cf', 16);
       x.restore();
     }
-    if (V.cut) drawCut(x);
+    if (V.scene) drawScene(x);
     if (V.aimLine && false) void 0;
   };
 
@@ -2850,6 +3203,7 @@
       return '';
     }
     if (name === 'cut') return F.cutTargets(st, s).length ? '' : '맞닿은 적이 없다';
+    if (name === 'cover') return F.canHunker(st, s) ? '' : '기댈 엄폐물이 없다';
     if (name === 'skill') {
       if (!s.skill) return '재주가 없다(레벨 3에 배운다)';
       const sk = F.SKILL[s.skill];
@@ -2865,9 +3219,9 @@
     if (busy || st.over) return;
     const left = ours().filter(u => F.canAct(u));
     if (left.length) {
-      confirmBox('행동이 남은 사람이 ' + left.length + '명 있다.<br>모두 엄폐하고 차례를 끝낼까?', '엄폐하고 끝냄', () => {
-        const evs = [];
-        left.forEach(u => { evs.push.apply(evs, F.doHunker(st, u)); });
+      const nh = left.filter(u => F.canHunker(st, u)).length; // 12-02 엄폐 손질: 엄폐물에 붙은 사람만 저절로 엄폐
+      confirmBox('행동이 남은 사람이 ' + left.length + '명 있다.<br>' + (nh ? (nh === left.length ? '모두 엄폐하고' : '엄폐물에 붙은 ' + nh + '명은 엄폐하고') : '그대로') + ' 차례를 끝낼까?', nh ? '엄폐하고 끝냄' : '끝냄', () => {
+        const evs = F.endHunkerAll(st, 'us');
         busy = true; V.play(evs); V.whenIdle(() => { busy = false; goFoe(); });
       });
       return;
@@ -3048,7 +3402,8 @@
     const parts = c.parts.slice(1).sort((a, b) => Math.abs(b.v) - Math.abs(a.v));
     // 요약은 큰 두 항목을 한 줄씩, 짧은 이름으로(엄폐의 온 · 반 · 비스듬은 이름 줄의 표지에 있음). 전부는 「더 보기」
     const short = n => n.replace(/\(알맞은[^)]*\)/, '').replace(/\((반|온)\)/, '').replace(' · 비스듬', '').replace('쓰러진 통나무', '통나무').replace('양 우리 모서리', '돌 모서리');
-    const two = parts.filter(p => p.v).slice(0, 2).map(p => '<span class="' + (p.v > 0 ? 'okc' : 'upc') + '">' + (p.v > 0 ? '+' : '−') + Math.abs(p.v) + '</span> ' + esc(short(p.n))).join('<br>');
+    const mineP = c.parts.find(p => !p.v && / 너머로 쏨$/.test(p.n)); // 내가 기댄 엄폐물: 감점 없이 한 줄
+    const two = parts.filter(p => p.v).slice(0, mineP ? 1 : 2).map(p => '<span class="' + (p.v > 0 ? 'okc' : 'upc') + '">' + (p.v > 0 ? '+' : '−') + Math.abs(p.v) + '</span> ' + esc(short(p.n))).join('<br>');
     const tag = (c.flank ? '<span class="flank">옆</span>' : (c.cov ? '<span class="covt' + (c.obl ? ' obl' : '') + '">' + (c.cov === 2 ? '온' : '반') + (c.obl ? ' 비스듬' : ' 엄폐') + '</span>' : (tkind === 'cut' ? '' : '<span class="covt open">드러남</span>'))) + (c.peek ? ' <span class="covt">내밀기</span>' : '');
     const verb = tkind === 'cut' ? '베기' : (tskill ? '겨눔' : '사격');
     return '<div id="tgt">' +
@@ -3059,7 +3414,7 @@
       '<button id="tNext" class="pbtn sq" aria-label="다음 표적"' + (list.length > 1 ? '' : ' disabled') + '>' + ic('right', '#efe6cf', 24) + '</button></div>' +
       '<div class="trow2"><div class="big">' + c.p + '<small>%</small></div>' +
       '<div class="tdet"><div><span class="dim">' + verb + ' · 피해</span> <b>' + c.lo + '~' + c.hi + '</b>' + (c.charge ? ' <span class="gold">돌격</span>' : '') + '</div>' +
-      '<div class="parts">' + (two || '<span class="dim">덤 · 감점 없음</span>') + '</div></div>' +
+      '<div class="parts">' + (two || (mineP ? '' : '<span class="dim">덤 · 감점 없음</span>')) + (mineP ? (two ? '<br>' : '') + '<span class="bluec">' + esc(mineP.n) + '</span>' : '') + '</div></div>' +
       '<button id="tMore" class="pbtn">' + (more ? '접기' : '더 보기') + '</button></div>' +
       (more ? '<div id="partsAll">' + c.parts.map(p => '<div class="row"><span>' + esc(p.n) + '</span><span class="' + (p === c.parts[0] ? '' : p.v > 0 ? 'okc' : 'upc') + '">' + (p === c.parts[0] ? p.v : !p.v ? '—' : (p.v > 0 ? '+' : '−') + Math.abs(p.v)) + '</span></div>').join('') +
         '<div class="row tot"><span>합 ' + c.raw + (c.raw !== c.p ? ' → 5~95로 자름' : '') + '</span><span>' + c.p + '%</span></div><div class="row"><span class="dim">보이는 확률이 실제 확률이다</span></div></div>' : '') +
@@ -3090,14 +3445,14 @@
     const moved = !!preview || s.moved;
     const out = [];
     if (target) {
-      targetList().forEach(x => out.push({ id: x.t.id, p: x.c.p, flank: !!x.c.flank, cov: x.c.cov || 0, obl: !!x.c.obl }));
+      targetList().forEach(x => out.push({ id: x.t.id, p: x.c.p, flank: !!x.c.flank, cov: x.c.cov || 0, obl: !!x.c.obl, ref: x.c.cov ? x.c.ref : null, side: x.c.side }));
       return out;
     }
     const Wp = F.WEAP[s.w];
     const cells = preview ? (s.cells + (F.pathTo(R, preview.x, preview.y).length)) : s.cells;
     F.foesOf(st, s).forEach(t => {
       const fc = F.fireCalc(st, s, t, { fx: from.x, fy: from.y, moved });
-      if (fc.ok) { out.push({ id: t.id, p: fc.p, flank: fc.flank, cov: fc.cov, obl: fc.obl, shot: true, fx: fc.peek ? fc.peek.x : from.x, fy: fc.peek ? fc.peek.y : from.y, peek: fc.peek }); return; }
+      if (fc.ok) { out.push({ id: t.id, p: fc.p, flank: fc.flank, cov: fc.cov, obl: fc.obl, ref: fc.cov ? fc.ref : null, side: fc.side, shot: true, fx: fc.peek ? fc.peek.x : from.x, fy: fc.peek ? fc.peek.y : from.y, peek: fc.peek }); return; }
       if (F.dist(from.x, from.y, t.x, t.y) === 1) { const cc = F.cutCalc(st, s, t, { fx: from.x, fy: from.y, cells }); if (cc.ok) out.push({ id: t.id, p: cc.p, flank: false }); return; }
       // 닿는 거리인데 시야가 막힌 적: 「막힘」
       if (!Wp.cutOnly && s.ammo > 0 && fc.why.indexOf('시야') === 0 && F.dist(from.x, from.y, t.x, t.y) <= Wp.max) out.push({ id: t.id, blocked: true, why: fc.why });
@@ -3143,7 +3498,7 @@
       preview: showReach ? preview : null,
       path: showReach && preview ? F.pathTo(R, preview.x, preview.y) : null,
       warn: showReach && preview ? warnCells() : null,
-      target: target ? { id: target, kind: tkind, peek: (tkind === 'fire' ? ((targetList().find(q => q.t.id === target) || {}).c || {}).peek : null) || null } : null,
+      target: target ? (() => { const tc = tkind === 'fire' ? ((targetList().find(q => q.t.id === target) || {}).c || {}) : {}; return { id: target, kind: tkind, peek: tc.peek || null, ref: tc.cov ? tc.ref : null, side: tc.cov ? tc.side : -1 }; })() : null,
       badges: busy ? [] : badges(),
       pick: picking ? F.alliesOf(st, s).map(u => u.id) : null,
       knives: knifeCells(s, showReach),
@@ -3186,6 +3541,7 @@
     $('#dNo').addEventListener('click', () => { tap(); ov.innerHTML = ''; });
     $('#dYes').addEventListener('click', () => { tap(); ov.innerHTML = ''; onYes(); });
   }
+  const SCENE_N = { all: '늘', big: '큰 때만', off: '끔' }, SCENE_NEXT = { all: 'big', big: 'off', off: 'all' };
   function openMenu() {
     const ov = $('#ov');
     const est = !st.over ? null : null; void est;
@@ -3193,7 +3549,7 @@
     ov.innerHTML = '<div class="dim-bg"></div><div class="menu"><div class="mh">메뉴</div>' +
       it('mAuto', '맡기기', st.over || st.auto ? '' : '남은 싸움을 저절로') +
       it('mSound', '소리', SET.mute ? '꺼짐' : '켜짐') +
-      it('mCut', '가까이 보기', SET.cutin ? '켜짐' : '꺼짐') +
+      it('mCut', '싸움 장면', SCENE_N[SET.scene]) +
       it('mReduce', '움직임 줄이기', SET.reduce ? '켜짐' : '꺼짐') +
       it('mHelp', '보는 법', '') +
       it('mRetry', '다시 싸우기', '새 판') +
@@ -3201,7 +3557,7 @@
     const close = () => { ov.innerHTML = ''; };
     $('#mClose').addEventListener('click', () => { tap(); close(); });
     $('#mSound').addEventListener('click', () => { tap(); SET.mute = !SET.mute; V.saveSet(); if (!SET.mute) V.sfx.click(); openMenu(); });
-    $('#mCut').addEventListener('click', () => { tap(); SET.cutin = !SET.cutin; V.saveSet(); openMenu(); });
+    $('#mCut').addEventListener('click', () => { tap(); SET.scene = SCENE_NEXT[SET.scene] || 'all'; V.saveSet(); openMenu(); }); // 늘 → 큰 때만 → 끔
     $('#mReduce').addEventListener('click', () => { tap(); SET.reduce = !SET.reduce; V.saveSet(); openMenu(); });
     $('#mHelp').addEventListener('click', () => { tap(); close(); showHelp(() => {}); });
     $('#mRetry').addEventListener('click', () => { tap(); close(); confirmBox('지금 싸움을 버리고 새 판으로 다시 싸울까?', '다시 싸우기', () => U.start()); });
@@ -3216,9 +3572,9 @@
   }
   U.openMenu = openMenu;
   const HELP = [
-    { t: '파란 칸', d: '고른 사람이 이번 차례에 갈 수 있는 곳.<br>한 번 누르면 미리 보고, 한 번 더 누르면 간다.', k: 'blue' },
-    { t: '방패', d: '그 칸의 변이 막아 주는 쪽.<br>꽉 찬 방패 = 온(−30), 반쪽 = 반(−15).<br>비스듬히 쏘면 절반, 옆 · 뒤에서는 0.', k: 'shield' },
-    { t: '확률', d: '적 머리 위 숫자가 맞힐 확률. 보이는 그대로다.<br>노란 꺾쇠 = 옆 치기(+10).<br>주황 반쪽 = 비스듬(엄폐 절반).', k: 'pct' },
+    { t: '파란 칸', d: '고른 사람이 이번 차례에 갈 수 있는 곳.<br>한 번 누르면 미리 보고, 한 번 더 누르면 간다.<br>싸움 장면은 누르면 넘어간다.<br>≡에서 끌 수 있다.', k: 'blue' },
+    { t: '방패', d: '그 칸의 변이 막아 주는 쪽. 꽉 찬 = 온(−30), 반쪽 = 반(−15).<br>정면이면 온전히, 비스듬하면 절반, 더 비껴가면 엄폐 없음.<br>내가 기댄 엄폐물은 적을 가려 주지 않는다.<br>「엄폐」 명령은 엄폐물에 붙었을 때만.', k: 'shield' },
+    { t: '확률', d: '적 머리 위 숫자가 맞힐 확률. 보이는 그대로다.<br>겨누면 표적을 가리는 엄폐물이 빛난다.<br>노란 꺾쇠 = 옆 치기(+10).<br>주황 반쪽 = 비스듬(엄폐 절반).', k: 'pct' },
     { t: '장애물', d: '', k: 'obs' }
   ];
   // 장애물 한눈표: 판 위와 같은 그림(12-02 새 그림) + 높이 · 엄폐 · 시야 · 부서짐
@@ -3327,7 +3683,7 @@
     const clone = el.cloneNode(true);
     const sc = el.querySelectorAll('canvas'), dc = clone.querySelectorAll('canvas');
     sc.forEach((c, i) => {
-      const b = c.getBoundingClientRect();
+      const b = { width: c.offsetWidth, height: c.offsetHeight }; // 줄인 판(#bw scale)에서도 두 번 줄지 않게 틀 크기로
       const img = document.createElement('img');
       img.src = c.toDataURL();
       img.className = c.className; if (c.id) img.id = c.id;
