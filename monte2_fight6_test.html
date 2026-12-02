@@ -2635,7 +2635,7 @@
     if (sc.acv && outK <= 0.5) drawCv(x, sc.acv, A.Y);
     if (cv && cv.mode !== 'flank' && !cvGone) drawCv(x, cv, B.Y, e._chip != null && t >= tI);
     if (cvGone && cv.wreck) { x.save(); x.globalAlpha = 0.85; put(x, cv.wreck, cv.cx, B.Y + 8, Math.max(1, cv.s - 0.5), cv.flip); x.restore(); }
-    [A, B].forEach(p => { if (p.tile === '"') put(x, 'bush', p === A ? ax : bx, p.Y + 12, 2.5, p.dir < 0); });
+    [A, B].forEach(p => { if (p.tile === '"') put(x, 'bush', p.X, p.Y + 12, 2.5, p.dir < 0); }); // 12-02: 덤불은 제자리에(달려드는 사람을 따라가지 않게)
     // ---- 쏨: 불꽃 · 화약 연기 · 탄 줄
     if (sc.kind === 'shot' && t >= tF) {
       const o = tipOff(A.look, A.dir, CS), mx = ax + o.x, my = A.Y + o.y;
