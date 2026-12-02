@@ -208,10 +208,10 @@
     hay:    { n: '건초 더미', h: 2, c: 'H' },
     cart:   { n: '수레', h: 2, c: 'W', w: 2 },
     pillar: { n: '양 우리 모서리', h: 2, c: 'C' },
-    lrock:  { n: '낮은 바위', h: 1, c: 'r' },
-    barrel: { n: '통', h: 1, c: 'o', hp: 2 },
-    crate:  { n: '궤짝', h: 1, c: 'x', hp: 2 },
-    log:    { n: '쓰러진 통나무', h: 1, c: 'L', w: 2, hp: 2 },
+    lrock:  { n: '낮은 바위', h: 1, c: 'r', jump: 1 },
+    barrel: { n: '통', h: 1, c: 'o', hp: 2, jump: 1 },
+    crate:  { n: '궤짝', h: 1, c: 'x', hp: 2, jump: 1 },
+    log:    { n: '쓰러진 통나무', h: 1, c: 'L', w: 2, hp: 2, jump: 1 },
     well:   { n: '우물', h: 1, c: 'U' }
   };
   const OBJ_BY_C = {}; Object.keys(OBJ).forEach(k => { OBJ_BY_C[OBJ[k].c] = k; });
@@ -276,7 +276,7 @@
           [5, 2, 'S', 'low'], [6, 2, 'S', 'fence'], // 12-02 엄폐 손질: 왼쪽 언덕 앞 울타리 b3 뺌
           [3, 4, 'S', 'low'], [4, 4, 'S', 'low'], [7, 4, 'S', 'low'],
           [4, 5, 'E', 'fence'], [4, 6, 'E', 'fence']],
-      ours: { hero: [4, 5], mathieu: [6, 5], gaspard: [3, 5], etienne: [7, 5], baptiste: [6, 7] },
+      ours: { hero: [4, 5], mathieu: [2, 6], gaspard: [3, 5], etienne: [7, 5], baptiste: [6, 7] }, // 12-02: 기병을 수레 밑(g6)에서 왼쪽 트인 자리(c7)로 — 수레 · 통나무 · 덤불에 갇혀 있었다
       foes: [ { cls: 'gunman', at: [6, 1] }, { cls: 'boss', at: [5, 1] }, { cls: 'gunman', at: [3, 1] },
               { cls: 'bandit', at: [2, 1] }, { cls: 'bandit', at: [7, 1] }, { cls: 'bandit', at: [4, 1] }, { cls: 'bandit', at: [7, 0] } ] }
   ];
@@ -657,7 +657,7 @@
   };
 
   // ---------------------------------------------------------------- 이동 (BAT-BD-01 · BD-02 · CM-01)
-  // 네 방향, 지형 값을 빼며. 적과 맞닿은 칸에 들어가면 이동이 끝난다. 기병은 덤불 · 언덕 · 개울에 들어가면 끝.
+  // 네 방향, 지형 값을 빼며. 적과 맞닿은 칸에 들어가면 이동이 끝난다. 기병은 개울에 들어가면 끝(12-02: 덤불 · 언덕은 지나감), 낮은 담 · 울타리는 값 없이, 낮은 물체는 뛰어넘는다.
   // [해석] 우리 편 · 쓰러진 사람의 칸은 지나갈 수 있으나 설 수 없다. 적이 선 칸은 못 지난다.
   F.reach = function (st, u, mp) {
     mp = mp != null ? mp : u.mv;
@@ -673,17 +673,36 @@
         const nx = cx + d[0], ny = cy + d[1];
         if (!inB(nx, ny)) continue;
         const t = terAt(st, nx, ny);
-        if (objAt(st, nx, ny)) continue;                         // 칸을 차지하는 것: 못 지나감
+        const ob = objAt(st, nx, ny);
+        if (ob) {                                                // 칸을 차지하는 것: 못 지나감
+          // [12-02 사용자: 「엄폐물 때문에 기병은 넘어갈 방법이 없네」] 기병은 낮은 물체(낮은 바위 · 통 · 궤짝 · 통나무)를 뛰어넘어
+          // 그 너머 칸에 곧장 내린다(물체 칸 값 1 + 내리는 칸 값). 물체 칸에는 서지 못한다.
+          if (u.cls === 'cav' && OBJ[ob.k].jump) {
+            const jx = nx + d[0], jy = ny + d[1];
+            if (inB(jx, jy) && !objAt(st, jx, jy)) {
+              const w1 = wallBetween(st, cx, cy, nx, ny), w2 = wallBetween(st, nx, ny, jx, jy), oj = upAt(st, jx, jy);
+              if (!(w1 && !WALL[w1.k].cross) && !(w2 && !WALL[w2.k].cross) && !(oj && oj.side !== u.side)) {
+                const tj = terAt(st, jx, jy), ncj = best[c] + 1 + tj.cost, nj = jy * 8 + jx;
+                if (ncj <= mp && ncj < best[nj]) {
+                  best[nj] = ncj; prev[nj] = c;
+                  stop[nj] = adjFoes(st, u.side, jx, jy).length > 0 || !!tj.slow;
+                  open.push(nj);
+                }
+              }
+            }
+          }
+          continue;
+        }
         const wl = wallBetween(st, cx, cy, nx, ny);
         if (wl && !WALL[wl.k].cross) continue;                   // 높은 돌담: 못 넘음
         const o = upAt(st, nx, ny);
         if (o && o.side !== u.side) continue;
-        const nc = best[c] + t.cost + (wl ? 1 : 0);              // 낮은 돌담 · 울타리: 넘는 데 +1
+        const nc = best[c] + t.cost + (wl && u.cls !== 'cav' ? 1 : 0); // 낮은 돌담 · 울타리: 넘는 데 +1(기병은 뛰어넘어 +0)
         if (nc > mp) continue;
         const ni = ny * 8 + nx;
         if (nc < best[ni]) {
           best[ni] = nc; prev[ni] = c;
-          stop[ni] = adjFoes(st, u.side, nx, ny).length > 0 || (u.cls === 'cav' && (t.bush || t.high || t.slow));
+          stop[ni] = adjFoes(st, u.side, nx, ny).length > 0 || (u.cls === 'cav' && !!t.slow); // 12-02: 기병은 개울에서만 멈춘다(덤불 · 언덕은 값만 치르고 지나감 — 엄폐가 촘촘해진 판에서 말이 걸어 다니는 사람보다 못 갔다)
           open.push(ni);
         }
       }
@@ -3373,7 +3392,7 @@
       info = '<div class="info"><div class="irow"><div class="icol">' +
         '<div class="row"><span><b>' + esc(s.name) + '</b> <span class="dim">' + esc(s.cls === 'count' ? '권총 명사수' : F.CLS[s.cls].n) + ' Lv' + s.lv + '</span></span><span>' + tags.join(' ') + '</span></div>' +
         '<div class="row"><span><span class="dim">체력 </span>' + bar(s.hp / s.hpMax, '#6fbf5a', 54) + ' ' + s.hp + '/' + s.hpMax + '</span><span><span class="dim">사기 </span>' + bar(s.mor / 100, '#7fb0d8', 40) + '</span></div>' +
-        (!W.cutOnly && s.ammo <= 0 ? '<div class="row"><span class="upc">탄이 없다 — 칼 표지 칸에서 벤다</span>' : '<div class="row"><span class="dim">' + esc(W.n) + (W.cutOnly ? ' · 베기 ' + W.cut[0] + '~' + W.cut[1] + ' · 칼 표지 칸' : ' · 알맞은 ' + W.opt[0] + '~' + W.opt[1]) + '</span>') + (W.cutOnly ? '' : pips(s.ammo, s.ammoMax)) + '</div>' +
+        (!W.cutOnly && s.ammo <= 0 ? '<div class="row"><span class="upc">탄이 없다 — 칼 표지 칸에서 벤다</span>' : '<div class="row"><span class="dim">' + esc(W.n) + (W.cutOnly ? ' · 베기 ' + W.cut[0] + '~' + W.cut[1] + (s.cls === 'cav' ? ' · 낮은 담 · 통을 뛰어넘는다' : ' · 칼 표지 칸') : ' · 알맞은 ' + W.opt[0] + '~' + W.opt[1]) + '</span>') + (W.cutOnly ? '' : pips(s.ammo, s.ammoMax)) + '</div>' +
         (sk ? '<div class="row more"><span class="dim">재주 · ' + esc(sk.n) + (sk.uses ? ' ' + s.skillLeft + '/' + sk.uses : '') + '</span></div>' : '') +
         '</div>' + undo + '</div></div>';
     }
