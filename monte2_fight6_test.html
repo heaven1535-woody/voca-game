@@ -386,7 +386,7 @@
   const dist = (ax, ay, bx, by) => Math.max(Math.abs(ax - bx), Math.abs(ay - by)); // BAT-BD-01 거리 = 큰 값
   F.dist = dist; F.terAt = terAt; F.inB = inB;
   const isUp = u => u && u.st === 'up';
-  const unitAt = (st, x, y) => st.units.find(u => u.x === x && u.y === y && (u.st === 'up' || u.st === 'down'));
+  const unitAt = (st, x, y) => st.units.find(u => u.x === x && u.y === y && u.st === 'up'); // 12-02 사용자: 쓰러진 사람은 누운 채 남되 칸을 차지하지 않는다(03 BD-01 고침)
   const upAt = (st, x, y) => st.units.find(u => u.x === x && u.y === y && u.st === 'up');
   F.unitAt = unitAt; F.upAt = upAt; F.isUp = isUp;
   F.unit = (st, id) => st.units.find(u => u.id === id);
@@ -541,7 +541,7 @@
       for (const sg of [1, -1]) {
         const px = fx + DIRS[d][1] * sg, py = fy + DIRS[d][0] * sg;
         if (blocked(st, px, py) || wallBetween(st, fx, fy, px, py) || (px === tx && py === ty)) continue;
-        if (st.units.some(u => u !== a && u.x === px && u.y === py && (u.st === 'up' || u.st === 'down'))) continue;
+        if (st.units.some(u => u !== a && u.x === px && u.y === py && u.st === 'up')) continue;
         if (!F.sight(st, px, py, tx, ty).ok) continue;
         const dd = dist(px, py, tx, ty), mm = rng(px, py);
         if (dd > mm) { far = mm; continue; }
@@ -2115,7 +2115,7 @@
       d.x = u.x; d.y = u.y; d.ox = 0; d.oy = 0; d.hp = u.hp; d.flash = 0;
       d.pose = u.st === 'down' ? 'down' : (u.watch && !F.WEAP[u.w].cutOnly && u.ammo > 0 ? 'aim' : 'stand');
       d.crouch = !!u.hunker;
-      d.gone = u.st === 'fled' || u.st === 'out';
+      d.gone = u.st === 'fled' || u.st === 'out'; if (u.st === 'down') d.alpha = 0.55;
       d.alpha = 1;
     });
     V.cargoShown = st.cargo;
@@ -2359,6 +2359,8 @@
     const d = DU[e.id];
     V.push({ d: e._sc ? 0.3 : 0.45, s: () => { if (!e._sc) S.fall(); d.pose = 'down'; d.crouch = false; const c = ctr(d.x, d.y); dust(c.x, footY(d.y) + 2, 7); fxText('쓰러짐', c.x, c.y + 4, '#ff8a70', 16, 1.0); },
       u: k => { d.oy = k < 0.5 ? -4 * Math.sin(k * Math.PI * 2) : 0; } });
+    // 12-02 사용자 「가」: 쓰러진 사람은 누운 채 흐리게 남고 칸을 막지 않는다(그 위에 서거나 지나갈 수 있다)
+    V.push({ d: 0.35, u: k => { d.alpha = 1 - 0.45 * k; }, e: () => { d.alpha = 0.55; } });
   };
   H.retreat = function (e) {
     const d = DU[e.id];
