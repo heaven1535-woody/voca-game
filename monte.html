@@ -714,7 +714,7 @@ body{position:fixed;left:0;top:0;right:0;bottom:0}
 /* boot.js — MC 네임스페이스·등록 함수, 스크립트 순차 로드(?v=VERSION), 폰트 대기(최대 3초) → MC.core.start() → MC.main() */
 (function () { 'use strict';
   var RELEASE = false;   // 출시(앱·스토어) 빌드 = true — tools/bundle.ps1 -Release 가 바꾼다. 켜지면 localhost·capacitor://에서도 dev·debug가 켜지지 않고 URL 장면 뛰어넘기를 무시
-  var VERSION = '0.9.45';
+  var VERSION = '0.9.46';
   // S2 파일 목록은 docs/ARCHITECTURE_S2.md §B + docs/S2_NARRATIVE_V2.md §8-3과 같다(순서 포함). 새 파일은 설계 단계에서 빈 스텁으로 만들어 두었다
   // S3 파일은 docs/ARCHITECTURE_S3.md §B-2 순서(scenes-s3a가 넣음)
   // S4 파일은 docs/ARCHITECTURE_S4.md §B-2 순서(1차 docs/S4_BUILD1.md §B · 2차 docs/S4_BUILD2.md §B — scenes-s4a가 넣음)
@@ -1293,7 +1293,7 @@ body{position:fixed;left:0;top:0;right:0;bottom:0}
 
 // [r5 uw2] 5차 개선 스위치 — 주소 ?uw2off=A1,F1 이면 그 항목만 예전 길, ?uw2off=all 이면 전부 예전. UW2_OFF는 사용자가 거절한 항목(메인이 넣음)
 // 되돌리기: 이 세 줄을 지우고 각 파일의 [r5 ...] 갈래를 지운다(백업 docs/art_wip/uw2_core_backup/core.js).
-MC.UW2_OFF = ['V406', 'V427', 'R7_1C'];   /* [r7 1C 12-03] 밤 바다 새 그림 팔 색 낮춤은 기본 끔 — 낮추니 팔만 황갈색이 되어 얼굴과 달라짐(낮추기 전이 나음). 켜려면 목록에서 R7_1C 삭제 */   /* [0.9.43] V433(방울 손 2배 시험)은 코드에서 지움 */   /* [0.9.42 11-21] V427 종이 태우기 한 장 그림은 기본 끔 — 사용자: 손과 소매를 그대로 둔다, 새 그림 반영하지 말 것(그림·코드는 보관) */   // [0.9.40 11-19 밤] V406 타르탄 새 배 그림은 기본 끔 — 평가단의 「뗏목」은 s4.on 없이 찍은 화면이었고 실제 배(0.9.39)가 더 밝고 인물이 잘 보임. 켜려면 이 목록에서 빼기
+MC.UW2_OFF = ['V406', 'V427', 'R7_1C'];   /* [r8 R8_A2 12-05] 체포 구간 「돌아본다」 탭 — 사용자가 고름(추천대로), 기본 켬. 옛 흐름: ?uw2off=R8_A2 */   /* [r7 1C 12-03] 밤 바다 새 그림 팔 색 낮춤은 기본 끔 — 낮추니 팔만 황갈색이 되어 얼굴과 달라짐(낮추기 전이 나음). 켜려면 목록에서 R7_1C 삭제 */   /* [0.9.43] V433(방울 손 2배 시험)은 코드에서 지움 */   /* [0.9.42 11-21] V427 종이 태우기 한 장 그림은 기본 끔 — 사용자: 손과 소매를 그대로 둔다, 새 그림 반영하지 말 것(그림·코드는 보관) */   // [0.9.40 11-19 밤] V406 타르탄 새 배 그림은 기본 끔 — 평가단의 「뗏목」은 s4.on 없이 찍은 화면이었고 실제 배(0.9.39)가 더 밝고 인물이 잘 보임. 켜려면 이 목록에서 빼기
 MC.uw2 = id => { const q = (MC.cfg && !MC.cfg.release && MC.cfg.q && MC.cfg.q.uw2off) || '';   /* [0.9.34] 출시판은 주소 옵션 ?uw2off 무시 */ return MC.UW2_OFF.indexOf(id) < 0 && q !== 'all' && q.split(',').indexOf(id) < 0; };
 
 </script>
@@ -57681,6 +57681,14 @@ const FATHER_CUT_OPS = [
 const FATHER_CUT = !R7_5 && has('cu_father') ? FATHER_CUT_OPS : [];
 // [r7 5] 뺀 컷은 아무도 부르지 않는 보관 이벤트로 남긴다(번역 팩의 「괜찮다, 괜찮아.」가 고아 번역 오류가 되지 않게 · 되돌릴 때 그대로 쓰게)
 if (R7_5) MC.addEvents({ "a2.r7_father_cut_off": FATHER_CUT_OPS });
+// [r8 R8_A2] 12-05 사용자가 고름 — 기본 켬(옛 흐름 ?uw2off=R8_A2): 체포 → 빌포르 심문의 「탭만 하는 상자」 연속(검사 15 · 실제 21)을 대사 한 글자 안 바꾸고 끊는다.
+//   메르세데스 「기다릴게!」 뒤, 끌려가던 에드몽이 한 번 돌아본다(탭) — 안내 글 없이 손가락·고리만(이미 있는 deduce tap, 새 그림 · 새 글 없음).
+//   돌아본 눈에 공모자 셋의 얼굴(아래 클로즈업)이 들어오는 순서가 된다. 걷기: 이 세 줄 · R8_A2_LOOK · 아래 ...R8_A2_LOOK 한 줄
+const R8_A2 = !!(MC.uw2 && MC.uw2('R8_A2'));
+const R8_A2_LOOK = R8_A2 ? [
+  { "op": "custom", "id": "deduce", "args": { "stage": "tap", "id": "mercedes" } },
+  { "op": "face", "id": "player", "dir": "up" },
+  { "op": "wait", "ms": 900 } ] : [];   // 돌아본 얼굴이 클로즈업 전에 한숨 보이게
 MC.addEvents({
 
   /* ───────────── 2-1 이틀 후, 약혼 잔치 ───────────── */
@@ -57870,6 +57878,7 @@ MC.addEvents({
     { "op": "move", "id": "mercedes", "path": "D2 L1", "speed": 150 },
     { "op": "wait", "ms": 500 },
     { "op": "say", "who": "mercedes", "face": "cry", "t": [ "에드몽!{p:200} 기다릴게!", "무슨 일이 있어도,{p:300} 기다릴게!" ] },
+    ...R8_A2_LOOK,                                                      // [r8 R8_A2] 끌려가며 한 번 돌아본다(탭) — 기본 켬
     { "op": "sfx", "id": "heartbeat", "gain": 1.4 },                      // [s46-sound B4-20] 체포 클로즈업 심장 3박 ×1.4(소2-9: 폰 피크 −40 — 앞 잔치 −32보다 작았다)
     // [r3 B5-gem] 체포 클로즈업 다섯 컷을 pt-c(48 자리 · 테 52)로 — B4 권고 「체포 초상 2배 → pt-c s48」. 카드루스는 왼쪽을 보는 새 원본(pt_caderousse_nervous_l)이라
     //   거울 없이 샷/리버스샷이 이어진다(flip은 ?ptc=0일 때 옛 32칸에만). 되돌리기: 아래 다섯 줄의 "ptc" 키만 지운다
@@ -59710,6 +59719,9 @@ MC.addEvents({
   // [s44-writer B3-23] 거점 인사말: 같은 말이 연달아 되풀이되지 않게 메뉴를 열 때마다 var greetN(0~)으로 돌린다 — 의식은 덜고 세월은 더한다(작2-3·뒤2-2).
   //   첫 번째 줄은 예전 그대로. 「수업을 듣는다」는 오늘 들을 수 없으면 흐리게(dimIf — 고를 수는 있고, 고르면 예전처럼 까닭을 말한다)
   const LESSON_DIM = { "any": [ { "var": "lessonPts", "lt": 1 }, { "all": [ { "flag": "a4.lesson_lang" }, { "flag": "a4.lesson_hist" }, { "flag": "a4.lesson_sci" } ] } ] };
+  // [r8 R8_C 12-05] 「굴」을 권하는 두 대사는 굴이 실제 다음 걸음일 때만(추리 3 뒤 dd.n3 · 굴 전) — 그 전엔 꿈이 다음 걸음이라 길 안내와 엇갈렸다(사용자 신고). 옛 조건: ?uw2off=R8_C
+  const R8_C = !!(MC.uw2 && MC.uw2('R8_C'));
+  const TUNNEL_NEXT = R8_C ? { "all": [ { "flag": "dd.n3" }, { "not": { "flag": "a4t.clear1" } } ] } : { "not": { "flag": "a4t.clear1" } };
   const GREET = (lines, opts) => {
     let chain = { "op": "choice", "who": "faria", "t": lines[0], "opts": opts };
     for (let i = 1; i < lines.length; i++) chain = { "op": "if", "cond": { "var": "greetN", "eq": i }, "then": [ { "op": "choice", "who": "faria", "t": lines[i], "opts": opts } ], "else": [ chain ] };
@@ -59952,7 +59964,7 @@ MC.addEvents({
         { "op": "end" } ] },
       { "op": "if", "cond": { "var": "lessonPts", "lt": 1 }, "then": [
         { "op": "say", "who": "faria", "t": "오늘 배운 것도 아직 소화가 안 됐을 걸세." },
-        { "op": "if", "cond": { "all": [ { "not": { "flag": "a4t.clear1" } }, J ] }, "then": [
+        { "op": "if", "cond": { "all": [ TUNNEL_NEXT, J ] }, "then": [   // [r8 R8_C] 옛 식: all[ not a4t.clear1, J ]
           { "op": "say", "who": "faria", "t": "굴에 가서 흙이라도 좀 나르고 오게.{p:200} 머리 비우는 데는 그만이지." } ] },
         { "op": "end" } ] },
       { "op": "set", "var": "pick", "v": "" },
@@ -60071,9 +60083,9 @@ MC.addEvents({
       { "op": "wait", "ms": 400 },
       // [10-28] 굴을 이미 판 해(a4t.clear1)엔 구멍이 「오늘은 더 못 파네」라 굴을 권하지 않는다(사용자: 셋을 알아챈 뒤 굴을 파라더니 못 판다고 함) — 다음은 잠(추리의 밤 4가 깸에서 이어진다)
       { "op": "if", "cond": LESSON_DIM,
-        "then": [ { "op": "if", "cond": { "flag": "a4t.clear1" },
-          "then": [ { "op": "say", "who": "faria", "t": "……오늘은 이만 자게." } ],
-          "else": [ { "op": "say", "who": "faria", "t": "……굴이 기다리네." } ] } ],
+        "then": [ { "op": "if", "cond": TUNNEL_NEXT,   // [r8 R8_C] 옛 식: flag a4t.clear1 이면 「자게」, 아니면 「굴」
+          "then": [ { "op": "say", "who": "faria", "t": "……굴이 기다리네." } ],
+          "else": [ { "op": "say", "who": "faria", "t": "……오늘은 이만 자게." } ] } ],
         "else": [ { "op": "say", "who": "faria", "t": "……오늘 수업이 남았네." } ] }
     ],
 
@@ -76082,7 +76094,7 @@ MC.addLang('en', {
     "곧장은 못 가네.{p:300}\n기초를 돌아가자면 몇 해는 걸리지.": ["We can’t go straight.", "{p:300}Rounding the foundations takes years."],
     "밑에서 그 돌을 빼면{p:200}\n보초가 굴로 떨어지네.": "Pull that stone out from below,{p:200} and the sentry falls into the tunnel.",
     "묶고 입만 막으면 되네.{p:300}\n피 없이.": "We bind him and stop his mouth. No blood.",
-    "그다음은 통로 창일세.{p:300}\n창 밖은 바다고.": "Then the corridor window.{p:300}\nBeyond it, the sea.",
+    "그다음은 통로 창일세.{p:300}\n창 밖은 바다고.": "Then the window\nin the corridor.{p:300}\nBeyond it, the sea.",   // [r8 번역잔흠] 4줄·홀로 떨어진 낱말
     "……신부님께 드릴 말씀이 있다.": "...There’s something I must say to him.",
     "신부님.{p:300}\n가르쳐 주십시오.{p:300} 전부요.": "Abbé.{p:300}\nTeach me.{p:300} Everything.",
     "왜 배우려 하나?": "Why do you want to learn?",
@@ -76704,7 +76716,7 @@ MC.addLang('en', {
     "그냥 낙서일세.": "Just a scribble.",
     "무슨 섬입니까?": "What island is it?",
     "……내가 안 미쳤다는 걸\n자네가 믿게 되면.": "...Once you believe\nthat I’m not mad.",
-    "간수들 말로는,{p:200} 풀어 주면\n백만 프랑을 준다던 노인.": "The jailers call him{p:200} the old man who offered a million francs to go free.",
+    "간수들 말로는,{p:200} 풀어 주면\n백만 프랑을 준다던 노인.": "The jailers call him{p:200}\nthe old man who'd pay\na million to go free.",   // [r8 번역잔흠] 4줄·홀로 떨어진 낱말
     "굴은 내일 파세.{p:200}\n오늘은 수염부터.": "The tunnel can wait till tomorrow.{p:200}\nToday, the beard.",
     "굴은 내일일세.{p:200}\n자네는 좀 자 두게.": "The tunnel is for tomorrow.{p:200}\nGet some sleep.",
     "자기 전에 신부님께.": "Before I sleep—the Abbé.",
@@ -77905,7 +77917,7 @@ MC.addLang('ja', {
     "menu.fariaGrowA": ["エドモンとともに", "1fq1z9c"],
     "menu.fariaGrowB": ["成長する", "124p1rv"],
     "menu.noMp": ["気力なし", "18cc3br"],
-    "menu.auto": ["おまかせ", "1r6m5v0"],
+    "menu.auto": ["任せる", "1r6m5v0"],   // [r8 단추] 아이콘+글자가 단추를 넘음(옛 おまかせ)
     "menu.autoDesc": ["オンなら、自分で戦う。", "11gd19c"],
     "menu.cdNoteA": ["一度使うと、数ターンは", "1wm2two"],
     "menu.cdNoteB": ["休まなければ使えない。", "5fgcub"],
@@ -78610,7 +78622,7 @@ MC.addLang('ja', {
     "신부님은?": "神父さまは？",
     "에드몽은 멀쩡하네.": "エドモンは、どこも悪くないな。",
     "기도 중": "祈祷中",
-    "맡김": "おまかせ",
+    "맡김": "任せる",   // [r8 단추] 아이콘+글자가 단추를 넘음(옛 おまかせ)
     "{c:gold}{name}{/c}{이/가} 동료가 되었다!": "{c:gold}{name}{/c}が仲間になった！",
     "승리": "勝利",
     "경험치": "経験値",
@@ -78629,7 +78641,7 @@ MC.addLang('ja', {
     "도구": "道具",
     "배운 것": "学び",
     "맞선다": "挑む",
-    "맡기기": "おまかせ",
+    "맡기기": "任せる",   // [r8 단추] 아이콘+글자가 단추를 넘음(옛 おまかせ)
     "간파": "看破",
     "가르침": "教え",
     "치유의 말": "癒し",
@@ -79771,7 +79783,7 @@ MC.addLang('ja', {
     "자네가 선장이 되면{p:200}\n곤란해질 사람은?": "君が船長になって、{p:200}\n困るのは誰だね？",   // [r7 15] 선택 머리(옛 물음 번역 그대로, 줄만 나눔)
     "……페르낭은 배를 모른다.{p:300}\n선장 자리와는 상관없다.": "……フェルナンは陸の男だ。{p:300}\n船長の座とは関わりがない。",
     "……아니다.{p:300}\n모렐 씨가 나를 점찍었다.": "……違う。{p:300}\n僕を選んだのは\nモレルさんだ。",
-    "당글라르입니다.{p:300}\n장부 숫자가 늘\n조금씩 안 맞았죠.": "ダングラールです。{p:300}\nあの人の帳簿は、いつも\n少し数が合いませんでした。",
+    "당글라르입니다.{p:300}\n장부 숫자가 늘\n조금씩 안 맞았죠.": "ダングラールです。{p:300}\n帳簿の数が、いつも\n少し合いませんでした。",   // [r8 번역잔흠] 끝 글자가 닻에 닿음
     "선장이 되면{p:200}\n그 장부부터\n들여다볼 참이었습니다.": "船長になったら、{p:200}\nまず、あの帳簿を\n調べるつもりでした。",
     "그자도 눈치챘겠지.{p:300}\n그래서 '하루 반'일세.\n자네 흠부터 적은 거지.": "あの男も感づいたろう。{p:300}\nだから「一日半」だ。\n先に君の非を書きとめた。",
     "그럼 하나 더.{p:200}\n메르세데스를 원한 사람은?": "では、もうひとつ。{p:200}\nメルセデスを求めたのは、誰だ？",
@@ -81123,7 +81135,7 @@ MC.addLang('ja', {
     "벽에 걸린 빗금 사이로, 절망이 다시 차올랐다.": "壁の刻み目のあいだから、絶望がふたたび満ちてきた。",
     "정말 달아날까?\n달아나도 잃는 것은 없다.": "本当に逃げようか？\n逃げても、何も失わない。",
     "……이번엔 혼자가 아니다.": "……今度は、\nひとりじゃない。",
-    "[맡기기]를 켜 두면 신부님이 알아서 움직인다.": "[おまかせ]にしておくと、神父さまが自分で動く。",
+    "[맡기기]를 켜 두면 신부님이 알아서 움직인다.": "[任せる]にしておくと、神父さまが自分で動く。",   // [r8 단추] 아이콘+글자가 단추를 넘음(옛 おまかせ)
     "신부님 칸을 누르면\n다시 직접 고를 수 있다.": "神父さまの欄をタップすると、\nまた直接えらべる。",
     "……셋까지 세게.": "……三つ、数えたまえ。",
     "……그쪽 손이 말을 안 듣네.": "……そっちの手が、言うことを聞かん。",
@@ -83205,7 +83217,7 @@ MC.addLang('fr', {
     "벽난로 그을음에{p:200} 일요일 포도주를 조금.": "De la suie de la cheminée,{p:200} et un peu du vin du dimanche.",
     "……맛은요?": "…Et le goût ?",
     "맛은 보지 말게.{p:300} 내가 봤거든.": "N’y goûtez pas.{p:300} Moi, j’y ai goûté.",
-    "고기 기름을 굳힌 초.{p:300}\n이 방에선 이게 해다.": "De la graisse de viande, figée en chandelle.{p:300}\nLe seul soleil de ce cachot.",
+    "고기 기름을 굳힌 초.{p:300}\n이 방에선 이게 해다.": "De la graisse de viande, figée en chandelle.{p:300}\nLe seul soleil d’ici.",   // [r8 번역잔흠] 4줄·코믹 3줄·홀로 떨어진 낱말
     "고기 기름을 모아 녹였네.": "J’ai gardé la graisse de ma viande, et je l’ai fondue.",
     "유황은 피부병이 있다고 얻어 냈지.{p:300} 신부가 거짓말을 배웠어.": ["Le soufre, je l’ai obtenu en prétextant une maladie de peau.","{p:300}Un prêtre qui apprend à mentir."],
     "해시계 금.{p:300}\n땅이 돈다고 하셨다.": "Les lignes du cadran solaire.{p:300} La terre tourne, m’a-t-il dit.",
@@ -83271,7 +83283,7 @@ MC.addLang('fr', {
     "곧장은 못 가네.{p:300}\n기초를 돌아가자면 몇 해는 걸리지.": ["Pas tout droit.","{p:300}Contourner les fondations prendra des années."],
     "밑에서 그 돌을 빼면{p:200}\n보초가 굴로 떨어지네.": "Ôtons la dalle par-dessous :{p:200} la sentinelle tombe dans la galerie.",
     "묶고 입만 막으면 되네.{p:300}\n피 없이.": "On la ligote, on la bâillonne. Sans verser de sang.",
-    "그다음은 통로 창일세.{p:300}\n창 밖은 바다고.": "Ensuite, la fenêtre du couloir.{p:300}\nEt derrière, la mer.",
+    "그다음은 통로 창일세.{p:300}\n창 밖은 바다고.": "Ensuite, la fenêtre\ndu couloir.{p:300}\nEt derrière, la mer.",   // [r8 번역잔흠] 홀로 떨어진 낱말
     "……신부님께 드릴 말씀이 있다.": "…J’ai quelque chose à dire à l’abbé.",
     "신부님.{p:300}\n가르쳐 주십시오.{p:300} 전부요.": "L’abbé.{p:300}\nEnseignez-moi.{p:300} Tout.",
     "왜 배우려 하나?": "Pourquoi voulez-vous apprendre ?",
@@ -84451,7 +84463,7 @@ MC.addLang('fr', {
     "뱃사람의 얼굴은\n조금씩 학자를 닮아 갔다.": "et le marin, peu à peu,\nprit l’air d’un savant.",
     "밤중에 눈을 뜨면,\n신부님은 늘 깨어 있었다.": "S’il s’éveillait la nuit,\nl’abbé veillait toujours.",
     "그는 말없이 팠다.\n웃는 일이 없었다.": "Il creusait sans un mot.\nIl ne riait jamais.",
-    "돌아보면, 신부님은 늘\n불을 들고 거기 있었다.": "S’il se retournait, l’abbé\nétait là, tenant la lumière.",
+    "돌아보면, 신부님은 늘\n불을 들고 거기 있었다.": "Derrière lui, toujours,\nl’abbé tenait la lumière.",   // [r8 번역잔흠] 4줄·코믹 3줄·홀로 떨어진 낱말
     "신부님은 가끔\n벽에 둥근 섬을 그렸다.": "Parfois, au mur, l’abbé\ndessinait une île ronde.",
     "신부님의 오른손은\n끝내 돌아오지 않았다.": "La main droite de l’abbé\nne revint jamais.",
     "그 손이 하던 일은\n제자의 손이 대신했다.": "Les mains de l’élève\nprirent le relais.",
@@ -92140,7 +92152,7 @@ MC.addLang('es', {
     "석 달": "tres meses",
     "반기": "media asta",
     "정신력": "moral",
-    "버티기": "Aguantar",
+    "버티기": "Firme",   // [r8 단추] 전투 단추 폭(옛 Objetos·Saberes·Aguantar·Sondear·Lección)
     "절망": "Desesperanza",
     "희망": "Esperanza",
     "수감 기록": "registro de presos"
@@ -92242,12 +92254,12 @@ MC.addLang('es', {
     "credits.zhFont": ["Texto chino", "fg53h3"],
     "credits.licHead": ["Licencias completas", "f5buzv"],
     "menu.hMain": ["Menú", "bju5qt"],
-    "menu.hItems": ["Objetos", "mhlqp9"],
+    "menu.hItems": ["Útiles", "mhlqp9"],   // [r8 단추] 전투 단추 폭(옛 Objetos·Saberes·Aguantar·Sondear·Lección)
     "menu.hSkills": ["Técnicas", "2sdgkd"],
     "menu.hStatus": ["Estado", "4aoo1c"],
     "menu.hSettings": ["Ajustes", "1338q8i"],
     "menu.hMem": ["Recuerdos", "15d7hm6"],
-    "menu.items": ["Objetos", "mhlqp9"],
+    "menu.items": ["Útiles", "mhlqp9"],   // [r8 단추] 전투 단추 폭(옛 Objetos·Saberes·Aguantar·Sondear·Lección)
     "menu.mem": ["Recuerdos", "15d7hm6"],
     "menu.skills": ["Técnicas", "2sdgkd"],
     "menu.status": ["Estado", "4aoo1c"],
@@ -92302,7 +92314,7 @@ MC.addLang('es', {
     "menu.cdRest": ["Reposo {n}", "mfwtmx"],
     "menu.cdAlways": ["Siempre", "11hv3ff"],
     "menu.fariaCmds": ["Órdenes del abate", "17n7pwl"],
-    "menu.learned": ["Saberes", "19y6vv4"],
+    "menu.learned": ["Saber", "19y6vv4"],   // [r8 단추] 전투 단추 폭(옛 Objetos·Saberes·Aguantar·Sondear·Lección)
     "menu.nothingYet": ["Nada todavía.", "7a0o0y"],
     "mem.qDelay": ["El abate aplaza al procurador.", "s8oj4n"],
     "mem.qTitle": ["Las preguntas del abate", "1sekla7"],
@@ -92865,7 +92877,7 @@ MC.addLang('es', {
     "생각하자. 미치지 않으려면.": "Pensar. Para no volverse loco.",
     "하나씩 따져 보자.": "Vamos por partes.",
     "누가, 왜? 순서대로.": "¿Quién, y por qué? Por orden.",
-    "버티기": "Aguantar",
+    "버티기": "Firme",   // [r8 단추] 전투 단추 폭(옛 Objetos·Saberes·Aguantar·Sondear·Lección)
     "받는 피해 절반, 정신력 회복. 먼저 움직인다.": "Reduce a la mitad el daño recibido y recupera moral. Actúa primero.",
     "말린 빵": {"t":"Pan duro","g":{"gen":"m","pl":"Panes duros"}},
     "딱딱하게 마른 빵. HP를 30 이상 되찾는다.": "Pan duro como la madera. Recupera al menos 30 PV.",
@@ -92915,12 +92927,12 @@ MC.addLang('es', {
     "누군가 속삭인다. ……착오라는 말이다.": "Alguien susurra.\n…La palabra «error».",
     "이 그림자는 절망과 다르다. [사색]을 써 보자.": "Esta sombra no es como la Desesperanza. Probemos [Mente].",
     "빗금 사이로 절망이 차오른다.": "Entre las rayas, sube la Desesperanza.",
-    "정신력이 바닥났다. [버티기]로 숨을 고르자.": "Tengo la moral por los suelos. Con [Aguantar], recobraré el aliento.",
+    "정신력이 바닥났다. [버티기]로 숨을 고르자.": "Tengo la moral por los suelos. Con [Firme], recobraré el aliento.",   // [r8 단추] 전투 단추 폭(옛 Objetos·Saberes·Aguantar·Sondear·Lección)
     "초록 줄 HP는 몸이다.\n다 닳으면 쓰러진다.": "La barra verde, PV, es el cuerpo.\nSi llega a cero, caes.",
     "파란 줄 MP는 정신력이다.\n기술을 쓰면 줄어든다.": "La barra azul, PM, es la moral.\nLas técnicas la gastan.",
     "[맞선다]는 공격이다.\n정신력이 들지 않는다.": "[Luchar] es atacar.\nNo gasta moral.",
-    "[버티기]는 막으면서\n정신력을 조금 되찾는다.": "[Aguantar] te protege\ny te da algo de moral.",
-    "맞서기만으로는 버겁다.\n[배운 것]의 기술을 써 보자.": "Luchar no basta.\nUsaré mis [Saberes].",
+    "[버티기]는 막으면서\n정신력을 조금 되찾는다.": "[Firme] te protege\ny te da algo de moral.",   // [r8 단추] 전투 단추 폭(옛 Objetos·Saberes·Aguantar·Sondear·Lección)
+    "맞서기만으로는 버겁다.\n[배운 것]의 기술을 써 보자.": "Luchar no basta.\nUsaré mi [Saber].",   // [r8 단추] 전투 단추 폭(옛 Objetos·Saberes·Aguantar·Sondear·Lección)
     "몇 개째지?": "¿Cuántas van ya?",
     "빗금 말이야. 네가 긋던 거.": "Las rayas. Las que trazas.",
     "봐. 너도 세다 말았잖아.": "¿Ves? Tú también dejaste de contar.",
@@ -92985,7 +92997,7 @@ MC.addLang('es', {
     "{actor}의 폭주가 가라앉았다.": "La furia {actor|del} se aplaca.",
     "{actor}{은/는} 분노에 휩싸였다!": "¡La ira se apodera {actor|del}!",
     "{actor}{은/는} 숨을 골랐다.": "{actor|El} recobra el aliento.",
-    "분노가 치민다! [맞선다]나 [도구]뿐이다.": "¡La ira se desborda! Solo queda [Luchar] u [Objetos].",
+    "분노가 치민다! [맞선다]나 [도구]뿐이다.": "¡La ira se desborda! Solo queda [Luchar] o [Útiles].",   // [r8 단추] 전투 단추 폭(옛 Objetos·Saberes·Aguantar·Sondear·Lección)
     "{actor}의 방어가 무너졌다!": "¡La guardia {actor|del} se rompe!",
     "{target}의 가르침이 지워졌다.": "Las lecciones {target|del} se borran.",
     "……덮을 것이 없었다.": "…No había nada que cubrir.",
@@ -93013,12 +93025,12 @@ MC.addLang('es', {
     "반복": "Repetir",
     "{name}{을/를} 가볍게 물리쳤다!": "¡Victoria fácil sobre {name|el}!",
     "달아난다": "Huir",
-    "도구": "Objetos",
-    "배운 것": "Saberes",
+    "도구": "Útiles",   // [r8 단추] 전투 단추 폭(옛 Objetos·Saberes·Aguantar·Sondear·Lección)
+    "배운 것": "Saber",   // [r8 단추] 전투 단추 폭(옛 Objetos·Saberes·Aguantar·Sondear·Lección)
     "맞선다": "Luchar",
     "맡기기": "Auto",
-    "간파": "Sondear",
-    "가르침": "Lección",
+    "간파": "Leer",   // [r8 단추] 전투 단추 폭(옛 Objetos·Saberes·Aguantar·Sondear·Lección)
+    "가르침": "Clase",   // [r8 단추] 전투 단추 폭(옛 Objetos·Saberes·Aguantar·Sondear·Lección)
     "치유의 말": "Curar",
     "선장에, 신부에……{p:200}\n거참, 누구는 복도 많아.": "Capitán, y con novia…{p:200}\nCaramba, hay quien nace con suerte.",
     "……그래도 좋은 녀석이야.{p:200}\n에드몽은.": "…Con todo, es un buen chico.{p:200}\nEdmond, digo.",
@@ -93907,7 +93919,7 @@ MC.addLang('es', {
     "같은 얼굴입니다.": "El mismo rostro.",
     "촛불을 쥔 신부님 손이,{p:300}\n또 조금 떨렸다.": ["La mano del abate, que sostenía la vela,","{p:300}tembló otra vez un poco."],
     "그래.{p:300} 그럼 됐네.{p:300}\n내일은 수업이나 하세.": "Sí.{p:300} Mejor así.{p:300}\nMañana, a la lección.",
-    "벽에 이름 넷.{p:300}\n이제 날짜 대신 이 넷을 센다.": "Cuatro nombres en el muro.{p:300}\nYa no cuento días: cuento estos cuatro.",
+    "벽에 이름 넷.{p:300}\n이제 날짜 대신 이 넷을 센다.": ["Cuatro nombres en el muro.","{p:300}Ya no cuento días: cuento estos cuatro."],   // [r8 번역잔흠] 4줄·홀로 떨어진 낱말·닻
     "1817년": "1817",
     "……죄송합니다.": "…Perdone.",
     "바닥 아래 · 두드리는 소리": "Bajo el suelo · golpes",
@@ -93999,7 +94011,7 @@ MC.addLang('es', {
     "벽난로 그을음에{p:200} 일요일 포도주를 조금.": "Hollín de la chimenea{p:200} y un poco del vino del domingo.",
     "……맛은요?": "…¿Y el sabor?",
     "맛은 보지 말게.{p:300} 내가 봤거든.": "No la pruebe.{p:300} Yo la probé.",
-    "고기 기름을 굳힌 초.{p:300}\n이 방에선 이게 해다.": "Grasa de carne, cuajada en vela.{p:300}\nEl único sol de este calabozo.",
+    "고기 기름을 굳힌 초.{p:300}\n이 방에선 이게 해다.": "Grasa de carne, cuajada en vela.{p:300}\nEl sol de esta celda.",   // [r8 번역잔흠] 4줄·홀로 떨어진 낱말·닻
     "고기 기름을 모아 녹였네.": "Junté la grasa de la carne y la derretí.",
     "유황은 피부병이 있다고 얻어 냈지.{p:300} 신부가 거짓말을 배웠어.": ["El azufre lo conseguí fingiendo una enfermedad de la piel.","{p:300}Un sacerdote aprendió a mentir."],
     "해시계 금.{p:300}\n땅이 돈다고 하셨다.": "Las líneas del reloj de sol.{p:300} Me dijo que es la tierra la que gira.",
@@ -94065,7 +94077,7 @@ MC.addLang('es', {
     "곧장은 못 가네.{p:300}\n기초를 돌아가자면 몇 해는 걸리지.": "No podemos ir derecho.{p:300}\nRodear los cimientos nos llevará años.",
     "밑에서 그 돌을 빼면{p:200}\n보초가 굴로 떨어지네.": "Quitamos la losa por debajo{p:200} y el centinela cae dentro.",
     "묶고 입만 막으면 되네.{p:300}\n피 없이.": "Lo atamos y le tapamos la boca. Sin derramar sangre.",
-    "그다음은 통로 창일세.{p:300}\n창 밖은 바다고.": "Luego, la ventana del corredor.{p:300}\nY tras ella, el mar.",
+    "그다음은 통로 창일세.{p:300}\n창 밖은 바다고.": "Luego, la ventana\ndel corredor.{p:300}\nY tras ella, el mar.",   // [r8 번역잔흠] 홀로 떨어진 낱말
     "……신부님께 드릴 말씀이 있다.": "…Tengo algo que decirle al abate.",
     "신부님.{p:300}\n가르쳐 주십시오.{p:300} 전부요.": "Abate.{p:300}\nEnséñeme.{p:300} Todo.",
     "왜 배우려 하나?": "¿Por qué quiere aprender?",
@@ -94159,7 +94171,7 @@ MC.addLang('es', {
     "……페르낭은 배를 모른다.{p:300}\n선장 자리와는 상관없다.": "…Fernand no es marino.{p:300}\nEl mando no va con él.",
     "……아니다.{p:300}\n모렐 씨가 나를 점찍었다.": "…No.{p:300}\nFue el señor Morrel\nquien me eligió.",
     "당글라르입니다.{p:300}\n장부 숫자가 늘\n조금씩 안 맞았죠.": "Danglars.{p:300}\nSu registro nunca\ncuadraba del todo.",
-    "선장이 되면{p:200}\n그 장부부터\n들여다볼 참이었습니다.": "Una vez capitán,{p:200}\npensaba revisar\nese registro lo primero.",
+    "선장이 되면{p:200}\n그 장부부터\n들여다볼 참이었습니다.": "Una vez capitán,{p:200}\npensaba revisar\nese registro primero.",   // [r8 번역잔흠] 4줄·홀로 떨어진 낱말·닻
     "그자도 눈치챘겠지.{p:300}\n그래서 '하루 반'일세.\n자네 흠부터 적은 거지.": "Él también lo olería.{p:300}\nDe ahí «un día y medio»:\nse le adelantó.",
     "그럼 하나 더.{p:200}\n메르세데스를 원한 사람은?": "Entonces, otra más.{p:200}\n¿Quién quería a Mercedes?",
     "……페르낭.": "…Fernand.",
@@ -95591,7 +95603,7 @@ MC.addLang('es', {
     "{target}{이/가} 불빛 앞에 드러났다!": "¡{target|El} queda al descubierto ante la luz!",
     "{actor}{은/는} 셋까지 세며 숨을 골랐다.": "{actor|El} cuenta hasta tres y recobra el aliento.",
     "{target}{이/가} 사슬에 묶였다!": "¡{target|El} queda {target|gen:encadenado:encadenada}!",
-    "사슬에 묶였다! [맞선다]나 [버티기]뿐이다.": "¡Encadenado! Solo queda [Luchar] o [Aguantar].",
+    "사슬에 묶였다! [맞선다]나 [버티기]뿐이다.": "¡Encadenado! Solo queda [Luchar] o [Firme].",   // [r8 단추] 전투 단추 폭(옛 Objetos·Saberes·Aguantar·Sondear·Lección)
     "{actor}{은/는} 사슬을 풀었다.": "{actor|El} se libra de las cadenas.",
     "{actor}{은/는} 비틀거리며 움직이지 못한다.": "{actor|El} se tambalea y no puede moverse.",
     "{actor}의 방어가 흐트러졌다!": "¡La guardia {actor|del} flaquea!",
