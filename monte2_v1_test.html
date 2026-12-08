@@ -91691,7 +91691,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-08 가 (이야기)';
+  P2.BUILD = '연습판 v1 · 12-08 나 (이야기 · 은혜 줄)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -91749,6 +91749,8 @@ window.P2_ART = {
     d: ['쥘리가 받아 든 지갑은 같았다.', '그러나 부두 환전상들이 옛 금화 이야기를 한다.', '세관 사람이 모렐 상회의 장부를 들춘다.', '누가 그 돈을 냈는지 묻는 사람이 생겼다.'],
     r: ['쥘리의 손에 지갑이 닿지 않았다.', '모렐 상회의 장부에 모자란 몫이 남았다.', '열한 시 종이 울리기 시작한다.', '— 6월 초로 돌아가 다시 한다.']
   };
+  // [v1 12-08 은혜 줄] 결말 첫 화면에 덧붙는 한 줄씩(사용자 「추천대로」 — 둘 다 가). m1 = 어음을 사 줌 · m2 = 페늘롱을 태움. ㄹ(못 막음)에는 안 붙는다
+  P2.END_GRACE = { m1: '코클레스는 여름 월말을 다 상회 힘으로 막은 줄 안다.', m2: '페늘롱은 여름 내 낯선 배에서 키를 잡았다는 말을 하지 않는다.' };
   // 소문 사슬(docs/gdd2/05 SCN-RU-01): 술집 소문이 고리를 거쳐 명품으로 이어진다. 고리마다 within턴 안에 닿지 못하면 식어서 끊긴다
   // [연습판 11-25] 지도에 맞는 둘만. 문구는 임시(사용자가 고른다). gain = 끝 보상의 효과도 연습판용 임시 — 본편에서 명품은 장비·선물로 쓴다
   // steps[0] = 첫 소문(from부터 to까지의 턴에 사람이 탄 무리가 그곳에 닿으면 듣는다). who: 'count' = 백작이 탄 무리(상단)가 가야 한다. later = 앞 고리보다 뒤 턴이어야 한다
@@ -94265,7 +94267,7 @@ window.P2_ART = {
   const newRun = () => { P2.clearSave(); V.S = P2.newGame(Date.now() >>> 0, P2.seenLoad()); V.scr = 'city'; V.sel = null; V.bld = null; V.anim = null; V.stepTaps = []; V.curTaps = 0; V.endNext = null; save(); };
   // [v1 12-08 이야기] 결말 첫 화면: 제목 「1829년 9월 5일」 + 굵은 줄 + 서너 줄(P2.ENDS) → 「다음」 → 숫자 표. ㄹ은 「다시 하기」(새 판)가 앞. V.endNext = 「다음」을 누른 판의 씨앗(화면 상태 — 저장하지 않는다)
   function endStory(W, H, e) {
-    const S = V.S, m = 14, x = m, w = W - 2 * m, y = TOP + 20, h = H - TOP - 40, cx = x + (w >> 1), Ls = P2.ENDS[e] || [];
+    const S = V.S, m = 14, x = m, w = W - 2 * m, y = TOP + 20, h = H - TOP - 40, cx = x + (w >> 1), gr = (S.story && S.story.grace) || {}, Ls = (P2.ENDS[e] || []).concat(e === 'r' || !P2.END_GRACE ? [] : ['m1', 'm2'].filter(k => gr[k] && P2.END_GRACE[k]).map(k => P2.END_GRACE[k]));   // [12-08 은혜 줄]
     U.rect(0, TOP, W, H - TOP, C.DARK); U.box(x, y, w, h, C.PAPER, C.INK);
     let yy = y + 22; T('1829년 9월 5일', cx, yy, { font: 'big', color: C.INK, align: 'center' }); yy += 52;
     Ls.forEach((s, i) => { for (const l of (i ? wrap(s, w - 36) : wrap(s, w - 36, 'bold'))) { T(l, cx, yy, i ? { color: C.INK2, align: 'center' } : { font: 'bold', color: e === 'r' ? C.RED : C.INK, align: 'center' }); yy += TY ? 24 : 21; } yy += i ? 8 : 16; });
