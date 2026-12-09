@@ -91694,7 +91694,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-09 마 (녹인 안내)';
+  P2.BUILD = '연습판 v1 · 12-10 가 (이야기 장면 여섯)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -94693,7 +94693,7 @@ window.P2_ART = {
   const P2 = MC.p2, ch1 = MC.ch1, G = () => MC.gfx;
   const ST = P2.story = { scenes: {}, active: null, last: null, log: [] };
   // [12-09 라] 만드는 중인 장면(넷째~여섯째)은 고르는 화면 · 이어 보기 · 주소에서 닿지 않게 따로 둔다 — 주소에 &wip=1을 붙이면 들어간다(만드는 쪽 확인용)
-  ST.wip = { customs: 1, island: 1, left: 1 }; ST.wipScenes = {};
+  ST.wip = {}; ST.wipScenes = {};   // [12-10 가] 넷째~여섯째 장면 숨김을 풂(안내 글을 붙임) — 새로 만드는 장면을 다시 숨길 때 여기에 { id: 1 }
   const WIP_ON = (() => { try { return new URLSearchParams(location.search).get('wip') === '1'; } catch (_) { return false; } })();
   ST.add = (id, def) => { if (ST.wip[id] && !WIP_ON) { ST.wipScenes[id] = def; return; } ST.scenes[id] = def; };
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -97728,6 +97728,33 @@ window.P2_ART = {
       },
       opt: id => ({ jacopo: 1, bread: 1 })[id],
       wait: { jacopo: '자코포가 이쪽을 본다', bread: '해도 귀퉁이에 빵 덩이가 있다' }
+    },
+    // [12-10 가] 넷째~여섯째 장면. 필드를 걷는 대목은 섬(island · left)에만 — 루카 바닷가는 조작 틀과 앉아 보는 살핌뿐
+    customs: {
+      free() { return null; },
+      opt: id => ({ mortar: 1, wine: 1 })[id],
+      wait: { officer: '쓰러진 세관원이 있다', mortar: '돌절구에 풀이 있다', cloth: '무릎에 천이 놓였다', wine: '탁자에 포도주가 있다' }
+    },
+    island: {
+      free() {
+        if (F('p2i.morning') && !F('p2i.slope')) return { t: '비탈 쪽으로 올라간다', at: [8, 19] };   // 트리거 칸(반짝일 물건이 없다) — 그 칸 위에 금빛 반짝임
+        if (F('p2i.shot') && !F('p2i.bush')) return { t: '동쪽 만에서 곧게 간다' };
+        if (F('p2i.bush') && !F('p2i.n19')) return { t: '자국 난 바위를 센다', pips: [(F('p2i.n17') ? 1 : 0) + (F('p2i.n18') ? 1 : 0), 3] };
+        if (F('p2i.n19') && !F('p2i.b20')) return { t: '둥근 바위로 간다', pips: [3, 3] };
+        return null;
+      },
+      order: ['bush_t', 'r17_t', 'r18_t', 'r19_t', 'boulder_t'],
+      opt: id => ({ jacopo: 1, slope_t: 1, bottle: 1, u1_t: 1, u2_t: 1, u3_t: 1 })[id],   // 자국 없는 바위(u1~u3)는 흐린 반짝임 — 눌러 보면 「……」
+      wait: { jacopo: '자코포가 잠들어 있다', hull_t: '뱃전 너머는 얕은 물이다', slope_t: '달빛에 비탈이 드러난다', goat_t: '바위 위에 새끼 염소가 있다' }
+    },
+    left: {
+      free() {
+        if (F('p2l.up') && !F('p2l.end')) return { t: '둥근 바위 쪽으로 간다' };
+        return null;
+      },
+      order: ['boulder_t'],
+      opt: () => false,
+      wait: { moss_t: '이끼 낀 바위에 기댄다', bay_t: '저녁의 만이 보인다', jacopo: () => ((R0().given || 0) >= 5 ? '자코포가 손을 든다' : '자코포를 본다') }
     }
   };
   GD.SCENES = SCENES;
@@ -97742,10 +97769,21 @@ window.P2_ART = {
     p2shave: () => ((R0().shave || 0) < 1 ? '턱을 옆으로 문지른다' : '눌러서 민다'),
     p2isle: c => (c.mode === 'span' ? '손을 뻗어 재 본다' : '검은 덩어리를 본다'),
     p2chart: c => (c.mode === 'capes' ? '곶을 차례로 짚는다' : c.mode === 'compass' ? '나침반을 해도에 올린다' : null),
-    p2stardraw: () => '두 별을 이어 위로 긋는다'
+    p2stardraw: () => '두 별을 이어 위로 긋는다',
+    // [12-10 가] 넷째~여섯째 장면의 조작 틀(kit3)
+    p2hold: c => (c.mode === 'carry' ? '누른 채 궤짝을 나른다' : c.mode === 'breath' ? '누른 채 숨을 참는다' : '누른 채 일어선다'),
+    p2tiller: () => '누르면 밤이 빨리 흐른다',
+    p2steps: c => (c.mode === 'hop' ? '눌러서 바위를 건넌다' : '눌러서 한 걸음씩 긴다'),
+    p2rub: () => '덤불을 옆으로 헤친다',
+    p2roll: () => '일부러 구른다',
+    p2wake: c => (c.mode === 'drink' ? '눌러서 마신다' : null),
+    p2sail: () => '돛이 멀어진다',
+    p2receive: () => '눌러서 받는다'
   };
   // [12-09 마] 센 수는 글 대신 작은 네모로(채운 것 = 한 만큼)
   const STAGE_PIPS = {
+    p2hold: c => (c.mode === 'carry' ? [(F('p2c.c1') ? 1 : 0) + (F('p2c.c2') ? 1 : 0) + (F('p2c.c3') ? 1 : 0), 3] : null),   // 궤짝 셋(나르는 틀 셋에 걸쳐)
+    p2receive: () => [R0().given || 0, 5],
     p2rope: c => [R0().rope || 0, c.n || 4],
     p2scissors: c => [R0().scissors || 0, c.n || 5],
     p2chart: c => (c.mode === 'capes' ? [Math.min(3, (ST._chart2 && ST._chart2.k ? ST._chart2.k() : 0)), 3] : null)
@@ -97765,7 +97803,7 @@ window.P2_ART = {
   O.p2waittap = function (c) {
     c = Object.assign({}, c); const opt = isOpt(c.id);
     if (!opt && (c.ms == null || c.ms < 30000)) c.ms = 30000;
-    const s = cur(), me = { id: c.id, opt, t0: now(), t: (s && s.wait && s.wait[c.id]) || (opt ? '눈에 걸리는 것이 있다' : '빛나는 곳을 누른다') };
+    const s = cur(), me = { id: c.id, opt, t0: now(), t: (s && s.wait && (typeof s.wait[c.id] === 'function' ? s.wait[c.id]() : s.wait[c.id])) || (opt ? '눈에 걸리는 것이 있다' : '빛나는 곳을 누른다') };
     GD.wait = me; GD.lastIn = now();
     return Promise.resolve(baseWait.call(this, c)).then(v => { if (GD.wait === me) GD.wait = null; return v; });
   };
@@ -97803,11 +97841,11 @@ window.P2_ART = {
     if (GD.tapHintOn) { GD.tapHintOn = false; GD.tapHintDone = true; try { localStorage.setItem(TAP_KEY, '1'); } catch (_) {} }
     if (GD.stage) return { t: STAGE_TXT[GD.stage.k](GD.stage.c), kind: 'stage', pips: STAGE_PIPS[GD.stage.k] ? STAGE_PIPS[GD.stage.k](GD.stage.c) : null };
     if (GD.wait) { const nx = GD.wait.opt && now() - GD.wait.t0 >= 5000; return { t: GD.wait.t, kind: 'wait', next: nx, target: GD.wait.id, opt: GD.wait.opt }; }
-    if (fieldFree()) {
+    if (fieldFree() && !(MC.fx.fadeLevel && MC.fx.fadeLevel() > 0.6)) {   // [12-10 가] 장면 끝 검정으로 가는 동안(조작은 풀렸지만 화면이 거의 검다)은 글을 띄우지 않는다
       const s = cur(), f = s && s.free && s.free(), gold = GD.gold.length > 0;
       let t = f ? f.t : (gold ? '빛나는 곳으로 간다' : '끌어서 걷는다');   // 장면 표에 없는 순간도 빈 채로 두지 않는다
       const nx = !!(f && f.next && now() - GD.freeT >= 5000);
-      return { t, kind: 'free', next: nx };
+      return { t, kind: 'free', next: nx, at: f && f.at, pips: f && f.pips };   // [12-10 가] at = 물건 없는 칸(트리거)에 금빛 반짝임 · pips = 센 수
     }
     return null;
   }
@@ -97832,12 +97870,20 @@ window.P2_ART = {
     if (sub) MC.text.draw(sub, g.W >> 1, top + 4 + lines.length * 14, { align: 'center', color: '#a8a090', font: 'small' });   // 둘째 줄(작게): 선택 살핌이 남았을 때
     return top + h;
   }
+  // [12-10 가] 「임시 그림」 글자(ST.tempTag — kit3 소품 · 조작 틀이 부른다): 밝은 모래 위에서 안 읽혀 어두운 테를 두르고, 그린 때를 적어 둔다(위로 올린 안내 글이 비켜 감)
+  const baseTag = ST.tempTag;
+  if (baseTag) ST.tempTag = function (col) {
+    GD.tagT = now();
+    const g = G(), y = 4 + (g.safe ? g.safe.top : 0);
+    for (const d of [[-1, 0], [1, 0], [0, -1], [0, 1]]) MC.text.draw('임시 그림', g.W - 4 + d[0], y + d[1], { font: 'small', color: '#05060c', align: 'right' });
+    return baseTag.call(this, col);
+  };
   // [12-09 마] 안내를 장면에 녹임: 띠 없이 테두리 두른 글만, 처음 4초 또렷하다가 옅어진다(한참 가만있으면 다시 또렷이)
   function outline(l, cx, y, col) { for (const d of [[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1]]) MC.text.draw(l, cx + d[0], y + d[1], { align: 'center', color: '#05060c' }); MC.text.draw(l, cx, y, { align: 'center', color: col }); }
   function drawCaption(t, hot, pips, atTop) {
     const g = G(), x = g.ctx, lines = wrapLines(t), h = lines.length * 14 + (pips ? 9 : 0);
     let top = g.H - h - 30 - (g.safe ? g.safe.bottom : 0) - (GD.nextShown ? 26 : 0);   // 아래쪽 — 대사 상자가 뜨던 자리쯤
-    if (atTop || peopleUnder(top, h)) top = 8 + (g.safe ? g.safe.top : 0) + (GD.stage ? 12 : 0);
+    if (atTop || peopleUnder(top, h)) top = 8 + (g.safe ? g.safe.top : 0) + (GD.stage || now() - (GD.tagT || -1e9) < 250 ? 12 : 0);   // [12-10 가] 필드 위 「임시 그림」(kit3 소품)이 떠 있어도 그 밑으로
     const age = now() - (GD.capT || 0), a = hot ? 0.8 + 0.2 * Math.sin(now() * 0.008) : age < 4000 ? 1 : Math.max(0.55, 1 - (age - 4000) / 1500 * 0.45);
     x.save(); x.globalAlpha = a;
     lines.forEach((l, i) => outline(l, g.W >> 1, top + i * 14, '#f3e6c0'));
@@ -97847,6 +97893,7 @@ window.P2_ART = {
   function glint(cx, cy, big) {                                               // 네 갈래 금빛 반짝임(숨 쉬듯 커졌다 작아짐)
     const g = G(), x = g.ctx, k = 0.5 + 0.5 * Math.sin(now() * 0.006), L = (big ? 4 : 3) + Math.round(k * 2);
     x.save(); x.globalAlpha = 0.6 + 0.4 * k;
+    for (let i = 1; i <= L; i++) { g.px(cx - i, cy + 1, '#2a1a08'); g.px(cx + i, cy + 1, '#2a1a08'); g.px(cx + 1, cy - i, '#2a1a08'); g.px(cx + 1, cy + i, '#2a1a08'); }   // [12-10 가] 어두운 그림자 한 줄(밝은 모래 · 풀 위에서 묻히지 않게)
     for (let i = 1; i <= L; i++) { const c = i === L ? '#a8781e' : GOLD; g.px(cx - i, cy, c); g.px(cx + i, cy, c); g.px(cx, cy - i, c); g.px(cx, cy + i, c); }
     for (const d of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) g.px(cx + d[0], cy + d[1], '#c89a30');
     g.px(cx, cy, '#fff6d0'); x.restore();
@@ -97862,10 +97909,45 @@ window.P2_ART = {
       const r = objRect(id); if (!r) continue;
       const bob = Math.round(Math.sin(t * 0.008) * 3), s = lost ? 2.0 + 0.5 * Math.sin(t * 0.012) : 1.6;   // [12-09 메인] 금빛 세모를 더 크게(폰에서 잘 보이게)
       const a = MC.field.actor(id), tall = a && a.type === 'npc' ? r[4] * 0.6 : 0;
-      const cx = Math.round(r[0] + r[2] / 2), cy = Math.round(r[1] - 4);
+      const sc = cur(), lift = (sc && sc.lift && sc.lift[id]) || 0;                 // [12-10 가] lift = 코드 소품이 칸보다 위로 크게 그려지는 것(둥근 바위) — 칸 수만큼 더 올림
+      let cx = Math.round(r[0] + r[2] / 2), cy = Math.round(r[1] - 4 - (tall ? headUp(a, r[4]) : 0) - lift * r[4]);   // [12-10 가] 사람은 머리가 칸 위로 솟아 있어 그림 키만큼(1부 그림 크기로 잼) 올림
+      if (tall && personAbove(a)) { cx = Math.round(r[0] + r[2] + 3); cy = Math.round(r[1] + 1); }   // [12-10 가] 바로 위 칸에 사람이 서 있으면(해넘이의 선원 밑 자코포) 위가 아니라 머리 오른쪽 옆에 — 위 사람을 가리키는 듯 읽히지 않게
+      if (offEdge(cx, r[1] + r[3] / 2)) continue;                              // [12-10 가] 화면 밖(짧은 폰에서 배 위의 자코포 등) — 가장자리 화살표만
       glint(cx, cy, lost);                                                     // [12-09 마] 금빛 반짝임(장면에 녹는 표시)
       if (lost) tri(cx, cy - 16 + bob, 1.4);                                   // 한참 가만있을 때만 세모가 내려와 짚는다
     }
+  }
+  // [12-10 가] 갈 곳이 화면 위 · 아래 밖이면 그쪽 가장자리에 작은 금빛 세모(위 · 아래를 가리킴) — 360×660에서 고물의 자코포가 화면 밖이었다
+  function offEdge(cx, my) {
+    const g = G(), top = 4 + (g.safe ? g.safe.top : 0), bot = g.H - 4 - (g.safe ? g.safe.bottom : 0);
+    if (my >= top + 4 && my <= bot - 4) return false;
+    const x = Math.max(10, Math.min(g.W - 10, cx)), k = Math.round(Math.sin(now() * 0.008) * 2), w = 5;
+    if (my > bot - 4) { const y = bot - w - 3 + k; for (let i = 0; i <= w + 1; i++) G().rect(x - (w + 1 - i), y + i, (w + 1 - i) * 2 + 1, 1, GOLD_D); for (let i = 0; i <= w; i++) G().rect(x - (w - i), y + i + 1, (w - i) * 2 + 1, 1, GOLD); }
+    else { const y = top + 3 - k; for (let i = 0; i <= w + 1; i++) G().rect(x - i, y + i, i * 2 + 1, 1, GOLD_D); for (let i = 0; i <= w; i++) G().rect(x - i, y + i + 1, i * 2 + 1, 1, GOLD); }
+    return true;
+  }
+  function headUp(a, s) {                                                     // [12-10 가] 사람 그림이 칸 위로 솟은 만큼(화면 픽셀) — 16×24 그림이면 8칸 픽셀 × 배율
+    let h = 24; try { const gg = G(), nm = a.sprite && [a.sprite + '_down_0', a.sprite + '_0', a.sprite].find(n => gg.hasSprite(n)); if (nm) h = gg.spriteSize(nm).h; } catch (_) {}
+    return Math.max(0, h - 16) * s / 16 + 3;                                   // + 3: 아래 갈래가 모자 · 머리칼에 닿지 않게
+  }
+  function personAbove(a) {
+    const I = MC.field._in, m = I && I.map && I.map(); if (!m || !a) return false;
+    const list = [I.player()].concat(m.objs.filter(o => o.type === 'npc' || o.type === 'walker'));
+    return list.some(o => o && o !== a && o.present !== false && o.visible !== false && Math.round(o.x) === Math.round(a.x) && Math.round(o.y) === Math.round(a.y) - 1);
+  }
+  function drawGoldAt(at, lost) {                                              // [12-10 가] 물건 없는 칸(걸어 들어가면 열리는 트리거) 위의 금빛 반짝임
+    const p = MC.field.tileToScreen(at[0], at[1]), q = MC.field.tileToScreen(at[0] + 1, at[1] + 1), cx = Math.round((p[0] + q[0]) / 2), cy = Math.round((p[1] + q[1]) / 2);
+    const g = G(); if (cx < 0 || cy < 0 || cx > g.W || cy > g.H) return;
+    glint(cx, cy, lost);
+    if (lost) tri(cx, cy - 16 + Math.round(Math.sin(now() * 0.008) * 3), 1.4);
+  }
+  // [12-10 가] 1부 조사 표시(「!」)는 이야기 장면 동안 띄우지 않는다 — 1부 field.js는 「keep 반짝임이 하나라도 있으면 조사 표시를 쉰다」(quietMark).
+  //   보이지 않는 칸(맵 밖 -64,-64 — 1부 「갈 곳」 찾기의 숫자 칸 꼴에 안 걸리게 음수)에 keep 반짝임 하나를 늘 둔다.
+  //   맵이 바뀌거나 이벤트가 반짝임을 다 끄면 비워지므로 그리기 직전마다 다시 넣는다(가벼운 일). 1부 파일은 고치지 않는다
+  const QUIET_AT = [-64, -64];
+  function keepQuiet() {
+    if (!ST.active || !GD.on) return;
+    try { baseGlow({ at: QUIET_AT, keep: true }); } catch (_) {}
   }
   // 금빛 표시는 한 번에 하나 — 장면 표의 order 차례에서 아직 반짝이는 첫 것(차례에 없는 것은 그 뒤에 함께)
   function goldNow() {
@@ -97910,7 +97992,8 @@ window.P2_ART = {
     if (T.t && T.t !== GD.lastT) { if (GD.lastT != null) GD.blinkT = now(); GD.lastT = T.t; }   // 할 일이 바뀌면 한 번 깜빡여 새 글임을 알린다
     const blink = now() - GD.blinkT < 900 && Math.floor((now() - GD.blinkT) / 150) % 2 === 0;   // 길을 잃으면 한 번 깜빡
     GD.nextShown = !!T.next;
-    if (T.kind === 'free') { drawFaint(GD.faint); drawGold(goldNow(), lost); }
+    if (T.kind === 'free') { drawFaint(GD.faint); drawGold(goldNow(), lost); if (T.at) drawGoldAt(T.at, lost); }
+    if (T.kind === 'stage' && GD.stage.c.target && GD.gold.indexOf(String(GD.stage.c.target)) >= 0) drawGold([String(GD.stage.c.target)], false);   // [12-10 가] 누를 때마다 한 걸음(p2steps) — 누르면 곧장 가는 대상 위에도 반짝임
     if (T.kind === 'wait') { if (T.opt) drawFaint([T.target]); else drawGold([T.target], lost); }
     if (T.t !== GD.capTxt) { GD.capTxt = T.t; GD.capT = now(); }
     if (T.t) drawCaption(T.t, lost, T.pips, T.kind === 'dlg');
@@ -97944,7 +98027,7 @@ window.P2_ART = {
   }
 
   const baseRender = MC.scene.render.bind(MC.scene), baseInput = MC.scene.input.bind(MC.scene);
-  MC.scene.render = function () { baseRender(); try { render(); } catch (e) { MC.core.error(e, 'p2.guide.render'); } };
+  MC.scene.render = function () { keepQuiet(); baseRender(); try { render(); } catch (e) { MC.core.error(e, 'p2.guide.render'); } };
   MC.scene.input = function (ev) { try { if (onInput(ev)) return true; } catch (e) { MC.core.error(e, 'p2.guide.input'); } return baseInput(ev); };
 
   /* ---------------------------------------------------------------- 설명 상자(이야기 장면을 처음 열 때 한 번 · 고르는 화면 「보는 법」) */
