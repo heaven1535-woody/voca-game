@@ -91694,7 +91694,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-09 라 (진행 안내)';
+  P2.BUILD = '연습판 v1 · 12-09 마 (녹인 안내)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -97694,40 +97694,40 @@ window.P2_ART = {
       free() {
         if (!F('p2a.b3')) {                                                    // 갑판의 첫걸음: 꼭 볼 것 둘을 차례로(뱃전 → 밧줄), 지금 볼 것만 금빛
           const n = (F('p2a.rail') ? 1 : 0) + (F('p2a.rope') ? 1 : 0) + 1;
-          return { t: (!F('p2a.rail') ? '왼쪽 뱃전의 금빛 표시를 누른다' : '오른쪽 밧줄 더미의 금빛 표시를 누른다') + ' (' + n + '/2)' };
+          return { t: !F('p2a.rail') ? '뱃전으로 가 본다' : '밧줄 더미로 간다' };
         }
-        if (!F('p2a.chart')) return { t: '고물 쪽 선장 옆의 금빛 표시를 누른다' };
-        if (F('p2a.b4') && !F('p2a.dusk')) return { t: '해가 질 때까지 기다린다 · 「다음」을 누르면 바로 넘어간다', next: true };
-        if (F('p2a.dusk') && !F('p2a.sat')) return { t: '이물 쪽 자코포의 금빛 표시를 누른다' };
+        if (!F('p2a.chart')) return { t: '선장에게 간다' };
+        if (F('p2a.b4') && !F('p2a.dusk')) return { t: '해가 진다', next: true };
+        if (F('p2a.dusk') && !F('p2a.sat')) return { t: '자코포 곁으로 간다' };
         return null;
       },
       order: ['rail', 'rope', 'chart', 'jacopo'],
       opt: id => ({ cap: 1, bucket: 1, hatch: 1, mast: 1, sailor_a: 1 })[id] || (id === 'jacopo' && F('p2a.sat')),
-      wait: { jacopo: '자코포의 손을 누르면 본다' }
+      wait: { jacopo: '자코포의 손이 보인다' }
     },
     barber: {
       free() {
-        if (!F('p2b.window')) return { t: '골목 쪽 유리창의 금빛 표시를 누른다' };
-        if (!F('p2b.in')) return { t: '골목 끝 이발소 문의 금빛 표시를 누른다' };
-        if (!F('p2b.sat')) return { t: '창 아래 의자의 금빛 표시를 누른다' };
-        if (F('p2b.paid') && !F('p2b.out')) return { t: '아래쪽 문의 금빛 표시를 누른다' };
-        if (F('p2b.out') && !F('p2b.hat')) return { t: '옷 가게 주인의 금빛 표시를 누른다' };
-        if (F('p2b.dressed') && !F('p2b.capt')) return { t: '아래 부두의 선장 금빛 표시를 누른다' };
-        if (F('p2b.capt') && !F('p2b.jac')) return { t: '배 위 자코포의 금빛 표시를 누른다' };
+        if (!F('p2b.window')) return { t: '유리창 앞을 지난다' };
+        if (!F('p2b.in')) return { t: '골목 끝 이발소로 들어간다' };
+        if (!F('p2b.sat')) return { t: '의자에 앉는다' };
+        if (F('p2b.paid') && !F('p2b.out')) return { t: '밖으로 나간다' };
+        if (F('p2b.out') && !F('p2b.hat')) return { t: '옷 가게로 간다' };
+        if (F('p2b.dressed') && !F('p2b.capt')) return { t: '부두의 선장에게 간다' };
+        if (F('p2b.capt') && !F('p2b.jac')) return { t: '배 위의 자코포에게 간다' };
         return null;
       },
       order: ['window', 'door_b', 'stool', 'door_out', 'shop', 'captain', 'jacopo'],
       opt: id => ({ fish: 1, razors: 1 })[id],
-      wait: { barber: '이발사를 눌러 거울을 받는다', laundry: '줄에 걸린 옷을 눌러 갈아입는다' }
+      wait: { barber: '손거울을 받는다', laundry: '줄에 걸린 옷으로 갈아입는다' }
     },
     dawn: {
       free() {
-        if (!F('p2d.rail')) return { t: '왼쪽 뱃전의 금빛 표시를 누른다' };
-        if (F('p2d.wake') && !F('p2d.jq')) return { t: '섬이 지나가길 기다린다 · 「다음」을 누르면 바로 넘어간다', next: true };
+        if (!F('p2d.rail')) return { t: '뱃전에 기댄다' };
+        if (F('p2d.wake') && !F('p2d.jq')) return { t: '섬이 지나간다', next: true };
         return null;
       },
       opt: id => ({ jacopo: 1, bread: 1 })[id],
-      wait: { jacopo: '자코포를 누르면 본다', bread: '빵 덩이를 누르면 본다' }
+      wait: { jacopo: '자코포가 이쪽을 본다', bread: '해도 귀퉁이에 빵 덩이가 있다' }
     }
   };
   GD.SCENES = SCENES;
@@ -97737,12 +97737,18 @@ window.P2_ART = {
   /* ---------------------------------------------------------------- 조작 틀의 할 일(몇 번 남았는지) */
   const R0 = () => ST.active || {};
   const STAGE_TXT = {
-    p2rope: c => '화면을 위에서 아래로 끌어 밧줄을 감는다 (' + (R0().rope || 0) + '/' + (c.n || 4) + ')',
-    p2scissors: c => '화면을 눌러 머리를 자른다 (' + (R0().scissors || 0) + '/' + (c.n || 5) + ')',
-    p2shave: () => ((R0().shave || 0) < 1 ? '턱을 한 번 옆으로 문지른다' : '한 번 눌러 면도한다'),
-    p2isle: c => (c.mode === 'span' ? '섬 오른쪽을 눌러 손으로 재 본다' : '수평선의 검은 섬을 누른다'),
-    p2chart: c => (c.mode === 'capes' ? '해도에서 깜빡이는 점을 차례로 누른다 (' + Math.min(3, (ST._chart2 && ST._chart2.k ? ST._chart2.k() : 0)) + '/3)' : c.mode === 'compass' ? '오른쪽 아래 나침반을 끌어 해도 위에 놓는다' : null),
-    p2stardraw: () => '아래 두 별에서 위쪽으로 길게 끈다'
+    p2rope: () => '아래로 끌어 감는다',
+    p2scissors: () => '눌러서 자른다',
+    p2shave: () => ((R0().shave || 0) < 1 ? '턱을 옆으로 문지른다' : '눌러서 민다'),
+    p2isle: c => (c.mode === 'span' ? '손을 뻗어 재 본다' : '검은 덩어리를 본다'),
+    p2chart: c => (c.mode === 'capes' ? '곶을 차례로 짚는다' : c.mode === 'compass' ? '나침반을 해도에 올린다' : null),
+    p2stardraw: () => '두 별을 이어 위로 긋는다'
+  };
+  // [12-09 마] 센 수는 글 대신 작은 네모로(채운 것 = 한 만큼)
+  const STAGE_PIPS = {
+    p2rope: c => [R0().rope || 0, c.n || 4],
+    p2scissors: c => [R0().scissors || 0, c.n || 5],
+    p2chart: c => (c.mode === 'capes' ? [Math.min(3, (ST._chart2 && ST._chart2.k ? ST._chart2.k() : 0)), 3] : null)
   };
   const O = MC.events.ops;
   for (const k of Object.keys(STAGE_TXT)) {
@@ -97759,7 +97765,7 @@ window.P2_ART = {
   O.p2waittap = function (c) {
     c = Object.assign({}, c); const opt = isOpt(c.id);
     if (!opt && (c.ms == null || c.ms < 30000)) c.ms = 30000;
-    const s = cur(), me = { id: c.id, opt, t0: now(), t: (s && s.wait && s.wait[c.id]) || (opt ? '누르면 본다' : '금빛 표시를 누른다') };
+    const s = cur(), me = { id: c.id, opt, t0: now(), t: (s && s.wait && s.wait[c.id]) || (opt ? '눈에 걸리는 것이 있다' : '빛나는 곳을 누른다') };
     GD.wait = me; GD.lastIn = now();
     return Promise.resolve(baseWait.call(this, c)).then(v => { if (GD.wait === me) GD.wait = null; return v; });
   };
@@ -97791,18 +97797,17 @@ window.P2_ART = {
   function task() {
     if (!ST.active || !GD.on) return null;
     if (MC.dialogue && MC.dialogue.active) {                                   // 대사 상자가 떠 있는 동안은 숨김 — 다만 처음 뜬 대사 상자에서 한 번 「넘기는 법」
-      if (!GD.tapHintDone && !tapHintSeen()) { GD.tapHintOn = true; return { t: '화면을 누르면 다음 글로 넘어간다', kind: 'dlg' }; }
+      if (!GD.tapHintDone && !tapHintSeen()) { GD.tapHintOn = true; return { t: '눌러서 넘긴다', kind: 'dlg' }; }
       return null;
     }
     if (GD.tapHintOn) { GD.tapHintOn = false; GD.tapHintDone = true; try { localStorage.setItem(TAP_KEY, '1'); } catch (_) {} }
-    if (GD.stage) return { t: STAGE_TXT[GD.stage.k](GD.stage.c), kind: 'stage' };
-    if (GD.wait) { const nx = GD.wait.opt && now() - GD.wait.t0 >= 5000; return { t: GD.wait.t + (GD.wait.opt ? (nx ? ' · 안 보려면 「다음」을 누른다' : ' · 그냥 두면 넘어간다') : ''), kind: 'wait', next: nx, target: GD.wait.id, opt: GD.wait.opt }; }
+    if (GD.stage) return { t: STAGE_TXT[GD.stage.k](GD.stage.c), kind: 'stage', pips: STAGE_PIPS[GD.stage.k] ? STAGE_PIPS[GD.stage.k](GD.stage.c) : null };
+    if (GD.wait) { const nx = GD.wait.opt && now() - GD.wait.t0 >= 5000; return { t: GD.wait.t, kind: 'wait', next: nx, target: GD.wait.id, opt: GD.wait.opt }; }
     if (fieldFree()) {
       const s = cur(), f = s && s.free && s.free(), gold = GD.gold.length > 0;
-      let t = f ? f.t : (gold ? '금빛 표시가 붙은 곳을 누른다' : '화면을 누른 채 끌어 걷는다');   // 장면 표에 없는 순간도 빈 채로 두지 않는다
+      let t = f ? f.t : (gold ? '빛나는 곳으로 간다' : '끌어서 걷는다');   // 장면 표에 없는 순간도 빈 채로 두지 않는다
       const nx = !!(f && f.next && now() - GD.freeT >= 5000);
-      if (f && f.next && !nx) t = t.split(' · 「다음」')[0];                  // 「다음」 단추가 뜬 뒤에만 그 말을 붙인다
-      return { t, sub: GD.faint.some(id => objRect(id)) ? '흐린 반짝임은 안 봐도 된다' : null, kind: 'free', next: nx };
+      return { t, kind: 'free', next: nx };
     }
     return null;
   }
@@ -97827,6 +97832,25 @@ window.P2_ART = {
     if (sub) MC.text.draw(sub, g.W >> 1, top + 4 + lines.length * 14, { align: 'center', color: '#a8a090', font: 'small' });   // 둘째 줄(작게): 선택 살핌이 남았을 때
     return top + h;
   }
+  // [12-09 마] 안내를 장면에 녹임: 띠 없이 테두리 두른 글만, 처음 4초 또렷하다가 옅어진다(한참 가만있으면 다시 또렷이)
+  function outline(l, cx, y, col) { for (const d of [[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1]]) MC.text.draw(l, cx + d[0], y + d[1], { align: 'center', color: '#05060c' }); MC.text.draw(l, cx, y, { align: 'center', color: col }); }
+  function drawCaption(t, hot, pips, atTop) {
+    const g = G(), x = g.ctx, lines = wrapLines(t), h = lines.length * 14 + (pips ? 9 : 0);
+    let top = g.H - h - 30 - (g.safe ? g.safe.bottom : 0) - (GD.nextShown ? 26 : 0);   // 아래쪽 — 대사 상자가 뜨던 자리쯤
+    if (atTop || peopleUnder(top, h)) top = 8 + (g.safe ? g.safe.top : 0) + (GD.stage ? 12 : 0);
+    const age = now() - (GD.capT || 0), a = hot ? 0.8 + 0.2 * Math.sin(now() * 0.008) : age < 4000 ? 1 : Math.max(0.55, 1 - (age - 4000) / 1500 * 0.45);
+    x.save(); x.globalAlpha = a;
+    lines.forEach((l, i) => outline(l, g.W >> 1, top + i * 14, '#f3e6c0'));
+    if (pips) { const n = pips[1], w = n * 8 - 3, x0 = (g.W - w) >> 1, y0 = top + lines.length * 14 + 2; for (let i = 0; i < n; i++) { g.rect(x0 + i * 8 - 1, y0 - 1, 7, 7, '#05060c'); g.rect(x0 + i * 8, y0, 5, 5, i < pips[0] ? GOLD : '#4a4436'); } }
+    x.restore();
+  }
+  function glint(cx, cy, big) {                                               // 네 갈래 금빛 반짝임(숨 쉬듯 커졌다 작아짐)
+    const g = G(), x = g.ctx, k = 0.5 + 0.5 * Math.sin(now() * 0.006), L = (big ? 4 : 3) + Math.round(k * 2);
+    x.save(); x.globalAlpha = 0.6 + 0.4 * k;
+    for (let i = 1; i <= L; i++) { const c = i === L ? '#a8781e' : GOLD; g.px(cx - i, cy, c); g.px(cx + i, cy, c); g.px(cx, cy - i, c); g.px(cx, cy + i, c); }
+    for (const d of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) g.px(cx + d[0], cy + d[1], '#c89a30');
+    g.px(cx, cy, '#fff6d0'); x.restore();
+  }
   function tri(cx, y, s) {                                                     // 아래를 가리키는 금빛 세모(테두리 · 안)
     const g = G(), w = Math.round(4 * s);
     for (let i = 0; i <= w + 1; i++) g.rect(cx - (w + 1 - i), y + i, (w + 1 - i) * 2 + 1, 1, GOLD_D);
@@ -97838,7 +97862,9 @@ window.P2_ART = {
       const r = objRect(id); if (!r) continue;
       const bob = Math.round(Math.sin(t * 0.008) * 3), s = lost ? 2.0 + 0.5 * Math.sin(t * 0.012) : 1.6;   // [12-09 메인] 금빛 세모를 더 크게(폰에서 잘 보이게)
       const a = MC.field.actor(id), tall = a && a.type === 'npc' ? r[4] * 0.6 : 0;
-      tri(Math.round(r[0] + r[2] / 2), Math.round(r[1] - 7 + bob - (s - 1) * 6), s);
+      const cx = Math.round(r[0] + r[2] / 2), cy = Math.round(r[1] - 4);
+      glint(cx, cy, lost);                                                     // [12-09 마] 금빛 반짝임(장면에 녹는 표시)
+      if (lost) tri(cx, cy - 16 + bob, 1.4);                                   // 한참 가만있을 때만 세모가 내려와 짚는다
     }
   }
   // 금빛 표시는 한 번에 하나 — 장면 표의 order 차례에서 아직 반짝이는 첫 것(차례에 없는 것은 그 뒤에 함께)
@@ -97874,7 +97900,8 @@ window.P2_ART = {
     if (!T) return;
     if (free && !GD.explaining) {                                              // 처음으로 조작이 풀리는 순간(갑판에 처음 섰을 때) 설명 상자 한 번 — 닫으면 곧바로 할 일 한 줄
       let seen = true; try { seen = localStorage.getItem(SEEN_KEY) === '1'; } catch (_) {}
-      if (!seen) { GD.explaining = true; GD.explain().then(() => { GD.explaining = false; GD.freeT = now(); GD.lastIn = now(); }); return; }
+      // [12-09 마] 꽉 찬 설명 상자는 처음에 띄우지 않는다(고르는 화면 「보는 법」에만) — 대신 처음 5초 동안 걷는 법을 글로
+      if (!seen) { if (!GD.firstT) GD.firstT = now(); if (now() - GD.firstT < 5000) T.t = '끌어서 걷는다 · 빛나는 곳은 눌러서 간다'; else { try { localStorage.setItem(SEEN_KEY, '1'); } catch (_) {} } }
     }
     const idle = now() - Math.max(GD.lastIn, GD.freeT, (GD.wait && GD.wait.t0) || 0, (GD.stage && GD.stage.t0) || 0);
     const lost = (T.kind === 'free' || T.kind === 'wait') && idle >= 8000;
@@ -97885,7 +97912,8 @@ window.P2_ART = {
     GD.nextShown = !!T.next;
     if (T.kind === 'free') { drawFaint(GD.faint); drawGold(goldNow(), lost); }
     if (T.kind === 'wait') { if (T.opt) drawFaint([T.target]); else drawGold([T.target], lost); }
-    if (T.t) drawBand(T.t, blink, T.sub);
+    if (T.t !== GD.capTxt) { GD.capTxt = T.t; GD.capT = now(); }
+    if (T.t) drawCaption(T.t, lost, T.pips, T.kind === 'dlg');
     if (T.next) drawNext();
   }
 
@@ -97925,14 +97953,14 @@ window.P2_ART = {
   GD.explain = function () {
     return new Promise(res => {
       const g = G(), t0 = MC.time.real, sc = { name: 'p2_guide_explain', opaque: true, blocking: true };
-      const L = ['화면을 누른 채 끌면 걷는다', '금빛 표시 = 꼭 볼 것', '흐린 반짝임 = 봐도 되고 안 봐도 되는 것'];
+      const L = ['화면을 누른 채 끌면 걷는다', '금빛 반짝임 = 지금 갈 곳', '흐린 반짝임 = 봐도 되고 안 봐도 되는 것'];
       sc.render = () => {
         g.clear('#05060c');
         let y = Math.round(g.H * 0.34);
         MC.text.draw('보는 법', g.W >> 1, y - 30, { align: 'center', color: '#f6e2a8' });
         L.forEach((l, i) => {
           const ls = MC.text.wrap(l, g.W - 44, 'body');
-          if (i === 1) tri(18, y + 2, 1);
+          if (i === 1) glint(18, y + 5, false);
           if (i === 2) { const k = 0.5 + 0.5 * Math.sin(MC.time.real * 0.004); g.ctx.save(); g.ctx.globalAlpha = 0.3 + 0.4 * k; g.px(18, y + 5, '#fff0c8'); g.px(17, y + 5, '#d8c8a0'); g.px(19, y + 5, '#d8c8a0'); g.px(18, y + 4, '#d8c8a0'); g.px(18, y + 6, '#d8c8a0'); g.ctx.restore(); }
           ls.forEach(s => { MC.text.draw(s, 30, y, { color: '#f0ece0' }); y += 14; });
           y += 10;
