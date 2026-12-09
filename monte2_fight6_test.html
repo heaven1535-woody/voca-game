@@ -363,7 +363,9 @@
     F.setField(st, LY.g, LY.o, LY.w, st.flip);
     const B = Object.assign({}, F.BALANCE, o.bal || {});
     st.bal = B;
-    OURS_V2.forEach(d => st.units.push(mkUnit(st, Object.assign({}, d, { at: LY.ours[d.id] }), 'us')));
+    // [12-09 연습판 v1에 끼움] o.ours = 바깥(연습판)이 넘긴 우리 편 명단 [{ id, slot, name, cls, lv, eye, str, guts, skill, look }] — 자리는 slot(OURS_V2의 id)의 자리. 없으면 시제품 다섯 그대로
+    if (o.name) st.name = o.name;
+    (Array.isArray(o.ours) && o.ours.length ? o.ours : OURS_V2).forEach(d => st.units.push(mkUnit(st, Object.assign({}, d, { at: LY.ours[d.slot || d.id] }), 'us')));
     const fc = o.foeCount || B.foeCount;
     let foes = LY.foes.slice();
     if (fc < foes.length) { // 줄일 때는 칼잡이부터 뺀다(두목 · 총잡이는 남김)
@@ -3217,6 +3219,8 @@
   // ---------------------------------------------------------------- 상태
   let st = null, sel = null, preview = null, R = null, target = null, tkind = 'fire', tskill = false, picking = false, watchPv = false;
   let shown = false, busy = false, phase = 'us', more = false, seedNext = null, taps = 0, t0 = 0, toastT = null;
+  let usT = 0; // [12-09] 우리 차례가 시작된 때(누름 막이)
+  let emb = null; // [12-09] 연습판 v1에 끼운 판의 받을 것 { ours, name, onEnd } — 없으면 시제품 혼자
   U.stats = () => ({ taps, secs: t0 ? Math.round((performance.now() - t0) / 1000) : 0 });
   U.state = () => st;
 
@@ -3248,11 +3252,12 @@
   function tap() { taps++; }
 
   // ---------------------------------------------------------------- 싸움 시작
-  U.start = function (seed) {
+  U.start = function (seed, opt) {
+    if (opt) emb = opt; // [12-09] 연습판이 부를 때만 넘긴다
     V.clear();
     seed = seed != null ? seed : (seedNext != null ? seedNext : ((Date.now() % 100000) + 1));
     seedNext = null;
-    st = F.newBattle({ seed });
+    st = F.newBattle(emb ? { seed, ours: emb.ours, name: emb.name } : { seed });
     U.st = st;
     V.bind(st);
     sel = preview = target = null; R = null; picking = false; more = false; busy = false; phase = 'us'; shown = false;
@@ -3419,6 +3424,7 @@
   // ---------------------------------------------------------------- 차례 끝내기 → 적 차례
   function endTurn() {
     if (busy || st.over) return;
+    if (performance.now() - usT < 700) return; // [12-09] 적 차례를 빨리 넘기려고 누르던 손가락이 우리 차례를 바로 끝내지 않게
     const left = ours().filter(u => F.canAct(u));
     if (left.length) {
       const nh = left.filter(u => F.canHunker(st, u)).length; // 12-02 엄폐 손질: 엄폐물에 붙은 사람만 저절로 엄폐
@@ -3440,6 +3446,8 @@
   // 한 편을 한 사람씩(적 차례, 또는 맡긴 우리 차례)
   function sideLoop() {
     if (st.over) { busy = false; V.activeId = null; showResult(); return; }
+    // [12-09] 맡김을 끈 뒤: 우리 차례면 남은 사람부터 직접 한다
+    if (st.side === 'us' && !st.auto) { phase = 'us'; busy = false; V.activeId = null; sel = null; usT = performance.now(); autoNext(); renderAll(); toast('우리 차례 · 사람을 골라 움직인다', 2200); return; }
     const u = F.aiNext(st);
     if (!u) {
       V.activeId = null;
@@ -3456,7 +3464,7 @@
           V.whenIdle(() => {
             if (st.over) { busy = false; showResult(); return; }
             if (st.auto) { renderAll(); sideLoop(); return; }
-            busy = false; sel = null; autoNext(); renderAll();
+            busy = false; sel = null; usT = performance.now(); autoNext(); renderAll(); toast('우리 차례 · 사람을 골라 움직인다', 2200); // [12-09]
           });
         } else { phase = 'foe'; renderAll(); sideLoop(); }
       });
@@ -3543,7 +3551,7 @@
     if (st.over && shown) { mid.innerHTML = '<div class="info"><div class="row"><b>싸움이 끝났다</b></div></div>'; return; }
     if (phase !== 'us' || st.auto || (busy && !s)) {
       const a = activeFoe || (V.activeId && F.unit(st, V.activeId));
-      mid.innerHTML = '<div class="info wait"><div class="row"><b class="' + (phase === 'foe' ? 'upc' : 'gold') + '">' + (phase === 'foe' ? (st.auto ? '적 차례 · 맡김' : '적 차례') : '우리 차례 · 맡김') + '</b><span class="dim">' + st.turn + '/' + st.maxTurn + '</span></div>' +
+      mid.innerHTML = '<div class="info wait"><div class="row"><b class="' + (phase === 'foe' ? 'upc' : 'gold') + '">' + (phase === 'foe' ? (st.auto ? '적 차례 · 맡김' : (st.turn === 1 ? '산적이 먼저 덮친다 · 끝나면 우리 차례' : '적 차례 · 끝나면 우리 차례')) : '우리 차례 · 맡김') + '</b><span class="dim">' + st.turn + '/' + st.maxTurn + '</span></div>' +
         (a ? '<div class="row"><span>' + esc(a.name) + '</span><span class="dim">' + esc(F.CLS[a.cls].n) + ' · 체력 ' + a.hp + '/' + a.hpMax + '</span></div>' : '<div class="row"><span class="dim">움직이는 중</span></div>') +
         '<div class="row"><span class="dim">화면을 누르면 빨리 넘어간다</span></div></div>' + cmdsHtml(null, true);
       wireCmds(); return;
@@ -3748,8 +3756,9 @@
     const ov = $('#ov');
     ov.innerHTML = '<div class="dim-bg"></div><div class="dlg"><div class="dmsg">' + msg + '</div>' + (extra || '') +
       '<div class="drow"><button class="pbtn" id="dNo">그만</button><button class="pbtn pri" id="dYes">' + yes + '</button></div></div>';
-    $('#dNo').addEventListener('click', () => { tap(); ov.innerHTML = ''; });
-    $('#dYes').addEventListener('click', () => { tap(); ov.innerHTML = ''; onYes(); });
+    const tOpen = performance.now(); // [12-09] 빨리 넘기려고 누르던 손가락이 그대로 확인을 누르지 않게: 뜬 뒤 0.45초는 먹지 않는다
+    $('#dNo').addEventListener('click', () => { if (performance.now() - tOpen < 450) return; tap(); ov.innerHTML = ''; });
+    $('#dYes').addEventListener('click', () => { if (performance.now() - tOpen < 450) return; tap(); ov.innerHTML = ''; onYes(); });
   }
   const SCENE_N = { all: '늘', big: '큰 때만', off: '끔' }, SCENE_NEXT = { all: 'big', big: 'off', off: 'all' };
   function openMenu() {
@@ -3757,13 +3766,13 @@
     const est = !st.over ? null : null; void est;
     const it = (id, label, sub) => '<button class="mi pbtn" id="' + id + '"><span>' + label + '</span>' + (sub ? '<span class="dim">' + sub + '</span>' : '') + '</button>';
     ov.innerHTML = '<div class="dim-bg"></div><div class="menu"><div class="mh">메뉴</div>' +
-      it('mAuto', '맡기기', st.over || st.auto ? '' : '남은 싸움을 저절로') +
+      it('mAuto', st.auto && !st.over ? '직접 하기' : '맡기기', st.over ? '' : st.auto ? '맡김을 그만둔다' : '남은 싸움을 저절로') + // [12-09] 맡김은 도로 끌 수 있다
       it('mSound', '소리', SET.mute ? '꺼짐' : '켜짐') +
       it('mCut', '싸움 장면', SCENE_N[SET.scene]) +
       it('mReduce', '움직임 줄이기', SET.reduce ? '켜짐' : '꺼짐') +
       it('mHelp', '보는 법', '') +
       it('mCls', '병과', '누가 무엇을 잘하나') +
-      it('mRetry', '다시 싸우기', '새 판') +
+      (emb ? '' : it('mRetry', '다시 싸우기', '새 판')) + // [12-09] 연습판에 끼운 판은 다시 굴리지 않는다
       '<button class="mi pbtn pri" id="mClose">닫기</button></div>';
     const close = () => { ov.innerHTML = ''; };
     $('#mClose').addEventListener('click', () => { tap(); close(); });
@@ -3772,10 +3781,11 @@
     $('#mReduce').addEventListener('click', () => { tap(); SET.reduce = !SET.reduce; V.saveSet(); openMenu(); });
     $('#mHelp').addEventListener('click', () => { tap(); close(); showHelp(() => {}); });
     $('#mCls').addEventListener('click', () => { tap(); close(); showHelp(() => {}, HELP.length - 1); });
-    $('#mRetry').addEventListener('click', () => { tap(); close(); confirmBox('지금 싸움을 버리고 새 판으로 다시 싸울까?', '다시 싸우기', () => U.start()); });
+    if (!emb) $('#mRetry').addEventListener('click', () => { tap(); close(); confirmBox('지금 싸움을 버리고 새 판으로 다시 싸울까?', '다시 싸우기', () => U.start()); });
     $('#mAuto').addEventListener('click', () => {
       tap();
-      if (st.over || st.auto) { toast(st.auto ? '이미 맡겼다' : '싸움이 끝났다'); return; }
+      if (st.over) { toast('싸움이 끝났다'); return; }
+      if (st.auto) { st.auto = false; V.mul = 1; close(); renderAll(); toast('맡김을 껐다 · 다음 우리 차례부터 직접 한다', 2600); return; } // [12-09] 맡김 끄기
       const e = F.estimate(st, 30); // BAT-DF-02 이길 어림(30번 돌린 이긴 비율)
       close();
       confirmBox('남은 싸움을 맡길까?<br><span class="dim">우리 편도 적과 같은 방식으로 움직인다<br>맞힐 확률 −5 · 「판n」 재주를 안 쓴다</span>', '맡긴다', () => { V.whenIdle(startAuto); },
@@ -3885,13 +3895,13 @@
     if (!hurt.length) lines.push('<div class="prow"><span>쓰러진 사람</span><span>없음</span></div>');
     hurt.forEach(f => lines.push('<div class="prow"><span>' + esc(f.name) + '</span><span class="' + (f.fate === '사로잡힘' ? 'red' : '') + '">' + f.fate + '</span></div>'));
     lines.push('<div class="prow tot"><span>걸린 차례</span><span>' + r.turn + '/' + st.maxTurn + '</span></div>');
-    lines.push('<div class="drow"><button class="pbtn pri" id="pAgain">다시 싸우기</button></div>');
+    lines.push('<div class="drow"><button class="pbtn pri" id="pAgain">' + (emb && emb.onEnd ? '돌아간다' : '다시 싸우기') + '</button></div>');
     let i = 0;
     const next = () => {
       if (i >= lines.length) return;
       p.insertAdjacentHTML('beforeend', '<div class="pl">' + lines[i] + '</div>');
       V.sfx.stamp();
-      const b = $('#pAgain'); if (b) b.addEventListener('click', () => { tap(); U.start(); });
+      const b = $('#pAgain'); if (b) b.addEventListener('click', () => { tap(); if (emb && emb.onEnd) emb.onEnd(st.result, st); else U.start(); }); // [12-09] 연습판: 결과를 돌려주고 닫힌다
       i++;
       setTimeout(next, SET.reduce ? 120 : 380);
     };
@@ -3946,10 +3956,13 @@
 })(window);
 
 /* ==== f_main.js ==== */
-/* f_main.js — 시작(글꼴 · 그림을 기다린 뒤 판을 연다). ?seed=123 으로 같은 판, ?raf=0 이면 rAF 대신 setTimeout(뒤 탭 자동 시험용) */
+/* f_main.js — 시작(글꼴 · 그림을 기다린 뒤 판을 연다). ?seed=123 으로 같은 판, ?raf=0 이면 rAF 대신 setTimeout(뒤 탭 자동 시험용)
+   [12-09] 연습판 v1에 끼운 판: 이 문서가 data-p2fight 표시가 붙은 iframe 안에 열리면 판을 스스로 열지 않고 P2.fightReady = true 만 세운다.
+   그 뒤 연습판(monte2_v1/src/p2_fight.js)이 P2.FU.start(seed, { ours, name, onEnd })로 연다(맡길 때는 화면 없이 P2.F.autoRun). */
 (function (root) {
   'use strict';
   const P2 = root.P2;
+  const embedded = (() => { try { return !!(root.frameElement && root.frameElement.getAttribute('data-p2fight')); } catch (_) { return false; } })();
   function boot() {
     const q = new URLSearchParams(location.search);
     // [2차] 03 범위 밖 시험: ?hard=1 적 체력 +2, ?hard=2 셋째 차례에 칼잡이 둘이 더 옴
@@ -3959,6 +3972,7 @@
     const fontP = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('400 16px P2UI'), document.fonts.load('700 16px P2UI')]).catch(() => 0) : Promise.resolve();
     Promise.all([fontP, P2.FV.ready]).then(() => {
       P2.FV.start();
+      if (embedded) { P2.fightReady = true; return; }
       P2.FU.start(q.get('seed') != null ? (+q.get('seed') >>> 0) : null);
     });
   }
