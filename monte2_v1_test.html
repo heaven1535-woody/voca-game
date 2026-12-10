@@ -91694,7 +91694,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-10 아 (모렐 상회 · 보케르)';
+  P2.BUILD = '연습판 v1 · 12-10 자 (9월 5일 셋)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -95293,7 +95293,10 @@ window.P2_ART = {
   ST.orderReg = ['reg1', 'reg2', 'reg3'];
   //   [12-10 아] + mor1 · mor2 · fair · mor(「모렐 상회」 셋을 이어서 — 둘째는 seamIn: 첫째의 끝 방 그대로. 장사 구간은 넣지 않아 셋째는 지도의 날짜 넘김으로 잇는다)
   ST.orderMor = ['mor1', 'mor2', 'fair'];
+  //   [12-10 자] + sep1 · sep2 · sep3 · sep(「9월 5일」 셋을 이어서 — 둘째 · 셋째는 seamIn. ①의 고름(에마뉘엘에게 보임 / 혼자)은 ST.sepKeep으로 ② · ③에 이어 둔다)
+  ST.orderSep = ['sep1', 'sep2', 'sep3'];
   ST.open = function (name, back) {
+    if (name === 'sep') return ST.playSeq(ST.orderSep, { back });
     if (name === 'mor') return ST.playSeq(ST.orderMor, { back });
     if (name === 'pro') return ST.playSeq(ST.order, { back });
     if (name === 'a1') return ST.playSeq(ST.orderA1, { back });
@@ -95342,7 +95345,9 @@ window.P2_ART = {
     const list4 = [['reg1', '거래'], ['reg2', '서류철'], ['reg3', '34번 칸']].filter(it => ST.scenes[it[0]]);
     // [12-10 아] 「모렐 상회」 셋(대본 장면 머리의 이름 ① 빈 책상들 · ② 석 달 · 보케르 가는 길) — 이어 보기 단추 + 장면 셋
     const list5 = [['mor1', '빈 책상들'], ['mor2', '석 달'], ['fair', '보케르 가는 길']].filter(it => ST.scenes[it[0]]);
-    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }].filter(q => q.list.length);
+    // [12-10 자] 「9월 5일」 셋(대본 장면 머리의 이름 ① 열쇠와 편지 · ② 열한 시 · ③ 부두) — 이어 보기 단추 + 장면 셋
+    const list6 = [['sep1', '열쇠와 편지'], ['sep2', '열한 시'], ['sep3', '부두']].filter(it => ST.scenes[it[0]]);
+    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }].filter(q => q.list.length);
     const gap = 10, n = groups.reduce((s, q) => s + q.list.length + 1, 0), fixed = groups.length * (18 + 44 + 16) + 14 + 48 + 12;
     const bh = clamp(Math.floor((H - top - fixed - (n - 1) * gap - 6) / n), 50, 64), bb = Math.min(52, bh);
     const content = groups.reduce((s, q, i) => s + (i ? 8 : 18) + 44 + bh + 16 + q.list.length * (bh + gap), 0) + (14 - gap) + bb + 18;
@@ -106037,6 +106042,1430 @@ window.P2_ART = {
 })(window.MC);
 
 </script>
+<script>/* ==== monte2/src/p2_story_kit11.js ==== */
+// p2_story_kit11.js (v1 12-10 자) — 「9월 5일」 세 장면(ev_a1_sept5_1 · 2 · 3)의 새 틀(op)과 코드 임시 그림.
+//   부르는 곳: p2_story_pro11.js. 앞 판 틀(kit4 sprMake · kit5 tip · kit9 벽시계 · kit10 초상 · 안내 카드)은 그대로 쓰고, 여기엔 새로 필요한 것만 둔다.
+//   1부 파일 · 앞 장면 파일은 고치지 않는다 — kit10의 손 그림 도구(도트 몸통)는 이 파일에 옮겨 쥘리 · 늙은 문지기 · 모렐 · 에드몽 손 팔레트를 더해 쓴다.
+//   새 틀: p2flip11(지도 — 장사 끝 보름이 넘어가 날짜가 바뀐 뒤 저절로 걷힘) · p2hold11(누른 채 — 앞치마 주머니) · p2tap11(누르기 — 봉투 · 지갑 · 종 · 투서 꺼내기 · 접기 · 부르기)
+//          p2run11(필드 위 달리기 — 누를수록 빨라진다) · p2ins11(아래 띠 그림 — 열쇠 · 창 · 장부 · 벽시계 · 편지 줄 · 지갑 안 · 고물 글씨) · p2cut11(컷 셋 코드 임시 그림)
+//          p2end11(결말 첫 화면 + 제목 카드 — 연습판 P2.ENDS · P2.END_GRACE 글을 읽기만) · p2endv11(결말 갈래 · 은혜 줄을 읽어 장면 변수에)
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ch1 = MC.ch1, G = () => MC.gfx, ST = P2.story;
+  const S4 = () => ch1 && ch1.s4u, U1 = () => ch1 && ch1.u;
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const ease = k => (k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k));
+  const snd = (id, o, fb, fo) => { const s = S4(); if (s) return s.snd(id, o, fb, fo); try { MC.sfx.play(id, o); } catch (_) {} return null; };
+  const later = (ms, f) => setTimeout(() => { if (ST.active) f(); }, ms);
+  const AUTO = 30000, AUTO_STEP = 1500;
+  const R0 = () => ST.active || {};
+  const tempTag = col => { if (ST.tempTag) ST.tempTag(col); };
+  const now = () => performance.now();
+  function hash(a, b, c) { const U = U1(); if (U && U.hash) return U.hash(a, b, c); const s = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return s - Math.floor(s); }
+  const K = ST.kit11 = { tap: {}, hold: {}, run: {}, ins: {}, cut: {}, end: {}, flip: {}, cache: new Map() };
+  const N4 = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+  const safeB = () => (G().safe ? G().safe.bottom : 0), safeT = () => (G().safe ? G().safe.top : 0);
+
+  /* ================================================================ 색 */
+  const INK = '#2b2218', OL = '#16121a';
+  const WOOD = ['#1a100a', '#2a1a10', '#3a2616', '#4a321e', '#5e4228'];
+  const SKIN_Y = ['#8a5a44', '#b67c60', '#d8a080', '#ecc0a0', '#f8dcc4'], SKIN_OLD = ['#6a4434', '#946450', '#b8866a', '#d2a484', '#e8c4a4'], SKIN_SEA = ['#5a3422', '#7e4c32', '#a0663e', '#bc8050', '#d29a66'];
+  const SHIRT = ['#8e897f', '#b8b3a8', '#d8d4ca', '#ece9e2', '#fbfaf6'];
+  const SLV_JUL = ['#4e3446', '#6e4a62', '#9a7088', '#c8a0b8', '#e2c4d4'];          // 쥘리: kit10 쥘리 팔레트의 옷 색(1부 메르세데스 그림 색만 바꾼 것)과 같은 결
+  const SLV_OLD = ['#1e1a18', '#2e2824', '#423a34', '#564c44', '#6a6056'];          // 문지기 노파: 짙은 회갈색 소매
+  const COAT_M = ['#1e1410', '#2e2018', '#3e2c20', '#4e3a2a', '#604834'];          // 모렐: 갈색 프록코트
+  const COAT_E = ['#141a26', '#1e2838', '#2a364c', '#384660', '#485876'];          // 에드몽: 짙은 남색 외투
+  const PAPER = ['#a8946a', '#e4d8b8', '#f2ead4', '#c8b88e'], PAPER_W = ['#b0a688', '#ece6d2', '#faf6ea', '#d4ccb0'];
+  const SILK = ['#4a0a12', '#6e1420', '#9a1e2c', '#c0303e', '#e05a62'], COPPER = ['#4a2e14', '#7a4e22', '#a8743a', '#c89a5a', '#e8c88a'];
+
+  /* ================================================================작은 도구(kit10과 같은 꼴) */
+  function cvs(w, h) { const c = G().makeCanvas(Math.max(1, w | 0), Math.max(1, h | 0)); const x = c.getContext('2d'); x.imageSmoothingEnabled = false; return [c, x]; }
+  function cached(key, fn) { let c = K.cache.get(key); if (c) return c; c = fn(); if (K.cache.size > 60) K.cache.delete(K.cache.keys().next().value); K.cache.set(key, c); return c; }
+  const R = (x, X, Y, W, H, c) => { x.fillStyle = c; x.fillRect(Math.round(X), Math.round(Y), Math.round(W), Math.round(H)); };
+  const PX = (x, X, Y, c) => { x.fillStyle = c; x.fillRect(Math.round(X), Math.round(Y), 1, 1); };
+  function LN(x, x0, y0, x1, y1, c, wd) { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1), s = wd || 1; x.fillStyle = c; for (let i = 0; i <= n; i++) x.fillRect(Math.round(x0 + (x1 - x0) * i / n - (s >> 1)), Math.round(y0 + (y1 - y0) * i / n - (s >> 1)), s, s); }
+  function txt(x, s, X, Y, col, font, align) { G().withCtx(x.canvas, () => MC.text.draw(s, Math.round(X), Math.round(Y), { color: col, font: font || 'small', align: align || 'left' })); }
+  function ell(x, cx, cy, rx, ry, c) { x.fillStyle = c; for (let dy = -ry; dy <= ry; dy++) { const k = 1 - (dy * dy) / (ry * ry + 0.25); if (k < 0) continue; const hw = Math.round(rx * Math.sqrt(k)); x.fillRect(Math.round(cx - hw), Math.round(cy + dy), hw * 2 + 1, 1); } }
+  function scrib(x, X, Y, w, ink, o) {
+    o = o || {}; const H = o.h || 3, den = o.den || 0.7, seed = o.seed || 1, tilt = o.tilt || 0; let p = 0, wi = 0;
+    while (p < w) {
+      const wl = 5 + Math.floor(hash(wi, Y, seed) * 11);
+      for (let i = 0; i < wl && p < w; i++, p++) { const hh = 1 + Math.floor(hash(p, Y + 1, seed) * H); if (hash(p, Y + 3, seed) < den) R(x, X + p, Y - hh + 1 + Math.round(p * tilt), o.wd || 1, hh, ink); }
+      p += 2 + Math.floor(hash(wi, Y + 5, seed) * 2); wi++;
+    }
+  }
+  function sheet(x, X, Y, w, h, P, seed, o) {
+    o = o || {};
+    if (!o.noShadow) R(x, X + 2, Y + 2, w, h, 'rgba(8,4,2,0.45)');
+    R(x, X, Y, w, h, P[1]); R(x, X, Y, w, 1, P[2]); R(x, X, Y, 1, h, P[2]); R(x, X, Y + h - 1, w, 1, P[0]); R(x, X + w - 1, Y, 1, h, P[0]);
+    const n = Math.floor(w * h / 70); for (let i = 0; i < n; i++) { const a = Math.floor(hash(i, seed, 3) * w), b = Math.floor(hash(i, seed, 4) * h); if ((a + b) % 2) PX(x, X + a, Y + b, P[3]); }
+  }
+  function woodBg(x, X, Y, W, H, seed) {
+    R(x, X, Y, W, H, WOOD[2]);
+    for (let y = 0; y < H; y += 2) { const v = hash(y, 3, seed || 5); if (v > 0.6) R(x, X, Y + y, W, 1, WOOD[3]); else if (v < 0.25) R(x, X, Y + y, W, 1, WOOD[1]); }
+    for (let i = 0; i < 24; i++) { const y = Math.floor(hash(i, 1, seed || 9) * H), X0 = Math.floor(hash(i, 2, seed || 9) * W), L = 10 + Math.floor(hash(i, 3, 9) * 40); R(x, X + X0, Y + y, Math.min(L, W - X0), 1, i % 3 ? WOOD[1] : WOOD[4]); }
+  }
+  function outlineText(s, cx, y, col, font) { for (const d of [[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1]]) MC.text.draw(s, cx + d[0], y + d[1], { align: 'center', color: '#05060c', font: font || 'body' }); MC.text.draw(s, cx, y, { align: 'center', color: col, font: font || 'body' }); }
+
+  /* ================================================================ 도트 몸통(손 · 물건) — kit10과 같은 방식(조각마다 번호 · 다섯 단 팔레트 · 테두리) */
+  function body(w, h, parts, opt) {
+    opt = opt || {};
+    const id = new Int16Array(w * h).fill(-1);
+    parts.forEach((q, n) => {
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        let inn = false;
+        if (q.e) { const dx = (x + 0.5 - q.e[0]) / q.e[2], dy = (y + 0.5 - q.e[1]) / q.e[3]; inn = dx * dx + dy * dy <= 1; }
+        else if (q.c) { const c = q.c, vx = c[2] - c[0], vy = c[3] - c[1], L = vx * vx + vy * vy || 1; const t = clamp(((x + 0.5 - c[0]) * vx + (y + 0.5 - c[1]) * vy) / L, 0, 1); const px = c[0] + vx * t - x - 0.5, py = c[1] + vy * t - y - 0.5; inn = px * px + py * py <= c[4] * c[4]; }
+        else if (q.r) inn = x >= q.r[0] && x < q.r[0] + q.r[2] && y >= q.r[1] && y < q.r[1] + q.r[3];
+        if (inn) id[y * w + x] = n;
+      }
+    });
+    const at = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? -1 : id[y * w + x]);
+    const d = new Uint8Array(w * h); let fr = [];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x, k = id[i]; if (k < 0) continue; if (N4.some(v => at(x + v[0], y + v[1]) !== k)) { d[i] = 1; fr.push(i); } }
+    for (let lv = 2; lv <= 6 && fr.length; lv++) { const nf = []; for (const i of fr) { const x = i % w, y = (i / w) | 0, k = id[i]; for (const v of N4) { const X = x + v[0], Y = y + v[1]; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const j = Y * w + X; if (id[j] === k && !d[j]) { d[j] = lv; nf.push(j); } } } fr = nf; }
+    const D = (x, y, k) => (at(x, y) === k ? (d[y * w + x] || 7) : 0);
+    const [c, x] = cvs(w, h), img = x.createImageData(w, h), o = img.data;
+    const put = (i, hex) => { const v = parseInt(hex.slice(1), 16); o[i * 4] = v >> 16; o[i * 4 + 1] = (v >> 8) & 255; o[i * 4 + 2] = v & 255; o[i * 4 + 3] = 255; };
+    for (let y = 0; y < h; y++) for (let X = 0; X < w; X++) {
+      const i = y * w + X, k = id[i];
+      if (k < 0) { if (opt.outline !== false && N4.some(v => at(X + v[0], y + v[1]) >= 0)) put(i, opt.ol || OL); continue; }
+      const q = parts[k], P = q.pal || opt.pal || SKIN_Y;
+      const di = d[i] || 7, lit = D(X + 1, y + 1, k) - D(X - 1, y - 1, k) + 0.5 * (D(X + 1, y, k) - D(X - 1, y, k) + D(X, y + 1, k) - D(X, y - 1, k));
+      let t = 2 + (lit > 0.6 ? 1 : lit < -0.6 ? -1 : 0);
+      if (di <= 1 && lit > 1.2) t = 4; else if (di <= 1 && lit < -1.2) t = 0;
+      if (N4.some(v => { const j = at(X + v[0], y + v[1]); return j > k; })) t = Math.min(t, 0);
+      put(i, P[clamp(t, 0, 4)]);
+    }
+    x.putImageData(img, 0, 0);
+    if (opt.post) opt.post(x, id, w, h);
+    return c;
+  }
+  // 손(손등이 보임 · 손끝이 위) 40×46. kind: flat(모아 짚음) · grip(쥠) · cup(받쳐 든 손 — 손끝이 옆)
+  //   who: jul(쥘리 — 젊은 맨손 · 흰 소맷부리 · 연보라 소매) · old(문지기 노파 — 늙은 손 · 회갈색 소매) · mor(모렐 — 늙은 손 · 갈색 프록코트) · ed(에드몽 — 그은 손 · 남색 외투)
+  const WHO = { jul: [SKIN_Y, SHIRT, SLV_JUL], old: [SKIN_OLD, ['#6a6258', '#8e877c', '#b0a89a', '#c8c0b2', '#dcd4c6'], SLV_OLD], mor: [SKIN_OLD, SHIRT, COAT_M], ed: [SKIN_SEA, SHIRT, COAT_E] };
+  function handArt(kind, who) {
+    return cached('hand11|' + kind + '|' + who, () => {
+      const [SK, CUFF, SLV] = WHO[who] || WHO.jul, P = [];
+      if (kind === 'grip') {
+        P.push({ r: [12, 30, 17, 8] });                                                        // 손목(손바닥과 소맷부리 사이가 뜨지 않게)
+        P.push({ e: [20, 24, 12, 10.5] }, { c: [9.5, 22, 7, 31, 3.1] });
+        P.push({ c: [13.5, 15, 13, 9, 2.7] }, { c: [18.5, 14, 18.5, 8, 2.8] }, { c: [23.5, 14, 24, 9, 2.7] }, { c: [28, 16, 29, 11, 2.3] });
+      } else {
+        P.push({ e: [20, 29, 11, 9.5] });
+        P.push({ c: [13.5, 24, 12.5, 8.5, 2.7] }, { c: [18.5, 22, 18.5, 6, 2.8] }, { c: [23.5, 23, 24.5, 8, 2.7] }, { c: [28, 25, 30, 13.5, 2.3] }, { c: [10, 32, 4, 24, 3.1] });
+      }
+      P.push({ r: [9, 37, 25, 4], pal: CUFF }, { r: [7, 40, 29, 6], pal: SLV });
+      return body(40, 46, P, { pal: SK, post: (x, id) => { if (who === 'old' || who === 'mor') for (let i = 0; i < 6; i++) { const X = 14 + Math.floor(hash(i, 2, 3) * 12), Y = 24 + Math.floor(hash(i, 3, 5) * 8); if (id[Y * 40 + X] === 0) PX(x, X, Y, SK[1]); } } });
+    });
+  }
+  const HTIP = { flat: [18, 5], grip: [20, 15] };
+  function putHand(kind, who, X, Y, o) {
+    o = o || {}; const x = G().ctx, im = handArt(kind, who), s = o.s || 2, tp = HTIP[kind] || HTIP.flat;
+    x.save(); x.imageSmoothingEnabled = false;
+    if (o.rot || o.flip) { x.translate(Math.round(X), Math.round(Y)); if (o.rot) x.rotate(o.rot); if (o.flip) x.scale(-1, 1); x.drawImage(im, -tp[0] * s, -tp[1] * s, 40 * s, 46 * s); }
+    else x.drawImage(im, Math.round(X - tp[0] * s), Math.round(Y - tp[1] * s), 40 * s, 46 * s);
+    x.restore();
+  }
+  // 붉은 비단 그물 지갑(원작: 붉은 비단 그물 지갑 · 구리 고리) 28×34 — 위가 오므라진 주머니 · 마름모 그물 · 도금이 벗겨진 구리 고리와 끈
+  function purseArt(open) {
+    return cached('purse11|' + (open ? 1 : 0), () => body(28, 34, [
+      { e: [14, 21, 11, 11], pal: SILK },                                                      // 불룩한 몸통
+      { r: [9, 9, 10, 5], pal: SILK },                                                         // 오므린 목
+      { e: [14, 6, 5, 4.5], pal: COPPER }, { e: [14, 6, 2.4, 2], pal: ['#2a1608', '#2a1608', '#2a1608', '#2a1608', '#2a1608'] }   // 구리 고리(가운데 빈 구멍)
+    ], { post: (x, id) => {
+      for (let y = 10; y < 33; y++) for (let X = 2; X < 27; X++) { const k = id[y * 28 + X]; if (k !== 0 && k !== 1) continue; if ((X + y) % 5 === 0 || (X - y + 40) % 5 === 0) PX(x, X, y, SILK[1]); }   // 그물 무늬
+      for (const q of [[11, 7], [16, 5], [17, 8]]) PX(x, q[0], q[1], COPPER[1]);                // 벗겨진 도금
+      R(x, 9, 13, 10, 1, SILK[0]); for (let X = 9; X < 19; X += 2) PX(x, X, 12, SILK[4]);      // 오므린 주름
+      if (open) { ell(x, 14, 12, 5, 2, '#1a0408'); R(x, 12, 9, 6, 3, PAPER_W[2]); R(x, 12, 9, 6, 1, PAPER_W[3]); }   // 열린 입(안에 접힌 종이)
+    } }));
+  }
+  function drawPurse(X, Y, s, open) { const x = G().ctx, im = purseArt(open); x.save(); x.imageSmoothingEnabled = false; x.drawImage(im, Math.round(X - 14 * s), Math.round(Y - 17 * s), 28 * s, 34 * s); x.restore(); }
+
+  /* ================================================================ 아래 띠 공통 */
+  function bandGeo(frac) { const g = G(), bh = Math.round(g.H * (frac || 0.28)), y0 = g.H - bh - 6 - safeB(); return [6, y0, g.W - 12, bh]; }
+  function bandOpen(x, r, al) { x.save(); x.globalAlpha = al; R(x, r[0] - 2, r[1] - 2, r[2] + 4, r[3] + 4, '#05060c'); x.save(); x.beginPath(); x.rect(r[0], r[1], r[2], r[3]); x.clip(); }
+  function bandClose(x, r) { x.restore(); R(x, r[0], r[1], r[2], 1, '#8a6a28'); x.restore(); }
+
+  /* ================================================================ 누르기 틀 공통(kit10과 같은 규칙 — 누를 때마다 한 단계 · 30초 손이 없으면 1.5초마다 저절로) */
+  function tapStage(name, n, o) {
+    const s4 = S4(), U = U1(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const S = { k: 0, last: 0, auto: -1, doneT: -1, tapT: -1e9 };
+    o.state.k = 0;
+    function step(sc, auto) { if (S.doneT >= 0 || S.k >= n) return; S.k++; S.tapT = sc.t; if (!auto) S.last = sc.t; o.state.k = S.k; o.state.kT = now(); if (o.each) o.each(S.k, sc); if (S.k >= n) S.doneT = sc.t; }
+    return s4.mount({ hold: o.hold | 0, holdAfter: o.holdAfter, name, opaque: !!o.opaque, IN: o.opaque ? 450 : 1, OUT: o.opaque ? 450 : 1,
+      exit() { o.state.k = 0; o.state.on = false; if (o.exit) o.exit(); },
+      init() { o.state.on = true; o.state.t0 = now(); },
+      update(sc) {
+        if (S.doneT >= 0) { if (sc.t - S.doneT >= (o.endMs || 900)) sc.end({ ok: true }); return; }
+        if (sc.t - Math.max(S.last, 450) >= AUTO && (S.auto < 0 || sc.t - S.auto >= AUTO_STEP)) { S.auto = sc.t; step(sc, true); }
+      },
+      input(sc, ev) { if (ev.type === 'tap' && !ev.key && sc.t >= 450 && sc.t - S.tapT > (o.gap || 320)) step(sc); },
+      render(sc) {
+        if (o.render) o.render(sc, S);
+        if (S.doneT < 0 && sc.t - Math.max(S.last, 450) >= (S.k === 0 ? 1400 : 3500)) { const h = o.hint ? o.hint() : [g.W / 2, g.H / 2]; U.hintHand(h[0], h[1], 12, 'tap', '#2a1a10'); }
+        if (o.tag !== false) tempTag('#e8e4d8');
+      }
+    });
+  }
+
+  /* ================================================================ p2tap11 — 누르기 틀 {kind, hold}
+     env  : 봉투(「쥘리 모렐 양」 · 무늬 없는 봉랍) — 한 번 누르면 봉랍이 떨어지고 열린다(아래 띠)
+     purse: 벽난로 모서리의 붉은 비단 지갑 — 한 번 누르면 쥘리의 두 손이 들어 가슴에 안는다 · 고리가 한 번 달각(온 화면)
+     bell : 책상 위 탁상 종 — 한 번 누르면 모렐의 손이 종을 친다 · 대기실에서 의자 끄는 소리(아래 띠)
+     out  : 품에서 접힌 투서를 꺼내 편다 — 바닷바람에 모서리가 들린다 · 비뚤고 굵은 글씨(온 화면, hold로 다음 상자 아래 남음)
+     fold : 그 종이를 다시 접는다 — 넷(넷째에 안주머니로)
+     call : 「자코포.」 「자코포!」 「자코포!」 — 셋(상자 없이 화면 아래 작은 글, 필드 위) · each로 필드 일(작은 배가 나온다) */
+  const TAPN = { env: 1, purse: 1, bell: 1, out: 1, fold: 4, call: 3 };
+  const CALLS = ['자코포.', '자코포!', '자코포!'];                                       // 대본 글 그대로
+  function fxList(list) {
+    let refresh = false;
+    for (const f of list || []) {
+      try {
+        if (f.snd) snd(f.snd[0], { gain: f.snd[1] != null ? f.snd[1] : 0.5, pitch: f.snd[2] != null ? f.snd[2] : 1 });
+        if (f.jump) MC.field.jump(f.jump[0], f.jump[1], f.jump[2]);
+        if (f.face) MC.field.face(f.face[0], f.face[1]);
+        if (f.emote) MC.field.emote(f.emote[0], f.emote[1], f.emote[2]);
+        if (f.flag) { MC.game.setFlag(f.flag, true); refresh = true; }
+        if (f.later) later(f.later[0], () => fxList(f.later[1]));
+      } catch (e) { MC.core.error(e, 'p2.kit11.fx'); }
+    }
+    if (refresh) try { MC.field.refresh(); } catch (_) {}
+  }
+  function stTap(a) {
+    const kind = a.kind || 'env', n = a.n || TAPN[kind] || 1, g = G(), T = K.tap = { kind, owner: a, k: 0, kT: 0 };
+    const full = kind === 'purse' || kind === 'out' || kind === 'fold';
+    return tapStage('p2_tap11', n, { state: T, opaque: full, hold: a.hold, holdAfter: a.holdAfter, endMs: kind === 'purse' ? 1500 : kind === 'call' ? 1200 : kind === 'bell' ? 1900 : kind === 'fold' ? 1300 : 900,
+      tag: kind !== 'call',
+      each(k) {
+        if (kind === 'env') { snd('paper_crumple', { gain: 0.2, pitch: 1.4 }); later(160, () => snd('page', { gain: 0.3, pitch: 1.1 })); }
+        if (kind === 'purse') { snd('cloth_slip', { gain: 0.2, pitch: 1.2 }); later(520, () => snd('coin_plink', { gain: 0.3, pitch: 0.55 })); later(580, () => snd('glass_clink', { gain: 0.1, pitch: 0.5 })); }
+        if (kind === 'bell') { snd('ui_chime', { gain: 0.38, pitch: 0.62 }); later(40, () => snd('bell', { gain: 0.08, pitch: 2.6 })); later(900, () => snd('drag', { gain: 0.16, pitch: 0.8 }, 'thud', { gain: 0.08, pitch: 0.6 })); }
+        if (kind === 'out') { snd('cloth_slip', { gain: 0.18, pitch: 1.0 }); later(380, () => snd('page', { gain: 0.3, pitch: 0.9 })); }
+        if (kind === 'fold') { snd('page', { gain: 0.26, pitch: 1.0 + k * 0.08 }); if (k === n) later(420, () => snd('cloth_slip', { gain: 0.2, pitch: 0.9 })); }
+        if (kind === 'call') { snd('breath', { gain: 0.06 + k * 0.04, pitch: 1.2 }); }
+        if (a.each && a.each[k - 1]) fxList(a.each[k - 1]);
+      },
+      render(sc) { (TAPDRAW[kind] || (() => {}))(G().ctx, sc, T); },
+      hint: () => (kind === 'call' ? [g.W / 2, g.H * 0.55] : kind === 'env' || kind === 'bell' ? (() => { const r = bandGeo(0.34); return [r[0] + r[2] / 2, r[1] + r[3] * 0.55]; })() : [g.W / 2, g.H * 0.55])
+    });
+  }
+  const TAPDRAW = {
+    env(x, sc, T) {
+      const r = bandGeo(0.34), t = now(), k = T.k ? ease((t - T.kT) / 500) : 0;
+      bandOpen(x, r, Math.min(1, sc.t / 200));
+      woodBg(x, r[0], r[1], r[2], r[3], 21);
+      const pw = Math.min(r[2] - 40, 170), ph = Math.round(r[3] * 0.62), px = r[0] + Math.round((r[2] - pw) / 2), py = r[1] + Math.round((r[3] - ph) / 2);
+      sheet(x, px, py, pw, ph, PAPER, 31);
+      if (k < 1) { LN(x, px, py, px + pw / 2, py + ph * 0.55, PAPER[0], 1); LN(x, px + pw, py, px + pw / 2, py + ph * 0.55, PAPER[0], 1); }   // 봉투 덮개 선
+      if (k <= 0) MC.text.draw('쥘리 모렐 양', px + pw / 2, py + ph - 18, { color: INK, font: 'body', align: 'center' });   // 대본 글
+      const sx = px + pw / 2, sy = py + ph * 0.55 + Math.round(k * 30);
+      x.save(); x.globalAlpha = 1 - k * 0.8; ell(x, sx, sy, 7, 6, '#7a1a16'); ell(x, sx, sy - 1, 6, 5, '#a8302a'); ell(x, sx - 2, sy - 2, 2, 1, '#c85048'); x.restore();   // 봉랍(무늬 없음)
+      if (k > 0) { x.save(); x.globalAlpha = k; R(x, px + 4, py - Math.round(k * 10), pw - 8, Math.round(ph * 0.5), PAPER_W[2]); scrib(x, px + 10, py + 8 - Math.round(k * 10), pw - 30, '#4a3a2a', { h: 2, den: 0.5, seed: 7 }); x.restore(); }
+      putHand('flat', 'jul', px - 4, py + ph - 6, { rot: 0.5 }); putHand('flat', 'jul', px + pw + 4, py + ph - 6, { rot: -0.5, flip: true });
+      bandClose(x, r);
+    },
+    purse(x, sc, T) {
+      const g = G(), W = g.W, H = g.H, t = now(), k = T.k ? ease((t - T.kT) / 700) : 0, s = Math.max(2, Math.floor(W / 64));
+      R(x, 0, 0, W, H, '#4a4038'); for (let y = 0; y < H; y += 3) if (hash(y, 4, 2) > 0.62) R(x, 0, y, W, 1, '#544a40');   // 회벽
+      const my = Math.round(H * 0.5);                                                             // 벽난로 선반 모서리(돌)
+      R(x, 0, my, W, 10, '#8a7e70'); R(x, 0, my, W, 2, '#a89c8c'); R(x, 0, my + 10, W, 4, '#3a3028');
+      R(x, Math.round(W * 0.66), my + 14, 10, H - my, '#6a5e52'); R(x, Math.round(W * 0.66), my + 14, 2, H - my, '#8a7e70');   // 기둥
+      R(x, Math.round(W * 0.66) + 10, my + 14, W, H, '#16100c'); for (let i = 0; i < 18; i++) R(x, Math.round(W * 0.7) + hash(i, 1, 6) * W * 0.3, my + 30 + hash(i, 2, 6) * (H - my - 40), 3, 2, '#2a1e16');   // 식은 화덕 안
+      x.save(); x.globalAlpha = 0.18; R(x, 0, 0, Math.round(W * 0.5), H, '#ffffff'); x.restore();   // 창 하나의 흰빛
+      const px = Math.round(W * 0.52), py = Math.round(my - 17 * s + 4 - k * (H * 0.18)), sy = Math.round(k * 4);
+      drawPurse(px, py + sy, s, false);
+      if (T.k && t - T.kT > 520 && t - T.kT < 760) { R(x, px - 2, py - 20 * s, 4, 1, '#fff6d0'); R(x, px - 1, py - 21 * s, 2, 3, '#fff6d0'); }   // 고리 달각
+      const hx = px, hy = py + 9 * s;                                                             // 두 손이 지갑 아래쪽 양옆을 감싸 쥔다(손가락이 지갑에 겹침)
+      putHand('grip', 'jul', hx - 9 * s + Math.round((1 - k) * -30), hy + Math.round((1 - k) * 40), { s: Math.max(1, s - 1), rot: 0.55 });
+      putHand('grip', 'jul', hx + 9 * s + Math.round((1 - k) * 30), hy + Math.round((1 - k) * 40), { s: Math.max(1, s - 1), rot: -0.55, flip: true });
+      if (k > 0.6) { x.save(); x.globalAlpha = (k - 0.6) * 1.5; R(x, 0, H - Math.round(H * 0.18), W, Math.round(H * 0.18), SLV_JUL[2]); for (let y = H - Math.round(H * 0.18); y < H; y += 4) R(x, 0, y, W, 1, SLV_JUL[1]); x.restore(); }   // 가슴께(옷)
+    },
+    bell(x, sc, T) {
+      const r = bandGeo(0.34), t = now(), k = T.k ? (t - T.kT) : -1;
+      bandOpen(x, r, Math.min(1, sc.t / 200));
+      woodBg(x, r[0], r[1], r[2], r[3], 5); R(x, r[0], r[1], r[2], 2, WOOD[4]);
+      const cx = r[0] + Math.round(r[2] * 0.5), cy = r[1] + Math.round(r[3] * 0.72), wob = k >= 0 && k < 900 ? Math.round(Math.sin(k * 0.06) * 2 * (1 - k / 900)) : 0;
+      ell(x, cx + 2, cy + 4, 16, 4, 'rgba(8,4,2,0.45)');
+      ell(x, cx, cy, 15, 4, '#6a5a2a'); R(x, cx - 12 + wob, cy - 14, 24, 14, '#b8943a'); ell(x, cx + wob, cy - 14, 12, 9, '#c8a44a'); ell(x, cx - 4 + wob, cy - 17, 4, 3, '#f0d878');   // 놋 종
+      R(x, cx - 1 + wob, cy - 27, 3, 5, '#8a6a28'); ell(x, cx + wob, cy - 28, 2, 2, '#c8a44a');   // 누르는 꼭지
+      const press = k >= 0 && k < 260 ? 3 : 0;
+      putHand('flat', 'mor', cx + 6, cy - 30 + press + (k < 0 ? -18 : 0), { rot: -0.25 });
+      if (k >= 0 && k < 1400) { x.save(); x.globalAlpha = 1 - k / 1400; x.strokeStyle = '#f0d878'; for (let i = 1; i <= 3; i++) { x.beginPath(); x.arc(cx + 0.5, cy - 14.5, 14 + i * 6 + k * 0.02, Math.PI * 1.15, Math.PI * 1.85); x.stroke(); } x.restore(); }
+      x.save(); x.globalAlpha = 0.85; for (let i = 0; i < 4; i++) { const lx = r[0] + 10 + i * 26; sheet(x, lx, r[1] + 8, 22, 14, PAPER, 40 + i, { noShadow: true }); ell(x, lx + 11, r[1] + 15, 3, 3, '#9a2a22'); } x.restore();   // 봉한 편지들(한 줄)
+      bandClose(x, r);
+    },
+    out(x, sc, T) { paperScene(x, T, 'out'); },
+    fold(x, sc, T) { paperScene(x, T, 'fold'); },
+    call(x, sc, T) {
+      if (!T.k) return;
+      const g = G(), W = g.W, H = g.H, age = now() - T.kT, y = Math.round(H - 64 - safeB());
+      x.save(); x.globalAlpha = clamp(age / 160, 0, 1); outlineText(CALLS[T.k - 1], W >> 1, y, T.k === 1 ? '#d8d0c0' : '#f3e6c0', T.k === 1 ? 'small' : 'body'); x.restore();   // 누를 때마다 목소리가 커진다(첫째는 작은 글)
+    }
+  };
+  // 투서(1부 투서 그림이 아님 — 손 · 접힌 종이 · 굵고 비뚠 줄 무늬 코드 그림). 바탕은 한낮의 돌 부두와 물빛
+  function paperScene(x, T, mode) {
+    const g = G(), W = g.W, H = g.H, t = now(), s = Math.max(1, Math.floor(W / 100));
+    R(x, 0, 0, W, Math.round(H * 0.4), '#8eb4c8'); for (let i = 0; i < 40; i++) R(x, hash(i, 1, 3) * W, hash(i, 2, 3) * H * 0.4, 6, 1, '#d8eef6');   // 물빛(하얗게 부서짐)
+    R(x, 0, Math.round(H * 0.4), W, H, '#b8a888'); for (let y = Math.round(H * 0.4); y < H; y += 7) R(x, 0, y, W, 1, '#a09070'); for (let i = 0; i < 30; i++) R(x, hash(i, 4, 3) * W, H * 0.4 + hash(i, 5, 3) * H * 0.6, 10, 1, '#a09070');   // 부두 돌
+    x.save(); x.globalAlpha = 0.16; R(x, 0, 0, W, H, '#fff8e0'); x.restore();
+    const cx = W >> 1, cy = Math.round(H * 0.5);
+    let open = 0, folds = 0, gone = 0;
+    if (mode === 'out') open = T.k ? ease((t - T.kT) / 800) : 0;
+    else { open = 1; folds = T.k; if (T.k >= 4) gone = ease((t - T.kT - 300) / 700); }
+    if (mode === 'out' && !T.k) {                                                             // 품(외투 앞섶)에 손이 들어가 있다
+      R(x, 0, Math.round(H * 0.62), W, H, COAT_E[1]); for (let y = Math.round(H * 0.62); y < H; y += 3) if (hash(y, 3, 1) > 0.6) R(x, 0, y, W, 1, COAT_E[2]);
+      R(x, cx - 2, Math.round(H * 0.62), 3, H, COAT_E[0]); R(x, cx + 6, Math.round(H * 0.66), 24, 16, PAPER[1]); R(x, cx + 6, Math.round(H * 0.66), 24, 1, PAPER[2]);
+      putHand('grip', 'ed', cx + 18, Math.round(H * 0.72), { s });
+      return;
+    }
+    // 펼친 종이: 접힌 자국 넷 · 굵고 비뚠 글씨 줄(왼손으로 쓴 것처럼 기울고 굵다 — 글자는 읽히지 않게 줄 무늬)
+    const fw = Math.round((W - 40) * (mode === 'fold' ? Math.pow(0.5, Math.ceil(folds / 2)) : 0.35 + 0.65 * open)), fh = Math.round(H * 0.42 * (mode === 'fold' ? Math.pow(0.5, Math.floor(folds / 2)) : 0.3 + 0.7 * open));
+    const px = cx - (fw >> 1), py = cy - (fh >> 1) + Math.round(gone * H * 0.5);
+    x.save(); x.globalAlpha = 1 - gone * 0.6;
+    sheet(x, px, py, fw, fh, PAPER, 17);
+    if (fw > 60 && fh > 40) for (let i = 0; i < Math.floor(fh / 12) - 1; i++) scrib(x, px + 8, py + 14 + i * 12, fw - 18, '#2a2018', { h: 4, den: 0.8, seed: 50 + i, tilt: 0.06, wd: 2 });
+    if (mode === 'out' || folds < 2) R(x, cx, py + 2, 1, fh - 4, PAPER[3]);                   // 접힌 자국
+    if (mode === 'out' || folds < 1) R(x, px + 2, cy, fw - 4, 1, PAPER[3]);
+    if (open > 0.6 && mode === 'out') { const lift = Math.round(2 + 2 * Math.sin(t * 0.008)); x.fillStyle = PAPER[2]; x.beginPath(); x.moveTo(px + fw, py); x.lineTo(px + fw - 12, py); x.lineTo(px + fw, py + 12 + lift); x.closePath(); x.fill(); R(x, px + fw - 12, py, 12, 1, PAPER[0]); }   // 바닷바람에 들린 모서리
+    x.restore();
+    if (gone > 0) { R(x, 0, Math.round(H * 0.7), W, H, COAT_E[1]); R(x, cx - 2, Math.round(H * 0.7), 3, H, COAT_E[0]); }   // 안주머니(외투 안섶)
+    putHand('grip', 'ed', px + 6, py + fh - 4 + Math.round(gone * H * 0.2), { s, rot: 0.4 });
+    if (mode === 'out') putHand('grip', 'ed', px + fw - 6, py + fh - 4, { s, rot: -0.4, flip: true });
+  }
+
+  /* ================================================================ p2hold11 — 누른 채(앞치마 주머니 위를 누르는 손) {kind:'apron'}: 누르는 동안 주머니 속 열쇠 꼴이 천에 비친다 · 떼면 끝(0.6초 넘게 눌렀으면) */
+  function stHold(a) {
+    const s4 = S4(), U = U1(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const S = { down: null, acc: 0, k: 0, doneT: -1, last: 0, autoOn: false, autoT: 0, held: 0 };
+    K.hold = { kind: a.kind || 'apron', owner: a, k: 0 };
+    return s4.mount({ name: 'p2_hold11', opaque: false, IN: 1, OUT: 1,
+      exit() { K.hold = {}; },
+      update(sc, dt) {
+        if (S.doneT >= 0) { if (sc.t - S.doneT >= 700) sc.end({ ok: true, held: Math.round(S.held) }); return; }
+        if (S.down == null && !S.autoOn && sc.t - Math.max(S.last, 450) >= AUTO) { S.autoOn = true; S.autoT = sc.t; }
+        const on = S.down != null || S.autoOn;
+        S.k = clamp(S.k + (on ? dt / 500 : -dt / 300), 0, 1);
+        if (on) { S.acc += dt; S.held = Math.max(S.held, S.acc); }
+        if (S.autoOn && sc.t - S.autoT >= 2200) { S.autoOn = false; release(sc); }
+        K.hold.k = S.k; R0().apron = Math.round(S.held);
+      },
+      input(sc, ev) {
+        if (S.doneT >= 0 || sc.t < 300) return;
+        if (ev.type === 'down') { if (ev.key) return; S.down = ev.id; S.last = sc.t; S.autoOn = false; snd('cloth_slip', { gain: 0.14, pitch: 1.3 }); return; }
+        if ((ev.type === 'up' || ev.type === 'cancel') && S.down === ev.id) { S.down = null; S.last = sc.t; release(sc); }
+      },
+      render(sc) {
+        const x = g.ctx, r = bandGeo(0.36), k = ease(S.k), t = sc.t;
+        bandOpen(x, r, Math.min(1, t / 200, S.doneT >= 0 ? 1 - (t - S.doneT) / 700 : 1));
+        R(x, r[0], r[1], r[2], r[3], SLV_JUL[2]); for (let y = r[1]; y < r[1] + r[3]; y += 3) if (hash(y, 6, 2) > 0.55) R(x, r[0], y, r[2], 1, SLV_JUL[1]);   // 치마(등잔빛)
+        const ax = r[0] + Math.round(r[2] * 0.18), aw = Math.round(r[2] * 0.64);
+        R(x, ax, r[1], aw, r[3], '#e8dcc8'); R(x, ax, r[1], 2, r[3], '#c8bca8'); R(x, ax + aw - 2, r[1], 2, r[3], '#c8bca8');   // 흰 앞치마
+        const pw = Math.round(aw * 0.5), ph = Math.round(r[3] * 0.46), ppx = ax + Math.round((aw - pw) / 2), ppy = r[1] + Math.round(r[3] * 0.36);
+        R(x, ppx, ppy, pw, ph, '#ddd0ba'); R(x, ppx, ppy, pw, 2, '#c4b6a0'); for (let X = ppx + 2; X < ppx + pw - 2; X += 3) PX(x, X, ppy + 3, '#b8aa94');   // 주머니 · 바느질
+        // 주머니 속 열쇠 꼴(누를수록 천에 또렷이 비친다): 둥근 머리 · 긴 대 · 이빨
+        x.save(); x.globalAlpha = 0.12 + 0.55 * k;
+        const kx = ppx + Math.round(pw * 0.2), ky = ppy + Math.round(ph * 0.5);
+        ell(x, kx, ky, 5, 5, '#8a7a62'); ell(x, kx, ky, 2, 2, '#ddd0ba'); R(x, kx + 5, ky - 1, Math.round(pw * 0.5), 3, '#8a7a62'); R(x, kx + Math.round(pw * 0.42), ky + 2, 3, 4, '#8a7a62'); R(x, kx + Math.round(pw * 0.52), ky + 2, 2, 3, '#8a7a62');
+        x.restore();
+        x.save(); x.globalAlpha = 0.22; R(x, r[0], r[1], r[2], r[3], '#ffb060'); x.restore();   // 등잔빛
+        putHand('flat', 'jul', ppx + Math.round(pw * 0.62), ppy + Math.round(ph * 0.3) + Math.round(k * 3), { rot: 1.35 });
+        bandClose(x, r);
+        if (S.down == null && !S.autoOn && S.doneT < 0 && t - Math.max(S.last, 450) >= (S.last === 0 ? 1200 : 3500)) U.hintHand(ppx + pw / 2, ppy + ph / 2, 12, 'hold', '#2a1a10');
+        tempTag('#e8e4d8');
+      }
+    });
+    function release(sc) { if (S.held >= 600 && S.doneT < 0) S.doneT = sc.t; }
+  }
+
+  /* ================================================================ p2run11 — 필드 위 달리기 {path:'D D L …', base, fast, shawl(몇째 걸음에 숄), look(몇째 걸음에 둘러봄), face, cocles}
+     누르면 0.6초 동안 빨라진다(실패 없음 — 안 누르면 제 걸음으로). 필드가 보이는 비불투명 틀 */
+  function stRun(a) {
+    const s4 = S4(), U = U1(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const path = String(a.path || '').trim().split(/\s+/).filter(Boolean), base = a.base || 300, fast = a.fast || 140;
+    const S = { i: 0, moving: false, boostT: -1e9, doneT: -1, taps: 0, pauseT: -1, looked: false, lastTap: 0 };
+    K.run = { owner: a, k: 0, n: path.length };
+    function go(sc) {
+      if (S.moving || S.i >= path.length || S.doneT >= 0) return;
+      if (a.look != null && S.i === a.look && !S.looked) {                                    // 모퉁이에서 한 번 둘러본다
+        S.looked = true; S.moving = true;
+        MC.field.face('player', 'left'); later(420, () => MC.field.face('player', 'right')); later(840, () => { MC.field.face('player', path[S.i] === 'L' ? 'left' : path[S.i] === 'R' ? 'right' : path[S.i] === 'U' ? 'up' : 'down'); S.moving = false; });
+        if (a.lookFx) fxList(a.lookFx);
+        return;
+      }
+      S.moving = true; const d = path[S.i++], quick = sc.t - S.boostT < 600, ms = quick ? fast : base;
+      if (a.shawl != null && S.i === a.shawl) { fxList([{ flag: a.shawlFlag || 'p2q.shawl' }, { snd: ['cloth_slip', 0.22, 1.4] }]); }
+      if (a.each && a.each[S.i - 1]) fxList(a.each[S.i - 1]);
+      Promise.resolve(MC.field.moveActor('player', d, ms)).then(() => { S.moving = false; if (S.i >= path.length) { if (a.face) MC.field.face('player', a.face); S.doneT = performance.now(); } }, () => { S.moving = false; });
+      snd(a.snd || 'step_street', { gain: quick ? 0.32 : 0.22, pitch: (quick ? 1.15 : 1.0) + Math.random() * 0.1 });
+      if (quick && S.i % 2) snd('breath', { gain: 0.05, pitch: 1.4 });
+      K.run.k = S.i; R0().runTaps = S.taps;
+    }
+    return s4.mount({ name: 'p2_run11', opaque: false, IN: 1, OUT: 1,
+      exit() { K.run = {}; },
+      update(sc) {
+        if (S.doneT >= 0) { if (performance.now() - S.doneT >= (a.endMs || 250)) sc.end({ ok: true, taps: S.taps }); return; }
+        if (sc.t >= 300) go(sc);
+      },
+      input(sc, ev) { if ((ev.type === 'down' || (ev.type === 'tap' && ev.key)) && sc.t >= 200) { S.boostT = sc.t; S.taps++; S.lastTap = sc.t; } },
+      render(sc) {
+        if (S.doneT < 0 && sc.t - Math.max(S.lastTap, 300) >= 2200) U.hintHand(g.W / 2, g.H * 0.62, 12, 'tap', '#2a1a10');
+      }
+    });
+  }
+
+  /* ================================================================ p2ins11 — 아래 띠 그림(누름 없음 · ms 뒤 걷힘, hold면 다음 상자 아래 남음)
+     key(늙은 손이 열쇠를 오래 쥐었다 놓는다 → 쥘리의 손) · window(지붕 너머 돛대 끝) · ledger(장부 마지막 줄의 두 숫자 — 대본 글)
+     clock(벽시계 — 바늘 {min}) · letters(봉한 편지를 한 줄로 가지런히 놓는 손) · purse_in(지갑 안 — 어음 묶음 · 「다 받았음」 도장 · 개암만 한 다이아몬드 · 쪽지)
+     stern(고물의 흰 글씨 — 대본 글) */
+  const INS = {
+    key(x, r, t) {
+      R(x, r[0], r[1], r[2], r[3], '#5a4a3c'); for (let y = r[1]; y < r[1] + r[3]; y += 3) if (hash(y, 2, 9) > 0.6) R(x, r[0], y, r[2], 1, '#4a3c30');   // 문간 창턱(돌)
+      R(x, r[0], r[1], r[2], 6, '#7a6a58'); R(x, r[0], r[1] + 6, r[2], 1, '#3a2e24');
+      const cx = r[0] + Math.round(r[2] / 2), cy = r[1] + Math.round(r[3] * 0.55), give = clamp((t - 1300) / 500, 0, 1);
+      const kx = cx - 20 + Math.round(give * 30), ky = cy - 2;
+      ell(x, kx - 12, ky, 6, 6, '#6a5a3a'); ell(x, kx - 12, ky, 3, 3, '#5a4a3c'); ell(x, kx - 13, ky - 2, 2, 1, '#a89060'); R(x, kx - 6, ky - 1, 30, 3, '#6a5a3a'); R(x, kx - 6, ky - 1, 30, 1, '#a89060'); R(x, kx + 18, ky + 2, 3, 5, '#6a5a3a'); R(x, kx + 22, ky + 2, 2, 4, '#6a5a3a');   // 쇠 열쇠
+      putHand('grip', 'old', kx - 14 - Math.round(give * 26), ky + 10 + Math.round(give * 6), { rot: 0.6 });   // 노파의 손(오래 쥐고 있다가 놓는다)
+      if (t > 1200) putHand('flat', 'jul', cx + 34 - Math.round(clamp((t - 1200) / 400, 0, 1) * 10), ky + 16, { rot: -1.2, flip: true });   // 쥘리의 손바닥
+    },
+    window(x, r, t) {
+      R(x, r[0], r[1], r[2], r[3], '#3a3030');
+      const wx = r[0] + Math.round(r[2] * 0.18), ww = Math.round(r[2] * 0.64), wy = r[1] + 6, wh = r[3] - 12;
+      R(x, wx - 3, wy - 3, ww + 6, wh + 6, '#5a4630'); R(x, wx, wy, ww, wh, '#dce8f0');
+      for (let i = 0; i < 4; i++) { const rx = wx + i * Math.round(ww / 4), rh = Math.round(wh * (0.3 + hash(i, 1, 4) * 0.15)); R(x, rx, wy + wh - rh, Math.round(ww / 4) + 1, rh, i % 2 ? '#a86a48' : '#b87a56'); for (let X = rx; X < rx + ww / 4; X += 3) R(x, X, wy + wh - rh, 1, rh, '#8a5438'); R(x, rx, wy + wh - rh, Math.round(ww / 4) + 1, 1, '#c88a66'); }   // 지붕들(기와)
+      for (const k of [0.3, 0.52, 0.7]) { const mx = wx + Math.round(ww * k), mh = Math.round(wh * (0.32 + hash(k * 10, 2, 4) * 0.1)), top = wy + wh - Math.round(wh * 0.38) - mh; R(x, mx, top, 2, mh + 4, '#3a2a1a'); R(x, mx - 5, top + 5, 12, 1, '#3a2a1a'); R(x, mx - 3, top + 11, 8, 1, '#3a2a1a'); }   // 돛대 끝
+      R(x, wx + Math.round(ww / 2) - 1, wy, 3, wh, '#5a4630'); R(x, wx, wy + Math.round(wh / 2) - 1, ww, 3, '#5a4630');   // 창살
+      x.save(); x.globalAlpha = 0.16; R(x, wx, wy, ww, wh, '#ffffff'); x.restore();
+    },
+    ledger(x, r, t) {
+      R(x, r[0], r[1], r[2], r[3], '#3a2616');
+      const pw = r[2] - 24, ph = r[3] - 12, px = r[0] + 12, py = r[1] + 6;
+      R(x, px, py, pw, ph, '#e8dcbc'); R(x, px + (pw >> 1), py, 1, ph, '#b8a880');
+      for (let i = 0; i < 4; i++) { scrib(x, px + 6, py + 9 + i * 8, (pw >> 1) - 16, '#8a7a64', { h: 2, den: 0.5, seed: 70 + i }); scrib(x, px + (pw >> 1) + 6, py + 9 + i * 8, (pw >> 1) - 16, '#8a7a64', { h: 2, den: 0.5, seed: 80 + i }); }
+      const ly = py + ph - 26, k = clamp((t - 300) / 500, 0, 1);
+      R(x, px + 4, ly - 3, pw - 8, 1, '#5a4632');
+      x.save(); x.globalAlpha = k;
+      MC.text.draw('갚을 돈 287,500', px + 8, ly, { color: '#6a1a14', font: 'body' }); MC.text.draw('가진 돈 15,257', px + 8, ly + 12, { color: INK, font: 'body' });   // 대본 글(원작 30장의 두 숫자)
+      x.restore();
+      if (t > 900) putHand('flat', 'mor', px + pw - 30, ly + 10, { rot: -1.1 });
+    },
+    clock(x, r, t, MS, a) {
+      R(x, r[0], r[1], r[2], r[3], '#2e2620'); for (let y = r[1]; y < r[1] + r[3]; y += 4) R(x, r[0], y, r[2], 1, '#342a24');
+      const cx = r[0] + Math.round(r[2] / 2), cy = r[1] + Math.round(r[3] / 2), rr = Math.min(Math.round(r[3] / 2) - 6, 46);
+      ell(x, cx, cy, rr + 5, rr + 5, '#5a3a20'); ell(x, cx, cy, rr + 3, rr + 3, '#8a6a3a'); ell(x, cx, cy, rr, rr, '#ece4cc');
+      for (let i = 0; i < 60; i++) { const an = i / 60 * Math.PI * 2 - Math.PI / 2, L = i % 5 ? 2 : 5, X0 = cx + Math.cos(an) * (rr - 1), Y0 = cy + Math.sin(an) * (rr - 1); LN(x, X0, Y0, cx + Math.cos(an) * (rr - 1 - L), cy + Math.sin(an) * (rr - 1 - L), i % 5 ? '#8a7a62' : '#2a2018', i % 5 ? 1 : 2); }   // 눈금(숫자 없음)
+      const min = a.min != null ? +a.min : 53, stepK = t < 500 ? 0 : 1, mm = min - (a.from != null ? (1 - stepK) * (min - a.from) : 0);
+      const ha = ((10 + mm / 60) / 12) * Math.PI * 2 - Math.PI / 2, ma = (mm / 60) * Math.PI * 2 - Math.PI / 2;
+      LN(x, cx, cy, cx + Math.cos(ha) * rr * 0.5, cy + Math.sin(ha) * rr * 0.5, '#1a120c', 3); LN(x, cx, cy, cx + Math.cos(ma) * rr * 0.82, cy + Math.sin(ma) * rr * 0.82, '#1a120c', 2);
+      ell(x, cx, cy, 2, 2, '#8a6a3a');
+      R(x, cx - 2, cy + rr + 5, 4, Math.max(0, r[1] + r[3] - cy - rr - 5), '#5a3a20');
+      const sw = Math.sin(t * 0.0063) * 8; ell(x, cx + sw, r[1] + r[3] - 6, 5, 4, '#c8a44a');   // 흔들이(아래로 조금)
+    },
+    letters(x, r, t) {
+      woodBg(x, r[0], r[1], r[2], r[3], 13); R(x, r[0], r[1], r[2], 2, WOOD[4]);
+      const n = 5, gw = Math.round((r[2] - 20) / n), k = clamp((t - 200) / 1600, 0, 1), y0 = r[1] + Math.round(r[3] * 0.42);
+      for (let i = 0; i < n; i++) {
+        const done = k * n > i, jitX = done ? 0 : Math.round((hash(i, 1, 5) - 0.5) * 20), jitY = done ? 0 : Math.round((hash(i, 2, 5) - 0.5) * 16), lx = r[0] + 10 + i * gw + jitX, ly = y0 + jitY;
+        sheet(x, lx, ly, gw - 6, 20, PAPER, 60 + i); ell(x, lx + (gw - 6) / 2, ly + 10, 3, 3, '#9a2a22'); ell(x, lx + (gw - 6) / 2 - 1, ly + 9, 1, 1, '#c85048');
+      }
+      const hi = Math.min(n - 1, Math.floor(k * n)); putHand('flat', 'mor', r[0] + 10 + hi * gw + gw / 2, y0 + 30, { rot: -0.15 });
+    },
+    purse_in(x, r, t) {
+      R(x, r[0], r[1], r[2], r[3], '#2a1a10'); woodBg(x, r[0], r[1], r[2], r[3], 17);
+      const cx = r[0] + Math.round(r[2] * 0.2), cy = r[1] + Math.round(r[3] * 0.55);
+      drawPurse(cx, cy, 2, true);
+      const k = clamp((t - 200) / 600, 0, 1), bx = r[0] + Math.round(r[2] * 0.36), by = r[1] + 8;
+      x.save(); x.globalAlpha = k;
+      for (let i = 2; i >= 0; i--) sheet(x, bx + i * 2, by + i * 2, 58, 34, PAPER_W, 90 + i, { noShadow: i !== 2 });   // 갚은 어음 묶음
+      scrib(x, bx + 4, by + 9, 40, '#5a4632', { h: 2, den: 0.5, seed: 91 }); scrib(x, bx + 4, by + 15, 30, '#5a4632', { h: 2, den: 0.5, seed: 92 });
+      R(x, bx + 8, by + 20, 46, 12, 'rgba(160,40,36,0.12)'); R(x, bx + 8, by + 20, 46, 1, '#a8302a'); R(x, bx + 8, by + 31, 46, 1, '#a8302a'); R(x, bx + 8, by + 20, 1, 12, '#a8302a'); R(x, bx + 53, by + 20, 1, 12, '#a8302a');
+      MC.text.draw('다 받았음', bx + 31, by + 21, { color: '#a8302a', font: 'small', align: 'center' });   // 도장(대본 글)
+      const gx = bx + 80, gy = by + 18, sp = Math.sin(t * 0.006);                              // 개암만 한 다이아몬드 한 알(깎은 면)
+      x.fillStyle = '#e8f0f8'; x.beginPath(); x.moveTo(gx, gy - 6); x.lineTo(gx + 6, gy); x.lineTo(gx, gy + 7); x.lineTo(gx - 6, gy); x.closePath(); x.fill();
+      R(x, gx - 3, gy - 1, 6, 1, '#a8c0d8'); LN(x, gx, gy - 6, gx, gy + 7, '#c8d8e8', 1); PX(x, gx - 2, gy - 3, '#ffffff'); if (sp > 0.6) { R(x, gx + 3, gy - 8, 1, 5, '#ffffff'); R(x, gx + 1, gy - 6, 5, 1, '#ffffff'); }
+      sheet(x, bx + 66, by + 32, 40, 18, PAPER_W, 95); scrib(x, bx + 70, by + 42, 30, '#4a3a2a', { h: 2, den: 0.6, seed: 96 });   // 쪽지(글은 「종이:」 상자로)
+      x.restore();
+    },
+    stern(x, r, t) {
+      R(x, r[0], r[1], r[2], r[3], '#5e8aa0'); for (let i = 0; i < 26; i++) R(x, r[0] + hash(i, 1, 8) * r[2], r[1] + r[3] * 0.7 + hash(i, 2, 8) * r[3] * 0.3, 8, 1, '#a8d0e0');
+      const hx = r[0] + 10, hw = r[2] - 20, hy = r[1] + 8, hh = Math.round(r[3] * 0.66);
+      R(x, hx, hy, hw, hh, '#2a1a10'); R(x, hx, hy, hw, 2, '#c8a44a'); R(x, hx, hy + hh - 3, hw, 3, '#1a100a'); for (let y = hy + 6; y < hy + hh - 4; y += 6) R(x, hx, y, hw, 1, '#3a2616');   // 검은 고물 널
+      const L = ['파라옹호', '모렐 부자 상회', '마르세유'], k = clamp((t - 200) / 600, 0, 1);   // 대본 글(원작 30장의 고물 글씨)
+      x.save(); x.globalAlpha = k; L.forEach((s, i) => MC.text.draw(s, hx + hw / 2, hy + 6 + i * 13, { color: '#f4efe0', font: i ? 'small' : 'body', align: 'center' })); x.restore();
+      x.save(); x.globalAlpha = 0.18; R(x, r[0], r[1], r[2], r[3], '#fff8e0'); x.restore();
+    }
+  };
+  const INS_SND = { key: [[300, 'cloth_slip', 0.12, 1.2], [1500, 'coin_plink', 0.12, 0.5]], letters: [[300, 'page', 0.16, 1.3], [700, 'page', 0.14, 1.4], [1100, 'page', 0.14, 1.3], [1500, 'page', 0.12, 1.5]], purse_in: [[200, 'paper_reveal', 0.22, 1.1], [700, 'shore_glint', 0.12, 1.4]], ledger: [[200, 'page', 0.2, 0.9]], stern: [[200, 'wave', 0.12, 1.0]] };
+  function stIns(a) {
+    const s4 = S4(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const kind = a.kind || 'key', MS = a.ms || 1800, fr = a.frac || ({ ledger: 0.3, clock: 0.36, purse_in: 0.32, stern: 0.3, key: 0.3, window: 0.34, letters: 0.3 }[kind] || 0.3), Q = (INS_SND[kind] || []).slice();
+    K.ins = { kind };
+    return s4.mount({ hold: a.hold | 0, holdAfter: a.holdAfter, name: 'p2_ins11', opaque: false, IN: 1, OUT: 1,
+      exit() { K.ins = {}; },
+      update(sc) { while (Q.length && sc.t >= Q[0][0]) { const q = Q.shift(); snd(q[1], { gain: q[2], pitch: q[3] }); } if (sc.t >= MS + 400) sc.end({ ok: true }); },
+      input() {},
+      render(sc) {
+        const t = sc.t, x = g.ctx, al = a.hold ? clamp(t / 200, 0, 1) : Math.min(clamp(t / 200, 0, 1), clamp((MS + 400 - t) / 220, 0, 1)), r = bandGeo(fr);
+        bandOpen(x, r, al); INS[kind](x, r, t, MS, a); bandClose(x, r);
+        tempTag('#e8e4d8');
+      }
+    });
+  }
+
+  /* ================================================================ p2cut11 — 컷(그림이 없어 코드 임시 그림)
+     a   : cm2_a1_sept5_a — 책상 위의 권총, 그 너머 창밖 바다. 앉은 사람은 그림 밖, 소매 끝만
+     b   : cm2_a1_sept5_b — 들어오는 새 파라옹호, 부두를 메운 사람들의 등, 그 끝 초소 그늘에 홀로 선 검은 수염의 사내 (ship:false면 배 없이 빈 계류 기둥)
+     cave: cm2_a1_sept5_cave — 9월 4일 밤의 동굴, 촛불 아래 궤짝을 여는 손(hold로 글 두 상자 아래 남음) */
+  function stCut(a) {
+    const s4 = S4(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const kind = a.kind || 'a', MS = a.ms || 3200;
+    K.cut = { kind };
+    return s4.mount({ hold: a.hold | 0, holdAfter: a.holdAfter, name: 'p2_cut11', opaque: true, IN: a.in || 450, OUT: 450,   // in:1 = 곧바로(뒤에서 맵을 바꾼 것이 비치지 않게)
+      exit() { K.cut = {}; },
+      update(sc) { if (sc.t >= MS) sc.end({ ok: true }); },
+      input() {},
+      render(sc) { const x = g.ctx; CUT[kind](x, g.W, g.H, sc.t, a); tempTag(kind === 'cave' ? '#a8a498' : '#4a3a26'); }
+    });
+  }
+  function shipArt() {                                                                      // 1부 바다의 파라옹호 그림(ob_pharaon 56×64)을 그대로 옮겨 그린다(모양을 바꾸지 않음)
+    try { return MC.gfx.getSprite('ob_pharaon'); } catch (_) { return null; }
+  }
+  const CUT = {
+    a(x, W, H, t) {
+      R(x, 0, 0, W, H, '#4e4238'); for (let y = 0; y < H; y += 3) if (hash(y, 3, 7) > 0.66) R(x, 0, y, W, 1, '#564a40');   // 커튼을 반쯤 친 서재
+      const wx = Math.round(W * 0.16), ww = W - wx * 2, wy = Math.round(H * 0.08), wh = Math.round(H * 0.4);
+      R(x, wx - 4, wy - 4, ww + 8, wh + 8, '#2a1a10'); R(x, wx, wy, ww, wh, '#cfe0ec');
+      const sy = wy + Math.round(wh * 0.5); R(x, wx, sy, ww, wh - (sy - wy), '#5e8aa0'); for (let i = 0; i < 26; i++) R(x, wx + hash(i, 1, 2) * ww, sy + 3 + hash(i, 2, 2) * (wh - (sy - wy) - 4), 5, 1, '#9ac0d0');   // 창밖 바다
+      R(x, wx, wy, Math.round(ww * 0.3), wh, '#6a2a24'); R(x, wx + ww - Math.round(ww * 0.3), wy, Math.round(ww * 0.3), wh, '#6a2a24'); for (let X = wx; X < wx + ww * 0.3; X += 4) R(x, X, wy, 1, wh, '#5a201c'); for (let X = wx + ww - Math.round(ww * 0.3); X < wx + ww; X += 4) R(x, X, wy, 1, wh, '#5a201c');   // 반쯤 친 커튼
+      const dy = Math.round(H * 0.56); R(x, 0, dy, W, H - dy, WOOD[3]); R(x, 0, dy, W, 3, WOOD[4]); for (let yy = dy + 6; yy < H; yy += 5) R(x, 0, yy, W, 1, WOOD[2]);   // 책상
+      x.save(); x.globalAlpha = 0.2; R(x, 0, dy, W, Math.round((H - dy) * 0.6), '#fff4d8'); x.restore();   // 책상 위만 밝다
+      const s = Math.max(2, Math.floor(W / 64)), gx = Math.round(W * 0.28), gy = dy + Math.round((H - dy) * 0.35);   // 권총(부싯돌식 — 나무 개머리 · 쇠 총열 · 공이)
+      R(x, gx + 2 * s, gy + 6 * s, 30 * s, 2 * s, 'rgba(8,4,2,0.45)');
+      R(x, gx + 10 * s, gy, 24 * s, 3 * s, '#4a4a52'); R(x, gx + 10 * s, gy, 24 * s, 1 * s, '#8a8a96'); R(x, gx + 33 * s, gy, 2 * s, 3 * s, '#2a2a30');   // 총열
+      R(x, gx + 4 * s, gy + 1 * s, 10 * s, 4 * s, '#5a3a20'); R(x, gx, gy + 3 * s, 8 * s, 6 * s, '#4a2e18'); R(x, gx, gy + 3 * s, 8 * s, 1 * s, '#7a5230'); R(x, gx - 1 * s, gy + 7 * s, 4 * s, 3 * s, '#3a2414');   // 개머리
+      R(x, gx + 8 * s, gy - 2 * s, 2 * s, 3 * s, '#6a6a74'); R(x, gx + 9 * s, gy + 4 * s, 3 * s, 2 * s, '#8a7a4a');   // 공이 · 방아쇠울
+      const cxp = W - 30 * s; R(x, cxp, dy - 4 * s, W - cxp, 12 * s, COAT_M[2]); R(x, cxp, dy - 4 * s, W - cxp, 1 * s, COAT_M[3]); R(x, cxp - 3 * s, dy - 3 * s, 4 * s, 10 * s, SHIRT[3]); R(x, cxp - 3 * s, dy - 3 * s, 1 * s, 10 * s, SHIRT[1]);   // 소매 끝만(앉은 사람은 그림 밖)
+      x.save(); x.globalAlpha = 0.08 + 0.02 * Math.sin(t * 0.004); R(x, 0, 0, W, H, '#fff8e8'); x.restore();
+    },
+    b(x, W, H, t, a) {
+      R(x, 0, 0, W, Math.round(H * 0.18), '#d8e6ee'); R(x, 0, Math.round(H * 0.18), W, Math.round(H * 0.4), '#6a9ab0'); for (let i = 0; i < 50; i++) R(x, hash(i, 1, 9) * W, H * 0.18 + hash(i, 2, 9) * H * 0.4, 7, 1, '#e0f0f8');   // 한낮 · 하얗게 부서지는 물빛
+      R(x, 0, Math.round(H * 0.14), Math.round(W * 0.2), Math.round(H * 0.08), '#a89a84'); R(x, 2, Math.round(H * 0.06), 14, Math.round(H * 0.1), '#b8aa92'); for (let X = 2; X < 16; X += 4) R(x, X, Math.round(H * 0.05), 2, 3, '#b8aa92');   // 생장 탑 쪽 끝(돌 탑)
+      if (a.ship !== false) { const im = shipArt(), k = clamp(t / (a.ms || 3600), 0, 1), s = Math.max(1, Math.floor(W / 90)); if (im) { x.save(); x.imageSmoothingEnabled = false; x.drawImage(im, Math.round(W * 0.62 - k * W * 0.16 - im.width * s / 2), Math.round(H * 0.42 - im.height * s), im.width * s, im.height * s); x.restore(); } }   // 1부 그림 그대로(크기만)
+      else for (let i = 0; i < 5; i++) { const bx = Math.round(W * 0.3) + i * Math.round(W * 0.12); R(x, bx, Math.round(H * 0.56), 4, 7, '#3a3430'); }   // 빈 계류 기둥
+      const qy = Math.round(H * 0.58); R(x, 0, qy, W, H - qy, '#a89a80'); R(x, 0, qy, W, 2, '#c8bca0');   // 부두 돌길
+      for (let row = 0; row < 3; row++) for (let i = 0; i < 9; i++) {                         // 사람들의 등(머리 · 모자 · 어깨)
+        const px = Math.round(i * (W * 0.78) / 8 + (row % 2) * 9 + (hash(i, row, 3) - 0.5) * 8), py = qy + 14 + row * 22, cc = ['#3a2a40', '#2a3a4a', '#4a3a2a', '#5a2a2a', '#2e3e2e'][(i + row) % 5];
+        ell(x, px, py + 14, 11, 9, cc); ell(x, px, py, 5, 6, ['#3a2416', '#1a1410', '#6a4a2e', '#2a1e18'][(i * 3 + row) % 4]);
+        if ((i + row) % 3 === 0) { R(x, px - 6, py - 5, 12, 2, '#1a1410'); R(x, px - 4, py - 10, 8, 6, '#1a1410'); }
+      }
+      const ox = Math.round(W * 0.84), oy = qy - 28; R(x, ox, oy, 26, 46, '#8a7c68'); R(x, ox, oy, 26, 3, '#6a5c4a'); R(x, ox - 2, oy - 4, 30, 5, '#5a4c3a');   // 초소
+      x.save(); x.globalAlpha = 0.45; R(x, ox - 12, oy + 6, 14, H - oy, '#1a1418'); x.restore();   // 초소 그늘
+      const ex = ox - 6, ey = qy + 6; ell(x, ex, ey + 18, 7, 12, COAT_E[1]); ell(x, ex, ey, 5, 6, '#c08a64'); ell(x, ex, ey - 4, 5, 3, '#1a1410'); R(x, ex - 4, ey + 2, 8, 5, '#1a1410'); R(x, ex - 3, ey + 1, 6, 1, '#c08a64');   // 검은 수염의 사내(그늘 속에 홀로)
+    },
+    cave(x, W, H, t) {
+      R(x, 0, 0, W, H, '#0c0a0c'); const cx = W >> 1, cy = Math.round(H * 0.46), fl = 1 + 0.06 * Math.sin(t * 0.02) + 0.03 * Math.sin(t * 0.051);
+      x.save(); const gr = x.createRadialGradient(cx, cy, 4, cx, cy, W * 0.6 * fl); gr.addColorStop(0, 'rgba(255,190,110,0.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, W, H); x.restore();
+      for (let i = 0; i < 40; i++) R(x, hash(i, 1, 11) * W, hash(i, 2, 11) * H * 0.4, 6, 2, '#2a2220');   // 굴 벽
+      const bx = cx - 40, by = cy + 14, k = clamp((t - 600) / 1400, 0, 1);                      // 궤짝(쇠 테) · 뚜껑이 열린다
+      R(x, bx, by, 80, 34, '#4a2e18'); R(x, bx, by, 80, 2, '#6a4a2a'); for (const X of [bx + 10, bx + 66]) R(x, X, by, 4, 34, '#3a3a40');
+      R(x, bx, by - 4 - Math.round(k * 16), 80, 6 + Math.round((1 - k) * 2), '#5a3a20'); R(x, bx, by - 4 - Math.round(k * 16), 80, 1, '#7a5a3a');
+      if (k > 0.3) { x.save(); x.globalAlpha = (k - 0.3) * 1.4; R(x, bx + 6, by + 2, 68, 8, '#c8a040'); for (let i = 0; i < 14; i++) R(x, bx + 8 + hash(i, 4, 2) * 62, by + 2 + hash(i, 5, 2) * 6, 2, 2, '#f8e088'); x.restore(); }
+      R(x, cx + 50, cy - 6, 4, 18, '#e8dcc0'); ell(x, cx + 52, cy - 10 - Math.round(Math.sin(t * 0.03)), 2, 4, '#ffd070'); ell(x, cx + 52, cy - 9, 1, 2, '#fff8d0');   // 초
+      putHand('grip', 'ed', bx + 40, by - 8 - Math.round(k * 16), { s: Math.max(1, Math.floor(W / 100)), rot: 0.2 });
+    }
+  };
+
+  /* ================================================================ p2flip11 — 지도: 장사 끝 보름이 넘어가 「8월 말」이 「9월 4일」로 넘어간 뒤 저절로 걷힌다 {dates, ms} */
+  const VB = { lon0: 3.9, lon1: 6.1, latC: 43.55 };
+  function stFlip(a) {
+    const s4 = S4(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const dates = a.dates || ['8월 말', '9월 4일'], MS = a.ms || 3400, FT = 1000;
+    let buf = null, proj = null, flipped = false;
+    function build() {
+      if (buf && buf.width === g.W && buf.height === g.H) return;
+      const W = g.W, H = g.H, kx = Math.cos(43.5 * Math.PI / 180), s = W / ((VB.lon1 - VB.lon0) * kx), lat1 = VB.latC + (H / 2) / s;
+      proj = (lo, la) => [(lo - VB.lon0) * kx * s, (lat1 - la) * s];
+      buf = g.makeCanvas(W, H); const x = buf.getContext('2d'), geo = P2.geo || {};
+      x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.fillStyle = '#fff';
+      for (const poly of [geo.EU, geo.AF].concat(geo.ISL || []).filter(Boolean)) { x.beginPath(); poly.forEach((p, i) => { const q = proj(p[0], p[1]); if (i) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); }); x.closePath(); x.fill(); }
+      const src = x.getImageData(0, 0, W, H).data, m = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) m[i] = src[i * 4] > 127 ? 1 : 0;
+      const out = x.createImageData(W, H), o = out.data, at = (X, Y) => (X < 0 || Y < 0 || X >= W || Y >= H ? -1 : m[Y * W + X]), hex = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+      const cL = hex('#e0d2ac'), cC = hex('#4a3a26'), cS = hex('#9db5b1'), cH = hex('#bccdc5');
+      for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) { const i = Y * W + X; let c; if (m[i]) c = (at(X - 1, Y) === 0 || at(X + 1, Y) === 0 || at(X, Y - 1) === 0 || at(X, Y + 1) === 0) ? cC : cL; else c = ((X * 7 + Y * 13) % 23 === 0) ? cH : cS; o[i * 4] = c[0]; o[i * 4 + 1] = c[1]; o[i * 4 + 2] = c[2]; o[i * 4 + 3] = 255; }
+      x.putImageData(out, 0, 0);
+    }
+    function tag(s, X, Y, sy) {
+      const w = MC.text.width(s, 'small'), lx = clamp(Math.round(X - w / 2), 3, g.W - w - 3), h = Math.max(1, Math.round(12 * (sy == null ? 1 : sy))), oy = Math.round((12 - h) / 2);
+      g.rect(lx - 3, Y - 1 + oy, w + 6, h, '#1a120c'); if (h > 2) g.rect(lx - 2, Y + oy, w + 4, h - 2, '#f0e6cc');
+      if (sy == null || sy > 0.85) MC.text.draw(s, lx, Y, { color: '#2a1a10', font: 'small' });
+    }
+    K.flip = { on: true };
+    return s4.mount({ name: 'p2_flip11', opaque: true, IN: 600, OUT: 1,
+      exit() { K.flip = {}; try { MC.fx.fade(1, 0); } catch (_) {} },
+      update(sc) { if (!flipped && sc.t >= FT) { flipped = true; snd('calendar_flip', { gain: 0.4 }, 'page', { gain: 0.3 }); } if (sc.t >= MS + 700) sc.end({ ok: true }); },
+      input() {},
+      render(sc) {
+        build(); const t = sc.t; g.ctx.drawImage(buf, 0, 0);
+        const mar = proj(P2.PORTS.mar.lon, P2.PORTS.mar.lat);
+        g.rect(Math.round(mar[0]) - 3, Math.round(mar[1]) - 3, 7, 7, '#2a2018'); g.rect(Math.round(mar[0]) - 2, Math.round(mar[1]) - 2, 5, 5, '#d9523c'); tag(P2.PORTS.mar.name, mar[0], mar[1] + 6);
+        const fk = clamp((t - FT) / 1000, 0, 1), sy = Math.abs(Math.cos(fk * Math.PI));
+        tag(fk < 0.5 ? dates[0] : dates[1], mar[0], mar[1] - 22, sy);
+        if (t >= MS) g.ditherFill('#000000', Math.round(clamp((t - MS) / 700, 0, 1) * 16));
+        tempTag('#4a3a26');
+      }
+    });
+  }
+
+  /* ================================================================ 결말 갈래(연습판): ST.sepEnd · ST.sepGrace(검사용) → 교역 판이 끝났으면 그 결과(P2.view.S.result.end) → 없으면 「ㄱ 지갑 + 새 배」(g)
+     은혜 줄: ST.sepGrace → 교역 판 S.story.grace(m1 어음 · m2 페늘롱)를 읽기만. 교역 · 도시 · 저장 코드는 건드리지 않는다 */
+  //   주소로도 고를 수 있다(연습판 확인용): &end=g|n|d|r · &grace=m1,m2(없으면 0)
+  function endInfo() {
+    let e = ST.sepEnd || null, gr = Array.isArray(ST.sepGrace) ? ST.sepGrace : null;
+    try { const q = new URLSearchParams(location.search); if (!e && q.get('end')) e = q.get('end'); if (!gr && q.get('grace') != null) gr = q.get('grace').split(','); } catch (_) {}
+    const S = P2.view && P2.view.S;
+    try { if (!e && S && S.phase === 'end' && S.result && S.result.end) e = S.result.end; } catch (_) {}
+    try { if (!gr && S && S.story && S.story.grace) gr = Object.keys(S.story.grace).filter(k => S.story.grace[k]); } catch (_) {}
+    e = ({ g: 1, n: 1, d: 1, r: 1 })[e] ? e : 'g';
+    return { e, grace: (gr || []).filter(k => k === 'm1' || k === 'm2') };
+  }
+  function endVarOp() { const I = endInfo(); R0().end = I.e; R0().grace = I.grace.join(','); try { MC.game.setVar('p2_end', I.e); } catch (_) {} }
+
+  /* ================================================================ p2end11 — 결말 첫 화면(연습판 결말 화면과 같은 글: 제목 「1829년 9월 5일」 + P2.ENDS[갈래] + 은혜 줄) → 제목 카드 「몬테크리스토 백작」
+     누르면(1.4초 뒤) 다음 · 손이 없으면 12초 · 4초 뒤 저절로. 숫자 표는 교역 판 결과라 이 장면에는 넣지 않는다 */
+  function stEnd(a) {
+    const s4 = S4(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const I = endInfo(), e = I.e, lines = ((P2.ENDS && P2.ENDS[e]) || []).concat(e === 'r' || !P2.END_GRACE ? [] : ['m1', 'm2'].filter(k => I.grace.indexOf(k) >= 0 && P2.END_GRACE[k]).map(k => P2.END_GRACE[k]));
+    const S = { ph: 0, phT: 0 }, TITLE = a.title || '몬테크리스토 백작';                     // 2부 제목 카드(정함 12-08)
+    K.end = { e, ph: 0, n: lines.length };
+    R0().end = e; R0().endLines = lines.length;
+    return s4.mount({ name: 'p2_end11', opaque: true, IN: 1, OUT: 700,
+      init() { try { MC.fx.fade(0, 0); } catch (_) {} },
+      exit() { K.end = {}; },
+      update(sc) {
+        const dt = sc.t - S.phT;
+        if (S.ph === 0 && dt >= (a.ms || 12000)) { S.ph = 1; S.phT = sc.t; K.end.ph = 1; snd('page', { gain: 0.22, pitch: 0.8 }); }
+        else if (S.ph === 1 && dt >= (a.titleMs || 4000)) sc.end({ ok: true });
+      },
+      input(sc, ev) {
+        if (ev.type !== 'tap' || ev.key && ev.key !== 'Enter' && ev.key !== ' ') return;
+        const dt = sc.t - S.phT; if (dt < 1400) return;
+        if (S.ph === 0) { S.ph = 1; S.phT = sc.t; K.end.ph = 1; snd('page', { gain: 0.22, pitch: 0.8 }); } else sc.end({ ok: true });
+      },
+      render(sc) {
+        const W = g.W, H = g.H, x = g.ctx, dt = sc.t - S.phT;
+        R(x, 0, 0, W, H, '#0a0c14');
+        if (S.ph === 0) {
+          const m = 8, bw = W - 2 * m, lh = 13, wr = lines.map((s, i) => MC.text.wrap(s, bw - 20, i ? 'body' : 'bold')), n = wr.reduce((s, q) => s + q.length, 0);
+          const bh = Math.min(H - 20 - safeT() - safeB(), 54 + n * lh + (lines.length - 1) * 6 + 30), by = Math.round((H - bh) / 2);
+          sheet(x, m, by, bw, bh, PAPER, 8); R(x, m + 4, by + 4, bw - 8, 1, '#c8b88e'); R(x, m + 4, by + bh - 5, bw - 8, 1, '#c8b88e');
+          const tw = MC.text.width('1829년 9월 5일', 'big'), tf = tw <= bw - 12 ? 'big' : 'bold';
+          MC.text.draw('1829년 9월 5일', W >> 1, by + 10, { color: INK, font: tf, align: 'center' });
+          let yy = by + (tf === 'big' ? 44 : 30);
+          wr.forEach((q, i) => { q.forEach(l => { MC.text.draw(l, W >> 1, yy, { color: i ? '#4a3a2a' : (e === 'r' ? '#8a2020' : INK), font: i ? 'body' : 'bold', align: 'center' }); yy += lh; }); yy += i ? 6 : 10; });
+          if (dt > 1400 && MC.ui && MC.ui.nextMark) MC.ui.nextMark((W >> 1) - 3, by + bh - 14);
+          if (dt < 700) g.ditherFill('#fffaf0', Math.round((1 - dt / 700) * 16));                // 하얗게 바랜 화면에서
+        } else {
+          const tf = MC.text.width(TITLE, 'big') <= W - 16 ? 'big' : 'bold', k = clamp(dt / 900, 0, 1);
+          x.save(); x.globalAlpha = k; outlineText(TITLE, W >> 1, Math.round(H * 0.44), '#f0e6cc', tf); x.restore();
+        }
+      }
+    });
+  }
+
+  /* ================================================================ 맵 코드 그림(도트로 구움) · 1부 사람 그림의 색만 바꾼 사본 */
+  function makeSprites() {
+    const mk = ST.kit4 && ST.kit4.sprMake; if (!mk) return;
+    // 숄(떨어진 — 골목 돌바닥 위) 16×16
+    mk('p2k11_shawl', 16, 16, P => { P.e(8, 11, 6, 3, '#c8b8a0'); P.e(7, 10, 4, 2, '#e0d4c0'); P.l(3, 12, 13, 9, '#a89880', 1); P.p(12, 13, '#a89880'); P.p(3, 9, '#e0d4c0'); for (let i = 0; i < 4; i++) P.p(4 + i * 3, 14, '#8a7a64'); });
+    // 붉은 비단 지갑(벽난로 모서리 — 그물 · 구리 고리) 16×16
+    mk('p2k11_purse', 16, 16, P => { P.e(11, 12, 3, 3, '#7a1420'); P.e(11, 11, 2, 2, '#b02a36'); P.r(10, 8, 3, 2, '#9a1e2c'); P.p(11, 7, '#a8743a'); P.p(10, 6, '#c89a5a'); P.p(12, 6, '#7a4e22'); P.p(11, 5, '#c89a5a'); P.p(10, 12, '#6e1420'); P.p(12, 11, '#6e1420'); P.p(12, 13, '#e05a62'); });
+    // 1부 찬장 그림 위에 덮는 반쯤 열린 문짝 틈(덮기만) 16×32
+    mk('p2k11_ajar', 16, 32, P => { P.r(8, 10, 5, 13, '#120c08'); P.r(8, 10, 5, 1, '#2a1e14'); P.r(12, 9, 3, 15, '#6a4a2c'); P.r(14, 9, 1, 15, '#8a6a46'); });
+    // 서재 문틈의 빛줄기(밤) 16×16
+    mk('p2k11_slit', 16, 16, P => { P.r(3, 0, 10, 2, '#ffd890'); P.r(5, 2, 6, 1, '#e8b860'); P.r(2, 0, 1, 1, '#c89848'); P.r(13, 0, 1, 1, '#c89848'); });
+    // 책상 위: 봉한 편지 한 줄 · 권총 · 숄로 덮인 권총 · 탁상 종 32×24
+    mk('p2k11_letters', 32, 24, P => { for (let i = 0; i < 4; i++) { P.r(4 + i * 6, 15, 5, 4, '#ece6d2'); P.r(4 + i * 6, 15, 5, 1, '#faf6ea'); P.p(6 + i * 6, 17, '#9a2a22'); } });
+    mk('p2k11_pistol', 32, 24, P => { P.r(17, 7, 10, 2, '#4a4a52'); P.r(17, 7, 10, 1, '#8a8a96'); P.r(12, 8, 6, 3, '#5a3a20'); P.r(11, 10, 3, 3, '#4a2e18'); P.p(16, 6, '#6a6a74'); });
+    mk('p2k11_pist_cov', 32, 24, P => { P.e(19, 9, 9, 4, '#c8b8a0'); P.e(18, 8, 6, 2, '#e0d4c0'); P.l(11, 11, 27, 11, '#a89880', 1); });
+    // 벽시계(둥근 판 · 숫자 없는 눈금 · 바늘 둘 · 흔들이 상자) 16×16 — 벽 칸 위에
+    mk('p2k11_wclock', 16, 16, P => { P.r(5, 9, 6, 7, '#5a3a20'); P.r(6, 10, 4, 5, '#3a2414'); P.p(8, 13, '#c8a44a'); P.e(8, 5, 5, 5, '#5a3a20'); P.e(8, 5, 4, 4, '#ece4cc'); P.l(8, 5, 8, 2, '#1a120c', 1); P.l(8, 5, 10, 6, '#1a120c', 1); P.p(8, 1, '#2a2018'); P.p(12, 5, '#2a2018'); P.p(4, 5, '#2a2018'); P.p(8, 9, '#2a2018'); });
+    mk('p2k11_bell', 16, 16, P => { P.e(8, 12, 4, 1, '#6a5a2a'); P.r(5, 8, 6, 4, '#b8943a'); P.e(8, 8, 3, 2, '#c8a44a'); P.p(7, 7, '#f0d878'); P.r(8, 4, 1, 3, '#8a6a28'); });
+    // 부두: 생장 탑(네모난 돌 탑 · 성가퀴) 32×64 · 초소(나무 지붕 · 회벽) 16×32
+    mk('p2k11_tower', 32, 64, P => {
+      P.r(3, 10, 26, 54, '#a89a84'); P.r(3, 10, 2, 54, '#c8bca4'); P.r(27, 10, 2, 54, '#7a6c58');
+      for (let y = 14; y < 64; y += 6) { P.r(3, y, 26, 1, '#8a7c68'); for (let X = 3 + ((y / 6) % 2) * 4; X < 29; X += 8) P.r(X, y - 5, 1, 5, '#8a7c68'); }
+      for (let X = 3; X < 29; X += 6) P.r(X, 4, 4, 6, '#a89a84'); P.r(3, 9, 26, 1, '#6a5c48');   // 성가퀴
+      P.r(13, 26, 5, 8, '#2a2420'); P.r(13, 44, 5, 8, '#2a2420'); P.r(14, 57, 4, 7, '#3a2e24');   // 좁은 창 · 문
+    });
+    mk('p2k11_post', 16, 32, P => { P.r(2, 10, 12, 20, '#c8bca8'); P.r(2, 10, 1, 20, '#e0d6c4'); P.r(13, 10, 1, 20, '#9a8e7a'); P.r(0, 6, 16, 5, '#5a3e26'); P.r(0, 6, 16, 1, '#7a5a3a'); P.r(5, 18, 6, 12, '#2a2420'); P.r(5, 14, 6, 3, '#3a3430'); });
+    for (const n of ['p2k11_shawl', 'p2k11_purse', 'p2k11_ajar', 'p2k11_slit', 'p2k11_letters', 'p2k11_pistol', 'p2k11_pist_cov', 'p2k11_bell', 'p2k11_wclock','p2k11_tower', 'p2k11_post']) if (ST.kit4.codeSpr) ST.kit4.codeSpr.add(n);
+    const D = MC.data && MC.data.sprites;
+    if (D && D.pals) {
+      D.pals.p2k11_max = { c: '#2a3a66', C: '#1a2646', r: '#b83030', R: '#7a1e22' };                // 막시밀리앙: 1부 군인 그림(ch_guard)의 웃옷 · 깃털만 보병 소위 색으로
+      D.pals.p2k11_msg = { x: '#1e1a16', X: '#3a322a', v: '#4a3a2a', V: '#2e241a', p: '#3a3430', P: '#2a2420' };   // 이탈리아 말씨의 심부름꾼: 1부 하객(남)의 모자 · 옷 색만(짙게)
+      D.pals.p2k11_cust = { c: '#2e4a34', C: '#1e3224', g: '#c8b878', y: '#e8e4d8' };              // 세관 사람: 1부 경관 그림의 웃옷을 짙은 초록 제복으로
+      D.pals.p2k11_cr1 = { x: '#4a3a2a', X: '#6a5a44', v: '#3a4a5a', V: '#26323e' };
+      D.pals.p2k11_cr2 = { x: '#2a2a2a', X: '#4a4a4a', v: '#6a4a2a', V: '#4a321e' };
+      D.pals.p2k11_cr3 = { f: '#4a6a8a', F: '#2e4a66', h: '#3a2418', y: '#c8a050', Y: '#8a6a28' };
+      D.pals.p2k11_cr4 = { f: '#8a5a3a', F: '#6a3e24', h: '#1a1410', y: '#e8e0c8', Y: '#b8ae96' };
+      // 식은 벽난로: 1부 방 벽난로 칸(tl_house_hearth_0) 그대로 · 불꽃 색 셋만 재 · 그을음 색으로(빈 방이라 불이 없다)
+      if (D.pals.hs && D.spr.tl_house_hearth_0 && !D.spr.p2k11_hearth_c) {
+        D.pals.p2k11_hs_cold = Object.assign({}, D.pals.hs, { f: '#6a625a', F: '#8a8078', Z: '#3a302a' });
+        D.spr.p2k11_hearth_c = { pal: 'p2k11_hs_cold', rows: D.spr.tl_house_hearth_0.rows.slice() };
+      }
+    }
+    if (ST.recolor && D && D.pals) {                                                          // 걷는 사람(주인공): 1부 그림 칸 그대로 · 색만 바꾼 새 이름
+      if (D.pals.p2k10_jul) ST.recolor('ch_mercedes', 'ch_p2_julie', 'p2k11_jul', D.pals.p2k10_jul);
+      if (D.pals.p2k10_mor) ST.recolor('ch_morrel', 'ch_p2_mor29', 'p2k11_mor', D.pals.p2k10_mor);
+    }
+  }
+  K.makeSprites = makeSprites;
+
+  ST.kit11Off = () => { K.tap = {}; K.hold = {}; K.run = {}; K.ins = {}; K.cut = {}; K.end = {}; K.flip = {}; };
+  { const po = ST.propsOff; ST.propsOff = () => { if (po) po(); ST.kit11Off(); }; }
+
+  /* ---------------------------------------------------------------- op */
+  const O = MC.events.ops, pres = ST.pres || (f => f);
+  O.p2flip11 = pres(stFlip);
+  O.p2hold11 = pres(stHold);
+  O.p2tap11 = pres(stTap);
+  O.p2run11 = pres(stRun);
+  O.p2ins11 = pres(stIns);
+  O.p2cut11 = pres(stCut);
+  O.p2end11 = pres(stEnd);
+  O.p2endv11 = () => endVarOp();
+  O.p2keep11 = c => { ST.sepKeep = Object.assign(ST.sepKeep || {}, { [c.k]: c.v }); };   // 장면 사이에 넘길 값(① 고름 → ② 모퉁이)
+  if (MC.events.instant && MC.events.instant.add) for (const k of ['p2endv11', 'p2keep11']) MC.events.instant.add(k);
+})(window.MC);
+
+</script>
+<script>/* ==== monte2/src/p2_story_pro11.js ==== */
+// p2_story_pro11.js (v1 12-10 자) — 「9월 5일」 세 장면 자료: ev_a1_sept5_1 · ev_a1_sept5_2 · ev_a1_sept5_3
+//   (대본 docs/part2_scenario 안 세밀판 파일 4(12-08)의 563~853줄. 장사 구간 표 485~502줄 가운데 「9월 5일」 · 결말 은혜 줄만 씀).
+//   부르는 곳: p2_story.js(P2.story.play · playSeq · ?scene=sep1 · sep2 · sep3 · sep). 새 틀(op)은 p2_story_kit11.js.
+// 대사는 대본 글자 그대로(「 / 」 자리 = 줄바꿈 \n). 「>」 줄 · 〔 〕 지시는 상자가 아니라 움직임 · 소리 · 빛으로. 「글:」 = narr 상자 · 「종이:」 = p2_paper 상자.
+//   대사 창 한 줄 13자 · 석 줄을 넘는 「종이:」 둘은 대본의 「 / 」 자리에서 상자 둘로 나눔(글자는 그대로).
+// 맵(모두 save:false):
+//   p2_sep_home   = 모렐의 집 살림방(1부 방 타일 indoor로 새로 짬): 등잔 탁자 · 벽시계 · 위층 계단 · 현관 문
+//   p2_sep_hall   = 위층 복도(밤): 서재 문(문틈 빛줄기) · 작은 창
+//   p2_sep_yard   = 모렐 상회 마당(「모렐 상회」 장면 맵의 타일 그대로) · p2_sep_office = 아래층 사무실(같은) · p2_sep_stair = 좁은 계단(같은)
+//   p2_sep_alley  = 메이앙 길(1부 alley 칸 그대로 — 1부 그 문지기 · 15번지 문)
+//   p2_room5      = 15번지 맨 위층 방(1부 house 칸 그대로 — 비어 있다: 창 · 화덕 · 반쯤 열린 빈 찬장)
+//   p2_sep_study  = 모렐의 서재(「모렐 상회」 위층 방 칸 그대로 — 장부 · 봉한 편지 · 권총 · 탁상 종 · 벽시계)
+//   p2_sep_port   = 마르세유 부두(1부 port 칸 그대로 + 생장 탑 · 초소 · 동쪽 끝 돌계단 두 칸) — 새 파라옹호는 1부 파라옹호 걷는 맵 배 그림 그대로
+//   되감기: p2_room5 안에서 1815년 빛(창가의 노인) · p2_cell_mem(1부 27번의 방 — 촛불 아래 신부)
+// 사람: 쥘리 = 1부 메르세데스 그림 색만 바꾼 사본(「모렐 상회」와 같은 색) · 막시밀리앙 = 1부 군인(ch_guard) 웃옷 색만 · 심부름꾼 = 1부 하객(남) 짙은 색 ·
+//   세관 사람 = 1부 경관 웃옷을 초록으로 · 부두 사람들 = 1부 하객 · 선원 그림 색만 · 고마르 = 1부 선장 그림 · 에드몽 = 앞 장면 신드바드 걷는 그림(검은 수염)
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const SPR = (MC.data && MC.data.sprites && MC.data.sprites.spr) || {};
+  const has = n => !!(SPR[n] || SPR[n + '_0'] || SPR[n + '_down_0']);
+  const one = n => (!SPR[n] && !SPR[n + '_down_0'] && SPR[n + '_0']) ? { "sprite": n, "anim": 400 } : { "sprite": n };
+  const sp = (n, fb) => (has(n) ? one(n) : fb && has(fb) ? one(fb) : {});
+
+  /* ---------- 명령 조각(앞 장면과 같은 꼴) ---------- */
+  const SAY = (who, t, face) => Object.assign({ "op": "say", "who": who, "t": t }, face ? { "face": face } : {});
+  const GEUL = t => SAY("narr", t);                                           // 대본 「글:」
+  const PAPER = t => SAY("p2_paper", t);                                      // 대본 「종이:」
+  const W = ms => ({ "op": "wait", "ms": ms });
+  const F = f => ({ "flag": f }), NF = f => ({ "not": { "flag": f } }), ALL = a => ({ "all": a }), ANY = a => ({ "any": a });
+  const V = (k, v) => ({ "var": k, "eq": v });
+  const EMMW = V('p2q_show', 'emm');                                          // ① 고름: 에마뉘엘에게 보였다
+  const END_N = V('p2_end', 'n'), END_R = V('p2_end', 'r'), END_DR = ANY([ V('p2_end', 'd'), V('p2_end', 'r') ]), SHIP = { "not": END_N };
+  const when = (c, t, e) => (e ? { "op": "if", "cond": c, "then": t, "else": e } : { "op": "if", "cond": c, "then": t });
+  const END = { "op": "end" };
+  const CLOSE = { "op": "fade", "to": 0, "ms": 0 };                          // 대사 창을 닫는다(고름 칸이 빈 말 상자 위에 뜨지 않게)
+  const SET = f => ({ "op": "set", "flag": f });
+  const GLOW = id => ({ "op": "glow", "id": id }), GLOWOFF = id => ({ "op": "glow", "id": id, "off": true });
+  const FACE = (id, dir) => ({ "op": "face", "id": id, "dir": dir });
+  const WALKAT = (at, face) => ({ "op": "p2walk", "at": at, "face": face });
+  const LOOK = (id, opt) => ({ "op": "p2look", "id": id, "opt": !!opt });
+  const SFX = (id, gain, pitch) => ({ "op": "sfx", "id": id, "gain": gain, "pitch": pitch });
+  const MOVE = (id, path, speed, async) => Object.assign({ "op": "move", "id": id, "path": path, "speed": speed || 300 }, async ? { "async": true } : {});
+  const SHOW = (id, v) => ({ "op": "show", "id": id, "v": v !== false });
+  const BEAT = n => ({ "op": "p2beat", "n": n });
+  const FADE = (to, ms) => ({ "op": "fade", "to": to, "ms": ms });
+  const MAP = (id, at) => ({ "op": "map", "id": id, "at": at, "trans": "cut" });
+  const HUDOFF = { "op": "hud", "show": false }, LBOFF = { "op": "letterbox", "on": false, "ms": 0 };
+  const LATER = (ms, ev) => ({ "op": "p2later", "ms": ms, "do": [ { "ev": ev } ] });
+  const JUMP = (id, h, ms) => ({ "op": "jump", "id": id, "h": h, "ms": ms || 220 });
+  const EMO = (id, kind, ms) => ({ "op": "emote", "id": id, "kind": kind, "ms": ms || 1300 });
+  const TAP = (id, ms) => ({ "op": "p2waittap", "id": id, "ms": ms || 30000 });
+  const ZOOM = (z, at, ms) => Object.assign({ "op": "cam", "zoom": z, "ms": ms != null ? ms : 500 }, at ? { "at": at } : {});
+  const CAM = (to, ms) => ({ "op": "cam", "to": to, "ms": ms != null ? ms : 900 });
+  const MUS = (fn, args) => ({ "op": "music", "fn": fn, "args": args });
+  const INS = (kind, ms, o) => Object.assign({ "op": "p2ins11", "kind": kind, "ms": ms }, o || {});
+  const TAPS = (kind, o) => Object.assign({ "op": "p2tap11", "kind": kind }, o || {});
+  const RUN = o => Object.assign({ "op": "p2run11" }, o);
+  const AMB = (id, db, fade) => ({ "op": "p2act", "do": [ { "amb": { "id": id, "db": db || 0, "fade": fade != null ? fade : 1200, "restart": true } } ] });
+  const AMBOFF = ms => ({ "op": "amb", "id": null, "fade": ms || 800 });
+  const LOOP = (id, o) => Object.assign({ "op": "p2loop", "id": id }, o);
+  const LOOPOFF = id => ({ "op": "p2loop", "id": id, "on": false });
+  const CLOCK = on => ({ "op": "p2room9", "clock": !!on });                  // 벽시계 똑딱(kit9 — 1부 똑딱 소리. 2부 p2_clock이 없어)
+  const C = id => '(p2q)' + id;                                              // '('로 시작하는 이벤트 id — 1부 「본 장면」 기록에 남지 않는다
+  const JULP = 'ch_p2_julie', MORP = 'ch_p2_mor29', SAIL = 'ch_p2_dantes_sail';
+  const AS = spr => ({ "op": "sprite", "id": "player", "sprite": spr });
+  const MOR = { "sprite": "ch_morrel", "pal": "p2k10_mor" }, EMM = { "sprite": "ch_guest_b", "pal": "p2k10_emm" }, COC = { "sprite": "ch_father", "pal": "p2k10_coc" };
+  const JUL = { "sprite": "ch_mercedes", "pal": "p2k10_jul" }, MME = { "sprite": "ch_guest_a", "pal": "p2k10_mme" }, PEN = { "sprite": "ch_sailor", "pal": "p2k10_pen" };
+  const MAX = { "sprite": "ch_guard", "pal": "p2k11_max" }, MSG = { "sprite": "ch_guest_b", "pal": "p2k11_msg" }, CUST = { "sprite": "ch_police", "pal": "p2k11_cust" };
+  const PORTER = { "sprite": "ch_guest_a", "pal": "wk_a2" }, GOM = sp('ch_captain', 'ch_sailor'), JAC = sp('ch_jacopo', 'ch_sailor');
+  const CROWD = [ { "sprite": "ch_guest_b", "pal": "wk_b1" }, { "sprite": "ch_guest_a", "pal": "wk_a1" }, { "sprite": "ch_sailor" }, { "sprite": "ch_guest_b", "pal": "p2k11_cr1" },
+    { "sprite": "ch_guest_a", "pal": "p2k11_cr3" }, { "sprite": "ch_jacopo", "pal": "p2k10_sa" }, { "sprite": "ch_guest_b", "pal": "p2k11_cr2" }, { "sprite": "ch_guest_a", "pal": "p2k11_cr4" },
+    { "sprite": "ch_sailor", "pal": "p2k10_sb" }, { "sprite": "ch_guest_b", "pal": "wk_b2" }, { "sprite": "ch_guest_a", "pal": "wk_a2" } ];
+  // 벽시계 종(1부 bell을 높고 작게) · 먼 종탑(1부 먼 종) — 2부 소리가 없어 1부 것을 빌림
+  const STRIKE = (g) => SFX("bell", g || 0.2, 1.55);
+  const STRIKES = (n, gap, g) => { const a = []; for (let i = 0; i < n; i++) { a.push(STRIKE(g)); if (i < n - 1) a.push(W(gap)); } return a; };
+  const TOWER = (g, p) => SFX("_bell_far", g || 0.34, p || 0.85);
+  const STEPS = (n, gain, pitch, gap, id) => { const a = []; for (let i = 0; i < n; i++) a.push(SFX(id || "step_wood", gain * (0.7 + 0.3 * i / n), pitch + (i % 2) * 0.04), W(gap)); return a; };
+
+  /* ---------- 빛 ---------- */
+  const lightOf = (grade, vig, light) => [ { "op": "p2act", "do": [ { "tone": null } ] }, Object.assign({ "op": "grade", "ms": 0 }, grade), { "op": "vignette", "a": vig, "ms": 0 }, Object.assign({ "op": "light", "ms": 0 }, light) ];
+  const TO = (grade, ms, light) => ({ "op": "p2act", "do": [ { "grade": grade, "ms": ms }, ...(light ? [ { "light": light, "ms": ms } ] : []) ] });
+  const EVEG = { "sat": 0.85, "tint": "#ffb060", "ta": 0.16 }, EVEL = { "dark": 0.55, "r": 64, "at": [3, 3], "color": "#ffc070", "flicker": true, "post": false };
+  const EVE = lightOf(EVEG, 0.35, EVEL);                                                                    // 9월 4일 저녁 — 살림방의 등잔
+  const NIGHT = lightOf({ "sat": 0.6, "tint": "#6070a0", "ta": 0.2 }, 0.5, { "dark": 0.72, "r": 34, "at": [4, 1.8], "color": "#ffd890", "flicker": true, "post": false });   // 밤 — 서재 문틈의 빛줄기만
+  const MORN = lightOf({ "sat": 0.95, "tint": "#fff4dc", "ta": 0.06 }, 0.12, { "dark": 0 });               // 5일 아침 — 맑은 늦여름
+  const YARD = lightOf({ "sat": 0.95, "tint": "#fff4dc", "ta": 0.05 }, 0.06, { "dark": 0 });
+  const ALLEYM = lightOf({ "sat": 0.92, "tint": "#fff0d0", "ta": 0.07 }, 0.1, { "dark": 0 });              // 골목 — 그늘과 볕이 반반
+  const OFFICE = lightOf({ "sat": 0.82, "tint": "#f0d8b0", "ta": 0.12 }, 0.24, { "dark": 0.12 });
+  const ROOM5G = { "sat": 0.85, "tint": "#eef2ff", "ta": 0.08 }, ROOM5LT = { "dark": 0.3, "r": 72, "at": [2, 1], "color": "#ffffff", "flicker": false, "post": false };
+  const ROOM5 = lightOf(ROOM5G, 0.3, ROOM5LT);                                                             // 맨 위층 방 — 창 하나의 흰빛
+  const R15G = { "sat": 1.0, "tint": "#ffb060", "ta": 0.12 }, R15LT = { "dark": 0.16, "r": 96, "at": [2, 2], "color": "#ffd8a0", "flicker": false, "post": false };   // 1815년의 빛(따뜻한 노랑 — 앞 장면 p2_room15와 같은 빛)
+  const STUDY = lightOf({ "sat": 0.85, "tint": "#f0e0c0", "ta": 0.1 }, 0.3, { "dark": 0.35, "r": 60, "at": [4.5, 3], "color": "#fff4d8", "flicker": false, "post": false });   // 커튼을 반쯤 친 늦은 오전 — 책상 위만 밝다
+  const NOONA = lightOf({ "sat": 1.0, "tint": "#fff0cc", "ta": 0.08 }, 0.05, { "dark": 0 });               // 정오에 가까운 볕
+  const STAIRL = lightOf({ "sat": 0.82, "tint": "#e8d4b8", "ta": 0.12 }, 0.3, { "dark": 0.2 });
+  const PORTL = lightOf({ "sat": 1.12, "tint": "#fff8e8", "ta": 0.05 }, 0.04, { "dark": 0 });              // 한낮의 센 볕, 물빛이 하얗게
+  const MEMC = lightOf({ "sat": 0.4, "tint": "#c8a070", "ta": 0.3 }, 0.5, { "dark": 0.72, "r": 40, "at": [4.5, 3.6], "color": "#ffb060", "flicker": true, "post": false });   // 되감기: 어두운 방, 촛불
+
+  let installed = false;
+  function install() {
+    if (installed) return; installed = true;
+    const M1 = ST.scenes.mor1 || (ST.wipScenes && ST.wipScenes.mor1);
+    if (M1 && M1.install) M1.install();                                        // 앞 장면들의 화자 · 코드 그림 · 「모렐 상회」 맵 · 되감기 맵(p2_cell_mem)
+    const SPK = (MC.data && MC.data.speakers) || {}, add = {};
+    if (!SPK.p2_max) add.p2_max = { "name": "막시밀리앙", "portrait": null, "color": "#b8c8e8", "voice": "guest" };
+    if (!SPK.p2_mme) add.p2_mme = { "name": "모렐 부인", "portrait": null, "color": "#e0c8d8", "voice": "guest" };
+    if (!SPK.p2_msgr) add.p2_msgr = { "name": "심부름꾼", "portrait": null, "color": "#c8c0b0", "voice": "guest" };
+    if (!SPK.p2_dock) add.p2_dock = { "name": "부두 사람", "portrait": null, "color": "#d0c8b8", "voice": "guest" };
+    if (Object.keys(add).length) MC.addSpeakers(add);
+    if (ST.kit11 && ST.kit11.makeSprites) ST.kit11.makeSprites();
+    const O_ = (id, x, y, spr, o) => Object.assign({ "id": id, "type": "thing", "x": x, "y": y }, typeof spr === 'string' ? { "sprite": spr } : spr || {}, o || {});
+    const NPC = (id, x, y, dir, s, o) => Object.assign({ "id": id, "type": "npc", "x": x, "y": y, "dir": dir }, s, o || {});
+    const TRIG = (id, x, y, ev, cond) => ({ "id": id, "type": "trigger", "x": x, "y": y, "event": ev, "cond": cond });
+    const BLOCK = (id, x, y) => O_(id, x, y, null, { "solid": true });
+    const M = MC.data.maps;
+    const ROOMSET = { "tileset": "indoor", "ui": "act5", "save": false, "banner": false, "edgeFill": false, "landZoom": 2, "camAnchor": "center" };
+    const tilesOf = id => (M[id] && M[id].tiles || []).slice();
+    const keep = (id, ids) => ((M[id] && M[id].objects) || []).filter(o => ids.indexOf(o.id) >= 0).map(o => { const c = Object.assign({}, o); delete c.event; delete c.cond; return c; });
+    const setT = (rows, x, y, ch) => { if (rows[y]) rows[y] = rows[y].slice(0, x) + ch + rows[y].slice(x + 1); };
+
+    // 부두: 1부 port 칸 + 동쪽 끝 돌계단(21~22열 · 15~16행 — 에드몽은 22열로 내려간다)
+    const PT = tilesOf('port'); for (const q of [[21, 15], [22, 15], [21, 16], [22, 16]]) setT(PT, q[0], q[1], '=');   // 돌계단 그림(2칸 폭) 밑
+    const hull = [ O_('hull', 8, 29, 'ob_pharaon_hull', { "w": 10, "solid": false, "z": -1, "cond": SHIP }) ];   // 1부 파라옹호 그림 그대로(자리도 1부 port 8,29). 1부의 반쯤 내린 흰 깃발(ob_pharaon_flag)은 조기라 새 배에는 달지 않음
+    const crowdAt = [ [5, 14], [6, 14], [7, 14], [8, 14], [9, 14], [16, 14], [17, 14], [18, 14], [19, 14], [6, 13], [8, 13], [16, 13], [18, 13], [19, 13], [7, 12], [10, 12], [14, 12], [17, 12], [19, 12], [9, 11], [15, 11], [19, 11], [19, 10], [13, 10] ];
+    const crowd = crowdAt.map((q, i) => NPC('cr' + i, q[0], q[1], 'down', CROWD[i % CROWD.length]));
+    const fence = []; for (let y = 5; y <= 9; y++) fence.push(BLOCK('fz' + y, 19, y));   // 초소 쪽 그늘과 사람들 사이(보이지 않는 막힘 — 사람들 등이 막는다)
+
+    MC.addMaps({
+      /* 모렐의 집 살림방(10×9) — 창 둘 · 선반 · 등잔 탁자(3,3) · 벽시계(6,1) · 위층 계단(8,2) · 현관(4,8) */
+      "p2_sep_home": Object.assign({}, ROOMSET, { "vignette": 0.3,
+        "tiles": [ "^^^^^^^^^^", "^#W##S#W#^", "^........^", "^........^", "^..::::..^", "^..::::..^", "^........^", "^........^", "^^^^D^^^^^" ],
+        "spawns": { "default": [3, 4, "right"], "lamp": [3, 4, "right"], "morn": [3, 5, "up"], "stair": [8, 3, "up"] },
+        "objects": [
+          O_('table', 3, 3, sp('ob_table_small')), O_('lamp', 3, 3, sp('ob_lamp_fat', 'ob_tallow'), { "solid": false, "z": 1 }),
+          O_('wclock', 6, 1, 'p2k11_wclock', { "solid": false, "z": 40 }),
+          O_('stairs', 8, 2, sp('ob_stairs_up_red'), { "solid": false, "event": C('stairs'), "cond": ALL([ F('p2q.on'), NF('p2q.up') ]) }),
+          O_('stairs0', 8, 2, sp('ob_stairs_up_red'), { "solid": false, "cond": ANY([ NF('p2q.on'), F('p2q.up') ]) }),
+          O_('fdoor', 4, 8, null, { "event": C('fdoor'), "cond": ALL([ F('p2q.b4'), NF('p2q.out') ]) }),
+          NPC('mor_h', 4, 4, 'left', MOR, { "cond": NF('p2q.mup') }),                                              // 박 1 — 딸에게 손을 내미는 모렐
+          NPC('mme_m', 2, 4, 'right', MME, { "cond": F('p2q.morn') }),                                              // 박 3 — 아침
+          NPC('max_m', 4, 7, 'up', MAX, { "cond": ALL([ F('p2q.max'), NF('p2q.mgo') ]) }),
+          NPC('mor_m', 8, 2, 'down', MOR, { "cond": ALL([ F('p2q.mdown'), NF('p2q.mgo') ]) })
+        ]
+      }),
+      /* 위층 복도(9×6, 밤) — 작은 창(2,1) · 서재 문(4,1)과 문틈의 빛줄기 · 계단 어귀(5,4) */
+      "p2_sep_hall": Object.assign({}, ROOMSET, { "vignette": 0.5,
+        "tiles": [ "^^^^^^^^^", "^#W#D#^^^", "^.....^^^", "^.....^^^", "^.....^^^", "^^^^^^^^^" ],
+        "spawns": { "default": [5, 4, "up"], "stair": [5, 4, "up"] },
+        "objects": [
+          O_('slit', 4, 2, 'p2k11_slit', { "solid": false, "z": -1 }),
+          O_('hstair', 5, 4, sp('ob_stairs_up_red'), { "solid": false, "z": -1 }),
+          NPC('mme_n', 4, 2, 'up', MME, { "event": C('mme_n') }),                                                   // 열쇠 구멍에 눈을 댄 어머니
+          TRIG('sd', 3, 2, C('sd'), ALL([ F('p2q.hall'), NF('p2q.sd') ]))
+        ]
+      }),
+      /* 모렐 상회 마당(「모렐 상회」 맵 칸 그대로) — 문간의 심부름꾼 · ③ 부두로 몰려가는 사람들 */
+      "p2_sep_yard": {
+        "tileset": "town", "ui": "act5", "save": false, "banner": false, "edgeFill": false, "landZoom": 2, "camAnchor": "center", "vignette": 0.06, "tiles": tilesOf('p2_mor_yard'),
+        "spawns": { "default": [6, 3, "down"], "house": [6, 3, "down"], "gate": [5, 10, "up"] },
+        "objects": [
+          ...keep('p2_mor_yard', ['sign', 'cart']),
+          NPC('msg', 6, 5, 'up', MSG, { "cond": ALL([ F('p2q.out'), NF('p2q.msgo') ]) }),                           // 모자를 깊이 쓴 낯선 사내
+          O_('ygate', 5, 12, null, { "solid": false, "event": C('ygate'), "cond": ALL([ F('p2q.yard'), NF('p2q.gate') ]) }),
+          NPC('yr1', 1, 11, 'right', CROWD[0], { "cond": F('p2q.yard') }), NPC('yr2', 3, 10, 'right', CROWD[1], { "cond": F('p2q.yard') }),
+          NPC('yr3', 0, 12, 'right', CROWD[2], { "cond": F('p2q.yard') }), NPC('yr4', 8, 10, 'right', CROWD[4], { "cond": F('p2q.yard') }),
+          NPC('yr5', 9, 12, 'right', CROWD[3], { "cond": F('p2q.yard') })
+        ]
+      },
+      /* 아래층 사무실(「모렐 상회」 맵 칸 · 책상 그대로) — 편지를 읽는 에마뉘엘 */
+      "p2_sep_office": Object.assign({}, ROOMSET, { "vignette": 0.24, "tiles": tilesOf('p2_mor_office'),
+        "spawns": { "default": [5, 8, "up"], "door": [5, 8, "up"] },
+        "objects": [
+          ...keep('p2_mor_office', ['edesk', 'cdesk', 'pap1', 'dish', 'desk1', 'desk2', 'desk3', 'desk4', 'dry1', 'dry2', 'dry3', 'dry4', 'stairs']),
+          NPC('emm_o', 2, 2, 'down', EMM), NPC('coc_o', 8, 2, 'down', COC)
+        ]
+      }),
+      /* 좁은 계단(「모렐 상회」 맵 칸 그대로) — ② 달리기 셋째: 대기실의 코클레스가 일어선다 */
+      "p2_sep_stair": Object.assign({}, ROOMSET, { "vignette": 0.3, "tiles": tilesOf('p2_mor_stair'),
+        "spawns": { "default": [3, 9, "up"], "bot": [3, 9, "up"] },
+        "objects": [
+          ...keep('p2_mor_stair', ['steps', 'rail']), ...[3, 4, 5, 6, 7, 8].map(y => BLOCK('rb' + y, 4, y)),
+          NPC('coc_st', 2, 3, 'right', COC)
+        ]
+      }),
+      /* 메이앙 길(1부 alley 칸 그대로) — 15번지 문(3,3)과 문지기(2,4) · 골목 아래 모퉁이(7,21) · 떨어진 숄 */
+      "p2_sep_alley": {
+        "tileset": "town", "ui": "act5", "save": false, "banner": false, "vignette": 0.1, "tiles": tilesOf('alley'),
+        "spawns": { "default": [6, 22, "up"], "port": [6, 22, "up"], "top15": [3, 4, "down"], "mid": [5, 12, "down"] },
+        "objects": [
+          ...keep('alley', ['sign', 'bench', 'laundry1', 'laundry2']),
+          NPC('porter', 2, 4, 'right', PORTER),                                                                     // 1부 ev_a1_father의 그 문지기
+          O_('door15', 3, 3, null, { "event": C('door15'), "cond": ALL([ F('p2q.alley'), NF('p2q.d15') ]) }),
+          O_('door15b', 3, 3, null, { "event": C('door15b'), "cond": ALL([ F('p2q.key'), NF('p2q.in5') ]) }),
+          NPC('emm_c', 7, 21, 'up', EMM, { "event": C('emm_c'), "cond": ALL([ EMMW, F('p2q.alley'), NF('p2q.s2') ]) }),   // (에마뉘엘 갈래) 골목 아래 모퉁이
+          O_('shawl', 5, 5, 'p2k11_shawl', { "solid": false, "z": -1, "cond": F('p2q.shawl') })
+        ]
+      },
+      /* 15번지 맨 위층 방(1부 house 칸 그대로) — 비었다: 창(2,1) · 화덕(4,1) 모서리의 붉은 비단 지갑 · 반쯤 열린 빈 찬장(7,2). 1815년의 빛에만 창가의 노인 */
+      "p2_room5": {
+        "tileset": "house", "ui": "act5", "save": false, "banner": false, "edgeFill": false, "landZoom": 2, "camAnchor": "center", "vignette": 0.3, "tiles": tilesOf('house'),
+        "spawns": { "default": [4, 6, "up"], "door": [4, 6, "up"] },
+        "objects": [
+          O_('win5', 2, 1, null, { "event": C('win5') }),
+          O_('hearth5', 4, 1, null, { "event": C('hearth5') }),
+          O_('hcold', 4, 1, sp('p2k11_hearth_c'), { "solid": false, "z": -1, "cond": ANY([ NF('p2q.r15'), F('p2q.r15x') ]) }),   // 식은 벽난로(1부 칸 색만 — 1815년 빛 동안만 1부 그대로 불이 탄다)
+          O_('purse5', 4, 1, 'p2k11_purse', { "solid": false, "z": 40, "cond": ALL([ NF('p2q.lift'), ANY([ NF('p2q.r15'), F('p2q.r15x') ]) ]) }),   // 1815년 빛 동안에는 지갑이 없다
+          O_('cup5', 7, 2, sp('ob_cupboard'), { "event": C('cup5') }), O_('ajar', 7, 2, 'p2k11_ajar', { "solid": false, "z": 40 }),
+          NPC('f15', 2, 2, 'up', sp('ch_father'), { "cond": ALL([ F('p2q.r15'), NF('p2q.r15x') ]) }),
+          O_('rdoor5', 4, 7, null, { "event": C('rdoor5'), "cond": ALL([ F('p2q.lift'), NF('p2q.gone') ]) })
+        ]
+      },
+      /* 모렐의 서재(「모렐 상회」 위층 방 칸 그대로) — 책상(4,3) 위 장부 · 봉한 편지 · 권총 · 탁상 종 · 벽시계(7,1) · 등을 문 쪽으로 앉은 모렐(4,4) */
+      "p2_sep_study": Object.assign({}, ROOMSET, { "vignette": 0.3, "tiles": tilesOf('p2_mor_room'),
+        "spawns": { "default": [10, 8, "up"], "corner": [10, 8, "up"], "seat": [4, 4, "down"] },
+        "objects": [
+          O_('marm', 4, 4, 'p2k9_arm_b', { "solid": false, "z": -1 }),
+          O_('desk', 4, 3, sp('ob_desk'), { "w": 2 }),
+          O_('ledger', 4, 3, 'p2k10_led_o', { "w": 2, "solid": false, "z": 40 }),
+          O_('letters', 4, 3, 'p2k11_letters', { "w": 2, "solid": false, "z": 41, "cond": F('p2q.let') }),
+          O_('pistol', 4, 3, 'p2k11_pistol', { "w": 2, "solid": false, "z": 42, "cond": ALL([ ANY([ NF('p2q.pick'), F('p2q.drop') ]), NF('p2q.pcov') ]) }),
+          O_('pcov', 4, 3, 'p2k11_pist_cov', { "w": 2, "solid": false, "z": 42, "cond": F('p2q.pcov') }),
+          O_('bell', 5, 3, 'p2k11_bell', { "solid": false, "z": 43 }),
+          O_('dpurse', 4, 3, 'p2k11_purse', { "solid": false, "z": 44, "cond": F('p2q.dp') }),
+          O_('wclock', 7, 1, 'p2k11_wclock', { "solid": false, "z": 40 }),
+          O_('ship', 9, 1, 'p2k10_ship', { "w": 2, "solid": false, "z": 40 }),
+          NPC('mor_s', 4, 4, 'up', MOR, { "cond": NF('p2q.mp') }),
+          NPC('max_s', 6, 3, 'left', MAX, { "cond": NF('p2q.maxo') }),
+          NPC('jul_s', 5, 8, 'up', JUL, { "cond": ALL([ F('p2q.jin'), NF('p2q.end2') ]) }), NPC('jul_e', 5, 5, 'up', JUL, { "cond": F('p2q.end2') }),
+          NPC('mme_s', 5, 8, 'up', MME, { "cond": ALL([ F('p2q.fam2'), NF('p2q.end2') ]) }), NPC('mme_e', 3, 3, 'right', MME, { "cond": F('p2q.end2') }),
+          NPC('emm_s', 4, 8, 'up', EMM, { "cond": ALL([ F('p2q.fam2'), NF('p2q.emmo') ]) }),
+          O_('sdoor5', 5, 9, null, { "event": C('sdoor5'), "cond": ALL([ F('p2q.b1'), NF('p2q.go') ]) })
+        ]
+      }),
+      /* 마르세유 부두(1부 port 칸) — 생장 탑(1,19) 앞에 닻을 내린 새 파라옹호 · 부두를 메운 사람들(배 쪽을 봄) · 모렐 집안(10~15,14) · 초소(21,12)와 그 뒤 그늘 · 동쪽 끝 돌계단(22,15~16) */
+      "p2_sep_port": {
+        "tileset": "town", "ui": "act5", "save": false, "banner": false, "vignette": 0.04, "tiles": PT,
+        "spawns": { "default": [10, 2, "down"], "top": [10, 2, "down"], "post": [22, 11, "left"], "shade2": [20, 11, "left"] },
+        "objects": [
+          ...keep('port', ['board', 'fish', 'lamp_a', 'lighthouse']),
+          O_('tower', 1, 19, 'p2k11_tower', { "w": 2, "solid": false, "z": -1 }),
+          ...hull,
+          O_('stern', 13, 28, null, { "solid": false, "cond": SHIP }),
+          NPC('gom', 14, 21, 'left', GOM, { "cond": SHIP }), NPC('pen_d', 10, 19, 'up', PEN, { "cond": SHIP }),       // 갑판의 고마르 선장 · 뱃전의 페늘롱
+          NPC('pen_q', 17, 13, 'down', PEN, { "cond": END_N }),                                                     // (ㄴ) 배가 없어 부두에 선 페늘롱
+          O_('post', 21, 12, 'p2k11_post'),
+          ...crowd, ...fence,
+          NPC('cust', 17, 10, 'right', CUST, { "cond": END_DR }),                                                   // (ㄷ · ㄹ) 초소 쪽을 오래 보는 제복 하나
+          NPC('max_q', 10, 14, 'down', MAX), NPC('mme_q', 11, 14, 'down', MME), NPC('jul_q', 13, 14, 'down', JUL), NPC('emm_q', 14, 14, 'down', EMM), NPC('coc_q', 15, 14, 'down', COC),
+          NPC('mor_q', 12, 14, 'down', MOR, { "cond": F('p2q.ed') }),
+          TRIG('qspot', 12, 14, C('qspot'), ALL([ F('p2q.port'), NF('p2q.arr') ])),
+          TRIG('shade', 20, 11, C('shade'), ALL([ F('p2q.ed'), NF('p2q.shade') ])),
+          O_('steps', 21, 16, sp('p2k6_steps'), { "w": 2, "solid": false, "z": -1, "event": C('steps'), "cond": F('p2q.b4') }),
+          O_('jboat', 23, 19, sp('p2k5_boat_h', 'ob_rowboat'), { "w": 2, "solid": false, "z": -1, "cond": F('p2q.boat') }),
+          NPC('jac', 23, 18, 'up', JAC, { "cond": F('p2q.boat') }),
+          NPC('ed_b', 22, 17, 'down', sp(SAIL), { "cond": F('p2q.edb') }),
+          O_('yacht', 17, 27, sp('p2k5_yacht_m'), { "w": 2, "solid": false, "z": -1 })
+        ],
+        "ambient": [ { "kind": "glint", "every": 1300, "n": [2, 3] }, { "kind": "gull", "every": 12000, "first": 3500 } ]
+      }
+    });
+
+    const FARIA_LAST = "……나를 봐서.";
+    MC.addEvents({
+      /* ================================================================ ev_a1_sept5_1 — 9월 5일 ① 열쇠와 편지 */
+      /* 들어오는 법: 장사 구간 마지막 보름이 넘어가면(1부 calendar_flip) 지도가 걷히고 등잔 하나가 켜진다 */
+      [C('s1')]: [
+        HUDOFF, LBOFF, AS(JULP),
+        FADE(1, 0), { "op": "p2black", "on": false },
+        { "op": "p2flip11", "dates": [ "8월 말", "9월 4일" ] },
+        FADE(1, 0), ...EVE, TO(EVEG, 0, Object.assign({}, EVEL, { "dark": 0.85, "r": 8 })), FACE('player', 'right'),
+        CLOCK(true), AMB("house", -14, 600),                                  // 〔4일 밤은 곡 없음. 벽시계〕
+        FADE(0, 700), W(200), SFX("cloth_slip", 0.1, 1.4), TO(EVEG, 900, EVEL), W(1100),   // 등잔 하나가 켜진다
+        /* ── 박 1 — 열쇠 ── */
+        BEAT(1),
+        ZOOM(2, [3.5, 3.8], 0), JUMP('mor_h', 1, 200), W(300),               // > 모렐이 딸에게 손을 내민다
+        SAY("morrel", "쥘리,\n서재 열쇠를 다오."),
+        SAY("p2_julie", "왜요, 아버지?\n제가 뭘 잘못했어요?"),
+        SAY("morrel", "아니다.\n그냥 다오."),
+        { "op": "p2hold11", "kind": "apron" },                                 // [조작: 앞치마 주머니 위를 누른 채] 누르는 동안 열쇠 모양이 천에 비친다
+        SAY("p2_julie", "……제 방에\n두고 왔어요."),
+        W(1800),                                                               // > 모렐이 딸을 한참 본다
+        MOVE('mor_h', 'R U U R R R', 330), SET('p2q.mup'), ...STEPS(4, 0.16, 0.9, 330),   //   말없이 위층으로 올라간다
+        ZOOM(1, null, 400),
+        /* ── 박 2 — 밤 ── */
+        BEAT(2),
+        TO({ "sat": 0.7, "tint": "#8080b0", "ta": 0.2 }, 1500, Object.assign({}, EVEL, { "dark": 0.72, "r": 40 })), W(1200),   // 등잔이 잦아든 밤
+        SET('p2q.on'), GLOW('stairs'),                                         // [걷기: 쥘리 — 어두운 복도에서 서재 문 앞까지]
+        LATER(40000, C('stairs'))
+      ],
+      [C('stairs')]: [
+        when(ANY([ NF('p2q.on'), F('p2q.up') ]), [ END ]),
+        SET('p2q.up'), GLOWOFF('stairs'), WALKAT([8, 3], 'up'), LOOK('stairs'),
+        ...STEPS(4, 0.12, 1.25, 280), FADE(1, 400), W(100),
+        MAP('p2_sep_hall', 'stair'), HUDOFF, AS(JULP), ...NIGHT, FACE('player', 'up'),
+        FADE(0, 600), W(200),
+        SET('p2q.hall'),                                                       //   문틈의 빛줄기 · 그 앞에 어머니가 무릎을 꿇고 열쇠 구멍에 눈을 대고 있다
+        LATER(40000, C('sd'))
+      ],
+      [C('sd')]: [
+        when(ANY([ NF('p2q.hall'), F('p2q.sd') ]), [ END ]),
+        SET('p2q.sd'), WALKAT([3, 2], 'right'), LOOK('sd'), W(300),
+        GLOW('mme_n'),                                                         // [살핌: 어머니](찾을 것)
+        LATER(60000, C('mme_n'))
+      ],
+      [C('mme_n')]: [
+        when(ANY([ NF('p2q.sd'), F('p2q.mme') ]), [ END ]),
+        SET('p2q.mme'), GLOWOFF('mme_n'), WALKAT([3, 2], 'right'), LOOK('mme_n'),
+        ZOOM(2, [3.5, 2.4], 500), W(300),
+        FACE('mme_n', 'left'), W(500),                                         // → 모렐 부인이 눈을 떼고 쥘리를 본다. 고개를 젓는다
+        FACE('mme_n', 'down'), W(180), FACE('mme_n', 'left'), W(180), FACE('mme_n', 'down'), W(180), FACE('mme_n', 'left'), W(400),
+        JUMP('mme_n', 1, 160), SFX("cloth_slip", 0.08, 1.3), W(260), JUMP('mme_n', 1, 160), W(400),   //   손으로 네모를 그려 보인다 — 도장 찍힌 종이
+        SAY("p2_mme", "(작게) 인지 붙은 종이에\n뭘 쓰고 계셔."),
+        FACE('player', 'down'), FACE('mme_n', 'down'), W(900),                // (어두운 복도에 나란히 앉은 모녀 그대로)
+        ...STRIKES(12, 420, 0.16), W(900),                                     // 〔벽시계 — 열두 번〕
+        ...STEPS(4, 0.09, 0.78, 420), W(500),                                  // 〔위층을 오가는 발소리〕
+        STRIKE(0.16), W(1100),                                                 // 〔한 번〕
+        ...STEPS(4, 0.09, 0.78, 420), W(500),
+        ...STRIKES(2, 420, 0.16), W(1100),                                     // 〔두 번〕
+        ...STEPS(3, 0.08, 0.78, 460), W(600),
+        ...STRIKES(3, 420, 0.16), W(1800),                                     // 〔세 번. 발소리가 멎는다〕
+        /* ── 박 3 — 아침 ── */
+        BEAT(3),
+        FADE(1, 1200), W(300), ZOOM(1, null, 0),
+        MAP('p2_sep_home', 'morn'), HUDOFF, AS(JULP), ...MORN, FACE('player', 'right'), SET('p2q.morn'), SET('p2q.mup'),
+        AMB("harbor", -18, 600),                                               // 〔음악: p2_sept5_a 낮게〕 — 2부 곡이 없어 곡 없이 벽시계 똑딱만 이어 감
+        FADE(0, 900), W(300),
+        GEUL("9월 5일. 아침."),
+        SFX("door_wood", 0.32, 1.0), SET('p2q.max'), W(200),                  // > 현관이 열린다. 군복의 젊은이가 먼지를 뒤집어쓴 채 들어온다
+        MOVE('max_m', 'U U', 260), FACE('player', 'down'), W(200),
+        SAY("p2_max", "어머니.\n님에서 밤새 말을 달려왔어요."),
+        ...STEPS(4, 0.2, 1.0, 300), SET('p2q.mdown'), W(100),                  // > 모렐이 내려온다. 얼굴이 희지만 차분하다
+        MOVE('mor_m', 'D L L L', 320), FACE('mor_m', 'left'), FACE('player', 'up'), W(300),
+        JUMP('mor_m', 1, 220), JUMP('mme_m', 1, 220), W(500), JUMP('player', 1, 220), SFX("cloth_slip", 0.12, 0.9), W(900),   //   아내와 딸을 오래 안는다
+        SAY("morrel", "쥘리, 오늘은\n어머니 곁에 있어라."),
+        FACE('mor_m', 'down'),
+        SAY("morrel", "막시밀리앙,\n나랑 서재로 가자."),
+        MOVE('mor_m', 'R R R U', 300, true), W(700), MOVE('max_m', 'U U R R R R U', 280), SET('p2q.mgo'), ...STEPS(3, 0.14, 0.9, 300),
+        /* ── 박 4 — 편지 ── */
+        BEAT(4),
+        SET('p2q.b4'), GLOW('fdoor'),                                          // [걷기: 쥘리 — 현관 계단을 내려가 문간까지]
+        LATER(40000, C('fdoor'))
+      ],
+      [C('fdoor')]: [
+        when(ANY([ NF('p2q.b4'), F('p2q.out') ]), [ END ]),
+        SET('p2q.out'), GLOWOFF('fdoor'), WALKAT([4, 7], 'down'), LOOK('fdoor'),
+        SFX("door_wood", 0.26, 1.05), FADE(1, 400), ...STEPS(5, 0.2, 1.1, 200), CLOCK(false),
+        MAP('p2_sep_yard', 'house'), HUDOFF, AS(JULP), ...YARD, FACE('player', 'down'), AMB("harbor", -10, 500),
+        FADE(0, 500), W(400),                                                  // → 문밖에 낯선 사내. 모자를 깊이 썼다
+        MOVE('msg', 'U', 280), W(200),
+        SAY("p2_msgr", "쥘리 모렐 아가씨?\n이걸 꼭 손수 받으시랍니다."),
+        SFX("page", 0.24, 1.1), W(300),                                        // > 이탈리아 말씨. 사내는 편지를 건네고 골목으로 사라진다
+        MOVE('msg', 'D D D D D D D', 230), SET('p2q.msgo'), W(500),
+        TAPS('env'),                                                           // [살핌: 편지] → 봉투에 「쥘리 모렐 양」. 봉랍에 무늬 없음(손에 든 편지라 아래 띠 — 한 번 눌러 연다)
+        PAPER("메이앙 길 15번지. 문지기에게"),                                  //   (한 상자 넉 줄 → 대본 「 / 」 자리에서 둘로)
+        PAPER("맨 위층 방 열쇠를 달라 하십시오."),
+        PAPER("벽난로 모서리의 붉은 비단 지갑을"),                              //   (같음)
+        PAPER("열한 시 전에 아버님께 드리십시오."),
+        PAPER("덧붙임 ─ 꼭 혼자 오십시오.\n아니면 문지기가 열쇠를 주지 않습니다."),
+        PAPER("─ 뱃사람 신드바드"),
+        SAY("p2_julie", "신드바드……"),
+        SAY("p2_julie", "계단에서 그분이\n말한 이름이야."),
+        CLOSE, { "op": "choice", "var": "p2q_show", "opts": [                  // [고름: 쥘리가 — 에마뉘엘에게 보인다 / 혼자 간다]
+          { "t": "에마뉘엘에게 보인다", "v": "emm", "do": [
+            { "op": "p2keep11", "k": "show", "v": "emm" },
+            SFX("step_wood", 0.3, 1.2), FADE(1, 300), W(100),                  // > 쥘리가 아래층 사무실로 뛰어 들어간다. 에마뉘엘이 편지를 읽는다
+            MAP('p2_sep_office', 'door'), HUDOFF, AS(JULP), ...OFFICE, FACE('player', 'up'), AMB("hush_room", -12, 400),
+            FADE(0, 300), WALKAT([3, 2], 'left'), FACE('emm_o', 'right'),
+            SFX("page", 0.26, 1.0), W(500), EMO('emm_o', 'exclaim', 900), SFX("creak", 0.16, 1.3), JUMP('emm_o', 2, 200), W(400),
+            SAY("p2_emmanuel", "가요. 열한 시면\n아버님은 파산을 알리셔야 해요."),
+            SAY("p2_emmanuel", "박물관 길 모퉁이에서\n기다릴게요.")
+          ] },
+          { "t": "혼자 간다", "v": "alone", "do": [
+            { "op": "p2keep11", "k": "show", "v": "alone" },
+            SFX("page", 0.18, 1.2), W(500), SFX("cloth_slip", 0.2, 1.1), W(600),   // > 쥘리가 편지를 앞치마에 넣고, 숄을 걸치고 뒷문으로 나간다
+            WALKAT([11, 4], 'right'), W(200)
+          ] }
+        ] },
+        /* ── 박 5 — 메이앙 길 ── */
+        BEAT(5),
+        FADE(1, 500), W(100),
+        MAP('p2_sep_alley', 'port'), HUDOFF, AS(JULP), ...ALLEYM, FACE('player', 'up'), AMB("alley", -6, 500),
+        LOOP('breath', { "snd": "breath", "every": [2600, 4200], "gain": 0.035, "pitch": 1.3 }),   // 걸음이 빠르면 숨소리
+        FADE(0, 500), W(200),
+        SET('p2q.alley'), GLOW('door15'), when(EMMW, [ GLOW('emm_c') ]),        // [걷기: 오르막 → 15번지 문간] · (에마뉘엘 갈래) [살핌(선택): 골목 아래 모퉁이]
+        LATER(7000, C('bell1')),                                               // 〔먼 종탑 — 한 번(열 시 반)〕
+        LATER(60000, C('door15'))
+      ],
+      [C('bell1')]: [ when(F('p2q.bell1'), [ END ]), SET('p2q.bell1'), TOWER(0.34, 0.85) ],
+      [C('emm_c')]: [
+        when(ANY([ NF('p2q.alley'), F('p2q.emmc'), F('p2q.d15') ]), [ END ]),
+        SET('p2q.emmc'), GLOWOFF('emm_c'), LOOK('emm_c', true), FACE('player', 'down'), W(300),
+        JUMP('emm_c', 2, 200), SFX("cloth_slip", 0.08, 1.4), W(260), JUMP('emm_c', 2, 200), W(400),   // → 에마뉘엘이 모자를 벗어 흔든다
+        JUMP('player', 1, 180), W(400), FACE('player', 'up')                   //   쥘리가 고개를 끄덕이고 오른다
+      ],
+      [C('door15')]: [
+        when(ANY([ NF('p2q.alley'), F('p2q.d15') ]), [ END ]),
+        SET('p2q.d15'), GLOWOFF('door15'), GLOWOFF('emm_c'), WALKAT([3, 4], 'left'), LOOK('door15'), LOOPOFF('breath'),
+        ZOOM(2, [2.8, 3.8], 500), FACE('porter', 'right'), W(300),
+        SAY("p2_porter", "맨 위층 열쇠요?\n……혼자 오셨소?"),
+        SAY("p2_julie", "네. 혼자예요."),
+        INS('key', 2400),                                                      // > 문지기가 열쇠를 건넨다. 오래 쥐고 있다가 놓는다
+        ZOOM(1, null, 400),
+        /* ── 박 6 — 아버지의 방 ── */
+        BEAT(6),
+        SET('p2q.key'), GLOW('door15b'),                                       // [걷기: 계단을 끝까지 → 맨 위층 방]
+        LATER(40000, C('door15b'))
+      ],
+      [C('door15b')]: [
+        when(ANY([ NF('p2q.key'), F('p2q.in5') ]), [ END ]),
+        SET('p2q.in5'), GLOWOFF('door15b'), WALKAT([3, 4], 'up'), LOOK('door15b'),
+        SFX("door_wood", 0.24, 1.0), FADE(1, 400), ...STEPS(8, 0.18, 1.0, 240), SFX("key_ring", 0.2, 1.0), W(300), SFX("door_wood", 0.2, 0.9),
+        MAP('p2_room5', 'door'), HUDOFF, AS(JULP), ...ROOM5, FACE('player', 'up'), AMB("hush_room", -12, 500),   // 1부의 그 방 — 비어 있다
+        FADE(0, 700), W(300),
+        SET('p2q.room'), GLOW('win5'),                                         // [살핌: 창](찾을 것)
+        LATER(60000, C('win5'))
+      ],
+      [C('win5')]: [
+        when(ANY([ NF('p2q.room'), F('p2q.win') ]), [ END ]),
+        SET('p2q.win'), GLOWOFF('win5'), WALKAT([2, 2], 'up'), LOOK('win5'),
+        INS('window', 2400),                                                   // → 지붕 너머로 돛대 끝이 보인다(1부 house의 창 그대로)
+        GLOW('cup5'),                                                          // [살핌: 찬장](찾을 것)
+        LATER(60000, C('cup5'))
+      ],
+      [C('cup5')]: [
+        when(ANY([ NF('p2q.win'), F('p2q.cup') ]), [ END ]),
+        SET('p2q.cup'), GLOWOFF('cup5'), WALKAT([7, 3], 'up'), LOOK('cup5'),
+        ZOOM(2, [7, 2.4], 500), W(1800), ZOOM(1, null, 400),                   // → 비었다. 문짝이 반쯤 열려 있다. 글 없음
+        GLOW('hearth5'),                                                       // [살핌: 벽난로 모서리](찾을 것)
+        LATER(60000, C('hearth5'))
+      ],
+      [C('hearth5')]: [
+        when(ANY([ NF('p2q.cup'), F('p2q.purse') ]), [ END ]),
+        SET('p2q.purse'), GLOWOFF('hearth5'), WALKAT([4, 2], 'up'), LOOK('hearth5'),
+        ZOOM(2, [4.5, 1.8], 500), SFX("shore_glint", 0.1, 1.2), W(1500),     // → 붉은 비단 지갑. 끈 고리의 도금이 벗겨졌다
+        // [되감기: 1부 아버지의 집 — 1815년의 빛. 창가의 노인이 천천히 돌아본다. 쥘리는 지갑만 보고 있다. 2초 뒤 걷힌다]
+        SFX("rewind", 0.3, 0.9), TO(R15G, 500, R15LT), SET('p2q.r15'),
+        MUS('play', [ "marseille", { "fade": 600, "bpm": 46, "restart": true } ]), MUS('duck', [ -8, 900000 ]), MUS('filterTo', [ 1700, 0.4 ]),   // 〔음악: p2_father 첫 두 마디〕 — 2부 곡이 없어 앞 장면처럼 1부 marseille를 느리게
+        ZOOM(2, [3.2, 2.2], 600), W(300), FACE('f15', 'right'), W(600), FACE('f15', 'down'), W(1100),
+        TO(ROOM5G, 600, ROOM5LT), SET('p2q.r15x'), MUS('stop', [ 900 ]), W(500),
+        ZOOM(2, [4.5, 1.8], 400), W(200),
+        TAPS('purse'),                                                         // [조작: 지갑을 든다] 가슴에 안는다. 묵직하다. 고리가 한 번 달각인다
+        SET('p2q.lift'), ZOOM(1, null, 400),
+        TOWER(0.3, 1.1), W(900),                                               // 〔먼 종탑 — 열 시 사십오 분을 알리는 짧은 종〕
+        GLOW('rdoor5'),                                                        // [걷기: 계단을 뛰어 내려간다]
+        LATER(40000, C('rdoor5'))
+      ],
+      [C('rdoor5')]: [
+        when(ANY([ NF('p2q.lift'), F('p2q.gone') ]), [ END ]),
+        SET('p2q.gone'), GLOWOFF('rdoor5'), WALKAT([4, 6], 'down'), LOOK('rdoor5'),
+        SFX("door_wood", 0.26, 1.1), SHOW('player', false),
+        ...STEPS(4, 0.26, 1.1, 260), ...STEPS(6, 0.3, 1.2, 160), ...STEPS(4, 0.32, 1.25, 110),   // → 발소리가 빨라진다 → ②(벽시계 소리가 다리)
+        CLOCK(true), W(300),
+        { "op": "p2done" }
+      ],
+
+      /* ================================================================ ev_a1_sept5_2 — 9월 5일 ② 열한 시 */
+      /* 들어오는 법: ①의 계단 발소리가 벽시계 소리로 바뀌며 서재(이어 보기에서는 검정 없이 — p2q.seam) */
+      [C('s2')]: [
+        HUDOFF, LBOFF, SHOW('player', false), ...STUDY, ZOOM(1, null, 0),
+        when(F('p2q.seam'), [ { "op": "p2black", "on": false } ], [ FADE(1, 0), { "op": "p2black", "on": false }, W(300), FADE(0, 700) ]),
+        CLOCK(true), AMB("hush_room", -12, 400),                               // 〔p2_sept5_a(틱)가 서재에서 또렷하게〕 — 곡이 없어 벽시계 똑딱
+        /* ── 박 1 — 아버지와 아들 ── */
+        BEAT(1),
+        W(700),                                                                // > 책상 위에 장부와 봉한 편지 몇 통. 모렐이 장부를 아들 쪽으로 돌린다
+        SFX("page", 0.2, 0.9), W(300),
+        TAP('ledger', 30000), LOOK('ledger'),                                  // [살핌: 장부의 마지막 줄](찾을 것)
+        INS('ledger', 2600),                                                   // → 두 숫자. 「갚을 돈 287,500」 「가진 돈 15,257」
+        SAY("p2_max", "아버지……"),
+        SAY("morrel", "다 해 봤다.\n남은 길이 없다.", "sad"),
+        SAY("morrel", "너는 살아서\n어머니와 누이를 지켜라.", "sad"),
+        SFX("cloth_slip", 0.14, 1.2), JUMP('max_s', 1, 180), W(600), FACE('max_s', 'down'), W(800),   // > 막시밀리앙이 견장을 쥐었다가 놓는다. 고개를 숙인다
+        FACE('max_s', 'left'),
+        SAY("morrel", "톰슨 앤 프렌치는\n우리에게 너그러웠다. 잊지 마라.", "sad"),
+        SAY("morrel", "나가거든 그 둘을\n이 방에 들이지 마라.", "sad"),
+        MOVE('max_s', 'D L', 260), FACE('max_s', 'left'), JUMP('max_s', 1, 200), JUMP('mor_s', 1, 200), SFX("cloth_slip", 0.14, 0.9), W(1100),   // > 아들이 아버지를 안는다
+        MOVE('max_s', 'D D D D', 280), SFX("door_wood", 0.22, 1.0), SET('p2q.maxo'), W(700),   //   나간다. 문이 닫힌다
+        /* ── 박 2 — 일곱 분 ── */
+        BEAT(2),
+        { "op": "p2cut11", "kind": "a", "ms": 3600 },                          // [컷: cm2_a1_sept5_a — 그림이 없어 코드 임시 그림]
+        INS('clock', 2200, { "min": 53 }),                                     // 〔카메라: 벽시계 — 바늘이 「11」 앞 일곱 칸〕
+        TAPS('bell'),                                                          // [조작: 모렐이 종을 울린다] 대기실에서 의자 끄는 소리 — 아무도 들어오지 않는다
+        W(1400),
+        W(600),                                                                // 〔p2_sept5_a의 틱과 벽시계가 한 박에 겹친다〕
+        /* ── 박 3 — 달리기와 바늘 ── */
+        BEAT(3),
+        FADE(1, 300), CLOCK(false), W(100),
+        MAP('p2_sep_alley', 'top15'), HUDOFF, AS(JULP), SHOW('player', true), ...NOONA, FACE('player', 'right'), ZOOM(1, null, 0), AMB("alley", -6, 300),
+        FADE(0, 300),
+        RUN({ "path": "R R D D D D D D D D", "shawl": 4, "face": "down" }),    // [조작: 달리기 ① — 골목을 내려간다] 숄이 벗겨져 돌바닥에 떨어진다. 줍지 않는다
+        FADE(1, 250), W(50),
+        MAP('p2_sep_study', 'corner'), HUDOFF, SHOW('player', false), ...STUDY, ZOOM(2, [5, 3.6], 0), CLOCK(true), SET('p2q.let'), AMB("hush_room", -12, 200),
+        FADE(0, 250),
+        INS('clock', 1800, { "min": 56, "from": 53 }),                         // 〔카메라: 서재 — 바늘이 네 칸 앞〕
+        INS('letters', 2000),                                                  //   모렐이 봉한 편지들을 한 줄로 가지런히 놓는다
+        FADE(1, 250), CLOCK(false), W(50),
+        MAP('p2_sep_alley', 'mid'), HUDOFF, AS(JULP), SHOW('player', true), SET('p2q.shawl'), ...NOONA, FACE('player', 'down'), ZOOM(1, null, 0), AMB("alley", -6, 200),
+        FADE(0, 250),
+        when(EMMW,                                                             // [조작: 달리기 ② — 박물관 길 모퉁이]
+          [ RUN({ "path": "D D D D D D R D D D D", "look": 10, "face": "down" }) ],   //   (에마뉘엘 갈래) 모퉁이에 에마뉘엘이 없다. 쥘리가 한 번 둘러보고 그대로 뛴다
+          [ RUN({ "path": "D D D D D D R D D D D", "face": "down" }) ]),           //   (혼자 갈래) 모퉁이의 빈 길
+        FADE(1, 250), W(50),
+        MAP('p2_sep_study', 'corner'), HUDOFF, SHOW('player', false), ...STUDY, ZOOM(2, [5, 3.6], 0), CLOCK(true), SET('p2q.pick'), AMB("hush_room", -12, 200),
+        FADE(0, 250),
+        INS('clock', 1800, { "min": 59, "from": 56 }), SFX("_clink", 0.1, 0.6),  // 〔카메라: 서재 — 바늘이 한 칸 앞. 모렐이 권총을 집는다. 카메라는 손이 아니라 시계를 본다〕
+        FADE(1, 250), CLOCK(false), W(50),
+        MAP('p2_sep_yard', 'gate'), HUDOFF, AS(JULP), SHOW('player', true), ...YARD, FACE('player', 'up'), ZOOM(1, null, 0), AMB("harbor", -8, 200),
+        FADE(0, 250),
+        RUN({ "path": "U U U U U U U R", "face": "up" }),                     // [조작: 달리기 ③ — 상회 마당 → 계단]
+        SFX("door_wood", 0.3, 1.2), FADE(1, 200), W(50),
+        MAP('p2_sep_stair', 'bot'), HUDOFF, AS(JULP), ...STAIRL, FACE('player', 'up'), ZOOM(1, null, 0),
+        FADE(0, 200),
+        RUN({ "path": "U U U U U U U", "base": 200, "fast": 110, "snd": "step_wood",   //   계단을 두 칸씩. 대기실을 지나며 코클레스가 일어서는 것이 스친다
+          "each": [ null, null, null, null, [ { "jump": [ "coc_st", 3, 200 ] }, { "face": [ "coc_st", "down" ] } ] ] }),
+        /* ── 박 4 — 종 ── */
+        BEAT(4),
+        FADE(1, 200), W(50),
+        MAP('p2_sep_study', 'corner'), HUDOFF, SHOW('player', false), ...STUDY, ZOOM(1, null, 0), CLOCK(true), AMB("hush_room", -12, 200),
+        FADE(0, 300), W(300),
+        MUS('cut', []), CLOCK(false),                                          // 〔음악: p2_sept5_a 멎음〕
+        STRIKE(0.24), W(1300), STRIKE(0.24), W(500),                           // 〔벽시계가 치기 시작한다. 하나. 둘.〕
+        SFX("door_wood", 0.45, 1.1), SET('p2q.jin'), W(400),                   // > 서재 문이 열린다. 모렐은 돌아보지 않는다
+        STRIKE(0.24), W(700),                                                  // 〔셋.〕
+        SAY("p2_julie", "아버지!\n살았어요!"),
+        MOVE('jul_s', 'U U U', 200), W(100),                                   // > 쥘리가 지갑을 내민다
+        STRIKE(0.24), W(1100), STRIKE(0.24), W(500),                           // 〔넷. 다섯.〕
+        FACE('mor_s', 'down'), W(250), SFX("thud", 0.42, 0.8), SET('p2q.drop'), W(800),   // > 모렐이 돌아본다. 손에서 권총이 책상으로 떨어진다(둔탁하게 한 번)
+        MUS('play', [ "marseille", { "fade": 1500, "restart": true } ]), MUS('duck', [ -8, 900000 ]),   // 〔음악: p2_sept5_b 들어옴〕 — 2부 곡이 없어 1부 marseille
+        SAY("morrel", "이 지갑……"),
+        SAY("morrel", "어디서\n본 것 같은데."),
+        SET('p2q.dp'), W(300),
+        TAP('dpurse', 30000), LOOK('dpurse'),                                  // [살핌: 지갑 안](찾을 것)
+        INS('purse_in', 1600, { "hold": 1, "holdAfter": 20000 }),              // → 접힌 어음 한 묶음과 「다 받았음」 도장. 그 아래 개암만 한 다이아몬드 한 알, 쪽지 한 장
+        PAPER("이십팔만 칠천오백 프랑.\n다 받았음."),
+        PAPER("쥘리의 지참금."),
+        MUS('duck', [ -16, 900 ]), W(500),
+        ...STRIKES(6, 700, 0.24), W(700),                                      // 〔벽시계 — 여섯 … 열하나. 종소리가 다 끝날 때까지 아무도 말하지 않는다(약 4초)〕
+        MUS('duck', [ -8, 900 ]),
+        SAY("morrel", "누가……\n누가 이걸."),
+        SAY("p2_julie", "뱃사람 신드바드요."),
+        SAY("morrel", "……모르는 이름이다."),
+        ...STEPS(5, 0.3, 1.15, 170), SET('p2q.fam2'), W(100),                  // > 계단에서 부인과 에마뉘엘이 뛰어 들어온다
+        MOVE('emm_s', 'U', 220, true), MOVE('mme_s', 'U U L L U U U', 220), FACE('mme_s', 'right'), W(300),
+        SFX("cloth_slip", 0.2, 0.8), SET('p2q.pcov'), W(1400),                 //   부인이 책상 위 권총을 보고 숄로 덮는다. 아무도 그것을 말하지 않는다
+        MOVE('emm_s', 'D', 240), SET('p2q.emmo'), W(500),                      //   (에마뉘엘은 다시 아래층으로 — ③ 첫 줄 「(아래층에서)」)
+        SFX("crowd_gasp", 0.1, 0.75), W(1200),                                 // 〔아래층에서 에마뉘엘보다 먼저, 항구 쪽 먼 외침〕 → ③
+        SET('p2q.end2'), W(100),
+        { "op": "p2done" }
+      ],
+
+      /* ================================================================ ev_a1_sept5_3 — 9월 5일 ③ 부두 */
+      /* 들어오는 법: ②의 먼 외침(이어 보기에서는 검정 없이). 결말 갈래(ㄱ 지갑 + 새 배 · ㄴ 지갑만 · ㄷ 흔적 · ㄹ 동굴의 금)는 교역 판 결과를 읽음 — 없으면 ㄱ */
+      [C('s3')]: [
+        HUDOFF, LBOFF, { "op": "p2endv11" }, AS(MORP), SHOW('player', true), ...STUDY, FACE('player', 'down'), ZOOM(2, [5, 4.6], 0),
+        when(F('p2q.seam'), [ { "op": "p2black", "on": false } ], [ FADE(1, 0), { "op": "p2black", "on": false }, W(300), FADE(0, 700) ]),
+        MUS('play', [ "marseille", { "fade": 900 } ]), MUS('duck', [ -8, 900000 ]), AMB("hush_room", -12, 400),   // 〔p2_sept5_b가 이어진다〕(1부 marseille)
+        /* ── 박 1 — 파라옹호 ── */
+        BEAT(1),
+        when(END_N, [                                                          // 연습판 ㄴ(지갑만): 박 1을 바꾼다
+          SAY("p2_emmanuel", "나리, 부두에 다들\n나리를 보러 나왔어요."),
+          SAY("morrel", "배가 없는 선주를\n보러?"),
+          SAY("morrel", "……가자. 가서\n인사는 해야지.")
+        ], [
+          SAY("p2_emmanuel", "(아래층에서) 나리!\n파라옹호예요!"),
+          SAY("morrel", "파라옹호는\n가라앉았네."),
+          JUMP('jul_e', 1, 180), FACE('mme_e', 'down'),
+          SAY("p2_emmanuel", "망대에서 신호가 왔어요!\n생장 탑 앞에요!")
+        ]),
+        SET('p2q.b1'), GLOW('sdoor5'),                                         // [걷기: 모렐 집안 — 계단 → 마당 → 부두]
+        LATER(40000, C('sdoor5'))
+      ],
+      [C('sdoor5')]: [
+        when(ANY([ NF('p2q.b1'), F('p2q.go') ]), [ END ]),
+        SET('p2q.go'), GLOWOFF('sdoor5'), WALKAT([5, 8], 'down'), LOOK('sdoor5'),
+        SFX("door_wood", 0.3, 1.0), FADE(1, 400), ...STEPS(6, 0.3, 1.0, 170), ZOOM(1, null, 0),
+        MAP('p2_sep_yard', 'house'), HUDOFF, AS(MORP), ...NOONA, FACE('player', 'down'),
+        SET('p2q.yard'), AMB("harbor", -6, 400), LOOP('murmur', { "snd": "_whisper", "every": [500, 1100], "gain": 0.06, "pitch": 0.8 }),
+        FADE(0, 400),
+        MOVE('yr1', 'R R R R R R R R R R R R', 200, true), MOVE('yr2', 'D R R R R R R R R R', 220, true), MOVE('yr3', 'R R R R R R R R R R R R', 210, true),   // 사람들이 같은 쪽으로 몰려간다
+        MOVE('yr4', 'D R R R', 230, true), MOVE('yr5', 'R R R', 200, true), ...STEPS(4, 0.2, 0.9, 200, "step_street"),
+        GLOW('ygate'),
+        LATER(40000, C('ygate'))
+      ],
+      [C('ygate')]: [
+        when(ANY([ NF('p2q.yard'), F('p2q.gate') ]), [ END ]),
+        SET('p2q.gate'), GLOWOFF('ygate'), WALKAT([5, 11], 'down'), LOOK('ygate'),
+        FADE(1, 400), ...STEPS(6, 0.24, 0.9, 150, "step_street"), LOOPOFF('murmur'),   // → 발소리가 점점 늘어 웅성거림이 된다
+        MAP('p2_sep_port', 'top'), HUDOFF, AS(MORP), ...PORTL, FACE('player', 'down'),
+        AMB("feast_crowd", -4, 600), SET('p2q.port'),
+        FADE(0, 500), W(200),
+        LATER(40000, C('qspot'))
+      ],
+      [C('qspot')]: [
+        when(ANY([ NF('p2q.port'), F('p2q.arr') ]), [ END ]),
+        SET('p2q.arr'), WALKAT([12, 14], 'down'), LOOK('qspot'),
+        when(END_N, [
+          CAM([12, 17], 1200), W(1600), CAM('player', 800), W(300),             // (ㄴ) 빈 계류 기둥 앞에서 가족을 끌어안는 모렐(컷 없이 맵)
+          FACE('mme_q', 'right'), FACE('jul_q', 'left'), FACE('max_q', 'right'), W(200),
+          JUMP('mme_q', 1, 200), JUMP('jul_q', 1, 200), JUMP('max_q', 1, 200), JUMP('player', 1, 200), SFX("cloth_slip", 0.14, 0.9), W(1500)
+        ], [
+          CAM([13, 22], 1600), SFX("_chain", 0.22, 0.8), W(1400),               // > 항구 어귀. 세 돛대 배가 생장 탑 앞에 닻을 내린다. 고물에 흰 글씨
+          CAM([13, 24], 500),
+          TAP('stern', 30000), LOOK('stern'),                                  // [살핌: 고물의 글씨](찾을 것)
+          INS('stern', 2400),                                                  // → 「파라옹호 · 모렐 부자 상회 · 마르세유」. 글씨체까지 옛 배와 같다
+          CAM([12, 20], 600),
+          TAP('gom', 30000), LOOK('gom'),                                      // [살핌: 갑판](찾을 것)
+          FACE('gom', 'left'), EMO('gom', 'exclaim', 900), JUMP('gom', 1, 160), SFX("_chain", 0.1, 1.1), W(500),   // → 고마르 선장이 닻줄을 가리키며 소리친다
+          JUMP('pen_d', 2, 180), SFX("cloth_slip", 0.1, 1.3), W(240), JUMP('pen_d', 2, 180), W(240), JUMP('pen_d', 2, 180), W(300),   //   뱃전에서 늙은 선원이 모자를 벗어 크게 흔든다
+          SAY("p2_penelon", "나리이!\n모렐 나리이!"),
+          CAM('player', 700), JUMP('cr16', 1, 180), W(200),
+          SAY("p2_dock", "코치닐이랑 인디고를\n가득 실었대!"),
+          FACE('mme_q', 'right'), FACE('jul_q', 'left'), FACE('max_q', 'right'), W(200),   // > 모렐이 아내와 딸과 아들을 한 팔에 끌어안는다. 넷이 한 덩어리가 된다
+          JUMP('mme_q', 1, 200), JUMP('jul_q', 1, 200), JUMP('max_q', 1, 200), JUMP('player', 1, 200), SFX("cloth_slip", 0.14, 0.9), W(1500)
+        ]),
+        /* ── 박 2 — 초소 뒤 ── */
+        BEAT(2),
+        FADE(1, 500), W(100),
+        MAP('p2_sep_port', 'post'), HUDOFF, AS(SAIL), ...PORTL, FACE('player', 'left'), SET('p2q.ed'), ZOOM(1, null, 0),   // 여기서부터 걷는 사람은 에드몽
+        MUS('duck', [ -12, 900000 ]), AMB("harbor", -8, 400), LOOP('crowd', { "snd": "_whisper", "every": [700, 1500], "gain": 0.05, "pitch": 0.75 }),   // 〔초소 뒤: −12dB · harbor · 웅성거림〕
+        FADE(0, 0),
+        when(END_N, [ { "op": "p2cut11", "kind": "b", "ship": false, "in": 1, "ms": 3600 } ], [ { "op": "p2cut11", "kind": "b", "in": 1, "ms": 3600 } ]),   // [컷: cm2_a1_sept5_b — 코드 임시 그림]
+        LATER(40000, C('shade'))                                               // [걷기: 에드몽 — 초소 뒤 그늘에서 두 걸음. 그 앞은 사람들 등이라 더 나갈 수 없다]
+      ],
+      [C('shade')]: [
+        when(ANY([ NF('p2q.ed'), F('p2q.shade') ]), [ END ]),
+        SET('p2q.shade'), WALKAT([20, 11], 'left'), LOOK('shade'), W(300),
+        TAP('mor_q', 30000), LOOK('mor_q'),                                    // [살핌: 모렐](찾을 것)
+        ZOOM(2, [12.5, 13.4], 900), W(400),                                    // → 카메라가 사람들 머리 너머로 모렐 집안에 다가간다
+        JUMP('mor_q', 2, 200), SFX("_laugh", 0.08, 0.9), W(300), JUMP('mor_q', 1, 200), W(300),   //   모렐이 웃는다
+        FACE('jul_q', 'left'), JUMP('jul_q', 1, 160), W(500),                  //   쥘리가 아버지 팔에 얼굴을 묻는다
+        FACE('coc_q', 'up'), JUMP('coc_q', 1, 140), SFX("cloth_slip", 0.07, 1.4), W(300), FACE('coc_q', 'down'), W(700),   //   코클레스가 외눈을 손등으로 문지른다
+        ZOOM(1, null, 500), W(200),
+        { "op": "p2face10", "pt": "pt_dantes_d5_smile", "ms": 1000 },          // 〔카메라: 에드몽의 얼굴 — 웃음이 번진다. 아주 잠깐(1초)〕(1부 초상)
+        when(END_DR, [                                                         // (결말 ㄷ · ㄹ만) [살핌: 부두의 세관 사람](찾을 것)
+          TAP('cust', 30000), LOOK('cust'),
+          CAM([17, 10], 700), W(1000), CAM('player', 600),                     // → 사람들과 반대로, 초소 쪽을 오래 보는 제복 하나
+          SFX("cloth_slip", 0.12, 1.0), FACE('player', 'down'), W(700), FACE('player', 'left')   //   에드몽이 모자를 깊이 눌러쓴다
+        ]),
+        when(END_R, [                                                          // (결말 ㄹ만) [컷: cm2_a1_sept5_cave — 코드 임시 그림] 글 두 상자
+          { "op": "p2cut11", "kind": "cave", "ms": 2200, "hold": 1, "holdAfter": 30000 },
+          GEUL("모자란 몫은\n동굴의 금으로 채웠다."),
+          GEUL("지갑은 제때 닿았다.\n그 돈에는 이름이 없다.")
+        ]),
+        /* ── 박 3 — 다짐 ── */
+        BEAT(3),
+        SAY("dantes", "모렐 씨.\n빚은 다 받으셨습니다."),
+        // [되감기: 1부 파리아의 마지막 말(events_s4c.js:236) — 오르골, 어두운 방. 1부 그대로 — 마지막 줄은 글자만, 목소리 없이]
+        SFX("rewind", 0.35, 0.85), FADE('white', 500), LOOPOFF('crowd'), AMBOFF(300), MUS('cut', []),
+        MAP('p2_cell_mem', 'mem'), HUDOFF, SHOW('player', false), ...MEMC, ZOOM(2, [4, 3.6], 0),
+        { "op": "bgm", "id": "faria", "fade": 1200 }, MUS('tempoTo', [ 76, 0 ]), MUS('layer', [ "waltz", false, true ]), MUS('layer', [ "counter", false, true ]), MUS('filterTo', [ 1500, 0 ]),   // 1부 그 오르골(같은 설정)
+        FADE(0, 700), W(400),
+        Object.assign(SAY("faria", "나가거든, 한 사람쯤은——{p:1000}\n벌하는 대신 구해 주게.{p:1800}\n" + FARIA_LAST, "weak"), { "speed": 84, "voice": { "id": "faria_weak", "hush": FARIA_LAST } }),
+        W(1600),
+        FADE('white', 500), { "op": "bgm", "id": null, "fade": 700 }, MUS('tempoTo', [ 0, 0 ]), MUS('filterTo', [ null, 0 ]),
+        MAP('p2_sep_port', 'shade2'), HUDOFF, AS(SAIL), SHOW('player', true), ...PORTL, FACE('player', 'left'), ZOOM(1, null, 0),
+        AMB("harbor", -10, 500), LOOP('crowd', { "snd": "_whisper", "every": [900, 1800], "gain": 0.04, "pitch": 0.75 }),
+        FADE(0, 600), W(400),
+        SAY("dantes", "……한 사람은 구했습니다,\n신부님."),
+        { "op": "bgm", "id": "isle_motif", "fade": 600 }, MUS('duck', [ -10, 900000 ]),   // 〔음악: p2_theme 도입 들어옴〕 — 2부 곡이 없어 앞 장면처럼 섬 동기(1부 isle_motif)
+        TAPS('out', { "hold": 1, "holdAfter": 30000 }),                        // [조작: 품에서 접힌 종이를 꺼낸다] 6월 4일 보빌의 서재에서 접어 넣은 투서. 바닷바람에 모서리가 들린다
+        SAY("dantes", "벽에 새긴 이름이 넷.\n이제 그쪽으로 갑니다."),            // (다짐 한 줄 — 정함 12-08: 가)
+        TAPS('fold'),                                                          // [조작: 종이를 다시 접는다 — 네 번] 넷째에 안주머니로
+        FACE('player', 'right'), W(1400),                                      // > 그는 돌아보지 않는다
+        /* ── 박 4 — 자코포 ── */
+        BEAT(4),
+        SET('p2q.b4'), GLOW('steps'),                                          // [걷기: 돌계단을 내려가 물가 맨 아래 칸까지]
+        LATER(40000, C('steps'))
+      ],
+      [C('steps')]: [
+        when(ANY([ NF('p2q.b4'), F('p2q.stepd') ]), [ END ]),
+        SET('p2q.stepd'), GLOWOFF('steps'), LOOPOFF('crowd'),
+        WALKAT([22, 14], 'down'), SFX("wave", 0.1, 1.0), WALKAT([22, 15], 'down'), SFX("step_stone", 0.22, 0.95), SFX("wave", 0.16, 1.0), WALKAT([22, 16], 'down'), SFX("step_stone", 0.22, 0.9), SFX("wave", 0.22, 0.95),   // → 계단마다 물소리가 가까워진다
+        LOOK('steps'), ZOOM(2, [21.5, 17], 600), W(300),
+        TAPS('call'),                                                          // [조작: 부른다 — 셋] 「자코포.」 「자코포!」 「자코포!」(상자 없이 화면 아래 작은 글)
+        SET('p2q.boat'), SFX("splash", 0.12, 1.2), MOVE('jboat,jac', 'L', 520), SFX("_oar", 0.2, 1.0), W(400),   //   셋째에 바위 그늘에서 작은 배가 미끄러져 나온다
+        JUMP('player', 2, 220), SFX("step_water", 0.18, 1.0), SHOW('player', false), SET('p2q.edb'), W(500),   // > 사내가 배에 오른다
+        SFX("_oar", 0.24, 0.95), W(500), SFX("_oar", 0.22, 1.0),               //   노가 물을 친다
+        MOVE('jboat,jac,ed_b', 'D D D D D D L L L', 560, true),
+        W(1200), SFX("wind_gust", 0.12, 1.1), SFX("cloth_slip", 0.16, 0.7),   //   멀리 하얀 요트가 돛을 편다
+        ZOOM(1, null, 900), CAM([12, 18], 5000), W(200),                      // 〔카메라: 천천히 멀어진다 — 부두 전체(5초). 부두 사람들은 모두 새 파라옹호 쪽을 본다〕
+        when(END_N,                                                            // 〔카메라: 페늘롱만 바다 쪽으로 한 번 고개를 돌린다 · 다시 부두로 손을 흔든다〕 【더함】
+          [ CAM([17, 13], 800), W(300), FACE('pen_q', 'right'), W(1300), FACE('pen_q', 'down'), W(200), JUMP('pen_q', 2, 180), W(240), JUMP('pen_q', 2, 180) ],
+          [ CAM([11, 19], 800), W(300), FACE('pen_d', 'right'), W(1300), FACE('pen_d', 'up'), W(200), JUMP('pen_d', 2, 180), W(240), JUMP('pen_d', 2, 180) ]),
+        MUS('duck', [ 0, 2000 ]),                                              // 〔음악: p2_theme 커짐〕
+        CAM([17, 25], 1400), W(600), MOVE('yacht', 'D D D', 900, true), W(2400),   // > 요트가 수평선에 닿는다
+        FADE('white', 1800), W(300), AMBOFF(800),                              //   화면이 하얗게 바랜다
+        { "op": "p2end11" },                                                   // [결말 첫 화면](연습판 결말 글 · 은혜 줄) → [2부 제목 카드 「몬테크리스토 백작」]. [숫자 표]는 교역 판 결과라 이 장면엔 없음
+        { "op": "p2done" }
+      ]
+    });
+  }
+
+  function stateBase(flags, spr, vars) {
+    const st = MC.game.newState();
+    st.name = '에드몽'; st.dispName = '에드몽'; st.year = 1829; st.act = 5;
+    st.vars.growth = 6; st.vars.dantesLook = 'd5';
+    st.vars.introSeen = 'dantes,jacopo,captain,caderousse,mercedes,father,faria,inspector,villefort,morrel'; st.vars.roleSeen = 'jacopo,caderousse,mercedes,father,faria,inspector,villefort,morrel';   // 1부 사람 소개 카드 · 이름 옆 직업 글은 띄우지 않는다
+    for (const f of flags || []) st.flags[f] = true;
+    Object.assign(st.vars, vars || {});
+    try { st.pspr = MC.data.sprites.spr[spr + '_down_0'] ? spr : MC.ch1.growth.sprite(6); } catch (_) {}
+    return st;
+  }
+  const seam = () => (ST.seam ? ['p2q.seam'] : []);
+  const show = () => (ST.sepKeep && ST.sepKeep.show) || 'emm';                 // ① 고름(앞서 본 ①의 값 — 없으면 원작대로 에마뉘엘)
+  // ② 끝의 서재(쥘리 · 부인 · 덮인 권총 · 책상 위 지갑 · 가지런한 편지)
+  const AFTER2 = ['p2q.s2', 'p2q.let', 'p2q.pick', 'p2q.drop', 'p2q.dp', 'p2q.jin', 'p2q.fam2', 'p2q.pcov', 'p2q.emmo', 'p2q.maxo', 'p2q.end2', 'p2q.mp'];
+
+  ST.add('sep1', {
+    title: 'ev_a1_sept5_1 9월 5일 ①', short: '열쇠와 편지',
+    map: 'p2_sep_home', at: 'lamp', start: C('s1'),
+    install, state: () => { install(); ST.sepKeep = {}; return stateBase([], JULP); },
+    optTotal: 1,                                    // 선택 살핌: 골목 아래 모퉁이(에마뉘엘 갈래만)
+    estimate: '약 4.5분', estimateAll: '4.6분'      // 대본 「상자 22(갈래 긴 쪽) · 조작 15 · 약 4.5분」 · 「종이:」 둘을 나눠 상자 +2
+  });
+  ST.add('sep2', {
+    title: 'ev_a1_sept5_2 9월 5일 ②', short: '열한 시',
+    map: 'p2_sep_study', at: 'corner', start: C('s2'), seamIn: true,          // seamIn: 이어 보기에서 ①의 끝(계단 발소리)에서 검정 없이 서재로 잘린다
+    install, state: () => { install(); return stateBase(['p2q.s2'].concat(seam()), JULP, { "p2q_show": show() }); },
+    optTotal: 0, estimate: '약 2.7분', estimateAll: '2.7분'                      // 대본 「상자 15 · 조작 7 · 약 2.7분」
+  });
+  ST.add('sep3', {
+    title: 'ev_a1_sept5_3 9월 5일 ③', short: '부두',
+    map: 'p2_sep_study', at: 'seat', start: C('s3'), seamIn: true,            // ②의 먼 외침에서 곧장(같은 서재)
+    install, state: () => { install(); return stateBase(AFTER2.concat(seam()), MORP, { "p2q_show": show() }); },
+    optTotal: 0, estimate: '약 2.8분', estimateAll: '2.8분'                      // 대본 「상자 9(ㄹ이면 +2) · 조작 12 · 약 2.8분」(결말 첫 화면 · 제목 카드는 셈 밖)
+  });
+})(window.MC);
+
+</script>
 <script>/* ==== monte2/src/p2_story_guide.js ==== */
 // p2_story_guide.js (v1 12-09 라) — 이야기 장면 진행 안내: 지금 할 일 한 줄 · 꼭 볼 것의 금빛 표시 · 선택 살핌의 흐린 반짝임 · 기다리는 대목의 「다음」 단추 · 처음 한 번 설명 상자.
 // 모든 이야기 장면이 함께 쓴다. 장면마다 다른 것은 아래 SCENES 표(할 일 글 · 선택 살핌 목록)만 — 새 장면을 넣으면 표에 한 칸을 더한다.
@@ -106335,6 +107764,42 @@ window.P2_ART = {
       hide: id => ({ notice: 1 })[id],
       opt: id => ({ dog: 1 })[id],
       wait: {}
+    },
+    // [12-10 자] 「9월 5일」 셋(p2_story_pro11.js). 할 일 글은 임시. 금빛은 갈 곳(계단 · 문 · 돌계단)에만.
+    //   찾을 것(서재 문 앞의 어머니 · 창 · 찬장 · 벽난로 모서리 · 장부의 마지막 줄 · 지갑 안 · 고물의 글씨 · 갑판 · 모렐 · 세관 사람)은 hide — 속말 단서만, 20초 못 찾으면 금빛
+    sep1: {
+      free() {
+        if (F('p2q.on') && !F('p2q.up')) return { t: '위층 서재로 간다' };
+        if (F('p2q.hall') && !F('p2q.sd')) return { t: '서재 문 앞으로 간다', at: [3, 2] };
+        if (F('p2q.sd') && !F('p2q.mme')) return { t: '문틈 앞에 누가 웅크려 있다' };
+        if (F('p2q.b4') && !F('p2q.out')) return { t: '현관으로 나간다' };
+        if (F('p2q.alley') && !F('p2q.d15')) return { t: '오르막 끝 15번지 문간으로' };
+        if (F('p2q.key') && !F('p2q.in5')) return { t: '계단을 끝까지 오른다' };
+        if (F('p2q.room') && !F('p2q.win')) return { t: '창으로 흰 빛이 든다' };
+        if (F('p2q.win') && !F('p2q.cup')) return { t: '찬장 문짝이 반쯤 열려 있다' };
+        if (F('p2q.cup') && !F('p2q.purse')) return { t: '편지에 벽난로 모서리라고 했다' };
+        if (F('p2q.lift') && !F('p2q.gone')) return { t: '계단을 뛰어 내려간다' };
+        return null;
+      },
+      order: ['stairs', 'fdoor', 'door15', 'door15b', 'rdoor5'],
+      hide: id => ({ mme_n: 1, win5: 1, cup5: 1, hearth5: 1 })[id],
+      opt: id => ({ emm_c: 1 })[id],
+      wait: {}
+    },
+    sep2: { free: () => null, order: [], hide: id => ({ ledger: 1, dpurse: 1 })[id], opt: () => false, wait: { ledger: '장부의 마지막 줄', dpurse: '지갑 안에 무언가 있다' } },
+    sep3: {
+      free() {
+        if (F('p2q.b1') && !F('p2q.go')) return { t: '아래층으로 내려간다' };
+        if (F('p2q.yard') && !F('p2q.gate')) return { t: '사람들을 따라 부두로' };
+        if (F('p2q.port') && !F('p2q.arr')) return { t: '부두 앞으로 간다', at: [12, 14] };
+        if (F('p2q.ed') && !F('p2q.shade')) return { t: '그늘에서 두 걸음 나선다', at: [20, 11] };
+        if (F('p2q.b4') && !F('p2q.stepd')) return { t: '돌계단을 내려간다' };
+        return null;
+      },
+      order: ['sdoor5', 'ygate', 'steps'],
+      hide: id => ({ stern: 1, gom: 1, mor_q: 1, cust: 1 })[id],
+      opt: () => false,
+      wait: { stern: '고물에 흰 글씨가 있다', gom: '갑판에서 누가 소리친다', mor_q: '사람들 머리 너머 모렐 집안', cust: '초소 쪽을 보는 제복 하나' }
     }
   };
   GD.SCENES = SCENES;
@@ -106398,15 +107863,20 @@ window.P2_ART = {
     p2count9: () => '눌러서 한 다발씩 민다',
     // [12-10 아] 「모렐 상회」의 조작 틀(kit10). 누름 없는 컷(손 · 물건 인서트 · 컷 그림 · 초상 · 안내 카드 · 곳 그림)은 글 없음. 지도는 날짜가 넘어간 뒤 누를 때만 글
     p2map10: c => { const t = c.mode === 'fair' ? '보케르를 누른다' : '마르세유를 누른다', m = K10().map; return m.owner === c ? (m.ph === 'wait' ? t : null) : t; },
-    p2bills10: c => (c.mode === 'date' ? '눌러서 날짜를 고쳐 적는다' : '눌러서 어음을 놓는다')
+    p2bills10: c => (c.mode === 'date' ? '눌러서 날짜를 고쳐 적는다' : '눌러서 어음을 놓는다'),
+    // [12-10 자] 「9월 5일」의 조작 틀(kit11). 누름 없는 컷(날짜 넘김 지도 · 물건 인서트 · 컷 그림)은 글 없음. 결말 첫 화면은 1부 ▼ 표시로 넘김
+    p2hold11: () => '누른 채 주머니를 가린다',
+    p2tap11: c => ({ env: '눌러서 봉투를 연다', purse: '눌러서 지갑을 든다', bell: '눌러서 종을 울린다', out: '눌러서 종이를 꺼낸다', fold: '눌러서 종이를 접는다', call: '눌러서 부른다' })[c.kind || 'env'] || null,
+    p2run11: () => '눌러서 더 빨리 달린다'
   };
+  function K11() { return ST.kit11 || { tap: {}, hold: {}, run: {} }; }
   function K10() { return ST.kit10 || { map: {}, bills: {} }; }
   function K4() { return ST.kit4 || { work: {}, wall: {}, chest: {}, pano: {} }; }
   function K5() { return ST.kit5 || { gems: {}, crew: {}, unrope: {}, trim: {} }; }
   function K6() { return ST.kit6 || { signal: {}, hand: {}, voy: {}, mem: {}, sign: {} }; }
   function K8() { return ST.kit8 || { fing: {}, wal: {}, step: {} }; }
   function K9() { return ST.kit9 || { flip: {}, untie: {}, fing: {}, cmp: {}, tie: {}, count: {} }; }
-  const CAP_TOP = { p2fold9: 1, p2tie9: 1, p2count9: 1, p2bills10: 1 };   // [12-10 아] + 어음 넷(아래 띠 = 책상)                     // [12-10 사] 아래 띠에 손 · 종이가 있는 틀(kit9) — 할 일 글을 화면 위쪽에
+  const CAP_TOP = { p2fold9: 1, p2tie9: 1, p2count9: 1, p2bills10: 1, p2hold11: 1, p2tap11: 1 };   // [12-10 자] + 앞치마 · 봉투 · 종 · 종이 · 부름(아래 띠 또는 화면 아래 글)   // [12-10 아] + 어음 넷(아래 띠 = 책상)                     // [12-10 사] 아래 띠에 손 · 종이가 있는 틀(kit9) — 할 일 글을 화면 위쪽에
   // [12-09 마] 센 수는 글 대신 작은 네모로(채운 것 = 한 만큼)
   const STAGE_PIPS = {
     p2hold: c => (c.mode === 'carry' ? [(F('p2c.c1') ? 1 : 0) + (F('p2c.c2') ? 1 : 0) + (F('p2c.c3') ? 1 : 0), 3] : null),   // 궤짝 셋(나르는 틀 셋에 걸쳐)
@@ -106432,7 +107902,8 @@ window.P2_ART = {
     p2cmp9: () => [K9().cmp.k || 0, 3],
     p2tie9: () => [K9().tie.k || 0, 2],
     p2count9: c => [K9().count.k || 0, (c.labels || [1, 2, 3, 4]).length],
-    p2bills10: c => [K10().bills.owner === c ? (K10().bills.k || 0) : 0, (c.labels || [1, 2, 3, 4]).length]
+    p2bills10: c => [K10().bills.owner === c ? (K10().bills.k || 0) : 0, (c.labels || [1, 2, 3, 4]).length],
+    p2tap11: c => (c.kind === 'fold' ? [K11().tap.owner === c ? (K11().tap.k || 0) : 0, 4] : c.kind === 'call' ? [K11().tap.owner === c ? (K11().tap.k || 0) : 0, 3] : null)   // [12-10 자] 네 번 접기 · 세 번 부르기
   };
   const O = MC.events.ops;
   for (const k of Object.keys(STAGE_TXT)) {
@@ -106738,7 +108209,7 @@ window.P2_ART = {
     // [12-09 가] 주소 ?scene=amelie: 장사 화면 대신 그 이야기 장면부터(P2.story — p2_story.js). 끝나면 장사 화면으로. [12-09 나] barber · dawn · pro(셋을 이어서) · [12-10 다] diamonds · jacopo · yacht · a1(셋을 이어서) · [12-10 마] catalan · a1(일곱을 이어서) · [12-10 바] inn1~inn4 · inn(넷을 이어서)
     let scene = null; try { scene = new URLSearchParams(location.search).get('scene'); } catch (_) {}
     const root = () => { MC.scene.push(P2.root); try { MC.gfx.landCheck(); } catch (_) {} };
-    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor')) P2.story.open(scene, root); else root(); };
+    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep')) P2.story.open(scene, root); else root(); };
     (P2.ui.fontsReady || Promise.resolve()).then(go, go);
   };
 })(window.MC);
