@@ -91694,7 +91694,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-10 바 (퐁뒤가르 여관 넷)';
+  P2.BUILD = '연습판 v1 · 12-10 사 (감찰관의 서재 셋)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -95289,10 +95289,13 @@ window.P2_ART = {
   ST.orderA1 = ['diamonds', 'jacopo', 'yacht', 'news', 'landing', 'father', 'catalan'];
   //   [12-10 바] + inn1 · inn2 · inn3 · inn4 · inn(「퐁뒤가르 여관」 넷을 이어서 — 물을 고른 수 cad_water를 넷 사이에 이어 둔다: ST.innSeq · ST.innWater)
   ST.orderInn = ['inn1', 'inn2', 'inn3', 'inn4'];
+  //   [12-10 사] + reg1 · reg2 · reg3 · reg(「감찰관의 서재」 셋을 이어서 — 둘째 · 셋째는 seamIn: 앞 장면의 탁자 위 종이 화면 그대로)
+  ST.orderReg = ['reg1', 'reg2', 'reg3'];
   ST.open = function (name, back) {
     if (name === 'pro') return ST.playSeq(ST.order, { back });
     if (name === 'a1') return ST.playSeq(ST.orderA1, { back });
     if (name === 'inn') { ST.innSeq = true; ST.innWater = 0; return Promise.resolve(ST.playSeq(ST.orderInn, { back })).then(r => { ST.innSeq = false; return r; }, e => { ST.innSeq = false; throw e; }); }
+    if (name === 'reg') return ST.playSeq(ST.orderReg, { back });
     if (ST.scenes[name]) return ST.play(name, { back });
     return false;
   };
@@ -95332,7 +95335,9 @@ window.P2_ART = {
     const list2 = [['diamonds', '작은 돌 넷'], ['jacopo', '자코포의 배'], ['yacht', '영국 양반의 요트'], ['news', '자코포의 소식'], ['landing', '마르세유 부두'], ['father', '메이앙 길'], ['catalan', '카탈루냐']].filter(it => ST.scenes[it[0]]);
     // [12-10 바] 「퐁뒤가르 여관」 넷(대본 장면 표 「하는 일」에서 이름) — 이어 보기 단추 + 장면 넷
     const list3 = [['inn1', '도착과 「굶어서요」'], ['inn2', '아흐레와 투서'], ['inn3', '남은 사람들'], ['inn4', '다이아몬드와 지갑']].filter(it => ST.scenes[it[0]]);
-    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }].filter(q => q.list.length);
+    // [12-10 사] 「감찰관의 서재」 셋(대본 장면 머리의 이름 ① 거래 · ② 서류철 · ③ 34번 칸) — 이어 보기 단추 + 장면 셋
+    const list4 = [['reg1', '거래'], ['reg2', '서류철'], ['reg3', '34번 칸']].filter(it => ST.scenes[it[0]]);
+    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }].filter(q => q.list.length);
     const gap = 10, n = groups.reduce((s, q) => s + q.list.length + 1, 0), fixed = groups.length * (18 + 44 + 16) + 14 + 48 + 12;
     const bh = clamp(Math.floor((H - top - fixed - (n - 1) * gap - 6) / n), 50, 64), bb = Math.min(52, bh);
     const content = groups.reduce((s, q, i) => s + (i ? 8 : 18) + 44 + bh + 16 + q.list.length * (bh + gap), 0) + (14 - gap) + bb + 18;
@@ -103170,6 +103175,1651 @@ window.P2_ART = {
 })(window.MC);
 
 </script>
+<script>/* ==== monte2/src/p2_story_kit9.js ==== */
+// p2_story_kit9.js (v1 12-10 사) — 「감찰관의 서재」 셋(ev_a1_register_1~3)에 쓰는 새 틀(op p2…9)과 코드 그림. 장면 자료는 p2_story_pro9.js.
+// 부르는 곳: 이벤트 목록의 {op:"p2map9" · "p2desk9" · "p2spot9" · "p2flip9" · "p2untie9" · "p2letter9" · "p2turn9" · "p2fing9" · "p2scan9" · "p2cmp9" · "p2press9" ·
+//   "p2fold9" · "p2tie9" · "p2split9" · "p2count9" · "p2face9" · "p2shelf9" · "p2ins9" · "p2cut9" · "p2room9" · "p2insp9"}.
+// 그림 규칙: 1부 그림은 형태를 손대지 않는다(1부 감찰관 초상 · 걷는 그림은 머리 · 수염 색만 바꾼 사본, 1부 손가락 그림 cu_fingers · 투서 종잇조각 cu_letter ·
+//   장부 종이 cu_c40_paper · 정지 컷 cu_villefort_back은 그대로 놓기만). 그림이 없는 것(장부 · 서가 · 서류철 · 문서 넷 · 영수증 · 장갑 낀 손 · 지폐 다발 · 신문 ·
+//   벽시계 · 안락의자 · 컷 · 견주기 · 지도)은 코드로 그린 임시 그림이고 화면 오른쪽 위에 「임시 그림」을 띄운다.
+//   손은 도트로 굽는다(조각마다 가장자리 거리 · 왼쪽 위 빛으로 다섯 단 · 겹친 경계 주름 · 바깥 윤곽) — 12-10 바 「모양 덩어리 같다」는 말을 받아 벡터 타원 손을 쓰지 않는다.
+// 문서의 글: 대본의 「종이」 글과 같은 낱말만 한국어로 쓴다(1부 장부 · 투서도 한국어). 그 밖은 글자 대신 줄 무늬. 프랑스어 · 라틴어 글자는 쓰지 않는다.
+// 조작 규칙: 폰 한 손가락(누르기 · 끌기). 손을 안 대면 30초 뒤부터 저절로. 찾을 것(p2spot9)은 20초 못 찾으면 금빛, 30초에 저절로.
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ch1 = MC.ch1, G = () => MC.gfx, ST = P2.story;
+  const S4 = () => ch1 && ch1.s4u, U1 = () => ch1 && ch1.u;
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const ease = k => (k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k));
+  const snd = (id, o, fb, fo) => { const s = S4(); if (s) return s.snd(id, o, fb, fo); try { MC.sfx.play(id, o); } catch (_) {} return null; };
+  const later = (ms, f) => setTimeout(() => { if (ST.active) f(); }, ms);
+  const AUTO = 30000, AUTO_STEP = 1500, FIND = 20000;
+  const R0 = () => ST.active || {};
+  const tempTag = col => { if (ST.tempTag) ST.tempTag(col); };
+  const now = () => performance.now();
+  function hash(a, b, c) { const U = U1(); if (U && U.hash) return U.hash(a, b, c); const s = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return s - Math.floor(s); }
+  const K = ST.kit9 = { desk: { view: null, a: 1 }, spot: {}, flip: {}, untie: {}, fing: {}, scan: {}, cmp: {}, fold: {}, tie: {}, count: {}, news: { on: false, next: 0, t: -1e9 }, tw: [], cache: new Map(), img: {} };
+  const N4 = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+  const safeT = () => (G().safe ? G().safe.top : 0), safeB = () => (G().safe ? G().safe.bottom : 0);
+
+  /* ================================================================ 색 */
+  const INK = '#2b2218', INK_V = '#24243c', INK_M = '#3a2a1e', INK_B = '#5a4632', INK_O = '#8a6e50', RED = '#b03a2e', THREAD = '#b0242a';
+  const PAPER = ['#a8946a', '#e4d8b8', '#f2ead4', '#c8b88e'];             // 가장자리 · 바탕 · 밝은 테 · 얼룩
+  const PAPER_W = ['#b0a688', '#ece6d2', '#faf6ea', '#d4ccb0'];           // 새 종이(영수증 · 서기 기록)
+  const PAPER_O = ['#9a8458', '#dccca2', '#eadcb8', '#bca878'];           // 오래 묵은 종이(탄원서)
+  const WOOD = ['#1a100a', '#2a1a10', '#3a2616', '#4a321e', '#5e4228'];
+  const GLOVE = ['#36323c', '#4e4956', '#67626f', '#827d8a', '#9e99a6'], GLOVE_W = ['#a8a4ae', '#c8c5cc', '#e0dee4', '#f0eff2', '#ffffff'];   // 짙은 회색 염소 가죽 장갑 · 세게 짚은 손끝(희게)
+  const COAT = ['#121624', '#1c2232', '#283046', '#36405a', '#465270'], SHIRT = ['#8e897f', '#b8b3a8', '#d8d4ca', '#ece9e2', '#fbfaf6'];
+  const OL = '#16121a';
+
+  /* ================================================================ 작은 도구 */
+  function cvs(w, h) { const c = G().makeCanvas(Math.max(1, w | 0), Math.max(1, h | 0)); const x = c.getContext('2d'); x.imageSmoothingEnabled = false; return [c, x]; }
+  function cached(key, fn) { let c = K.cache.get(key); if (c) return c; c = fn(); if (K.cache.size > 60) K.cache.delete(K.cache.keys().next().value); K.cache.set(key, c); return c; }
+  const R = (x, X, Y, W, H, c) => { x.fillStyle = c; x.fillRect(Math.round(X), Math.round(Y), Math.round(W), Math.round(H)); };
+  const PX = (x, X, Y, c) => { x.fillStyle = c; x.fillRect(Math.round(X), Math.round(Y), 1, 1); };
+  function LN(x, x0, y0, x1, y1, c, wd) { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1), s = wd || 1; x.fillStyle = c; for (let i = 0; i <= n; i++) x.fillRect(Math.round(x0 + (x1 - x0) * i / n - (s >> 1)), Math.round(y0 + (y1 - y0) * i / n - (s >> 1)), s, s); }
+  function txt(x, s, X, Y, col, font, align) { const g = G(); g.withCtx(x.canvas, () => MC.text.draw(s, Math.round(X), Math.round(Y), { color: col, font: font || 'small', align: align || 'left' })); }
+  const tw8 = (s, f) => MC.text.width(s, f || 'small');
+  // 글을 기울여(같은 기울기 — 보빌의 둥근 손 · 다른 잉크) 굽는다
+  function slanted(s, col, font, sk) {
+    return cached('sl|' + s + '|' + col + '|' + font + '|' + sk, () => {
+      const w = tw8(s, font) + 14, h = font === 'body' ? 16 : 13, [c0, x0] = cvs(w, h); txt(x0, s, 2, 1, col, font);
+      const [c, x] = cvs(w + Math.ceil(Math.abs(sk) * h) + 2, h);
+      for (let y = 0; y < h; y++) x.drawImage(c0, 0, y, w, 1, Math.round((h - 1 - y) * sk), y, w, 1);   // 줄마다 옆으로(픽셀 그대로 — 위가 오른쪽으로 기움)
+      return c;
+    });
+  }
+  // 손글씨 결(글자 대신 줄 무늬): 짧은 세로 획을 낱말처럼 이어 찍는다. o = {h 획 높이, rise 줄이 오르는 비율, sk 기울기, den 빽빽함, seed}
+  function scrib(x, X, Y, w, ink, o) {
+    o = o || {}; const H = o.h || 3, den = o.den || 0.7, seed = o.seed || 1;
+    let p = 0, wi = 0;
+    while (p < w) {
+      const wl = 5 + Math.floor(hash(wi, Y, seed) * (o.long ? 16 : 11));
+      for (let i = 0; i < wl && p < w; i++, p++) {
+        const hh = 1 + Math.floor(hash(p, Y + 1, seed) * H), up = hash(p, Y + 7, seed) > 0.9 ? 2 : 0;
+        if (hash(p, Y + 3, seed) < den) R(x, X + p + Math.round(hh * (o.sk || 0)), Y - hh - up + 1 - Math.floor(p * (o.rise || 0)), 1, hh + up, ink);
+      }
+      p += 2 + Math.floor(hash(wi, Y + 5, seed) * 2); wi++;
+    }
+  }
+  // 종이 한 장(바탕 · 밝은 위왼 테 · 어두운 아래오른 테 · 얼룩 디더)
+  function sheet(x, X, Y, w, h, P, seed, o) {
+    o = o || {};
+    if (!o.noShadow) R(x, X + 2, Y + 2, w, h, 'rgba(8,4,2,0.45)');
+    R(x, X, Y, w, h, P[1]);
+    R(x, X, Y, w, 1, P[2]); R(x, X, Y, 1, h, P[2]); R(x, X, Y + h - 1, w, 1, P[0]); R(x, X + w - 1, Y, 1, h, P[0]);
+    const n = Math.floor(w * h / 70);
+    for (let i = 0; i < n; i++) { const a = Math.floor(hash(i, seed, 3) * w), b = Math.floor(hash(i, seed, 4) * h); if ((a + b) % 2) PX(x, X + a, Y + b, P[3]); }
+    if (o.fold) { R(x, X + 1, Y + Math.round(h * 0.5), w - 2, 1, P[3]); R(x, X + 1, Y + Math.round(h * 0.5) + 1, w - 2, 1, P[2]); }   // 접힌 자국
+  }
+
+  /* ================================================================ 도트 몸통(손 · 작은 물건) — 조각마다 번호, 번호별 다섯 단 팔레트 */
+  // parts: [{e:[cx,cy,rx,ry]} | {c:[x0,y0,x1,y1,r]} | {r:[x,y,w,h]}, pal:[5색], tip:[x,y,r] (그 둘레는 tipPal)]  — 뒤에 적은 조각이 위
+  function body(w, h, parts, opt) {
+    opt = opt || {};
+    const id = new Int16Array(w * h).fill(-1);
+    parts.forEach((q, n) => {
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        let inn = false;
+        if (q.e) { const dx = (x + 0.5 - q.e[0]) / q.e[2], dy = (y + 0.5 - q.e[1]) / q.e[3]; inn = dx * dx + dy * dy <= 1; }
+        else if (q.c) { const c = q.c, vx = c[2] - c[0], vy = c[3] - c[1], L = vx * vx + vy * vy || 1; const t = clamp(((x + 0.5 - c[0]) * vx + (y + 0.5 - c[1]) * vy) / L, 0, 1); const px = c[0] + vx * t - x - 0.5, py = c[1] + vy * t - y - 0.5; inn = px * px + py * py <= c[4] * c[4]; }
+        else if (q.r) inn = x >= q.r[0] && x < q.r[0] + q.r[2] && y >= q.r[1] && y < q.r[1] + q.r[3];
+        if (inn) id[y * w + x] = n;
+      }
+    });
+    const at = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? -1 : id[y * w + x]);
+    const d = new Uint8Array(w * h); let fr = [];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x, k = id[i]; if (k < 0) continue; if (N4.some(v => at(x + v[0], y + v[1]) !== k)) { d[i] = 1; fr.push(i); } }
+    for (let lv = 2; lv <= 6 && fr.length; lv++) { const nf = []; for (const i of fr) { const x = i % w, y = (i / w) | 0, k = id[i]; for (const v of N4) { const X = x + v[0], Y = y + v[1]; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const j = Y * w + X; if (id[j] === k && !d[j]) { d[j] = lv; nf.push(j); } } } fr = nf; }
+    const D = (x, y, k) => (at(x, y) === k ? (d[y * w + x] || 7) : 0);
+    const [c, x] = cvs(w, h), img = x.createImageData(w, h), o = img.data;
+    const put = (i, hex) => { const v = parseInt(hex.slice(1), 16); o[i * 4] = v >> 16; o[i * 4 + 1] = (v >> 8) & 255; o[i * 4 + 2] = v & 255; o[i * 4 + 3] = 255; };
+    for (let y = 0; y < h; y++) for (let X = 0; X < w; X++) {
+      const i = y * w + X, k = id[i];
+      if (k < 0) { if (opt.outline !== false && N4.some(v => at(X + v[0], y + v[1]) >= 0)) put(i, opt.ol || OL); continue; }
+      const q = parts[k]; let P = q.pal || GLOVE;
+      if (q.tip && Math.hypot(X + 0.5 - q.tip[0], y + 0.5 - q.tip[1]) <= q.tip[2]) P = q.tipPal || GLOVE_W;
+      const di = d[i] || 7, lit = D(X + 1, y + 1, k) - D(X - 1, y - 1, k) + 0.5 * (D(X + 1, y, k) - D(X - 1, y, k) + D(X, y + 1, k) - D(X, y - 1, k));
+      let t = 2 + (lit > 0.6 ? 1 : lit < -0.6 ? -1 : 0);
+      if (di <= 1 && lit > 1.2) t = 4; else if (di <= 1 && lit < -1.2) t = 0;
+      if (N4.some(v => { const j = at(X + v[0], y + v[1]); return j > k; })) t = Math.min(t, 0);   // 위에 얹힌 조각과의 경계 = 주름
+      put(i, P[clamp(t, 0, 4)]);
+    }
+    x.putImageData(img, 0, 0);
+    if (opt.post) opt.post(x, id, w, h);
+    return c;
+  }
+  // 장갑 낀 손(손등이 보임 · 손끝이 위) — 40×46. kind: flat(손가락을 모아 짚음) · point(검지를 폄) · thumb(주먹에 엄지를 내밀어 누름). white: 손끝이 하얗다(세게 짚음)
+  function handArt(kind, white) {
+    return cached('hand|' + kind + '|' + (white ? 1 : 0), () => {
+      const tp = white ? GLOVE_W : null, T = (x, y) => (white ? [x, y, 2.6] : null);
+      const P = [];
+      if (kind === 'grip') {                                                            // 탁자 모서리를 움켜쥔 손: 손등은 모서리 앞, 굽힌 손가락 마디만 윗면에 얹힘(짧게) · 엄지는 앞면에
+        P.push({ e: [20, 24, 12, 10.5] });
+        P.push({ c: [9.5, 22, 7, 31, 3.1] });                                             // 엄지(앞면을 받침)
+        P.push({ c: [13.5, 15, 13, 7.5, 2.8], tip: T(13, 8), tipPal: GLOVE_W }, { c: [18.5, 14, 18.5, 6, 2.9], tip: T(18.5, 6.5), tipPal: GLOVE_W },
+          { c: [23.5, 14, 24, 7, 2.8], tip: T(24, 7.5), tipPal: GLOVE_W }, { c: [28, 16, 29, 10, 2.4], tip: T(29, 10.5), tipPal: GLOVE_W });
+      } else if (kind === 'thumb') {
+        P.push({ e: [22, 29, 11, 10] });
+        P.push({ c: [14.5, 22, 14.5, 26, 2.8] }, { c: [19.5, 20.5, 19.5, 25, 2.9] }, { c: [24.5, 20.5, 24.5, 25, 2.8] }, { c: [29.5, 22.5, 29.5, 27, 2.4] });   // 말아 쥔 네 손가락(마디만)
+        P.push({ c: [12, 31, 7, 9, 3.4], tip: [7, 9, 3.2], tipPal: GLOVE_W });   // 내민 엄지 — 누르는 끝이 하얗다
+      } else {
+        P.push({ e: [20, 29, 11, 9.5] });
+        if (kind === 'point') {
+          P.push({ c: [18.5, 23, 19, 18.5, 2.9] }, { c: [23.5, 24, 24.5, 19.5, 2.8] }, { c: [28, 26, 29, 22, 2.4] });   // 말아 쥔 셋
+          P.push({ c: [13.5, 24, 12.5, 3, 2.8], tip: T(12.5, 3.5) });                                                   // 편 검지
+          P.push({ c: [10.5, 32, 6.5, 25, 3.1] });                                                                        // 붙인 엄지
+        } else {
+          P.push({ c: [13.5, 24, 12.5, 7.5, 2.8], tip: T(12.5, 8), tipPal: GLOVE_W }, { c: [18.5, 22, 18.5, 5, 2.9], tip: T(18.5, 5.5), tipPal: GLOVE_W },
+            { c: [23.5, 23, 24.5, 7, 2.8], tip: T(24.5, 7.5), tipPal: GLOVE_W }, { c: [28, 25, 30, 12.5, 2.4], tip: T(30, 13), tipPal: GLOVE_W });
+          P.push({ c: [10, 32, 4, 23, 3.2] });
+        }
+      }
+      P.push({ r: [9, 37, 25, 4], pal: SHIRT }, { r: [7, 40, 29, 6], pal: COAT });          // 셔츠 소맷부리 · 프록코트 소매
+      return body(40, 46, P, { post: (x, id) => {                                         // 장갑 손등의 바느질 세 줄
+        if (kind === 'thumb') return;
+        const y0 = kind === 'grip' ? 21 : 26;
+        for (const sx of [15, 19, 23]) for (let y = y0; y < y0 + 8; y += 2) if (id[y * 40 + sx] === 0) PX(x, sx, y, GLOVE[1]);
+        if (kind === 'grip') for (let sx = 11; sx < 31; sx++) { const y = 15 + ((sx === 11 || sx === 30) ? 1 : 0); if (id[y * 40 + sx] > 1) PX(x, sx, y, GLOVE[0]); }   // 마디가 모서리에서 꺾이는 주름
+      } });
+    });
+  }
+  // 그린 손(2배)을 놓는다 — 손끝(tip) 자리를 맞춰(grip은 마디 줄 = 탁자 모서리)
+  const HTIP = { flat: [18, 5], point: [12, 1], thumb: [6, 7], grip: [20, 15] };
+  function putHand(kind, X, Y, o) {
+    o = o || {}; const g = G(), x = g.ctx, im = handArt(kind, o.white), s = o.s || 2, tp = HTIP[kind];
+    x.save(); x.imageSmoothingEnabled = false;
+    if (o.flip) { x.translate(Math.round(X + tp[0] * s), Math.round(Y - tp[1] * s)); x.scale(-1, 1); x.drawImage(im, 0, 0, 40 * s, 46 * s); }
+    else x.drawImage(im, Math.round(X - tp[0] * s), Math.round(Y - tp[1] * s), 40 * s, 46 * s);
+    x.restore();
+  }
+  // 지폐 다발(1829 은행 지폐 — 크림색 종이 · 검은 무늬 테 · 종이 띠) 36×20
+  function bundleArt() {
+    return cached('bundle', () => {
+      const [c, x] = cvs(38, 22);
+      for (let i = 4; i >= 0; i--) { R(x, 1 + i * 0.4, 3 + i, 34, 14, i ? '#b8ae92' : '#e8e0c8'); R(x, 1 + i * 0.4, 16 + i, 34, 1, '#8a8068'); }
+      R(x, 1, 3, 34, 14, '#ece4cc'); R(x, 1, 3, 34, 1, '#f8f4e6'); R(x, 0, 2, 36, 1, OL); R(x, 0, 2, 1, 20, OL); R(x, 35, 2, 1, 20, OL); R(x, 0, 21, 36, 1, OL);
+      R(x, 3, 5, 30, 10, '#d8ceb0'); R(x, 4, 6, 28, 8, '#ece4cc');                       // 검은 무늬 테(안쪽)
+      for (let i = 0; i < 28; i += 2) { PX(x, 4 + i, 5, '#3a3430'); PX(x, 5 + i, 14, '#3a3430'); } for (let j = 0; j < 8; j += 2) { PX(x, 3, 6 + j, '#3a3430'); PX(x, 32, 7 + j, '#3a3430'); }
+      R(x, 8, 8, 6, 4, '#8a8070'); R(x, 9, 9, 4, 2, '#c8bea4');                           // 동그란 무늬 자리
+      for (let i = 0; i < 9; i++) PX(x, 20 + i * 1.3, 9 + (i % 2), '#4a4038');
+      R(x, 15, 2, 6, 20, '#a8865a'); R(x, 15, 2, 6, 1, '#c8a676'); R(x, 15, 2, 1, 20, '#8a6a42'); R(x, 20, 2, 1, 20, '#7a5a36');   // 종이 띠
+      return c;
+    });
+  }
+
+  /* ================================================================ 탁자 바탕(서재 — 북쪽 창빛) */
+  function tableBg(W, H) {
+    return cached('tb|' + W + 'x' + H, () => {
+      const [c, x] = cvs(W, H); R(x, 0, 0, W, H, WOOD[2]);
+      for (let y = 0; y < H; y += 2) { const v = hash(y, 3, 5); if (v > 0.6) R(x, 0, y, W, 1, WOOD[3]); else if (v < 0.25) R(x, 0, y, W, 1, WOOD[1]); }
+      for (let i = 0; i < 40; i++) { const y = Math.floor(hash(i, 1, 9) * H), X0 = Math.floor(hash(i, 2, 9) * W), L = 10 + Math.floor(hash(i, 3, 9) * 40); R(x, X0, y, L, 1, i % 3 ? WOOD[1] : WOOD[4]); }
+      for (let y = 0; y < H; y++) if (y % 2 === 0) R(x, 0, y, 2, 1, '#e8eef8');           // 왼쪽에서 드는 흰 창빛(가장자리 두 칸 디더)
+      return c;
+    });
+  }
+  function vignette(a) {
+    if (a <= 0.01) return;
+    const g = G(), x = g.ctx, W = g.W, H = g.H, n = 10, band = Math.round(Math.min(W, H) * 0.035);
+    x.save();
+    for (let i = 0; i < n; i++) { x.globalAlpha = a * (1 - i / n) * 0.55; x.fillStyle = '#050308'; const b = band; x.fillRect(i * b, i * b, W - 2 * i * b, b); x.fillRect(i * b, H - (i + 1) * b, W - 2 * i * b, b); x.fillRect(i * b, (i + 1) * b, b, H - 2 * (i + 1) * b); x.fillRect(W - (i + 1) * b, (i + 1) * b, b, H - 2 * (i + 1) * b); }
+    x.restore();
+  }
+
+  /* ================================================================ 장부(펼친 책) · 서류철 · 문서 넷 · 영수증 — 자리를 받아 그린다 */
+  // 장부 한 쌍의 면: 해(year) 머리 · 번호 칸 · 줄 무늬. mark: 그 해의 번호 칸(27 · 34)을 따로 둠(줄 그은 칸 · 괄호)
+  function bookArt(w, h, year) {
+    return cached('book|' + w + 'x' + h + '|' + year, () => {
+      const [c, x] = cvs(w, h);
+      R(x, 0, 2, w, h - 2, '#20180e'); R(x, 1, 3, w - 2, h - 4, '#3a2c18'); R(x, 2, 4, w - 4, h - 6, '#4a3a20');   // 가죽 겉장
+      const pw = (w >> 1) - 5, ph = h - 14;
+      for (let i = 3; i >= 1; i--) { R(x, 4 + i, 6 + i, pw, ph, '#b8aa86'); R(x, w - 4 - pw - i, 6 + i, pw, ph, '#b8aa86'); }   // 책장 두께
+      const pg = (X, right) => {
+        R(x, X, 6, pw, ph, '#e4d8b8');
+        for (let i = 0; i < pw * ph / 60; i++) { const a = Math.floor(hash(i, X, 7) * pw), b = Math.floor(hash(i, X, 8) * ph); PX(x, X + a, 6 + b, '#d4c6a0'); }
+        R(x, right ? X : X + pw - 3, 6, 3, ph, right ? '#c8b890' : '#c8b890');                                        // 가운데 접힘 그늘
+        R(x, X + (right ? 22 : 18), 14, 1, ph - 12, '#d8a090');                                                       // 붉은 세로 칸줄
+        for (let y = 22; y < ph; y += 11) R(x, X + 3, 6 + y, pw - 6, 1, '#d0c4a2');                                  // 가로 칸줄
+      };
+      pg(4, false); pg(w - 4 - pw, true);
+      R(x, (w >> 1) - 1, 4, 2, h - 6, '#2a1e10');
+      return c;
+    });
+  }
+  // 펼친 장부의 칸 자리(번호 n 칸이 어디 있나 — 찾을 것의 자리) · 그 해에 보이는 번호들
+  function bookRows(X, Y, w, h, year) {
+    const pw = (w >> 1) - 5, ph = h - 14, rows = [];
+    const first = { '1829': 112, '1820': 74, '1811': 21, '1815': 30 }[year] || 1;
+    let n = first;
+    for (const right of [false, true]) { const PX0 = right ? X + w - 4 - pw : X + 4; for (let y = 22; y + 11 < ph; y += 11) { rows.push({ n, x: PX0, y: Y + 6 + y, w: pw, right }); n++; } }
+    return rows;
+  }
+  function drawBook(X, Y, w, h, year, o) {
+    o = o || {}; const g = G(), x = g.ctx;
+    x.drawImage(bookArt(w, h, year), Math.round(X), Math.round(Y));
+    const pw = (w >> 1) - 5;
+    if (year) for (const right of [false, true]) {                                                      // 모서리에 찍힌 해
+      const s = String(year), tx = right ? X + w - 10 - tw8(s) : X + 10;
+      MC.text.draw(s, Math.round(tx), Math.round(Y + 9), { color: '#5a4632', font: 'small' });
+    }
+    for (const r of bookRows(X, Y, w, h, year)) {
+      const ty = r.y + 10;
+      if (ty > Y + h - 8) continue;
+      MC.text.draw(String(r.n), Math.round(r.x + 4), Math.round(r.y + 1), { color: '#4a3a28', font: 'small' });
+      const sx = r.x + (r.right ? 25 : 21), sw = pw - (r.right ? 30 : 26);
+      scribIn(x, sx, ty - 1, sw - 4, '#3a2e24', r.n);
+      if (r.n === 27 && year === '1811') { R(x, sx + sw * 0.45, ty - 5, sw * 0.3, 1, '#2b2218'); scribIn(x, sx + 2, ty + 3, sw * 0.5, '#5a3a28', 99); }   // 「생존」 위 줄 · 아래 새 줄
+      if (r.n === 34 && year === '1815') { R(x, sx - 2, ty - 8, 1, 12, INK_V); scribIn(x, sx + 2, ty + 3, sw * 0.6, INK_V, 77); }                   // 이름 곁 괄호
+    }
+    if (o.lit) { const r = bookRows(X, Y, w, h, year).find(q => q.n === o.lit); if (r) { x.save(); x.globalAlpha = 0.22; R(x, r.x + 2, r.y + 1, pw - 4, 10, '#fff4c8'); x.restore(); } }
+  }
+  function scribIn(x, X, Y, w, ink, seed) { scrib(x, X, Y, w, ink, { h: 2, den: 0.62, seed }); }
+  function bookSpot(X, Y, w, h, year, n) { const r = bookRows(X, Y, w, h, year).find(q => q.n === n); return r ? [r.x + 1, r.y - 1, (w >> 1) - 7, 14] : null; }
+  // 서류철(두꺼운 마분지 겉장 · 이름표 · 끈 두 번). knot: 0 묶임 · 1 반쯤 풀림 · 2 끈이 흘러내림 · tie(0~2): 다시 묶는 중(감은 수)
+  function drawFolder(X, Y, w, h, o) {
+    o = o || {}; const g = G(), x = g.ctx, knot = o.knot || 0;
+    const k = cached('fold|' + w + 'x' + h, () => {
+      const [c, cx] = cvs(w + 3, h + 3);
+      R(cx, 3, 3, w, h, 'rgba(8,4,2,0.5)'); R(cx, 0, 0, w, h, '#6a7a86'); R(cx, 1, 1, w - 2, h - 2, '#8a9aa4'); R(cx, 1, 1, w - 2, 1, '#a8b6be'); R(cx, 1, h - 2, w - 2, 1, '#5a6a76');
+      for (let i = 0; i < w * h / 40; i++) PX(cx, 2 + hash(i, 2, 11) * (w - 4), 2 + hash(i, 3, 11) * (h - 4), '#7a8a96');
+      const lw = Math.min(w - 20, 96), lh = 34, lx = (w - lw) >> 1, ly = Math.round(h * 0.16);
+      sheet(cx, lx, ly, lw, lh, PAPER, 5, { noShadow: true });
+      txt(cx, '에드몽 당테스', w >> 1, ly + 5, '#2b2218', 'small', 'center');
+      txt(cx, '34', w >> 1, ly + 18, '#2b2218', 'body', 'center');
+      return c;
+    });
+    x.drawImage(k, Math.round(X), Math.round(Y));
+    const sy1 = Y + Math.round(h * 0.56), sy2 = sy1 + 6, kx = X + Math.round(w * 0.62);
+    const ROPE = ['#8a6a42', '#c8a878', '#e0c898'];
+    const band = (yy) => { R(x, X - 2, yy, w + 4, 2, ROPE[0]); R(x, X - 2, yy, w + 4, 1, ROPE[1]); };
+    const bands = o.tie != null ? o.tie : (knot < 2 ? 2 : 0);
+    if (bands >= 1) band(sy1); if (bands >= 2) band(sy2);
+    const bow = () => { R(x, kx - 3, sy1 - 2, 7, 10, ROPE[0]); R(x, kx - 2, sy1 - 1, 5, 8, ROPE[1]); LN(x, kx, sy2 + 3, kx - 6, sy2 + 14, ROPE[0], 2); LN(x, kx + 2, sy2 + 3, kx + 9, sy2 + 13, ROPE[0], 2); PX(x, kx - 1, sy1 + 2, ROPE[2]); };   // 매듭과 두 끝
+    const half = () => { R(x, kx - 2, sy1 - 1, 5, 4, ROPE[0]); PX(x, kx, sy1, ROPE[2]); LN(x, kx, sy1 + 2, kx + 5, sy1 + 9, ROPE[0], 2); };
+    const loose = () => { R(x, kx - 2, sy1 - 1, 5, 4, ROPE[0]); LN(x, kx, sy1 + 2, kx + 12, sy1 + 16, ROPE[0], 2); LN(x, kx + 12, sy1 + 16, kx + 2, sy1 + 22, ROPE[1], 2); LN(x, kx - 1, sy2 + 2, kx - 8, sy2 + 18, ROPE[0], 2); };   // 고리가 늘어짐
+    const lying = () => { const ry = Y + h + 6; for (let i = 0; i < w + 30; i += 2) { PX(x, X - 10 + i, ry + Math.round(Math.sin(i * 0.13) * 3), ROPE[i % 4 ? 0 : 1]); PX(x, X - 10 + i, ry + 1 + Math.round(Math.sin(i * 0.13) * 3), ROPE[0]); } };   // 탁자로 흘러내린 끈
+    if (o.tie != null) { if (o.tie >= 2) bow(); else if (o.tie === 1) half(); else lying(); }
+    else if (knot === 0) bow(); else if (knot === 1) loose(); else lying();
+  }
+  // 문서 넷 + 영수증 — 굽기(크기마다). kind: record(서기의 반듯함) · petition(모렐의 빽빽함 — 줄이 오른쪽으로 오른다) · confirm(빌포르의 짧은 글 · 끝을 길게 긋는 서명) · receipt(보빌의 둥근 기울기)
+  const DOC = {
+    record: { P: PAPER_W, ink: INK, lines: ['1815년 2월 28일.', '에드몽 당테스,', '나이 열아홉.', '파라옹호 일등 항해사.', '엘바에 들름 —', '죽은 선장의 부탁.', '받은 것: 편지 한 통.'], lh: 13, sig: 'v' },
+    petition: { P: PAPER_O, ink: INK_M, lines: ['1815년 4월 10일.', '황제께서 돌아오신 이때,', '그 길을 도운', '젊은 뱃사람이', '아직 갇혀 있습니다.', '하루속히', '풀어 주시기를.', '─ 모렐'], lh: 11, rise: 1 / 16 },
+    confirm: { P: PAPER, ink: INK_V, lines: ['1815년 4월.', '위 청원 내용은 사실임.', '당테스는 엘바 귀환에', '힘씀.', '─ 검사 대리 빌포르'], lh: 12, sig: 'v' },
+    receipt: { P: PAPER_W, ink: INK_B, lines: [], lh: 12 }
+  };
+  function docArt(kind, w, h, o) {
+    o = o || {};
+    return cached('doc|' + kind + '|' + w + 'x' + h + '|' + (o.small ? 1 : 0), () => {
+      const d = DOC[kind], [c, x] = cvs(w + 3, h + 3);
+      sheet(x, 0, 0, w, h, d.P, kind.length * 7, { fold: kind !== 'receipt' });
+      if (o.small) {                                                                   // 작게(부채 · 겹친 뒤장): 글자 대신 줄 무늬
+        for (let y = 8, i = 0; y < h - 6; y += kind === 'petition' ? 4 : 6, i++) scrib(x, 5, y, w - 10 - (kind === 'confirm' && i > 3 ? w * 0.4 : 0), d.ink, { h: 2, den: kind === 'petition' ? 0.85 : 0.6, seed: i + kind.length, rise: d.rise || 0 });
+        if (d.sig) LN(x, w * 0.5, h - 8, w - 6, h - 9, d.ink, 1);
+        return c;
+      }
+      let y = 9;
+      d.lines.forEach((s, i) => {
+        if (kind === 'petition') {                                                     // 모렐: 글자마다 조금씩 올라간다 · 빽빽
+          let X = 8; for (const ch of Array.from(s)) { txt(x, ch, X, y - Math.floor((X - 8) * d.rise), d.ink, 'small'); X += tw8(ch) - (ch === ' ' ? 1 : 0); }
+        } else txt(x, s, 9, y, d.ink, 'small');
+        y += d.lh;
+        if (kind === 'record' && i === 0) y += 3;
+      });
+      if (kind === 'petition') for (let yy = y + 2, i = 0; yy < h - 8; yy += 6, i++) scrib(x, 8, yy, w - 14, d.ink, { h: 3, den: 0.86, seed: 40 + i, rise: d.rise });   // 빽빽한 나머지 줄(줄 무늬)
+      if (kind === 'record') { K.recBlank = [9, y + 4, w - 18, h - y - 34]; }                                                  // 「받을 사람」이 있어야 할 자리 — 비어 있다
+      if (d.sig === 'v') sigV(x, Math.round(w * 0.42), h - (kind === 'record' ? 14 : 12), Math.round(w * 0.5), d.ink);
+      if (kind === 'confirm') { R(x, 3, 2, 3, 3, '#8a8a90'); R(x, 4, 3, 1, 1, '#d8d8e0'); }                                    // 핀
+      return c;
+    });
+  }
+  // 빌포르의 서명(줄 무늬): 대문자 머리의 갈고리 · 짧은 획들 · 끝을 길게 긋는 줄 · 세게 눌러 번진 점
+  function sigV(x, X, Y, w, ink) {
+    LN(x, X, Y, X + 3, Y - 7, ink, 1); LN(x, X + 3, Y - 7, X + 1, Y - 9, ink, 1); PX(x, X, Y - 8, ink);     // 갈고리
+    LN(x, X + 3, Y - 7, X + 6, Y, ink, 1);
+    for (let i = 0; i < 5; i++) { const sx = X + 7 + i * 3; LN(x, sx, Y, sx + 1, Y - 3 - (i % 2), ink, 1); LN(x, sx + 1, Y - 3 - (i % 2), sx + 2, Y, ink, 1); }
+    LN(x, X + 22, Y, X + w, Y - 2, ink, 1);                                                                     // 길게 끄는 끝
+    R(x, X + 6, Y - 1, 2, 2, ink);                                                                              // 번진 점
+  }
+
+  /* ================================================================ 1부 장부 종이(27번 · 34번 칸) — 1부 장부 되감기(p2ledger)와 같은 종이 · 머리 · 글자 · 자리 */
+  const L27 = ['27번.', '1811년 수감.', '비고: 정신 이상.', '1828년 현재, 생존.'];
+  const L34 = ['34번.', '1815년 2월 수감.', '비고: 탈옥 중 익사.'];
+  const BR = ['골수 보나파르트파.', '엘바 귀환에 적극 가담.', '엄중히 홀로 가두고', '늘 지켜볼 것.'];
+  const OTH = ['1816.', '위 기록을 볼 것.', '손쓸 길 없음.'];
+  const SK = 0.32;                                                                  // 보빌 · 다른 잉크의 같은 기울기
+  let pap = null;
+  function ledgerPaper() {
+    const g = G(), s4 = S4(), im = s4 && s4.spr('cu_c40_paper');
+    if (pap && pap.width === g.W && pap.height === g.H) return pap;
+    const [c, x] = cvs(g.W, g.H); R(x, 0, 0, g.W, g.H, '#d6c9a8'); if (im) x.drawImage(im, 0, 0); pap = c; return c;
+  }
+  // 첫 자리 = 1부 장부 되감기(p2ledger · s4 ledger 스테이지)와 같은 자리(줄이 튀지 않게). 34번 칸은 괄호를 볼 때 위로 옮겨(lyk 0 → 1) 대사 상자 위에 다 들게
+  function ledgerGeo(kind) {
+    const g = G(), H = g.H, n = kind === 'e27' ? 4 : 3;
+    const ly1 = Math.max(safeT() + 3, Math.round((H - (20 + n * 16 + 40)) / 2) - 8);
+    let ly = ly1;
+    if (kind === 'e34') { const need = 20 + 3 * 16 + 8 + 4 * 12 + 14 + 3 * 13, ly2 = Math.max(safeT() + 8, Math.round((H - 92 - safeB() - need) / 2)); ly = Math.round(ly1 + (ly2 - ly1) * ease(K.desk.lyk || 0)); }
+    return { ly, lx: (g.W >> 1) - 58, brY: ly + 20 + 3 * 16 + 8, othY: ly + 20 + 3 * 16 + 8 + 4 * 12 + 14 };
+  }
+  function drawLedgerPage(kind, o) {
+    o = o || {}; const g = G(), U = U1(), L = ch1.custom && ch1.custom.ledger, x = g.ctx, cx = g.W >> 1;
+    x.drawImage(ledgerPaper(), 0, 0);
+    const G0 = ledgerGeo(kind), ly = G0.ly, lines = kind === 'e27' ? L27 : L34;
+    const hd = MC.text.bake(U.tf('tbc.ledgerHead'), 'small', '#6a5a48'); x.drawImage(hd, cx - (hd.width >> 1), ly); R(x, cx - 60, ly + 14, 120, 1, '#a89878');
+    if (L) { const P = L.plan(lines, 0, 1, 0, null); L.draw(g, lines, 1e9, P.tLed, G0.lx, ly, L.redFrom(lines), undefined, { ink: '#2b2218', red: '#b03a2e' }); }
+    if (kind === 'e27') {
+      const y3 = ly + 20 + 3 * 16, pre = tw8('1828년 현재, ', 'body');
+      R(x, G0.lx + pre - 1, y3 + 6, tw8('생존', 'body') + 3, 1, '#2b2218');                                      // 1부 엔딩에서 그어진 줄
+      MC.text.draw('── 1829년 2월, 사망.', G0.lx, y3 + 16, { color: '#4a3020', font: 'body' });                  // 그 아래 새 잉크 한 줄
+      K.strike = [G0.lx + pre - 1, y3 + 6, tw8('생존', 'body') + 3];
+    }
+    if (kind === 'e34') {
+      const by = G0.brY, bx = G0.lx + 6, a = o.br == null ? 0 : o.br, bw = Math.max(...BR.map(s => tw8(s))) + 10;
+      K.brBox = [bx - 6, by - 3, bw + 12, 4 * 12 + 6];
+      if (a > 0.01) {
+        x.save(); x.globalAlpha = a;
+        LN(x, bx - 2, by - 1, bx - 4, by + 4, INK_V, 1); R(x, bx - 4, by + 4, 1, 4 * 12 - 8, INK_V); LN(x, bx - 4, by + 4 * 12 - 4, bx - 2, by + 4 * 12 + 1, INK_V, 1);   // 여는 괄호
+        LN(x, bx + bw, by - 1, bx + bw + 2, by + 4, INK_V, 1); R(x, bx + bw + 2, by + 4, 1, 4 * 12 - 8, INK_V); LN(x, bx + bw + 2, by + 4 * 12 - 4, bx + bw, by + 4 * 12 + 1, INK_V, 1);
+        BR.forEach((s, i) => MC.text.draw(s, bx + 2, by + i * 12, { color: INK_V, font: 'small' }));
+        x.restore();
+        if (o.crumple > 0) crumple(bx + bw + 2, by + 4 * 12, o.crumple);
+      }
+      const b = o.oth == null ? 0 : o.oth;
+      if (b > 0.01) {
+        x.save(); x.globalAlpha = b * 0.85;
+        OTH.forEach((s, i) => { const im = slanted(s, INK_O, 'small', SK); x.drawImage(im, G0.lx + 10, G0.othY + i * 13); });
+        x.restore();
+      }
+      K.othBox = [G0.lx + 6, G0.othY - 3, 110, 3 * 13 + 6];
+    }
+  }
+  function crumple(X, Y, k) {
+    const x = G().ctx; x.save(); x.globalAlpha = clamp(k, 0, 1);
+    for (let i = 0; i < 7; i++) { const a = -Math.PI * 0.9 + i * 0.32, L = 6 + 10 * k + (i % 2) * 5; LN(x, X + Math.cos(a) * 3, Y + Math.sin(a) * 3, X + Math.cos(a) * L, Y + Math.sin(a) * L, i % 2 ? '#a89470' : '#f4ecd8', 1); }
+    x.restore();
+  }
+
+  /* ================================================================ 서재 탁자 화면(필드 위 · 대사 아래 — 검정 화면과 같은 자리) */
+  const DESK = { name: 'p2_desk9', opaque: true, blocking: false, onInput: () => false };
+  let dbuf = null;
+  DESK.render = function () {
+    const g = G(), d = K.desk; twStep();
+    if (!dbuf || dbuf.width !== g.W || dbuf.height !== g.H) dbuf = g.makeCanvas(g.W, g.H);
+    g.withCtx(dbuf, bx => { bx.setTransform(1, 0, 0, 1, 0, 0); bx.globalAlpha = 1; bx.imageSmoothingEnabled = false; drawDesk(); });
+    const a = clamp(d.a == null ? 1 : d.a, 0, 1);
+    DESK.opaque = a >= 0.999;
+    if (a >= 0.999) g.ctx.drawImage(dbuf, 0, 0); else U1().drawDither(dbuf, 0, 0, Math.round(a * 16));
+    if (d.prev && d.pk > 0.03 && a >= 0.999) U1().drawDither(d.prev, 0, 0, Math.round(d.pk * 16)); else if (d.prev && !(d.pk > 0.03)) d.prev = null;   // 보이는 것을 바꿀 때 앞 화면이 디더로 걷힘(xf)
+    if (a > 0.05 && d.view !== 'e27' && d.view !== 'e34') tempTag('#e8e4d8');   // 장부 종이(1부 그림) 화면엔 붙이지 않음
+  };
+  function deskOn() { if (MC.scene.has(DESK)) return; const st = MC.scene.stack; let i = -1; st.forEach((s, j) => { if (s.name === 'field' || s.name === 'p2_black') i = j; }); if (i >= 0) st.splice(i + 1, 0, DESK); else MC.scene.push(DESK); }
+  function deskOff() { const st = MC.scene.stack, i = st.indexOf(DESK); if (i >= 0) st.splice(i, 1); }
+  // 지금 화면의 문서 자리(찾을 것 · 이름 찾기 · 견주기가 쓴다)
+  function geo() {
+    const g = G(), W = g.W, H = g.H, top = safeT() + 22, bot = H - 90 - safeB();
+    const bw = W - 12, bh = Math.min(Math.round(H * 0.62), bot - top + 10);
+    return { W, H, top, bot, book: [6, top, bw, bh], bookS: [14, top, Math.round(W * 0.72), Math.round(bh * 0.6)], folderS: [Math.round(W * 0.42), top + Math.round(bh * 0.52), Math.round(W * 0.52), Math.round(bh * 0.56)],
+      folder: [(W - 150) >> 1, top + 6, 150, Math.min(196, bot - top - 20)], doc: [(W - 172) >> 1, top, 172, Math.min(236, bot - top + 6)] };
+  }
+  // 부채처럼 펼친 넉 장(겹친 순서 · 기울기 · 자리) — 찾을 것 자리도 여기서
+  function fanLay() {
+    const Q = geo(), cx = Q.W >> 1, y0 = Q.top + 20;
+    return [
+      { k: 'record', x: cx - 92, y: y0 + 14, w: 78, h: 104, a: -0.16, spot: [cx - 92, y0 + 10, 78, 104] },
+      { k: 'petition', x: cx - 30, y: y0 + 4, w: 78, h: 104, a: 0.0, spot: [cx - 24, y0 + 4, 60, 104] },
+      { k: 'confirm', x: cx + 26, y: y0 + 14, w: 66, h: 86, a: 0.14, spot: null },
+      { k: 'letter', x: cx - 14, y: y0 + 112, w: 128, h: 80, a: 0.08, spot: [cx - 12, y0 + 110, 116, 76] }
+    ];
+  }
+  function drawDesk() {
+    const g = G(), x = g.ctx, d = K.desk, Q = geo(), W = Q.W, H = Q.H;
+    x.drawImage(tableBg(W, H), 0, 0);
+    const v = d.view;
+    if (v === 'book') { const b = Q.book; drawBook(b[0], b[1], b[2], b[3], d.year || '1829', { lit: d.lit }); if (d.flipK > 0) pageSweep(b, d.flipK); }
+    else if (v === 'desk') { const b = Q.bookS, f = Q.folderS; drawBook(b[0], b[1], b[2], b[3], d.year || '1811'); drawFolder(f[0], f[1], f[2], f[3], { knot: 0 }); }
+    else if (v === 'file') { const f = Q.folder; drawFolder(f[0], f[1], f[2], f[3], { knot: d.knot || 0 }); }
+    else if (v === 'fan' || v === 'fanin') {
+      const f = Q.folder, k = v === 'fanin' ? ease(d.fanK == null ? 1 : d.fanK) : 1;
+      drawFolder(f[0], f[1] + 40, f[2], f[3] - 40, { knot: 2 });
+      for (const s of fanLay()) {
+        const im = s.k === 'letter' ? letterScrap() : docArt(s.k, s.w, s.h, { small: true }); if (!im) continue;
+        const X = f[0] + 40 + (s.x - f[0] - 40) * k, Y = f[1] + 50 + (s.y - f[1] - 50) * k;
+        x.save(); x.translate(Math.round(X + s.w / 2), Math.round(Y + s.h / 2)); x.rotate(s.a * k); x.drawImage(im, -Math.round(s.w / 2), -Math.round(s.h / 2), s.k === 'letter' ? 128 : im.width, s.k === 'letter' ? 80 : im.height); x.restore();
+      }
+    }
+    else if (v === 'letter') drawLetter(d.flip || 0);
+    else if (v === 'record' || v === 'petition' || v === 'confirm' || v === 'pair') drawDocs(v, d);
+    else if (v === 'e27' || v === 'e34') drawLedgerPage(v, { br: d.br, oth: d.oth, crumple: d.crumple });
+    if (d.shade > 0) { x.save(); x.globalAlpha = d.shade; R(x, 0, 0, W, H, '#05040a'); x.restore(); }
+    vignette(d.vig || 0);
+  }
+  function pageSweep(b, k) {                                                         // 장 넘김: 오른쪽 면이 들려 왼쪽으로 넘어간다(누를 때마다 여러 장)
+    const x = G().ctx, pw = (b[2] >> 1) - 5, mid = b[0] + (b[2] >> 1), ph = b[3] - 14;
+    for (let j = 0; j < 3; j++) {
+      const q = clamp(k * 1.4 - j * 0.2, 0, 1); if (q <= 0 || q >= 1) continue;
+      const w = Math.round(pw * Math.abs(Math.cos(q * Math.PI))), right = q < 0.5, X = right ? mid : mid - w;
+      R(x, X, b[1] + 6, w, ph, right ? '#efe6cc' : '#d8cca8'); R(x, right ? X + w - 1 : X, b[1] + 6, 1, ph, '#8a7a58');
+    }
+  }
+  function letterScrap() { const s4 = S4(); return s4 && s4.spr('cu_letter'); }
+  // 투서: 1부 종잇조각 그림 cu_letter를 크게(3배) — 뒷면은 같은 모양을 좌우로 뒤집어 종이 뒷결로 칠하고(형태 그대로) 아래 귀퉁이에 우체국 소인
+  function letterBack() {
+    return cached('lback', () => {
+      const im = letterScrap(); if (!im) return null;
+      const [c, x] = cvs(im.width, im.height); x.translate(im.width, 0); x.scale(-1, 1); x.drawImage(im, 0, 0);
+      const d = x.getImageData(0, 0, im.width, im.height), o = d.data;
+      for (let i = 0; i < o.length; i += 4) { if (o[i + 3] < 128) continue; const l = (o[i] + o[i + 1] + o[i + 2]) / 3, v = l < 70 ? 0 : l < 150 ? 1 : 2, C = [[120, 104, 76], [200, 186, 152], [226, 214, 184]][v]; o[i] = C[0]; o[i + 1] = C[1]; o[i + 2] = C[2]; }
+      x.setTransform(1, 0, 0, 1, 0, 0); x.putImageData(d, 0, 0);
+      const px = im.width - 20, py = im.height - 16;                                // 소인(겹동그라미 · 가운데 「27」)
+      x.fillStyle = '#7a2a2a'; for (let a = 0; a < 40; a++) { const t = a / 40 * Math.PI * 2; x.fillRect(Math.round(px + Math.cos(t) * 8), Math.round(py + Math.sin(t) * 6), 1, 1); if (a % 2) x.fillRect(Math.round(px + Math.cos(t) * 6), Math.round(py + Math.sin(t) * 4), 1, 1); }
+      txt(x, '27', px, py - 4, '#7a2a2a', 'small', 'center');
+      return c;
+    });
+  }
+  function letterRect() { const Q = geo(); return [(Q.W - 192) >> 1, Q.top + 30, 192, 120]; }
+  function drawLetter(flip) {
+    const x = G().ctx, r = letterRect(), f = clamp(flip, 0, 1), back = f > 0.5, sx = Math.abs(Math.cos(f * Math.PI));
+    const im = back ? letterBack() : letterScrap(); if (!im) return;
+    const w = Math.max(2, Math.round(r[2] * sx));
+    x.save(); x.imageSmoothingEnabled = false; R(x, r[0] + ((r[2] - w) >> 1) + 3, r[1] + 3, w, r[3], 'rgba(8,4,2,0.4)'); x.drawImage(im, r[0] + ((r[2] - w) >> 1), r[1], w, r[3]); x.restore();
+  }
+  function docRect(kind) { const Q = geo(), d = Q.doc; return kind === 'pair' ? null : d; }
+  function drawDocs(v, d) {
+    const x = G().ctx, Q = geo(), r = Q.doc;
+    if (v === 'record') {
+      x.drawImage(docArt('record', r[2], r[3]), r[0], r[1]);
+      const sc = K.scan; if (sc.on) scanFx(r, sc);
+    } else if (v === 'petition') {
+      x.drawImage(docArt('confirm', 120, 150, { small: true }), r[0] + r[2] - 96, r[1] - 8);           // 뒤에 핀으로 꽂힌 확인서(모서리가 비어져 나옴)
+      x.drawImage(docArt('petition', r[2], r[3]), r[0], r[1] + 8);
+    } else if (v === 'confirm') {
+      x.drawImage(docArt('petition', r[2], r[3], { small: true }), r[0] - 6, r[1] + 14);
+      x.drawImage(docArt('confirm', r[2] - 16, r[3] - 40), r[0] + 8, r[1]);
+    } else if (v === 'pair') {
+      // 두 장을 위아래로(위 = 탄원서 머리 · 아래 = 확인서 머리). zoom 0 → 1: 두 날짜 줄의 「4월」 쪽으로 두 배까지 다가간다(가까운 이웃 — 도트 그대로)
+      const k = ease(d.zoom || 0), h2 = Math.round((Q.bot - Q.top) / 2) - 4, A = docArt('petition', r[2], r[3]), B = docArt('confirm', r[2] - 16, r[3] - 40);
+      const s = 1 + k, half = (yy, hh, im, X1) => {
+        const fx = 9 + tw8('1815년 ') + (tw8('4월') >> 1), fy = 15;                   // 「4월」 낱말의 가운데(종이 안 좌표)
+        x.save(); x.beginPath(); x.rect(0, yy, Q.W, hh); x.clip(); x.imageSmoothingEnabled = false;
+        const sx = (X1 + fx) + ((Q.W >> 1) - (X1 + fx)) * k, sy = (yy + 4 + fy) + ((yy + (hh >> 1)) - (yy + 4 + fy)) * k;   // 낱말이 화면에서 있을 곳: 종이 위 자리 → 반쪽 가운데
+        const X0 = Math.round(sx - fx * s), Y0 = Math.round(sy - fy * s);
+        x.drawImage(im, X0, Y0, Math.round(im.width * s), Math.round(im.height * s));
+        if (k > 0.3) { x.globalAlpha = (k - 0.3) * 0.5; R(x, Math.round(sx - (tw8('4월') / 2 + 4) * s), Math.round(sy - 7 * s), Math.round((tw8('4월') + 8) * s), Math.round(13 * s), '#fff4c8'); }
+        x.restore();
+      };
+      half(Q.top, h2, A, r[0]);
+      R(x, 0, Q.top + h2 + 1, Q.W, 2, '#05060c');
+      half(Q.top + h2 + 4, h2, B, r[0] + 8);
+    }
+  }
+  // 이름 찾기: 손가락이 지나간 줄마다 잠깐 밝아짐 · 빈 여백은 끝에 밝아짐
+  function recLines() { const r = geo().doc, out = []; let y = r[1] + 9; DOC.record.lines.forEach((s, i) => { out.push([r[0] + 8, y - 1, r[2] - 16, 12]); y += DOC.record.lh + (i === 0 ? 3 : 0); }); return out; }
+  function scanFx(r, sc) {
+    const x = G().ctx, t = now();
+    recLines().forEach((L, i) => { const tt = sc.lit[i]; if (tt == null) return; const a = clamp(1 - (t - tt) / 700, 0, 1) * 0.45; if (a > 0) { x.save(); x.globalAlpha = a; R(x, L[0], L[1], L[2], L[3], '#fff0b0'); x.restore(); } });
+    if (sc.blank != null) { const b = K.recBlank; if (b) { const a = 0.35 + 0.1 * Math.sin(t * 0.008); x.save(); x.globalAlpha = a; R(x, r[0] + b[0], r[1] + b[1], b[2], b[3], '#fff6d0'); x.restore(); } }
+  }
+
+  /* ================================================================ 사잇값 */
+  function twStep() { const t = now(); for (let i = K.tw.length - 1; i >= 0; i--) { const w = K.tw[i], k = ease((t - w.t0) / w.ms); w.o[w.k] = w.f + (w.to - w.f) * k; if (k >= 1) K.tw.splice(i, 1); } }
+  function tw(o, key, to, ms) { for (let i = K.tw.length - 1; i >= 0; i--) if (K.tw[i].o === o && K.tw[i].k === key) K.tw.splice(i, 1); if (!ms) { o[key] = to; return; } K.tw.push({ o, k: key, f: o[key] == null ? 0 : o[key], to, t0: now(), ms }); }
+
+  /* ================================================================ 순간 op */
+  // p2desk9 {on, view, year, a, ms, vig, br, oth, knot, flip, zoom, shade, lit} — 탁자 화면을 켜고 끄며 보이는 것을 바꾼다(숫자는 ms 동안 옮겨 감)
+  function deskOp(c) {
+    const d = K.desk, ms = c.ms || 0;
+    if (c.on === false) { if (ms) { tw(d, 'a', 0, ms); later(ms + 30, () => { if (K.desk.a <= 0.01) deskOff(); }); } else deskOff(); return; }
+    if (c.on) { if (!MC.scene.has(DESK)) { d.a = c.a0 != null ? c.a0 : 1; } deskOn(); }
+    if (c.xf && dbuf && MC.scene.has(DESK)) { const g = G(), pc = g.makeCanvas(g.W, g.H); pc.getContext('2d').drawImage(dbuf, 0, 0); d.prev = pc; d.pk = 1; tw(d, 'pk', 0, c.xf); }
+    for (const k of ['view', 'year', 'lit']) if (c[k] !== undefined) d[k] = c[k];
+    for (const k of ['a', 'vig', 'br', 'oth', 'knot', 'flip', 'zoom', 'shade', 'fanK', 'crumple', 'lyk']) if (c[k] != null) tw(d, k, +c[k], k === 'knot' ? 0 : ms);
+  }
+  // 1부 저장의 감찰 고름(inspector A · B · C)을 읽기만 해서 장면 변수 p2_insp에(없으면 0). 검사용: 콘솔에서 MC.p2.story.regInsp = 'B'
+  function inspOp() {
+    let v = ST.regInsp != null ? ST.regInsp : null;
+    if (v == null) { try { const i = MC.save && MC.save.info && MC.save.info(); v = i && i.state && i.state.vars ? i.state.vars.inspector : null; } catch (_) { v = null; } }
+    v = v === 'A' || v === 'B' || v === 'C' ? v : 0; R0().insp = v; try { MC.game.setVar('p2_insp', v); } catch (_) {}
+  }
+  // p2room9 {clock, news, city} — 벽시계(1부 똑딱 소리 — 2부 p2_clock이 없어) · 보빌이 신문 넘기는 소리(18~30초마다 무작위 — 1부 page) · 창밖 먼 마차(1부 돌길 발소리를 낮게)
+  let roomIv = 0, tickN = 0, cityAt = 0;
+  function roomOp(c) {
+    if (c.clock != null) K.clock = !!c.clock; if (c.news != null) { K.news.on = !!c.news; K.news.next = now() + (c.first || 18000 + Math.random() * 12000); } if (c.city != null) { K.city = !!c.city; cityAt = now() + 15000; }
+    if (c.newsEvery) K.news.every = c.newsEvery; else if (c.news != null) K.news.every = null;
+    if (!roomIv) roomIv = setInterval(roomTick, 100);
+  }
+  let lastTick = 0;
+  function roomTick() {
+    if (!ST.active) { clearInterval(roomIv); roomIv = 0; return; }
+    const t = now();
+    if (K.clock && t - lastTick >= 1000) { lastTick = t; tickN++; snd(tickN % 2 ? '_tick' : '_tock', { gain: 0.06, pitch: 0.62 }); }
+    if (K.news.on && t >= K.news.next) newsFlip();
+    if (K.city && t >= cityAt) { cityAt = t + 38000 + Math.random() * 30000; for (let i = 0; i < 6; i++) setTimeout(() => { if (ST.active && K.city) snd('step_street', { gain: 0.035, pitch: 0.48 + (i % 2) * 0.04 }); }, i * 300); }
+  }
+  function newsFlip() {
+    const e = K.news.every, t = now();
+    K.news.t = t; K.news.next = t + (e ? e[0] + Math.random() * (e[1] - e[0]) : 18000 + Math.random() * 12000);
+    snd('page', { gain: 0.16, pitch: 0.78 });
+    try { MC.game.setFlag('p2g.nf', true); MC.field.refresh(); setTimeout(() => { try { if (ST.active) { MC.game.setFlag('p2g.nf', false); MC.field.refresh(); } } catch (_) {} }, 420); } catch (_) {}
+  }
+  K.flipNews = newsFlip;
+
+  /* ================================================================ p2spot9 — 찾을 것(탁자 위 종이에서): 단서 글만(안내 틀이 띄움) · 그 자리를 누르면 열림. 다른 곳은 넘어가지 않는다. 20초 못 찾으면 금빛 · 30초에 저절로 */
+  const SPOTS = {
+    l27: () => { const b = geo().book; return bookSpot(b[0], b[1], b[2], b[3], '1811', 27); },
+    file: () => geo().folderS,
+    letter: () => fanLay()[3].spot, record: () => fanLay()[0].spot, petition: () => fanLay()[1].spot,
+    confirm: () => { const r = geo().doc; return [r[0] + r[2] - 96, r[1] - 8, 96, 30]; },
+    bracket: () => K.brBox || null, other: () => K.othBox || null
+  };
+  function grow(r, m) { if (!r) return null; const w = Math.max(r[2], m), h = Math.max(r[3], m); return [r[0] - (w - r[2]) / 2, r[1] - (h - r[3]) / 2, w, h]; }
+  function stSpot(a) {
+    const s4 = S4(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const S = { doneT: -1, how: null, wrongT: -1e9, wx: 0, wy: 0 };
+    const rect = () => grow(SPOTS[a.id] ? SPOTS[a.id]() : null, 26);
+    K.spot = { id: a.id, target: () => { const r = rect(); return r ? [r[0] + r[2] / 2, r[1] + r[3] / 2] : null; } };
+    function hit(sc, how) { if (S.doneT >= 0) return; S.doneT = sc.t; S.how = how; R0().spots = Object.assign(R0().spots || {}, { [a.id]: [how, Math.round(sc.t / 100) / 10] }); snd(a.snd || 'paper_reveal', { gain: 0.3, pitch: 1.1 }, 'page', { gain: 0.3 }); }
+    return s4.mount({ name: 'p2_spot9', opaque: false, IN: 1, OUT: 1,
+      exit() { K.spot = {}; },
+      update(sc) { if (S.doneT >= 0) { if (sc.t - S.doneT >= 350) sc.end({ ok: true, how: S.how }); return; } if (sc.t >= AUTO) hit(sc, 'auto'); },
+      input(sc, ev) {
+        if (ev.type !== 'tap' || ev.key || S.doneT >= 0 || sc.t < 200) return;
+        const r = rect(); if (r && ev.x >= r[0] && ev.x < r[0] + r[2] && ev.y >= r[1] && ev.y < r[1] + r[3]) hit(sc, sc.t >= FIND ? 'gold' : 'found');
+        else { S.wrongT = sc.t; S.wx = ev.x; S.wy = ev.y; }
+      },
+      render(sc) {
+        const x = g.ctx, r = rect(), t = sc.t;
+        if (S.doneT >= 0 && r) { x.save(); x.globalAlpha = 0.35; R(x, r[0], r[1], r[2], r[3], '#fff4c8'); x.restore(); }
+        if (t - S.wrongT < 350) { x.save(); x.globalAlpha = 0.4 * (1 - (t - S.wrongT) / 350); for (let i = 0; i < 10; i++) PX(x, S.wx - 4 + hash(i, 1, 2) * 9, S.wy - 4 + hash(i, 2, 2) * 9, '#e8dcc0'); x.restore(); }   // 틀린 데: 잠깐 흐려질 뿐
+        if (S.doneT < 0 && t >= FIND && r) goldBox(r, t);
+      }
+    });
+  }
+  function goldBox(r, t) {
+    const x = G().ctx, k = 0.6 + 0.4 * Math.sin(t * 0.008), c = '#ffcf4a', X = Math.round(r[0]), Y = Math.round(r[1]), W = Math.round(r[2]), H = Math.round(r[3]), L = 5;
+    x.save(); x.globalAlpha = k;
+    for (const [a, b, dx, dy] of [[X, Y, 1, 1], [X + W - 1, Y, -1, 1], [X, Y + H - 1, 1, -1], [X + W - 1, Y + H - 1, -1, -1]]) { R(x, Math.min(a, a + dx * L), b, L, 1, c); R(x, a, Math.min(b, b + dy * L), 1, L, c); }
+    x.restore();
+  }
+
+  /* ================================================================ 누르기 틀 공통(누를 때마다 한 단계 · 30초 손이 없으면 1.5초마다 저절로) */
+  function tapStage(name, n, o) {
+    const s4 = S4(), U = U1(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const S = { k: 0, last: 0, auto: -1, doneT: -1, tapT: -1e9 };
+    o.state.k = 0;
+    function step(sc, auto) { if (S.doneT >= 0 || S.k >= n) return; S.k++; S.tapT = sc.t; if (!auto) S.last = sc.t; o.state.k = S.k; if (o.each) o.each(S.k, sc); if (S.k >= n) S.doneT = sc.t; }
+    return s4.mount({ name, opaque: !!o.opaque, IN: o.opaque ? 450 : 1, OUT: o.opaque ? 450 : 1,
+      exit() { o.state.k = 0; o.state.on = false; if (o.exit) o.exit(); },
+      init() { o.state.on = true; },
+      update(sc) {
+        if (S.doneT >= 0) { if (sc.t - S.doneT >= (o.endMs || 900)) sc.end({ ok: true }); return; }
+        if (o.ready && !o.ready(sc)) return;
+        if (sc.t - Math.max(S.last, 450) >= AUTO && (S.auto < 0 || sc.t - S.auto >= AUTO_STEP)) { S.auto = sc.t; step(sc, true); }
+      },
+      input(sc, ev) { if (ev.type === 'tap' && !ev.key && sc.t >= 450 && sc.t - S.tapT > 320 && (!o.ready || o.ready(sc))) step(sc); },
+      render(sc) {
+        if (o.render) o.render(sc, S);
+        if (S.doneT < 0 && (!o.ready || o.ready(sc)) && sc.t - Math.max(S.last, 450) >= (S.k === 0 ? 1400 : 3500)) { const h = o.hint ? o.hint() : [g.W / 2, g.H / 2]; U.hintHand(h[0], h[1], 12, 'tap', '#2a1a10'); }
+        if (o.tag !== false) tempTag('#e8e4d8');
+      }
+    });
+  }
+  // p2flip9 {years:['1829','1820','1811']} — 장부를 넘긴다(누를 때마다 여러 장이 한꺼번에, 모서리에 해)
+  function stFlip(a) {
+    const ys = a.years || ['1815'];
+    K.flip = { n: ys.length };
+    return tapStage('p2_flip9', ys.length, { state: K.flip, endMs: 700,
+      each(k) { const d = K.desk; d.flipK = 0; tw(d, 'flipK', 1, 520); snd('page', { gain: 0.42, pitch: 0.92 }); later(140, () => snd('page', { gain: 0.32, pitch: 1.05 })); later(300, () => snd('page', { gain: 0.26, pitch: 0.98 })); later(380, () => { d.year = ys[k - 1]; }); later(560, () => { d.flipK = 0; }); },
+      hint: () => { const b = geo().book; return [b[0] + b[2] * 0.75, b[1] + b[3] * 0.5]; } });
+  }
+  // p2untie9 — 끈을 푼다(두 번): 첫 번에 매듭이 반쯤 풀리고, 둘째에 끈이 흘러내린다 → 넉 장이 부채처럼
+  function stUntie() {
+    K.untie = {};
+    return tapStage('p2_untie9', 2, { state: K.untie, endMs: 1300,
+      each(k) { const d = K.desk; if (k === 1) { d.knot = 1; snd('cloth_slip', { gain: 0.35, pitch: 1.3 }); } else { d.knot = 2; snd('drag', { gain: 0.16, pitch: 1.6 }, 'cloth_slip', { gain: 0.3 }); later(450, () => { d.view = 'fanin'; d.fanK = 0; tw(d, 'fanK', 1, 700); snd('paper_reveal', { gain: 0.3 }, 'page', { gain: 0.3 }); }); } },
+      hint: () => { const f = geo().folder; return [f[0] + f[2] * 0.62, f[1] + f[3] * 0.6]; } });
+  }
+  // p2turn9 — 종이를 뒤집는다(한 번)
+  function stTurn() {
+    K.turn = {};
+    return tapStage('p2_turn9', 1, { state: K.turn, endMs: 800, each() { tw(K.desk, 'flip', 1, 600); snd('page', { gain: 0.4, pitch: 1.1 }); }, hint: () => { const r = letterRect(); return [r[0] + r[2] / 2, r[1] + r[3] / 2]; } });
+  }
+  // p2letter9 — 1부 검사실의 그 투서 화면(1부 custom letter 그대로). 30초 손이 없으면 저절로 내려놓는다
+  function stLetter() {
+    const C = ch1 && ch1.custom; if (!C || !C.letter) return Promise.resolve({ ok: false });
+    const p = C.letter({});
+    const t0 = now(), iv = setInterval(() => { const sc = MC.scene.find('letter'); if (!sc || !ST.active) { clearInterval(iv); return; } if (now() - t0 > AUTO + 2500) { try { sc.onInput({ type: 'tap', x: 0, y: 0 }); } catch (_) {} } }, 1500);
+    return Promise.resolve(p).then(() => { clearInterval(iv); return { ok: true }; });
+  }
+
+  /* ================================================================ p2fing9 — 손가락 셈(1부 손가락 그림 그대로): 누를 때마다 하나 접히고 손가락 위에 작은 글씨 · 셋째가 접힌 채 멈춘다 */
+  function stFing(a) {
+    const s4 = S4(), U = U1(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const LB = a.labels || ['', '', ''], FR = a.frames || [0, 1, 2, 3], N = LB.length, S = { k: 0, last: 0, auto: -1, doneT: -1, tapT: -1e9 };
+    K.fing = { k: 0, n: N };
+    function tap(sc, auto) { if (S.doneT >= 0 || S.k >= N) return; S.k++; S.tapT = sc.t; if (!auto) S.last = sc.t; K.fing.k = S.k; R0().fing9 = S.k; snd('finger_fold', { gain: 0.5, pitch: 1 }); if (S.k >= N) S.doneT = sc.t; }
+    return s4.mount({ name: 'p2_fing9', opaque: true, IN: 450, OUT: 450,
+      exit() { K.fing = {}; },
+      update(sc) {
+        if (S.doneT >= 0) { if (sc.t - S.doneT >= (a.hold || 1500) + 300) sc.end({ ok: true }); return; }
+        if (sc.t - Math.max(S.last, 450) >= AUTO && (S.auto < 0 || sc.t - S.auto >= AUTO_STEP)) { S.auto = sc.t; tap(sc, true); }
+      },
+      input(sc, ev) { if (ev.type === 'tap' && !ev.key && sc.t >= 500 && sc.t - S.tapT > 300) tap(sc); },
+      render(sc) {
+        const t = sc.t, W = g.W, H = g.H, x = g.ctx;
+        x.drawImage(tableBg(W, H), 0, 0);
+        const im = s4.spr('cu_fingers_' + FR[Math.min(S.k, FR.length - 1)]), k2 = Math.max(1, Math.floor((W - 4) / 88));
+        if (im) { x.save(); x.imageSmoothingEnabled = false; const w = im.width * k2, h = im.height * k2; x.drawImage(im, Math.round((W - w) / 2), Math.round(H * 0.52 - h / 2), w, h); x.restore(); }
+        for (let i = 0; i < S.k; i++) {
+          const y = Math.round(H * 0.52 - 40 * k2 - 18 - (S.k - 1 - i) * 14), al = i === S.k - 1 ? clamp((t - S.tapT) / 300, 0, 1) : 0.5;
+          x.save(); x.globalAlpha = al; for (const d of N4) MC.text.draw(LB[i], (W >> 1) + d[0], y + d[1], { align: 'center', color: '#05060c', font: 'small' }); MC.text.draw(LB[i], W >> 1, y, { align: 'center', color: '#efe4c8', font: 'small' }); x.restore();
+        }
+        if (S.doneT < 0 && t - Math.max(S.last, 450) >= (S.k === 0 ? 1200 : 3500)) U.hintHand(W * 0.5, H * 0.52 + 20, 12, 'tap', '#2a1a10');
+      }
+    });
+  }
+
+  /* ================================================================ p2scan9 — 이름 찾기: 손가락으로 줄을 훑어 내린다(지나간 줄이 잠깐 밝아짐 · 받을 사람 자리까지 내려가도 밝아질 줄이 없고 빈 여백만) */
+  function stScan() {
+    const s4 = S4(), U = U1(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const S = { down: null, y: -1, x: 0, last: 0, doneT: -1, autoT: -1, maxY: -1 };
+    const sc0 = K.scan = { on: true, lit: {}, blank: null, k: 0 };
+    const r = () => geo().doc, bottomY = () => { const b = K.recBlank, q = r(); return b ? q[1] + b[1] + b[3] * 0.5 : q[1] + q[3] - 30; };
+    K.scan.path = () => { const q = r(); return [[q[0] + q[2] * 0.5, q[1] + 6], [q[0] + q[2] * 0.5, bottomY() + 8]]; };
+    function at(sc, X, Y) {
+      S.x = X; S.y = Y; S.maxY = Math.max(S.maxY, Y);
+      recLines().forEach((L, i) => { if (Y >= L[1] && Y < L[1] + L[3] + 2) { if (sc0.lit[i] == null || now() - sc0.lit[i] > 500) { sc0.lit[i] = now(); snd('page', { gain: 0.06, pitch: 1.8 }); } } });
+      sc0.k = recLines().filter((L, i) => sc0.lit[i] != null).length;
+      if (S.maxY >= bottomY() && S.doneT < 0) { sc0.blank = now(); S.doneT = sc.t; snd('paper_reveal', { gain: 0.18, pitch: 0.8 }); }
+    }
+    return s4.mount({ name: 'p2_scan9', opaque: false, IN: 1, OUT: 1,
+      exit() { K.scan = {}; },
+      update(sc) {
+        if (S.doneT >= 0) { if (sc.t - S.doneT >= 1800) sc.end({ ok: true }); return; }
+        if (S.down == null && S.autoT < 0 && sc.t - Math.max(S.last, 450) >= AUTO) S.autoT = sc.t;
+        if (S.autoT >= 0) { const p = K.scan.path(), k = clamp((sc.t - S.autoT) / 2600, 0, 1); at(sc, p[0][0], p[0][1] + (p[1][1] - p[0][1]) * k); }
+      },
+      input(sc, ev) {
+        if (S.doneT >= 0 || ev.key) return;
+        if (ev.type === 'down') { S.down = ev.id; S.last = sc.t; S.autoT = -1; at(sc, ev.x, ev.y); return; }
+        if (ev.type === 'move' && S.down === ev.id) { S.last = sc.t; at(sc, ev.x, ev.y); return; }
+        if ((ev.type === 'up' || ev.type === 'cancel') && S.down === ev.id) { S.down = null; S.last = sc.t; }
+      },
+      render(sc) {
+        if (S.y >= 0 && (S.down != null || S.autoT >= 0 || S.doneT >= 0)) putHand('point', S.x, S.y + 2, {});
+        if (S.down == null && S.autoT < 0 && S.doneT < 0 && sc.t - Math.max(S.last, 450) >= 1400) { const p = K.scan.path(); U.hintHand(p[0][0], p[0][1] + ((sc.t / 12) % 80), 12, 'drag', '#2a1a10'); }
+        tempTag('#e8e4d8');
+      }
+    });
+  }
+
+  /* ================================================================ p2cmp9 — 견주기(위아래 두 장): 같은 버릇의 자리 셋을 짚으면 붉은 실로 이어진다. 틀린 데는 잠깐 흐려질 뿐. 셋이 다 이어지면 두 장이 겹친다 */
+  //   mode words: 확인서 「당테스는 엘바 귀환에 힘씀.」 / 괄호 「엘바 귀환에 적극 가담.」(뒤에 모렐 탄원서 글씨가 흐리게 비친다)
+  //   mode hand: 확인서의 빌포르 서명 / 괄호 메모의 글씨(크게) — 대문자 머리의 갈고리 · 줄 끝을 길게 끄는 버릇 · 세게 눌러 번진 점
+  function stCmp(a) {
+    const s4 = S4(), U = U1(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const mode = a.mode || 'words', S = { done: [], tT: [], last: 0, auto: -1, wrongT: -1e9, wx: 0, wy: 0, doneT: -1 };
+    K.cmp = { mode, k: 0, n: 3 };
+    function lay() {
+      const W = g.W, H = g.H, top = safeT() + 30, h2 = Math.round((H - top - 60 - safeB()) / 2) - 6, A = [10, top, W - 20, h2], B = [10, top + h2 + 12, W - 20, h2];
+      const out = { A, B, pairs: [] };
+      if (mode === 'words') {
+        const fa = 'body', sA = '당테스는 엘바 귀환에 힘씀.', sB = '엘바 귀환에 적극 가담.', wA = tw8(sA, fa), wB = tw8(sB, fa) + 8;
+        const ax = Math.round(A[0] + (A[2] - wA) / 2), ay = A[1] + (A[3] >> 1) - 6, bx = Math.round(B[0] + (B[2] - wB) / 2) + 8, by = B[1] + (B[3] >> 1) - 6;
+        const word = (s, base, X, Y, f) => { const i = s.indexOf(base), x0 = X + tw8(s.slice(0, i), f), w = tw8(base, f); return [x0, Y, w, 12]; };
+        out.sA = [sA, ax, ay]; out.sB = [sB, bx, by];
+        out.pairs = [[word(sA, '엘바', ax, ay, fa), word(sB, '엘바', bx, by, fa)], [word(sA, '귀환', ax, ay, fa), word(sB, '귀환', bx, by, fa)], [word(sA, '힘씀', ax, ay, fa), word(sB, '가담', bx, by, fa)]];
+      } else {
+        const ax = A[0] + 30, ay = A[1] + (A[3] >> 1) + 10, bx = B[0] + 22, by = B[1] + (B[3] >> 1) + 10, wa = A[2] - 50, wb = B[2] - 40;
+        out.hA = [ax, ay, wa]; out.hB = [bx, by, wb];
+        out.pairs = [[[ax - 2, ay - 34, 16, 16], [bx - 2, by - 34, 16, 16]], [[ax + wa - 24, ay - 6, 22, 8], [bx + wb - 24, by - 6, 22, 8]], [[ax + 12, ay - 4, 8, 8], [bx + 12, by - 4, 8, 8]]];
+      }
+      return out;
+    }
+    const ctr = r => [r[0] + r[2] / 2, r[1] + r[3] / 2];
+    K.cmp.target = (wrong) => { const L = lay(); if (wrong) return [L.A[0] + 8, L.A[1] + 8]; const i = [0, 1, 2].find(j => S.done.indexOf(j) < 0); return i == null ? null : ctr(L.pairs[i][1]); };
+    function join(sc, i) { if (S.done.indexOf(i) >= 0) return; S.done.push(i); S.tT[i] = sc.t; K.cmp.k = S.done.length; R0()['cmp_' + mode] = S.done.length; snd('redline', { gain: 0.3, pitch: 1 + i * 0.08 }, 'pen', { gain: 0.4 }); if (S.done.length >= 3) { S.doneT = sc.t; later(500, () => snd('paper_land', { gain: 0.25 }, 'page', { gain: 0.2 })); } }
+    return s4.mount({ name: 'p2_cmp9', opaque: true, IN: 450, OUT: 450,
+      exit() { K.cmp = {}; },
+      update(sc) {
+        if (S.doneT >= 0) { if (sc.t - S.doneT >= 2200) sc.end({ ok: true }); return; }
+        if (sc.t - Math.max(S.last, 450) >= AUTO && (S.auto < 0 || sc.t - S.auto >= AUTO_STEP)) { S.auto = sc.t; const i = [0, 1, 2].find(j => S.done.indexOf(j) < 0); if (i != null) join(sc, i); }
+      },
+      input(sc, ev) {
+        if (ev.type !== 'tap' || ev.key || sc.t < 450 || S.doneT >= 0) return;
+        S.last = sc.t; const L = lay();
+        for (let i = 0; i < 3; i++) for (const r of L.pairs[i]) { const q = grow(r, 24); if (ev.x >= q[0] && ev.x < q[0] + q[2] && ev.y >= q[1] && ev.y < q[1] + q[3]) { if (S.done.indexOf(i) < 0) join(sc, i); return; } }
+        S.wrongT = sc.t; S.wx = ev.x; S.wy = ev.y;
+      },
+      render(sc) {
+        const t = sc.t, W = g.W, H = g.H, x = g.ctx, L = lay(), mk = S.doneT >= 0 ? ease((t - S.doneT - 500) / 1200) : 0;
+        x.drawImage(tableBg(W, H), 0, 0);
+        const pA = [L.A[0], L.A[1], L.A[2], L.A[3]], pB = [L.B[0], L.B[1], L.B[2], L.B[3]];
+        const dy = Math.round((pA[1] - pB[1]) * mk);
+        x.drawImage(paperStrip(pA[2], pA[3], PAPER, 3), pA[0], pA[1]);
+        if (mode === 'words') { x.save(); x.globalAlpha = 0.18; for (let i = 0; i < 6; i++) scrib(x, pA[0] + 8, pA[1] + 10 + i * 7, pA[2] - 16, INK_M, { h: 3, den: 0.85, seed: 60 + i, rise: 1 / 16 }); x.restore(); }   // 뒤에서 비치는 모렐 글씨
+        x.save(); x.globalAlpha = 1 - mk * 0.6; x.drawImage(paperStrip(pB[2], pB[3], PAPER, 9), pB[0], pB[1] + dy); x.restore();
+        const drawB = (oy, al) => { x.save(); x.globalAlpha = al; if (mode === 'words') { const s = L.sB; LN(x, s[1] - 8, s[2] - 1, s[1] - 10, s[2] + 4, INK_V, 1); R(x, s[1] - 10, s[2] + 4, 1, 6, INK_V); MC.text.draw(s[0], s[1], s[2] + oy, { color: INK_V, font: 'body' }); } else handLine(x, L.hB[0], L.hB[1] + oy, L.hB[2], 2); x.restore(); };
+        if (mode === 'words') MC.text.draw(L.sA[0], L.sA[1], L.sA[2], { color: INK_V, font: 'body' }); else handLine(x, L.hA[0], L.hA[1], L.hA[2], 1);
+        drawB(dy, 1 - mk * 0.35);
+        for (const i of S.done) {                                                    // 붉은 실(조금 처짐 · 그어지는 데 0.25초)
+          const a = ctr(L.pairs[i][0]), b = ctr(L.pairs[i][1]), k = clamp((t - S.tT[i]) / 250, 0, 1);
+          if (mk > 0) b[1] += dy;
+          const n = 24; for (let j = 0; j <= n * k; j++) { const u = j / n, X = a[0] + (b[0] - a[0]) * u + Math.sin(u * Math.PI) * 4, Y = a[1] + 6 + (b[1] - a[1] - 12) * u; R(x, X, Y, 1, 2, THREAD); }
+          for (const r of L.pairs[i]) { x.save(); x.globalAlpha = 0.5; const q = [r[0] - 1, r[1] - 1 + (r === L.pairs[i][1] ? dy : 0), r[2] + 2, r[3] + 2]; R(x, q[0], q[1], q[2], 1, THREAD); R(x, q[0], q[1] + q[3] - 1, q[2], 1, THREAD); x.restore(); }
+        }
+        if (t - S.wrongT < 400) { x.save(); x.globalAlpha = 0.5 * (1 - (t - S.wrongT) / 400); for (let i = 0; i < 16; i++) PX(x, S.wx - 6 + hash(i, 3, 5) * 13, S.wy - 6 + hash(i, 4, 5) * 13, '#d8ccb0'); x.restore(); }
+        if (S.doneT < 0 && t - Math.max(S.last, 450) >= (S.done.length === 0 ? 1600 : 4000)) { const tg = K.cmp.target(); if (tg) U.hintHand(tg[0], tg[1] + 6, 12, 'tap', '#2a1a10'); }
+        tempTag('#e8e4d8');
+      }
+    });
+  }
+  function paperStrip(w, h, P, seed) { return cached('strip|' + w + 'x' + h + '|' + seed, () => { const [c, x] = cvs(w + 3, h + 3); sheet(x, 0, 0, w, h, P, seed); return c; }); }
+  // 빌포르의 손(크게 본 획): 대문자 머리의 갈고리 · 낱말 획 · 길게 끄는 끝 · 번진 점. v = 1(서명) · 2(괄호 메모) — 같은 버릇, 다른 글
+  function handLine(x, X, Y, w, v) {
+    const ink = INK_V, P = 2;
+    LN(x, X + 6, Y, X + 12, Y - 28, ink, P); LN(x, X + 12, Y - 28, X + 4, Y - 32, ink, P); LN(x, X + 4, Y - 32, X, Y - 26, ink, P); LN(x, X, Y - 26, X + 3, Y - 24, ink, P);   // 갈고리 진 대문자 머리
+    LN(x, X + 12, Y - 28, X + 18, Y, ink, P);
+    let p = X + 22; const seg = v === 1 ? [6, 4, 7, 5, 6] : [5, 7, 4, 6, 5, 4];
+    seg.forEach((s, i) => { const hh = 6 + ((i + v) % 3) * 3; LN(x, p, Y, p + s / 2, Y - hh, ink, P); LN(x, p + s / 2, Y - hh, p + s, Y, ink, P); if ((i + v) % 2) LN(x, p + s, Y, p + s + 2, Y - 3, ink, P); p += s + 3; });
+    LN(x, p, Y, X + w, Y - 4, ink, P); LN(x, X + w, Y - 4, X + w + 3, Y - 7, ink, 1);                                                                                         // 길게 끄는 끝
+    R(x, X + 13, Y - 2, 4, 4, ink); PX(x, X + 12, Y, ink); PX(x, X + 17, Y - 1, ink); PX(x, X + 15, Y + 2, ink);                                                            // 세게 눌러 번진 점
+  }
+
+  /* ================================================================ 손 인서트 · 누르는 엄지 · 컷 */
+  // p2ins9 {kind:'edge'} — 화면 아래 1/4 띠(필드 위): 탁자 모서리를 짚은 장갑 손, 손가락 끝만 하얗다 · {kind:'trace'} — 탁자 화면의 27번 칸 위: 검지가 「생존」 위 줄을 끝까지 따라간다
+  function stIns(a) {
+    const s4 = S4(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const kind = a.kind || 'edge', MS = a.ms || 1600;
+    K.ins = { kind };
+    return s4.mount({ name: 'p2_ins9', opaque: false, IN: 1, OUT: 1,
+      exit() { K.ins = {}; },
+      update(sc) { if (sc.t >= MS + 400) sc.end({ ok: true }); },
+      input() {},
+      render(sc) {
+        const t = sc.t, W = g.W, H = g.H, x = g.ctx, al = Math.min(clamp(t / 200, 0, 1), clamp((MS + 400 - t) / 220, 0, 1));
+        if (kind === 'trace') {
+          const s = K.strike; if (!s) return; const k = ease((t - 200) / (MS - 400));
+          x.save(); x.globalAlpha = al; putHand('point', s[0] + s[2] * k, s[1] + 3, {}); x.restore(); tempTag('#e8e4d8'); return;
+        }
+        const bh = Math.round(H * 0.26), y0 = H - bh - 6 - safeB();
+        x.save(); x.globalAlpha = al;
+        R(x, 4, y0 - 2, W - 8, bh + 4, '#05060c');
+        x.save(); x.beginPath(); x.rect(6, y0, W - 12, bh); x.clip();
+        const ey = y0 + Math.round(bh * 0.58);
+        R(x, 6, y0, W - 12, ey - y0, WOOD[3]); for (let yy = y0 + 2; yy < ey; yy += 3) R(x, 6, yy, W - 12, 1, (yy % 2) ? WOOD[2] : WOOD[4]);   // 탁자 윗면
+        R(x, 6, ey, W - 12, 3, WOOD[4]); R(x, 6, ey + 3, W - 12, bh, WOOD[1]); R(x, 6, ey + 3, W - 12, 1, WOOD[0]);                               // 모서리 · 앞면
+        const press = clamp((t - 300) / 500, 0, 1);
+        x.save(); x.globalAlpha = 0.35; R(x, W * 0.5 - 16, ey - 16, 36, 13, '#140c08'); x.restore();   // 손가락이 윗면에 지는 그늘
+        putHand('grip', W * 0.5, ey + Math.round(press), { white: press > 0.5 });
+        x.restore(); R(x, 6, y0, W - 12, 1, '#8a6a28');
+        x.restore();
+        tempTag('#e8e4d8');
+      }
+    });
+  }
+  // p2press9 — 엄지가 괄호 모서리를 누른다(종이가 우그러질 만큼) → 창가에서 보빌이 신문을 넘긴다 → 엄지가 떨어지고 종이가 천천히 펴진다(탁자 화면 34번 칸 위)
+  function stPress() {
+    const s4 = S4(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const S = { flip: false };
+    return s4.mount({ name: 'p2_press9', opaque: false, IN: 1, OUT: 1,
+      exit() { K.desk.crumple = 0; },
+      update(sc) {
+        const t = sc.t;
+        K.desk.crumple = t < 1300 ? ease((t - 200) / 900) : clamp(1 - (t - 2600) / 1400, 0, 1);
+        if (!S.flip && t >= 1500) { S.flip = true; newsFlip(); }
+        if (t >= 4300) sc.end({ ok: true });
+      },
+      input() {},
+      render(sc) {
+        const t = sc.t, b = K.brBox; if (!b) return;
+        const X = b[0] + b[2] - 2, Y = b[1] + b[3] - 2, lift = t < 2400 ? 0 : ease((t - 2400) / 700), down = ease(t / 500);
+        const x = g.ctx; x.save(); x.globalAlpha = Math.min(down, 1 - lift);
+        putHand('thumb', X, Y + Math.round((1 - down) * 14 + lift * 30), { flip: true }); x.restore();   // 뒤집어 주먹이 괄호 위로(화면 밖으로 안 나가게)
+        tempTag('#e8e4d8');
+      },
+      init() { later(300, () => snd('paper_crumple', { gain: 0.22, pitch: 1.3 }, 'cloth_slip', { gain: 0.2 })); }
+    });
+  }
+  // p2cut9 — 컷 cm2_a1_register(그림이 없어 코드 임시 그림): 펼친 장부 위 장갑 낀 손 · 손가락 아래 「34」 · 여백의 괄호 메모가 손그늘에 반쯤
+  function stCut(a) {
+    const s4 = S4(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const MS = a.ms || 3000;
+    return s4.mount({ name: 'p2_cut9', opaque: true, IN: 450, OUT: 450,
+      update(sc) { if (sc.t >= MS) sc.end({ ok: true }); },
+      input() {},
+      render(sc) {
+        const W = g.W, H = g.H, x = g.ctx;
+        x.drawImage(tableBg(W, H), 0, 0);
+        const pw = W - 20, py = Math.round(H * 0.16), ph = Math.round(H * 0.6);
+        sheet(x, 10, py, pw, ph, PAPER, 34, { noShadow: false });
+        for (let y = py + 20; y < py + ph - 6; y += 18) R(x, 14, y, pw - 8, 1, '#d0c4a2');
+        R(x, 40, py + 8, 1, ph - 14, '#d8a090');
+        const ry = py + 20 + 18 * 4, nx = 18;
+        for (let i = 0; i < 9; i++) { const yy = py + 20 + i * 18 + 13; if (i === 4) continue; MC.text.draw(String(30 + i), nx, yy - 11, { color: '#4a3a28', font: 'small' }); scrib(x, 48, yy, pw - 70, '#3a2e24', { h: 3, den: 0.6, seed: i + 3 }); }
+        MC.text.draw('34', nx, ry + 2, { color: '#2b2218', font: 'body' });
+        scrib(x, 48, ry + 13, pw - 120, '#2b2218', { h: 3, den: 0.7, seed: 34 });
+        const bx = 48, by = ry + 20;                                                    // 이름 곁 괄호 메모(반쯤 손그늘)
+        R(x, bx - 3, by, 1, 30, INK_V); for (let i = 0; i < 4; i++) scrib(x, bx, by + 7 + i * 7, 88 - i * 8, INK_V, { h: 2, den: 0.7, seed: 80 + i });
+        { const cx = Math.round(W * 0.42), cy = by + 22; for (let yy = -24; yy <= 24; yy++) for (let xx = -54; xx <= 54; xx++) { const u = xx * 0.955 + yy * 0.296, v = -xx * 0.296 + yy * 0.955; if ((u / 56) ** 2 + (v / 26) ** 2 <= 1 && ((xx + yy) & 1) === 0) PX(x, cx + xx, cy + yy, '#3a3026'); } }   // 손그늘(바둑판 디더 — 기울어진 타원)
+        putHand('point', nx + 8, ry + 18, {});
+        const t = sc.t; x.save(); x.globalAlpha = 0.1 + 0.04 * Math.sin(t * 0.004); R(x, 0, 0, W, H, '#e8f0ff'); x.restore();   // 북쪽 창빛
+        tempTag('#e8e4d8');
+      }
+    });
+  }
+
+  /* ================================================================ p2fold9 — 투서를 접어 안주머니에: 보빌이 신문을 넘기는 소리에 맞춰 누른다(아래 띠 — 위로 창가의 보빌이 보인다)
+     맞추면 종이 접는 소리가 신문 소리에 묻힌다. 늦게 누르면 보빌이 헛기침 · 고개를 반쯤 돌렸다가 다시 신문으로 — 다음 넘김까지(실패 없음) */
+  function stFold(a) {
+    const s4 = S4(), U = U1(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const WIN = 1500, S = { doneT: -1, last: 0, coughT: -1e9, coughs: 0, autoArm: false };
+    const who = a.who || 'bov_sit', dir0 = a.dir || 'left';
+    K.fold = { on: true, coughs: 0, window: () => now() - K.news.t < WIN - 200 && now() - K.news.t > 120, k: 0 };
+    K.news.on = true; K.news.every = [4500, 6500]; K.news.next = now() + 3800;
+    function ok(sc) { if (S.doneT >= 0) return; S.doneT = sc.t; K.fold.k = 1; R0().fold9 = { coughs: S.coughs, ms: Math.round(sc.t) }; snd('paper_crumple', { gain: 0.06, pitch: 1.4 }); later(300, () => snd('cloth_slip', { gain: 0.14, pitch: 1.2 })); }
+    return s4.mount({ name: 'p2_fold9', opaque: false, IN: 1, OUT: 1,
+      exit() { K.fold = {}; K.news.every = null; K.news.next = now() + 18000 + Math.random() * 12000; try { MC.field.face(who, dir0); } catch (_) {} },
+      update(sc) {
+        if (S.doneT >= 0) { if (sc.t - S.doneT >= 1900) sc.end({ ok: true, coughs: S.coughs }); return; }
+        if (sc.t - Math.max(S.last, 450) >= AUTO) S.autoArm = true;
+        if (S.autoArm && now() - K.news.t < 600 && now() - K.news.t > 150) ok(sc);
+      },
+      input(sc, ev) {
+        if (ev.type !== 'tap' || ev.key || sc.t < 450 || S.doneT >= 0) return;
+        S.last = sc.t;
+        if (K.fold.window()) { ok(sc); return; }
+        if (sc.t - S.coughT < 1600) return;                                            // 헛기침 뒤 잠깐은 다시 세지 않음
+        S.coughT = sc.t; S.coughs++; K.fold.coughs = S.coughs; snd('cough', { gain: 0.32, pitch: 0.82 });
+        try { MC.field.face(who, 'down'); MC.field.emote(who, 'dots', 900); } catch (_) {}
+        later(1300, () => { try { MC.field.face(who, dir0); } catch (_) {} });
+        if (K.news.next - now() < 2200) K.news.next = now() + 2400;                    // 다음 넘김은 고개를 돌린 뒤
+      },
+      render(sc) {
+        const t = sc.t, W = g.W, H = g.H, x = g.ctx, bh = Math.round(H * 0.36), y0 = H - bh - 8 - safeB();
+        R(x, 4, y0 - 2, W - 8, bh + 4, '#05060c');
+        x.save(); x.beginPath(); x.rect(6, y0, W - 12, bh); x.clip();
+        x.drawImage(tableBg(W, H), 0, y0 - 40);
+        const im = letterScrap(), fk = S.doneT >= 0 ? clamp((t - S.doneT) / 900, 0, 1) : 0, up = S.doneT >= 0 ? ease((t - S.doneT - 900) / 700) : 0;
+        const lw = Math.round(128 * (fk < 0.5 ? 1 - fk : 0.5 - (fk - 0.5) * 0.5)), lh = Math.round(80 * (fk < 0.5 ? 1 : 0.6)), lx = (W - lw) >> 1, ly = y0 + 6 - Math.round(up * (bh + 40));   // 종이를 띠 위쪽에(아래 안내 글이 손을 덮지 않게)
+        if (im) { x.save(); x.imageSmoothingEnabled = false; R(x, lx + 2, ly + 2, lw, lh, 'rgba(8,4,2,0.4)'); x.drawImage(im, lx, ly, lw, lh); if (fk > 0) R(x, lx, ly + (lh >> 1), lw, 1, '#a89470'); x.restore(); }
+        putHand('flat', lx + 8, ly + lh - 8, {}); putHand('flat', lx + lw - 8, ly + lh - 8, { flip: true });   // 두 손 끝이 종이 아래 두 귀를 쥔다
+        x.restore(); R(x, 6, y0, W - 12, 1, '#8a6a28');
+        if (S.doneT < 0 && t - Math.max(S.last, 450) >= 6000) U.hintHand(W * 0.5, y0 + bh * 0.5, 12, 'tap', '#2a1a10');
+        tempTag('#e8e4d8');
+      }
+    });
+  }
+  // p2tie9 — 서류철 끈을 처음처럼 묶는다(매듭 둘 — 아래 띠)
+  function stTie() {
+    const g = G();
+    K.tie = {};
+    return tapStage('p2_tie9', 2, { state: K.tie, endMs: 1100,
+      each(k) { snd('cloth_slip', { gain: 0.3, pitch: 1.1 + k * 0.1 }); later(160, () => snd('drag', { gain: 0.08, pitch: 1.8 })); },
+      render(sc, S) {
+        const W = g.W, H = g.H, x = g.ctx, bh = Math.round(H * 0.36), y0 = H - bh - 8 - safeB();
+        R(x, 4, y0 - 2, W - 8, bh + 4, '#05060c'); x.save(); x.beginPath(); x.rect(6, y0, W - 12, bh); x.clip();
+        x.drawImage(tableBg(W, H), 0, y0 - 40);
+        drawFolder((W - 140) >> 1, y0 + 12, 140, bh - 24, { knot: 0, tie: S.k });
+        x.restore(); R(x, 6, y0, W - 12, 1, '#8a6a28');
+      },
+      hint: () => [g.W * 0.6, g.H - Math.round(g.H * 0.36) * 0.5 - 8 - safeB()] });
+  }
+  // p2count9 — 지폐를 센다(넷): 누를 때마다 한 다발을 보빌 앞으로 민다 · 「오만.」 「십만.」 「십오만.」 「이십만.」 — 손은 흔들리지 않는다
+  function stCount(a) {
+    const g = G(), LB = a.labels || ['오만.', '십만.', '십오만.', '이십만.'];
+    K.count = {}; const T = [];
+    return tapStage('p2_count9', LB.length, { state: K.count, opaque: true, endMs: 1500,
+      each(k, sc) { T[k - 1] = sc.t; snd('cloth_slip', { gain: 0.3, pitch: 0.9 }); later(200, () => snd('paper_land', { gain: 0.2, pitch: 1.1 }, 'page', { gain: 0.2 })); },
+      render(sc, S) {
+        const W = g.W, H = g.H, x = g.ctx, t = sc.t, bd = bundleArt();
+        x.drawImage(tableBg(W, H), 0, 0);
+        R(x, 0, 0, W, Math.round(H * 0.08), WOOD[1]);
+        const homeY = Math.round(H * 0.62), farY = Math.round(H * 0.22);
+        for (let i = 0; i < LB.length; i++) {
+          const moved = i < S.k, k = moved ? ease((t - (T[i] || 0)) / 500) : 0;
+          const X = Math.round(W * 0.5 - 38 + (i % 2) * 2 + (moved ? (i - 1.5) * 18 * k : 0)), Y = Math.round(homeY - i * 5 - (homeY - farY) * k + (moved ? i * 5 * k : 0));
+          x.save(); x.imageSmoothingEnabled = false; x.drawImage(bd, X, Y, 76, 44); x.restore();
+        }
+        if (S.k < LB.length) { const i = S.k, X = W * 0.5 + 18, Y = homeY - i * 5 + 40; putHand('flat', X, Y, {}); }
+        if (S.k > 0) { const s = LB[S.k - 1], al = clamp((t - T[S.k - 1]) / 250, 0, 1), y = Math.round(H * 0.44); x.save(); x.globalAlpha = al; for (const d of N4) MC.text.draw(s, (W >> 1) + d[0], y + d[1], { align: 'center', color: '#05060c', font: 'body' }); MC.text.draw(s, W >> 1, y, { align: 'center', color: '#f6ecd0', font: 'body' }); x.restore(); }
+      },
+      hint: () => [g.W * 0.5, g.H * 0.66] });
+  }
+  // p2split9 — 영수증: 위는 방금 쓴 「이십만 프랑을 받았음. ─ 보빌」, 아래는 흐리게 「손쓸 길 없음.」(같은 기울기). 실도 글도 없다. 1.5초 뒤 아래가 걷힌다
+  function stSplit(a) {
+    const s4 = S4(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    return s4.mount({ name: 'p2_split9', opaque: true, IN: 450, OUT: 600,
+      update(sc) { if (sc.t >= (a.ms || 4200)) sc.end({ ok: true }); },
+      input() {},
+      render(sc) {
+        const t = sc.t, W = g.W, H = g.H, x = g.ctx, mid = Math.round(H * 0.46);
+        x.drawImage(tableBg(W, H), 0, 0);
+        const r1 = [16, safeT() + 40, W - 32, mid - safeT() - 52];
+        x.drawImage(paperStrip(r1[2], r1[3], PAPER_W, 21), r1[0], r1[1]);
+        const s1 = slanted('이십만 프랑을 받았음.', INK_B, 'body', SK), s2 = slanted('─ 보빌', INK_B, 'body', SK);
+        x.drawImage(s1, r1[0] + 12, r1[1] + (r1[3] >> 1) - 18); x.drawImage(s2, r1[0] + r1[2] - s2.width - 14, r1[1] + (r1[3] >> 1) + 4);
+        R(x, 0, mid, W, 2, '#05060c');
+        const fade = clamp(1 - (t - 1500 - 400) / 700, 0, 1);
+        if (fade > 0) {
+          const r2 = [16, mid + 12, W - 32, mid - safeT() - 52];
+          x.save(); x.globalAlpha = fade; x.drawImage(paperStrip(r2[2], r2[3], PAPER, 34), r2[0], r2[1]);
+          x.globalAlpha = fade * 0.55; const s3 = slanted('손쓸 길 없음.', INK_O, 'body', SK); x.drawImage(s3, r2[0] + 12, r2[1] + (r2[3] >> 1) - 8); x.restore();
+        }
+        tempTag('#e8e4d8');
+      }
+    });
+  }
+
+  /* ================================================================ 초상 크게(p2face9): over — 보빌의 흰머리 얼굴 위에 1816년의 그 얼굴이 1.2초 겹쳤다가 걷힌다 · cold — 윌모어 초상 cold, 벽시계 세 번 */
+  function ptImg(name) {
+    if (K.img[name]) return K.img[name];
+    const e = MC.data && MC.data.ptC && MC.data.ptC[name]; if (!e || !e.C) return null;
+    const im = new Image(); im.src = e.C; K.img[name] = im; return null;
+  }
+  function stFace(a) {
+    const s4 = S4(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const mode = a.mode || 'over', MS = mode === 'over' ? 2600 : 2600;
+    const base = mode === 'over' ? 'pt_p2_boville' : (a.pt || 'pt_dantes_d5'), over = mode === 'over' ? 'pt_inspector' : null;   // cold: 1부도 pt_dantes_d5_cold → pt_dantes_d5(gfx PTC_ALIAS)
+    ptImg(base); if (over) ptImg(over);
+    const S = { ticks: 0 };
+    return s4.mount({ name: 'p2_face9', opaque: true, IN: 300, OUT: 400,
+      update(sc) {
+        if (mode === 'cold') { const n = Math.floor((sc.t - 300) / 650) + 1; while (S.ticks < Math.min(3, n) && sc.t >= 300) { S.ticks++; snd(S.ticks % 2 ? '_tick' : '_tock', { gain: 0.22, pitch: 0.62 }); } }
+        if (sc.t >= MS) sc.end({ ok: true });
+      },
+      input() {},
+      render(sc) {
+        const t = sc.t, W = g.W, H = g.H, x = g.ctx;
+        R(x, 0, 0, W, H, '#0c0a10'); for (let y = 0; y < H; y += 2) if (hash(y, 1, 1) > 0.5) R(x, 0, y, W, 1, '#12101a');
+        const s = Math.max(1, Math.floor((W - 16) / 96)), sz = 96 * s, X = (W - sz) >> 1, Y = Math.round(H * 0.42 - sz / 2);
+        const b = K.img[base]; x.save(); x.imageSmoothingEnabled = false;
+        if (b && (b.complete === undefined || b.complete)) x.drawImage(b, X, Y, sz, sz);
+        if (over) { const o = K.img[over], k = t < 300 ? 0 : t < 600 ? (t - 300) / 300 : t < 1800 ? 1 : clamp(1 - (t - 1800) / 400, 0, 1); if (o && o.complete && k > 0) { x.globalAlpha = k * 0.85; x.drawImage(o, X, Y, sz, sz); } }
+        x.restore();
+        R(x, X - 2, Y - 2, sz + 4, 2, '#2a2430'); R(x, X - 2, Y + sz, sz + 4, 2, '#2a2430'); R(x, X - 2, Y, 2, sz, '#2a2430'); R(x, X + sz, Y, 2, sz, '#2a2430');
+      }
+    });
+  }
+  // 보빌 초상: 1부 감찰관 초상(pt_inspector)의 머리 · 수염 색만 희게(칸 그대로 — 아래 깃 · 넥타이 줄은 손대지 않음). 1부 원본은 그대로
+  const HAIR = { '6a5e56': 'a09a92', '72655b': 'aca69e', '877a6e': 'c6c1b8', '8e8074': 'cfcac1', 'a89b8b': 'e0dcd4', 'a49686': 'dbd7cf', '524945': '8a847c' };
+  let ptBusy = false;
+  function makeBovillePortrait() {
+    const D = MC.data; if (!D || !D.ptC || D.ptC.pt_p2_boville || ptBusy) return;
+    const src = D.ptC.pt_inspector; if (!src) return;
+    ptBusy = true;
+    const keys = ['C', 's48', 's32', 's64', 'c128', 'c64'].filter(k => typeof src[k] === 'string');
+    Promise.all(keys.map(k => new Promise(res => { const im = new Image(); im.onload = () => res([k, im]); im.onerror = () => res([k, null]); im.src = src[k]; }))).then(list => {
+      const out = Object.assign({}, src);
+      for (const [k, im] of list) {
+        if (!im) { delete out[k]; continue; }
+        const w = im.naturalWidth, h = im.naturalHeight, [c, x] = cvs(w, h); x.drawImage(im, 0, 0);
+        const d = x.getImageData(0, 0, w, h), o = d.data, lim = Math.round(h * 76 / 96);
+        for (let y = 0; y < lim; y++) for (let X = 0; X < w; X++) { const i = (y * w + X) * 4; if (o[i + 3] < 128) continue; const hx = ((o[i] << 16) | (o[i + 1] << 8) | o[i + 2]).toString(16).padStart(6, '0'), m = HAIR[hx]; if (m) { const v = parseInt(m, 16); o[i] = v >> 16; o[i + 1] = (v >> 8) & 255; o[i + 2] = v & 255; } }
+        x.putImageData(d, 0, 0); out[k] = c.toDataURL();
+        if (k === 'C') K.img.pt_p2_boville = c;
+      }
+      out.pal = (src.pal || []).map(hx => { const m = HAIR[String(hx).slice(1).toLowerCase()]; return m ? '#' + m : hx; });
+      D.ptC.pt_p2_boville = out;
+    }).catch(e => { console.warn('[p2.kit9] 보빌 초상', e); }).then(() => { ptBusy = false; });
+    const S = D.sprites; if (S && S.spr && S.spr.pt_inspector && !S.spr.pt_p2_boville) { const b = S.spr.pt_inspector, bp = typeof b.pal === 'string' ? S.pals[b.pal] : b.pal; if (bp) { S.pals.p2k9_ptbov = Object.assign({}, bp, { h: '#e2ded6', d: '#bab4aa' }); S.spr.pt_p2_boville = Object.assign({}, b, { pal: 'p2k9_ptbov' }); try { if (G()._invalidate) G()._invalidate(['pt_p2_boville']); } catch (_) {} } }
+  }
+  K.makeBovillePortrait = makeBovillePortrait;
+
+  /* ================================================================ p2shelf9 — 서가: 등에 해와 번호를 쓴 장부가 해마다 한 권씩. 한 칸이 통째로 「이프 성」. 카메라가 「1815」 등에서 0.5초 멈췄다 지나간다 */
+  function shelfArt(H0) {
+    return cached('shelf|' + H0, () => {
+      const years = []; for (let y = 1806; y <= 1829; y++) years.push(y);
+      const SW = 22, gapSec = 14, w = 40 + years.length * SW + gapSec * 3 + 60, [c, x] = cvs(w, H0);
+      R(x, 0, 0, w, H0, '#1a100a'); R(x, 0, H0 - 14, w, 14, WOOD[3]); R(x, 0, H0 - 14, w, 1, WOOD[4]); R(x, 0, 0, w, 10, WOOD[3]); R(x, 0, 9, w, 1, WOOD[1]);
+      const LEA = [['#2a3a2a', '#3a4e38', '#506a4a'], ['#4a2e1c', '#5e3c26', '#7a5236'], ['#2e2a3e', '#3e3a52', '#545070']];
+      let X = 20; const pos = {};
+      const secOf = y => (y < 1811 ? 0 : 1);
+      let lastSec = -1;
+      for (const y of years) {
+        const sec = secOf(y); if (sec !== lastSec) { if (lastSec >= 0) { R(x, X + 2, 10, 6, H0 - 24, WOOD[2]); X += gapSec; } lastSec = sec; }
+        const L = LEA[sec === 1 ? 0 : (y % 2 ? 1 : 2)], top = 14 + (y % 3), hh = H0 - 28 - top + 14;
+        R(x, X, top, SW - 2, hh, L[1]); R(x, X, top, 2, hh, L[2]); R(x, X + SW - 4, top, 2, hh, L[0]);
+        R(x, X, top + 6, SW - 2, 2, '#b8943a'); R(x, X, top + hh - 10, SW - 2, 2, '#b8943a');            // 금박 띠
+        R(x, X + 2, top + 16, SW - 6, 12, '#e0d4b0'); R(x, X + 2, top + 16, SW - 6, 1, '#f2e8cc');       // 해 쪽지
+        txt(x, String(y).slice(2), X + (SW >> 1) - 1, top + 17, '#2b2218', 'small', 'center');
+        R(x, X + 4, top + 34, SW - 10, 8, '#d0c4a0'); txt(x, String(y - 1805), X + (SW >> 1) - 1, top + 33, '#3a2e24', 'small', 'center');   // 번호
+        pos[y] = X + (SW >> 1);
+        X += SW;
+      }
+      const s0 = pos[1811] - 10, s1 = pos[1829] + 10, plY = H0 - 13;                                   // 「이프 성」 칸 — 선반 앞 놋쇠 이름판
+      R(x, s0 + (s1 - s0) / 2 - 30, plY, 60, 11, '#8a6a28'); R(x, s0 + (s1 - s0) / 2 - 29, plY + 1, 58, 9, '#c8a44a'); txt(x, '이프 성', s0 + (s1 - s0) / 2, plY, '#2a1a0c', 'small', 'center');
+      c.pos = pos; return c;
+    });
+  }
+  function stShelf() {
+    const s4 = S4(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const S = { paused: false };
+    return s4.mount({ name: 'p2_shelf9', opaque: true, IN: 450, OUT: 450,
+      update(sc) { if (sc.t >= 5200) sc.end({ ok: true }); },
+      input() {},
+      render(sc) {
+        const t = sc.t, W = g.W, H = g.H, x = g.ctx, H0 = 120, im = shelfArt(H0), s = 2;
+        R(x, 0, 0, W, H, '#140c08');
+        const p15 = im.pos[1815] * s, start = 30 * s, end = im.width * s - W + 10;
+        const T1 = 1700, T2 = T1 + 500, T3 = 4600;                                     // 1815에 닿음 · 0.5초 멈춤 · 끝
+        const cx15 = p15 - W / 2, k = t < T1 ? ease(t / T1) * 0.999 : t < T2 ? 1 : 1 + (t - T2) / (T3 - T2);
+        const off = k <= 1 ? start + (cx15 - start) * k : cx15 + (end - cx15) * Math.min(1, k - 1);
+        const Y = Math.round(H * 0.42 - H0 * s / 2);
+        x.save(); x.imageSmoothingEnabled = false; x.drawImage(im, -Math.round(off), Y, im.width * s, H0 * s); x.restore();
+        if (t >= T1 - 100 && t < T2 + 200) { x.save(); x.globalAlpha = 0.18; R(x, Math.round(p15 - off - 22), Y + 20, 44, H0 * s - 50, '#fff4c8'); x.restore(); }
+        if (!S.snd && t > T1) { S.snd = true; }
+        R(x, 0, 0, W, Y - 2, '#0c0806'); R(x, 0, Y + H0 * s + 2, W, H, '#0c0806');
+        tempTag('#e8e4d8');
+      }
+    });
+  }
+
+  /* ================================================================ p2map9 — 지도: in = 여관에서 마르세유로 말 표지가 돌아오고 이름표가 「부조니」에서 「윌모어」로 뒤집힌다(1초)
+                                                       out = 마르세유 표지 위에 「6월 4일」이 「6월 5일」로 넘어간다(1부 calendar_flip) */
+  const VB = { lon0: 3.9, lon1: 6.1, latC: 43.55 };
+  const ROUTE = [[4.58, 43.77], [4.66, 43.80], [4.78, 43.79], [5.02, 43.70], [5.22, 43.60], [5.40, 43.45], [5.37, 43.30]];   // 퐁뒤가르 → 보케르 앞 → 살롱 → 엑스 쪽 → 마르세유(여관 장면 지도 길을 거꾸로)
+  function stMap(a) {
+    const s4 = S4(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const mode = a.mode || 'in';
+    let buf = null, proj = null;
+    function build() {
+      if (buf && buf.width === g.W && buf.height === g.H) return;
+      const W = g.W, H = g.H, kx = Math.cos(43.5 * Math.PI / 180), s = W / ((VB.lon1 - VB.lon0) * kx), lat1 = VB.latC + (H / 2) / s;
+      proj = (lo, la) => [(lo - VB.lon0) * kx * s, (lat1 - la) * s];
+      buf = g.makeCanvas(W, H); const x = buf.getContext('2d'), geo0 = P2.geo || {};
+      x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.fillStyle = '#fff';
+      for (const poly of [geo0.EU, geo0.AF].concat(geo0.ISL || []).filter(Boolean)) { x.beginPath(); poly.forEach((p, i) => { const q = proj(p[0], p[1]); if (i) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); }); x.closePath(); x.fill(); }
+      const src = x.getImageData(0, 0, W, H).data, m = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) m[i] = src[i * 4] > 127 ? 1 : 0;
+      const out = x.createImageData(W, H), o = out.data, at = (X, Y) => (X < 0 || Y < 0 || X >= W || Y >= H ? -1 : m[Y * W + X]), hex = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+      const cL = hex('#e0d2ac'), cC = hex('#4a3a26'), cS = hex('#9db5b1'), cH = hex('#bccdc5');
+      for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) { const i = Y * W + X; let c; if (m[i]) c = (at(X - 1, Y) === 0 || at(X + 1, Y) === 0 || at(X, Y - 1) === 0 || at(X, Y + 1) === 0) ? cC : cL; else c = ((X * 7 + Y * 13) % 23 === 0) ? cH : cS; o[i * 4] = c[0]; o[i * 4 + 1] = c[1]; o[i * 4 + 2] = c[2]; o[i * 4 + 3] = 255; }
+      x.putImageData(out, 0, 0);
+      x.strokeStyle = '#8aa0a0'; x.lineWidth = 1; x.beginPath(); [[4.64, 43.95], [4.66, 43.81], [4.62, 43.65], [4.66, 43.45]].forEach((p, i) => { const q = proj(p[0], p[1]); if (i) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); }); x.stroke();
+      x.strokeStyle = '#3a2414'; x.lineWidth = 2; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); ROUTE.forEach((p, i) => { const q = proj(p[0], p[1]); if (i) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); }); x.stroke();   // 여관 장면에서 그어 굳힌 뭍길
+    }
+    function along(P, k) { let L = 0; const seg = []; for (let i = 1; i < P.length; i++) { const d = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); seg.push(d); L += d; } let r = k * L; for (let i = 1; i < P.length; i++) { if (r <= seg[i - 1]) { const u = r / seg[i - 1]; return [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * u, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * u]; } r -= seg[i - 1]; } return P[P.length - 1]; }
+    function tag(s, X, Y, sy) {
+      const w = MC.text.width(s, 'small'), lx = clamp(Math.round(X - w / 2), 3, g.W - w - 3), h = Math.max(1, Math.round(12 * sy)), oy = Math.round((12 - h) / 2);
+      g.rect(lx - 3, Y - 1 + oy, w + 6, h, '#1a120c'); if (h > 2) g.rect(lx - 2, Y + oy, w + 4, h - 2, '#f0e6cc');
+      if (sy > 0.85) MC.text.draw(s, lx, Y, { color: '#2a1a10', font: 'small' });
+    }
+    const DRAW = 3000, S = { endT: -1, qT: 0, flip: false };
+    K.map = { on: true, mode };
+    return s4.mount({ name: 'p2_map9', opaque: true, IN: 600, OUT: 1,
+      exit() { K.map = {}; try { MC.fx.fade(1, 0); } catch (_) {} },
+      update(sc) {
+        const t = sc.t;
+        if (mode === 'in' && t >= 400 && t < 400 + DRAW && t - S.qT > 420) { S.qT = t; snd('step_street', { gain: 0.08, pitch: 0.52 + Math.random() * 0.06 }); }   // 말발굽(1부 돌길 발소리를 낮게)
+        const FT = mode === 'in' ? 400 + DRAW + 500 : 1200;
+        if (!S.flip && t >= FT) { S.flip = true; snd(mode === 'in' ? 'page' : 'calendar_flip', { gain: 0.4, pitch: mode === 'in' ? 1.2 : 1 }, 'page', { gain: 0.3 }); }
+        const HOLD = FT + 1000 + 900;
+        if (S.endT < 0 && t >= HOLD) S.endT = t;
+        if (S.endT >= 0 && t - S.endT >= 800) sc.end({ ok: true });
+      },
+      input() {},
+      render(sc) {
+        build(); const t = sc.t, x = g.ctx; x.drawImage(buf, 0, 0);
+        const P = ROUTE.map(p => proj(p[0], p[1])), mar = P[P.length - 1], bea = proj(P2.PORTS.bea.lon, P2.PORTS.bea.lat);
+        g.rect(Math.round(mar[0]) - 3, Math.round(mar[1]) - 3, 7, 7, '#2a2018'); g.rect(Math.round(mar[0]) - 2, Math.round(mar[1]) - 2, 5, 5, '#d9523c'); MC.text.draw(P2.PORTS.mar.name, Math.round(mar[0]) - 20, Math.round(mar[1]) + 6, { color: '#2a1a10', font: 'small' });
+        g.rect(Math.round(bea[0]) - 1, Math.round(bea[1]) - 1, 3, 3, '#2a2018');
+        const FT = mode === 'in' ? 400 + DRAW + 500 : 1200, fk = clamp((t - FT) / 1000, 0, 1), sy = Math.abs(Math.cos(fk * Math.PI));
+        if (mode === 'in') {
+          const k = clamp((t - 400) / DRAW, 0, 1), hp = along(P, k), bob = k < 1 ? Math.round(Math.sin(t * 0.03)) : 0, hx = Math.round(hp[0]) - 4, hy = Math.round(hp[1]) - 9 + bob;
+          g.rect(hx, hy + 3, 8, 3, '#5a3a20'); g.rect(hx + 6, hy, 3, 4, '#5a3a20'); g.rect(hx + 1, hy + 6, 1, 3, '#3a2414'); g.rect(hx + 6, hy + 6, 1, 3, '#3a2414'); g.rect(hx + 2, hy + 1, 3, 2, '#141018');   // 말 표지(마르세유 쪽을 봄)
+          tag(fk < 0.5 ? '부조니' : '윌모어', hx + 4, hy - 16, sy);                    // 이름표가 뒤집히는 1초
+        } else {
+          tag(fk < 0.5 ? '6월 4일' : '6월 5일', mar[0], mar[1] - 22, sy);
+        }
+        if (S.endT >= 0) g.ditherFill('#000000', Math.round(clamp((t - S.endT) / 800, 0, 1) * 16));
+        tempTag('#4a3a26');
+      }
+    });
+  }
+
+  /* ================================================================ 맵 코드 그림(도트로 구움) */
+  function makeSprites() {
+    const mk = ST.kit4 && ST.kit4.sprMake; if (!mk) return;
+    // 벽시계(둥근 판 · 추 상자) 16×16
+    mk('p2k9_clock', 16, 16, P => { P.r(5, 0, 6, 15, '#3a2416'); P.r(6, 1, 4, 13, '#5a3a20'); P.e(8, 4, 3, 3, '#e8e0c8'); P.p(8, 4, '#1a120c'); P.l(8, 4, 8, 2, '#1a120c', 1); P.l(8, 4, 10, 4, '#1a120c', 1); P.r(7, 9, 2, 4, '#b8943a'); P.p(8, 12, '#e0c060'); P.r(5, 15, 6, 1, '#2a1a10'); });
+    // 서가 위 번호 붙은 장부(벽 서가 타일 네 칸 위에 겹침) 64×16 — 오른쪽 두 칸이 「이프 성」 칸(놋쇠 이름판)
+    mk('p2k9_ledgers', 64, 16, P => {
+      P.r(0, 0, 64, 16, '#1a100a'); P.r(0, 14, 64, 2, '#5e4228'); P.r(0, 0, 64, 1, '#5e4228');
+      for (let i = 0; i < 15; i++) { const X = 1 + i * 4 + (i > 7 ? 2 : 0), C = i > 7 ? ['#2a3a2a', '#3a4e38', '#506a4a'] : (i % 2 ? ['#4a2e1c', '#5e3c26', '#7a5236'] : ['#2e2a3e', '#3e3a52', '#545070']); P.r(X, 2 + (i % 3 === 0 ? 1 : 0), 3, 12 - (i % 3 === 0 ? 1 : 0), C[1]); P.r(X, 2 + (i % 3 === 0 ? 1 : 0), 1, 12, C[2]); P.r(X, 5, 3, 1, '#b8943a'); P.p(X + 1, 8, '#e0d4b0'); }
+      P.r(40, 13, 16, 2, '#c8a44a'); P.r(41, 13, 14, 1, '#e0c060');
+    });
+    // 안락의자: 앞모습(보빌의 창가 의자 — 등받이가 위) · 뒷모습(탁자 앞 — 등받이가 아래, 앉은 사람 밑에 깔림)
+    const CH = ['#3a1a14', '#5a2a20', '#7a3a2a', '#9a4a34'];
+    mk('p2k9_arm_f', 16, 16, P => { P.r(2, 0, 12, 8, CH[1]); P.r(3, 1, 10, 6, CH[2]); P.r(3, 1, 10, 1, CH[3]); P.r(0, 6, 3, 8, CH[1]); P.r(13, 6, 3, 8, CH[1]); P.r(0, 6, 3, 1, CH[3]); P.r(13, 6, 3, 1, CH[3]); P.r(3, 8, 10, 5, CH[2]); P.r(3, 8, 10, 1, CH[3]); P.r(1, 14, 1, 2, '#2a1a10'); P.r(14, 14, 1, 2, '#2a1a10'); });
+    mk('p2k9_arm_b', 16, 16, P => { P.r(0, 3, 3, 9, CH[1]); P.r(13, 3, 3, 9, CH[1]); P.r(3, 4, 10, 6, CH[2]); P.r(2, 9, 12, 6, CH[1]); P.r(3, 10, 10, 4, CH[0]); P.r(2, 9, 12, 1, CH[3]); P.r(1, 15, 1, 1, '#2a1a10'); P.r(14, 15, 1, 1, '#2a1a10'); });
+    // 책상 위 놋쇠 모래 뿌리개 · 깃펜 · 봉랍(1부 책상 그림 위에 겹침) 32×24
+    mk('p2k9_sand', 32, 24, P => { P.r(20, 3, 5, 6, '#b8943a'); P.r(21, 2, 3, 1, '#e0c060'); P.r(20, 3, 1, 6, '#e0c060'); P.r(24, 4, 1, 5, '#7a5a20'); for (const X of [21, 23]) P.p(X, 2, '#3a2a10'); P.l(9, 8, 15, 1, '#e8e4dc', 1); P.l(10, 8, 14, 3, '#c8c4bc', 1); P.p(9, 9, '#1a1418'); P.r(26, 7, 3, 2, '#a8282a'); P.p(26, 7, '#c84040'); });
+    // 읽는 탁자 48×24 — 1부 긴 탁자는 잔칫상(흰 보 · 음식)이라 서재에 안 맞아 코드 임시 그림: 호두나무 상판 · 녹색 펠트 · 다리 넷
+    mk('p2k9_rtable', 48, 24, P => {
+      P.r(0, 2, 48, 15, '#2a1a10'); P.r(1, 3, 46, 13, '#6a4428'); P.r(1, 3, 46, 1, '#8a5a34');
+      P.r(4, 5, 40, 9, '#2e4a34'); P.r(4, 5, 40, 1, '#22382a'); P.r(4, 13, 40, 1, '#3e5e44');
+      P.r(0, 16, 48, 3, '#4a2e1a'); P.r(0, 16, 48, 1, '#2a1a10'); P.r(20, 17, 8, 1, '#8a6a3a');
+      for (const X of [2, 43]) { P.r(X, 19, 3, 5, '#3a2416'); P.r(X + 1, 19, 1, 4, '#5a3a20'); }
+    });
+    // 읽는 탁자 위 물건: 지폐 다발 넷 · 장부와 서류철 · 영수증
+    const T = (n, fn) => mk('p2k9_tb_' + n, 48, 24, fn);
+    const bun = (P, X, Y) => { P.r(X, Y, 8, 5, '#ece4cc'); P.r(X, Y + 5, 8, 1, '#8a8068'); P.r(X + 3, Y, 2, 6, '#a8865a'); P.p(X + 1, Y + 1, '#3a3430'); P.p(X + 6, Y + 3, '#3a3430'); };
+    T('n1', P => bun(P, 6, 7)); T('n2', P => bun(P, 15, 6)); T('n3', P => bun(P, 24, 7)); T('n4', P => bun(P, 33, 6));
+    T('led', P => { P.r(8, 4, 18, 12, '#3a2c18'); P.r(9, 5, 16, 10, '#e4d8b8'); P.r(16, 5, 2, 10, '#c8b890'); P.r(10, 7, 5, 1, '#8a7a5a'); P.r(19, 7, 5, 1, '#8a7a5a'); P.r(10, 10, 5, 1, '#8a7a5a'); P.r(19, 10, 5, 1, '#8a7a5a'); P.r(29, 6, 12, 10, '#8a9aa4'); P.r(29, 6, 12, 1, '#a8b6be'); P.r(31, 8, 8, 3, '#e4d8b8'); P.r(29, 12, 12, 1, '#c8a878'); });
+    mk('p2k9_receipt', 32, 24, P => { P.r(6, 6, 9, 7, '#ece6d2'); P.r(6, 6, 9, 1, '#faf6ea'); P.l(7, 9, 13, 8, '#5a4632', 1); P.l(9, 11, 13, 10, '#5a4632', 1); });
+    // 보빌의 신문(펼쳐 든 모습 — 머리에 흰 깃발 그림) 두 장(넘김)
+    const news = (P, f) => { P.r(2, 4, 12, 9, '#d8d0bc'); P.r(2, 4, 12, 1, '#efe8d8'); P.r(8, 4, 1, 9, '#a89c84'); P.r(3, 5, 4, 3, '#f8f8f0'); P.r(3, 5, 1, 4, '#5a4a3a'); P.r(4, 5, 3, 3, '#ffffff'); for (let y = 9; y < 13; y += 2) { P.r(3, y, 4, 1, '#7a7060'); P.r(10, y - 3, 3, 1, '#7a7060'); P.r(10, y, 3, 1, '#7a7060'); } if (f) { P.r(8, 3, 6, 11, '#efe8d8'); P.r(13, 3, 1, 11, '#a89c84'); P.r(9, 6, 3, 1, '#7a7060'); } };
+    mk('p2k9_news_0', 16, 16, P => news(P, 0)); mk('p2k9_news_1', 16, 16, P => news(P, 1));
+    const D = MC.data && MC.data.sprites;
+    if (D && D.pals) {
+      D.pals.p2k9_bov = { g: '#e6e2da', G: '#bcb6ac' };                                                 // 보빌: 1부 감찰관 걷는 그림의 옆머리 색만 희게
+      D.pals.p2k9_mayor = { x: '#24202c', X: '#3a3446', v: '#4a3a2c', V: '#2e241c', h: '#5a4a3a', d: '#3a2e24' };   // 시장: 1부 하객 그림의 옷 · 머리 색만
+    }
+  }
+  K.makeSprites = makeSprites;
+  // 종이 글 상자(대본의 「종이:」) — 1부 창 팔레트에 누런 종이 하나를 더한다(1부 파일은 그대로 · 실행 중에 더함)
+  K.paperPal = function () {
+    const UP = G().uiPals; if (UP && !UP.p2paper) UP.p2paper = { name: 'p2paper', W: '#7a5a34', f: '#e6dcc2', D: '#a8946a', k: '#1a120c', r: '#f6eedc', text: '#2b2218', dim: '#6a5a48', gold: '#8a5a1a', red: '#a83a2e', sh: '#000000' };
+  };
+
+  ST.kit9Off = () => { K.clock = false; K.news.on = false; K.city = false; K.tw.length = 0; K.desk = { view: null, a: 1 }; deskOff(); K.strike = null; K.brBox = null; K.othBox = null; };
+  { const po = ST.propsOff; ST.propsOff = () => { if (po) po(); ST.kit9Off(); }; }
+
+  /* ---------------------------------------------------------------- op */
+  const O = MC.events.ops, pres = ST.pres || (f => f);
+  O.p2map9 = pres(stMap);
+  O.p2spot9 = pres(stSpot);
+  O.p2flip9 = pres(stFlip);
+  O.p2untie9 = pres(stUntie);
+  O.p2turn9 = pres(stTurn);
+  O.p2letter9 = pres(stLetter);
+  O.p2fing9 = pres(stFing);
+  O.p2scan9 = pres(stScan);
+  O.p2cmp9 = pres(stCmp);
+  O.p2ins9 = pres(stIns);
+  O.p2press9 = pres(stPress);
+  O.p2cut9 = pres(stCut);
+  O.p2fold9 = pres(stFold);
+  O.p2tie9 = pres(stTie);
+  O.p2count9 = pres(stCount);
+  O.p2split9 = pres(stSplit);
+  O.p2face9 = pres(stFace);
+  O.p2shelf9 = pres(stShelf);
+  O.p2desk9 = c => deskOp(c);
+  O.p2room9 = c => roomOp(c);
+  O.p2insp9 = () => inspOp();
+  O.p2news9 = () => newsFlip();
+  if (MC.events.instant && MC.events.instant.add) for (const k of ['p2desk9', 'p2room9', 'p2insp9', 'p2news9']) MC.events.instant.add(k);
+})(window.MC);
+
+</script>
+<script>/* ==== monte2/src/p2_story_pro9.js ==== */
+// p2_story_pro9.js (v1 12-10 사) — 「감찰관의 서재」 세 장면 자료: ev_a1_register_1~3
+//   (대본 docs/part2_scenario 안 세밀판 파일 4(12-08)의 17~282줄). 부르는 곳: p2_story.js(P2.story.play · playSeq · ?scene=reg1~3 · reg). 새 틀(op)은 p2_story_kit9.js.
+// 대사는 대본 글자 그대로(「 / 」 자리 = 줄바꿈 \n). 「종이:」 = 화면에 펼친 문서의 글 — 누런 종이 창(p2_paper). 「>」 줄 · 〔 〕 지시는 상자가 아니라 움직임 · 소리 · 빛으로.
+// 맵(모두 save:false):
+//   p2_hall    = 마르세유 시청(1부 villefort 집무실 타일 — 벽난로 자리를 벽으로, 서기 책상 둘)
+//   p2_alley9  = 1부 마르세유 골목 칸 그대로(오전 그늘) — 위쪽 오른편 문(8,3)이 보빌의 집
+//   p2_study   = 보빌의 서재(1부 villefort 집무실 타일을 다시 짬 — 왼쪽 벽 넷 칸이 서가, 북쪽 창 하나, 창가 구석 안락의자, 문은 북쪽(6,1) 하나)
+//   되감기 맵: p2_insp_mem(1부 감방 칸 — 철문 앞의 감찰관 · 옥지기 · 1816년의 34번)
+// 윌모어 = 1부 당테스(d5) 그림의 옷 색만 짙은 남색 프록코트로(팔레트만 바꾼 사본). 보빌 = 1부 감찰관 그림의 옆머리 색만 희게. 시장 = 1부 하객 그림의 옷 색만.
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const SPR = (MC.data && MC.data.sprites && MC.data.sprites.spr) || {};
+  const has = n => !!(SPR[n] || SPR[n + '_0'] || SPR[n + '_down_0']);
+  const one = n => (!SPR[n] && !SPR[n + '_down_0'] && SPR[n + '_0']) ? { "sprite": n, "anim": 400 } : { "sprite": n };
+  const sp = (n, fb) => (has(n) ? one(n) : fb && has(fb) ? one(fb) : {});
+
+  /* ---------- 명령 조각(앞 장면과 같은 꼴) ---------- */
+  const SAY = (who, t, face) => Object.assign({ "op": "say", "who": who, "t": t }, face ? { "face": face } : {});
+  const PAPER = t => SAY("p2_paper", t);                                     // 대본 「종이:」
+  const W = ms => ({ "op": "wait", "ms": ms });
+  const F = f => ({ "flag": f }), NF = f => ({ "not": { "flag": f } }), ALL = a => ({ "all": a }), ANY = a => ({ "any": a });
+  const INSP = v => ({ "var": "p2_insp", "eq": v });
+  const when = (c, t, e) => (e ? { "op": "if", "cond": c, "then": t, "else": e } : { "op": "if", "cond": c, "then": t });
+  const END = { "op": "end" };
+  const SET = f => ({ "op": "set", "flag": f });
+  const GLOW = id => ({ "op": "glow", "id": id }), GLOWOFF = id => ({ "op": "glow", "id": id, "off": true });
+  const FACE = (id, dir) => ({ "op": "face", "id": id, "dir": dir });
+  const WALK = to => ({ "op": "p2walk", "to": to });
+  const WALKAT = (at, face) => ({ "op": "p2walk", "at": at, "face": face });
+  const LOOK = (id, opt) => ({ "op": "p2look", "id": id, "opt": !!opt });
+  const SFX = (id, gain, pitch) => ({ "op": "sfx", "id": id, "gain": gain, "pitch": pitch });
+  const MOVE = (id, path, speed, async) => Object.assign({ "op": "move", "id": id, "path": path, "speed": speed || 300 }, async ? { "async": true } : {});
+  const SHOW = (id, v) => ({ "op": "show", "id": id, "v": v !== false });
+  const BEAT = n => ({ "op": "p2beat", "n": n });
+  const FADE = (to, ms) => ({ "op": "fade", "to": to, "ms": ms });
+  const MAP = (id, at) => ({ "op": "map", "id": id, "at": at, "trans": "cut" });
+  const HUDOFF = { "op": "hud", "show": false }, LBOFF = { "op": "letterbox", "on": false, "ms": 0 };
+  const LATER = (ms, ev) => ({ "op": "p2later", "ms": ms, "do": [ { "ev": ev } ] });
+  const JUMP = (id, h, ms) => ({ "op": "jump", "id": id, "h": h, "ms": ms || 220 });
+  const EMO = (id, kind, ms) => ({ "op": "emote", "id": id, "kind": kind, "ms": ms || 1300 });
+  const TAP = (id, ms) => ({ "op": "p2waittap", "id": id, "ms": ms || 30000 });
+  const WORK = (steps, o) => Object.assign({ "op": "p2work", "steps": steps }, o || {});
+  const ZOOM = (z, at, ms) => Object.assign({ "op": "cam", "zoom": z, "ms": ms != null ? ms : 500 }, at ? { "at": at } : {});
+  const MUS = (fn, args) => ({ "op": "music", "fn": fn, "args": args });
+  const TIP = t => ({ "op": "p2tip", "t": t });
+  const DESK = o => Object.assign({ "op": "p2desk9" }, o);                    // 탁자 위 종이 화면(kit9)
+  const SPOT = (id, t) => ({ "op": "p2spot9", "id": id, "t": t });           // 찾을 것(단서 글 · 20초 금빛 · 30초 저절로)
+  const ROOM = o => Object.assign({ "op": "p2room9" }, o);                    // 벽시계 · 신문 · 먼 마차
+  const C = id => '(p2g)' + id;                                              // '('로 시작하는 이벤트 id — 1부 「본 장면」 기록에 남지 않는다
+  const WIL = 'ch_p2_wilmore';
+  const STANDW = [ { "op": "sprite", "id": "player", "sprite": WIL } ];
+  const BOV = { "sprite": "ch_inspector", "pal": "p2k9_bov" }, MAYOR = { "sprite": "ch_guest_b", "pal": "p2k9_mayor" };
+
+  /* ---------- 빛 ---------- */
+  const lightOf = (grade, vig, light) => [ { "op": "p2act", "do": [ { "tone": null } ] }, Object.assign({ "op": "grade", "ms": 0 }, grade), { "op": "vignette", "a": vig, "ms": 0 }, Object.assign({ "op": "light", "ms": 0 }, light) ];
+  const HALL = lightOf({ "sat": 0.95, "tint": "#fff2dc", "ta": 0.06 }, 0.12, { "dark": 0 });                // 맑은 초여름 오전
+  const ALLEY = lightOf({ "sat": 0.86, "tint": "#d8e2f0", "ta": 0.12 }, 0.16, { "dark": 0 });               // 골목 위쪽 — 오전 그늘
+  const STUDY = lightOf({ "sat": 0.84, "tint": "#eef2ff", "ta": 0.1 }, 0.16, { "dark": 0 });                // 북쪽 창 하나 — 그림자 없는 고른 흰빛
+  const MEMG = lightOf({ "sat": 0.35, "tint": "#c8a070", "ta": 0.32 }, 0.42, { "dark": 0.2 });             // 되감기(빛바랜 1부 장면)
+
+  /* ---------- 되감기(1부 감방의 감찰) ---------- */
+  const TO_MEM = pre => [ SFX("rewind", 0.35, 0.85), FADE('white', 500), ...(pre || []), ROOM({ "clock": false, "news": false }), MAP('p2_insp_mem', 'mem'), HUDOFF, SHOW('player', false), ...MEMG, ZOOM(2, [5, 2.9], 0), FADE(0, 600), W(300) ];   // pre = 하얗게 덮인 뒤 할 일(탁자 위 종이 화면 걷기)
+
+  let installed = false;
+  function install() {
+    if (installed) return; installed = true;
+    const I8 = ST.scenes.inn1 || (ST.wipScenes && ST.wipScenes.inn1);
+    if (I8 && I8.install) I8.install();                                        // 앞 장면들의 화자(p2_dantes_mem · p2_faria_mem 등) · 코드 그림
+    const SPK = (MC.data && MC.data.speakers) || {}, add = {};
+    if (!SPK.p2_mayor) add.p2_mayor = { "name": "시장", "portrait": null, "color": "#c8c0b0", "voice": "guest" };
+    if (!SPK.p2_boville) add.p2_boville = { "name": "보빌", "portrait": "pt_p2_boville", "color": "#c8c8b8", "voice": "inspector" };   // 〔얼굴: 보빌 base〕 = 1부 감찰관 초상의 머리 · 수염만 희게(kit9)
+    if (!SPK.p2_paper) add.p2_paper = { "name": null, "portrait": null, "voice": "sys", "text": "#2b2218", "pal": "p2paper" };   // 「종이:」 — 누런 종이 창
+    if (!SPK.p2_vil_mem) add.p2_vil_mem = { "name": "빌포르", "portrait": null, "color": (SPK.villefort && SPK.villefort.color) || "#c8d0e8", "voice": "villefort", "text": "#e0c8a0" };   // (되감기) 목소리만
+    if (!SPK.p2_dantes_mem) add.p2_dantes_mem = { "name": "에드몽", "portrait": null, "color": "#f0c860", "voice": "dantes" };
+    if (!SPK.p2_faria_mem) add.p2_faria_mem = { "name": "파리아", "portrait": null, "color": "#e8d49a", "voice": "faria_far" };
+    if (Object.keys(add).length) MC.addSpeakers(add);
+    const K9 = ST.kit9;
+    if (K9) { K9.makeSprites(); K9.paperPal(); K9.makeBovillePortrait(); }
+    const D = MC.data.sprites, COAT = { w: '#2c3448', W: '#1c2232', q: '#1c2232', p: '#3a3a40', P: '#26262c' };   // 짙은 남색 영국식 프록코트(1부 셔츠 · 바지 칸만)
+    if (!D.spr[WIL + '_down_0']) { try { ST.recolor('ch_dantes5_shirt', WIL, 'p2k9_wil', COAT); } catch (e) { console.warn('[p2.story] recolor', e); } }
+    const O_ = (id, x, y, spr, o) => Object.assign({ "id": id, "type": "thing", "x": x, "y": y }, typeof spr === 'string' ? { "sprite": spr } : spr || {}, o || {});
+    const NPC = (id, x, y, dir, s, o) => Object.assign({ "id": id, "type": "npc", "x": x, "y": y, "dir": dir }, s, o || {});
+    const TB = (id, spr, cond) => O_(id, 3, 4, 'p2k9_tb_' + spr, { "w": 3, "solid": false, "z": 40, "cond": cond });   // 읽는 탁자 위 물건(긴 탁자와 같은 자리 · 같은 크기로 겹침)
+    const M = MC.data.maps;
+    const ROOMSET = { "tileset": "indoor", "ui": "act5", "save": false, "banner": false, "edgeFill": false, "landZoom": 2, "camAnchor": "center" };
+
+    MC.addMaps({
+      /* 마르세유 시청(12×10) — 1부 villefort 집무실 칸(벽난로 → 벽). 시장 책상 · 서기 책상 둘 */
+      "p2_hall": Object.assign({}, ROOMSET, { "vignette": 0.12,
+        "tiles": [ "^^^^^^^^^^^^", "^SSW#D#W##S^", "^..........^", "^..........^", "^c........c^", "^..::::::..^", "^..::::::..^", "^..::::::..^", "^P........P^", "^^^^^D^^^^^^" ],
+        "spawns": { "default": [5, 4, "up"] },
+        "objects": [
+          O_('mdesk', 5, 3, sp('ob_desk'), { "w": 2 }),
+          O_('mbooks', 6, 3, sp('ob_books'), { "solid": false, "z": 40 }),
+          O_('cdesk1', 1, 6, sp('ob_desk'), { "w": 2 }), O_('cdesk2', 9, 6, sp('ob_desk'), { "w": 2 }),
+          NPC('mayor', 5, 2, 'down', MAYOR),
+          O_('hdoor', 5, 9, null, { "event": C('hdoor'), "cond": NF('p2g.hout') })
+        ]
+      }),
+      /* 마르세유 골목(1부 alley 칸 그대로 — 재단사 간판 · 이웃은 빼고) */
+      "p2_alley9": {
+        "tileset": "town", "ui": "act5", "save": false, "banner": false, "vignette": 0.16, "tiles": (M.alley && M.alley.tiles || []).slice(),
+        "spawns": { "default": [6, 13, "up"] },
+        "objects": [
+          O_('bench', 6, 4, sp('ob_bench')),
+          O_('laundry1', 5, 8, sp('ob_laundry'), { "w": 2, "solid": false, "z": 40 }), O_('laundry2', 4, 16, sp('ob_laundry'), { "w": 2, "solid": false, "z": 40 }),
+          O_('bdoor', 8, 3, null, { "event": C('bdoor'), "cond": NF('p2g.bin') })                                   // 보빌의 집 문
+        ]
+      },
+      /* 보빌의 서재(12×10) — 왼쪽 벽 넷 칸 = 번호 붙은 장부 서가 · 벽시계 · 북쪽 문(6,1) · 창(9,1) · 창가 구석 안락의자 · 보빌의 책상 · 가운데 읽는 탁자와 안락의자 */
+      "p2_study": Object.assign({}, ROOMSET, { "vignette": 0.16,
+        "tiles": [ "^^^^^^^^^^^^", "^SSSS#D##W#^", "^..........^", "^..........^", "^......c...^", "^..::::::..^", "^..::::::..^", "^..::::::..^", "^P........P^", "^^^^^^^^^^^^" ],
+        "spawns": { "default": [6, 2, "down"], "door": [6, 2, "down"], "talk": [2, 4, "right"], "seat": [4, 5, "up"] },
+        "objects": [
+          O_('shelf', 1, 1, 'p2k9_ledgers', { "w": 4, "solid": false, "z": 40, "event": C('shelf') }),          // 장부 서가(코드 임시 그림을 1부 서가 칸 위에 겹침)
+          O_('clock', 5, 1, 'p2k9_clock', { "solid": false, "z": 40 }),
+          O_('desk', 8, 2, sp('ob_desk'), { "w": 2 }),                                                              // 보빌의 책상(1부 그림)
+          O_('deskset', 8, 2, 'p2k9_sand', { "w": 2, "solid": false, "z": 40, "event": C('deskset') }),             //   위의 모래 뿌리개 · 깃펜 · 봉랍
+          O_('rcpt', 8, 2, 'p2k9_receipt', { "w": 2, "solid": false, "z": 41, "cond": F('p2g.rcpt') }),
+          O_('arm', 10, 2, 'p2k9_arm_f', { "solid": false, "z": -1 }),                                              // 창가 구석 안락의자
+          O_('table', 3, 4, 'p2k9_rtable', { "w": 3 }),                                                           // 읽는 탁자(코드 임시 그림 — 1부 긴 탁자는 잔칫상)
+          TB('tb_n1', 'n1', ALL([ F('p2g.n1'), NF('p2g.paid') ])), TB('tb_n2', 'n2', ALL([ F('p2g.n2'), NF('p2g.paid') ])),
+          TB('tb_n3', 'n3', ALL([ F('p2g.n3'), NF('p2g.paid') ])), TB('tb_n4', 'n4', ALL([ F('p2g.n4'), NF('p2g.paid') ])),
+          TB('tb_led', 'led', F('p2g.led')),
+          O_('seat', 4, 5, 'p2k9_arm_b', { "solid": false, "z": -1, "event": C('seat') }),                       // 탁자 앞 안락의자(윌모어의 자리)
+          NPC('bov_in', 6, 2, 'down', BOV, { "cond": ALL([ F('p2g.bov'), NF('p2g.bovset') ]) }),                 // 문으로 들어옴
+          NPC('bov', 6, 4, 'left', BOV, { "cond": ALL([ F('p2g.bovset'), NF('p2g.bovsit') ]) }),                 // 탁자 건너편
+          NPC('bov_sit', 10, 2, 'down', BOV, { "cond": ALL([ F('p2g.bovsit'), NF('p2g.bovup') ]) }),             // 창가에서 신문
+          NPC('bov_up', 10, 2, 'down', BOV, { "cond": F('p2g.bovup') }),                                          // ③ 일어나 책상으로
+          O_('news', 10, 2, 'p2k9_news_0', { "solid": false, "z": 40, "event": C('news'), "cond": ALL([ F('p2g.bovsit'), NF('p2g.bovup'), NF('p2g.nf') ]) }),
+          O_('news1', 10, 2, 'p2k9_news_1', { "solid": false, "z": 40, "cond": ALL([ F('p2g.bovsit'), NF('p2g.bovup'), F('p2g.nf') ]) })
+        ]
+      }),
+      /* 되감기: 1부 감방 칸 — 철문 앞의 감찰관 · 옥지기 · 1816년의 34번(events_a3.js:557) */
+      "p2_insp_mem": {
+        "tileset": "prison", "ui": "act5", "save": false, "banner": false, "edgeFill": false, "landZoom": 2, "camAnchor": "center", "vignette": 0.42, "tiles": (M.cell && M.cell.tiles || []).slice(),
+        "spawns": { "default": [2, 6, "up"], "mem": [2, 6, "up"] },
+        "objects": [ O_('bed', 1, 4, sp('ob_bed_straw')), NPC('young', 3, 3, 'right', sp('ch_dantes_prison')), NPC('jailer', 7, 2, 'left', sp('ch_jailer')), NPC('insp', 6, 2, 'left', sp('ch_inspector')) ]
+      }
+    });
+
+    MC.addEvents({
+      /* ================================================================ ev_a1_register_1 — ① 거래 */
+      /* 들어오는 법: 지도. 뭍길 선 위로 말 표지가 마르세유로 돌아오고, 이름표가 「부조니」에서 「윌모어」로 뒤집힌다(1초) */
+      [C('s1')]: [
+        HUDOFF, LBOFF, ...STANDW,
+        FADE(1, 0), { "op": "p2black", "on": false },
+        { "op": "p2map9", "mode": "in" },
+        FADE(1, 0), ...HALL, FACE('player', 'up'),
+        { "op": "bgm", "id": "marseille", "fade": 1200 }, MUS('duck', [ -6, 900000 ]),   // 〔시청: marseille −6dB(창밖 항구)〕
+        FADE(0, 700), W(500),
+        /* ── 박 1 — 시청 ── */
+        BEAT(1),
+        SAY("p2_mayor", "모렐 씨요? 정직하고\n지급일을 지키는 분이오."),
+        SAY("p2_mayor", "나도 만 프랑 물려 있소.\n큰 몫은 보빌 감찰관이고."),
+        SET('p2g.on'), GLOW('hdoor'),                                          // [걷기: 시청 문 → 보빌의 집]
+        LATER(40000, C('hdoor'))
+      ],
+      [C('hdoor')]: [
+        when(ANY([ NF('p2g.on'), F('p2g.hout') ]), [ END ]),
+        SET('p2g.hout'), GLOWOFF('hdoor'), WALKAT([5, 8], 'down'), LOOK('hdoor'), W(150),
+        SFX("door_wood", 0.28, 1.0), FADE(1, 500), W(100),
+        MAP('p2_alley9', 'default'), HUDOFF, ...STANDW, ...ALLEY, FACE('player', 'up'), MUS('duck', [ -9, 900000 ]),
+        FADE(0, 600),                                                          // → 발소리가 돌길(1부 골목 타일의 step_street)
+        SET('p2g.alley'), GLOW('bdoor'),
+        LATER(40000, C('bdoor'))
+      ],
+      [C('bdoor')]: [
+        when(ANY([ NF('p2g.alley'), F('p2g.bin') ]), [ END ]),
+        SET('p2g.bin'), GLOWOFF('bdoor'), WALKAT([8, 4], 'up'), LOOK('bdoor'), W(200),
+        SFX("door_wood", 0.3, 0.95), FADE(1, 500), { "op": "bgm", "id": null, "fade": 700 }, W(200),
+        MAP('p2_study', 'door'), HUDOFF, ...STANDW, ...STUDY, FACE('player', 'down'),
+        ROOM({ "clock": true, "city": true }),                                 // 〔서재: 곡 없음 — 벽시계 · 창밖 먼 마차〕
+        FADE(0, 700), W(400),
+        /* ── 박 2 — 반듯한 방 ── */
+        BEAT(2),
+        SET('p2g.study'), GLOW('shelf'), GLOW('deskset'),                      // [살핌: 서가](찾을 것) · [살핌(선택): 책상 위]
+        LATER(60000, C('shelf'))
+      ],
+      [C('deskset')]: [
+        when(ANY([ NF('p2g.study'), F('p2g.shelf'), F('p2g.dset') ]), [ END ]),
+        SET('p2g.dset'), GLOWOFF('deskset'), WALK([8, 2]), LOOK('deskset', true),
+        ZOOM(2, [8.5, 2.7], 500), W(500),                                      // → 잉크를 말리는 모래통. 흔들면 사각 소리
+        SFX("cloth_slip", 0.16, 2.4), W(170), SFX("cloth_slip", 0.14, 2.6), W(170), SFX("cloth_slip", 0.12, 2.4), W(700),
+        ZOOM(1, null, 500)
+      ],
+      [C('shelf')]: [
+        when(ANY([ NF('p2g.study'), F('p2g.shelf') ]), [ END ]),
+        SET('p2g.shelf'), GLOWOFF('shelf'), GLOWOFF('deskset'), WALK([2, 1]), LOOK('shelf'),
+        { "op": "p2shelf9" },                                                  // → 해마다 한 권 · 한 칸이 통째로 「이프 성」 · 「1815」 등에서 0.5초 멈춤
+        W(500),
+        SFX("door_wood", 0.32, 1.05), W(150),                                  // > 문이 열린다. 흰머리의 사내가 들어온다. 걸음이 바쁘다
+        SET('p2g.bov'), W(120),
+        MOVE('bov_in', 'D D', 190, true), WALKAT([2, 4], 'right'),
+        FACE('bov_in', 'left'), SET('p2g.bovset'), W(300),
+        SAY("p2_boville", "톰슨 앤 프렌치요?\n로마의?"),                       // 〔얼굴: 보빌 base〕
+        SAY("dantes", "수석 서기입니다.\n모렐 상회와 십 년을 거래했습니다."),
+        SAY("dantes", "소문이 좋지 않아\n왔습니다."),
+        SAY("p2_boville", "소문이요? 사실이오.\n내 돈이 이십만 들어가 있소."),
+        SAY("p2_boville", "딸아이 지참금이오.\n보름 뒤가 혼례요."),
+        SAY("p2_boville", "이달 15일에 반,\n다음 달 15일에 반."),
+        SAY("p2_boville", "그런데 모렐 씨가 그럽디다.\n파라옹호가 안 오면 못 준다고."),
+        /* ── 박 3 — 지폐 ── */
+        BEAT(3),
+        SFX("chest", 0.12, 1.7), W(300),                                       // 가방을 연다
+        WORK([ { "k": "tap", "n": 4, "t": "지폐 다발을 탁자에 놓는다", "at": [4, 4], "each": [   // [조작: 지폐 다발 — 넷] 누를 때마다 한 다발 · 보빌의 눈썹이 한 칸씩
+          [ { "flag": "p2g.n1" }, { "snd": ["paper_land", 0.3, 1.0] }, { "emote": ["bov", "dots", 700] } ],
+          [ { "flag": "p2g.n2" }, { "snd": ["paper_land", 0.3, 0.95] }, { "emote": ["bov", "question", 700] } ],
+          [ { "flag": "p2g.n3" }, { "snd": ["paper_land", 0.32, 0.9] }, { "emote": ["bov", "exclaim", 700] } ],
+          [ { "flag": "p2g.n4" }, { "snd": ["paper_land", 0.34, 0.85] }, { "emote": ["bov", "sweat", 1300] }, { "jump": ["bov", 2, 200] } ] ] } ]),
+        FACE('bov', 'right'), W(800), FACE('bov', 'left'), W(200),             // 넷째에 의자 등받이를 잡는다(뒤의 의자 쪽으로 몸을 돌림)
+        SAY("dantes", "그 어음을\n제가 사겠습니다."),
+        SAY("dantes", "이십만. 깎지 않고,\n지금 현금으로."),
+        SAY("p2_boville", "……농담이시오?"),
+        SAY("dantes", "저희 상회 돈입니다.\n저는 심부름꾼일 뿐입니다."),
+        SAY("p2_boville", "그럼 수수료는\n얼마를 떼시오?"),
+        SAY("dantes", "받지 않습니다.\n대신 하나 청하겠습니다."),
+        SAY("dantes", "이 댁 장부 가운데\n파리아 신부의 기록을 보고 싶습니다."),
+        SAY("p2_boville", "파리아?\n그 미친 신부?"),
+        TAP('bov', 30000), LOOK('bovface'),                                    // [살핌: 보빌의 얼굴] → 눈을 가늘게 떴다가, 지폐 다발을 한 번 보고, 어깨를 으쓱한다
+        EMO('bov', 'dots', 900), W(600), FACE('bov', 'down'), W(600), FACE('bov', 'left'), W(150), JUMP('bov', 1, 180), W(400),
+        SAY("dantes", "어릴 때 저를 집에서\n가르친 신부입니다."),
+        SAY("dantes", "어느 날 사라졌는데,\n이프 성에 있었다고 들었습니다."),
+        /* ── 박 4 — 그 감찰관 ── */
+        BEAT(4),
+        SAY("p2_boville", "기억하다마다. 보물이 있다고\n떠들던 양반이오."),
+        SAY("p2_boville", "풀어 주면 나라에\n몇백만을 내겠다고."),
+        SAY("p2_boville", "지난 2월에 죽었소.\n그런데 그다음이 또 우습게 됐지."),
+        SAY("p2_boville", "옆방 놈이 굴을 파고\n들어와 있었소. 당테스라고."),
+        SAY("p2_boville", "그놈은 내가 봤소. 1816년이었나,\n병사를 끼고 방에 들어갔지."),
+        SAY("p2_boville", "아주 질 나쁜 놈으로\n적혀 있었으니까."),
+        // [되감기: 1부 감방의 감찰 — 철문 앞에 선 감찰관] 그 얼굴이 지금 보빌의 흰머리 얼굴 위에 1.2초 겹쳤다가 걷힌다
+        ...TO_MEM(),
+        SAY("inspector", "불만이 있으면 짧게 말하시오.\n다음 방이 스무 개요."),
+        W(400), FADE('white', 400),
+        MAP('p2_study', 'talk'), HUDOFF, SHOW('player', true), ...STANDW, ...STUDY, FACE('player', 'right'), ZOOM(1, null, 0), FADE(0, 0),
+        { "op": "p2face9", "mode": "over" },
+        { "op": "p2face9", "mode": "cold" },                                   // 〔카메라: 윌모어 — 초상 cold. 벽시계가 세 번 똑딱인다〕
+        ROOM({ "clock": true }),
+        { "op": "p2ins9", "kind": "edge", "ms": 1600 },                        // 〔손 인서트: 장갑 낀 손이 탁자 모서리 — 손가락 끝만 하얗다〕
+        SAY("p2_boville", "신부가 죽으니 그놈이\n시체를 제 침대에 눕히고"),
+        SAY("p2_boville", "자기가 수의 자루에\n들어갔지 뭐요."),
+        SAY("p2_boville", "이프 성엔 묘지가 없소.\n서른여섯 파운드 포탄을 달아"),
+        SAY("p2_boville", "바위에서 던지지.\n그놈은 그대로 바다 밑이오."),
+        SAY("dantes", "틀림없습니까."),
+        SAY("p2_boville", "틀림없소.\n포탄을 달고 헤엄을 치겠소?"),
+        JUMP('bov', 1, 150), W(190), JUMP('bov', 1, 150), W(700),              // > 보빌이 웃는다(윌모어의 입꼬리는 걷는 그림에 안 보여 건너뜀)
+        /* ── 박 5 — 「보시오」 ── */
+        BEAT(5),
+        SAY("p2_boville", "보시오, 보시오.\n나는 신문이나 볼 테니."),
+        MOVE('bov', 'U U L L', 220), FACE('bov', 'up'), W(300), SFX("page", 0.22, 0.7), W(500),   // > 서가에서 「이프 성」 장부 한 권과 끈으로 묶은 서류철을 꺼내
+        MOVE('bov', 'D', 220), FACE('bov', 'down'), SET('p2g.led'), SFX("paper_land", 0.3, 0.9), W(500),   //   탁자에 놓는다
+        MOVE('bov', 'R R R R R R U', 220), SET('p2g.bovsit'), FACE('bov_sit', 'down'),                       //   창가 구석 안락의자에 앉아
+        SFX("cloth_slip", 0.2, 0.85), W(300), SFX("page", 0.3, 0.8), W(300),                                 //   신문을 펼친다
+        ROOM({ "news": true }),
+        SET('p2g.b5'), GLOW('seat'), GLOW('news'),                             // [살핌(선택): 보빌의 신문] · [걷기: 탁자 앞 안락의자에 앉는다]
+        LATER(45000, C('seat'))
+      ],
+      [C('news')]: [
+        when(ANY([ NF('p2g.b5'), F('p2g.sat'), F('p2g.newsl') ]), [ END ]),
+        SET('p2g.newsl'), GLOWOFF('news'), WALK([10, 2]), LOOK('news', true),
+        ZOOM(2, [10, 2.3], 500), W(700), { "op": "p2news9" }, W(1300),         // → 보빌이 신문을 넘긴다. 이쪽을 보지 않는다
+        ZOOM(1, null, 500)
+      ],
+      [C('seat')]: [
+        when(ANY([ NF('p2g.b5'), F('p2g.sat') ]), [ END ]),
+        SET('p2g.sat'), GLOWOFF('seat'), GLOWOFF('news'), WALKAT([4, 5], 'up'), LOOK('seat'), SFX("cloth_slip", 0.2, 0.8), W(400),
+        DESK({ "on": true, "a0": 0, "a": 1, "ms": 900, "view": "book", "year": null }),   // → 장부가 화면 가득 펼쳐진다(그대로 ②)
+        SFX("page", 0.35, 0.85), W(1200),
+        { "op": "p2done" }
+      ],
+
+      /* ================================================================ ev_a1_register_2 — ② 서류철 */
+      /* 들어오는 법: ①의 장부가 화면 가득 펼쳐진 그대로(이어 보기에서는 검정 없이 — p2g.seam) */
+      [C('s2')]: [
+        HUDOFF, LBOFF, ...STANDW, ...STUDY, FACE('player', 'up'),
+        when(F('p2g.seam'), [ DESK({ "on": true, "a0": 1, "view": "book", "year": null }), { "op": "p2black", "on": false } ],
+          [ FADE(1, 0), DESK({ "on": true, "a0": 1, "view": "book", "year": null }), { "op": "p2black", "on": false }, W(300), FADE(0, 700) ]),
+        ROOM({ "clock": true, "news": true, "city": true }),                   // 〔벽시계 · 18~30초마다 보빌의 신문 · 창밖 먼 마차〕
+        W(500),
+        /* ── 박 1 — 27번 칸 ── */
+        BEAT(1),
+        { "op": "p2flip9", "years": [ "1829", "1820", "1811" ] },             // [조작: 장부를 넘긴다 — 1829년부터 거꾸로] 셋째 탭에서 멈춘다
+        W(300),
+        SPOT('l27', '27번 칸을 찾는다'), LOOK('l27'),                           // [살핌: 27번 칸] → 1부 장부 그림 그대로(1부 엔딩에서 그어진 줄도)
+        DESK({ "view": "e27", "xf": 500 }), W(700),
+        PAPER("27번. 1811년 수감.\n비고: 정신 이상."),
+        PAPER("1828년 현재, 생존.\n── 1829년 2월, 사망."),
+        { "op": "p2ins9", "kind": "trace", "ms": 1800 },                       // 〔손 인서트: 검지가 「생존」 위에 그어진 줄을 끝까지 따라간다〕
+        W(2000),                                                               // 〔쉼 2초〕 벽시계 소리만
+        /* ── 박 2 — 끈 ── */
+        BEAT(2),
+        DESK({ "view": "desk", "year": "1811", "xf": 500 }), W(600),
+        SPOT('file', '끈으로 묶은 서류철'), LOOK('file'),                       // [살핌: 서류철] → 겉장에 「에드몽 당테스」, 그 아래 「34」. 끈이 두 번 감겨 매듭
+        DESK({ "view": "file", "knot": 0, "xf": 500 }), W(1700),
+        { "op": "p2untie9" },                                                  // [조작: 끈을 푼다 — 두 번] → 넉 장이 부채처럼
+        W(400),
+        /* ── 박 3 — 투서 ── */
+        BEAT(3),
+        SPOT('letter', '눈에 익은 종잇조각'), LOOK('letter'),                   // [살핌: 첫째 장 — 투서] → 1부 검사실의 그 종이 그림 그대로
+        { "op": "p2letter9" },
+        DESK({ "view": "letter", "flip": 0, "xf": 400 }), W(400),
+        PAPER("검사님께. 왕과 교회의 벗이\n알립니다. ……"),
+        SFX("rewind", 0.22, 0.95), W(300),                                     // [되감기: 1부 검사실 — 목소리만, 화면은 지금의 종이]
+        SAY("p2_vil_mem", "이 투서요. 아는 글씨요?"),
+        SAY("p2_dantes_mem", "……처음 봅니다. 글씨를 막 배운 사람 같네요."),
+        W(300),
+        { "op": "p2turn9" },                                                   // [조작: 종이를 뒤집는다] → 뒷면 아래 귀퉁이에 우체국 소인
+        PAPER("마르세유. 2월 27일.\n저녁 여섯 시 배달."),
+        { "op": "p2fing9", "labels": [ "26일. 정자.", "27일. 우체국.", "28일. 잔치." ], "hold": 1500 },   // [조작: 손가락 셈 — 1부의 그 손가락] 〔쉼 1.5초〕 셋째 손가락이 접힌 채
+        /* ── 박 4 — 심문 기록 ── */
+        BEAT(4),
+        DESK({ "view": "fan", "xf": 500 }), W(500),
+        SPOT('record', '반듯한 글씨의 종이'), LOOK('record'),                   // [살핌: 둘째 장 — 심문 기록] → 반듯한 서기 글씨. 끝에 빌포르의 서명
+        DESK({ "view": "record", "xf": 500 }), W(800),
+        PAPER("1815년 2월 28일. 에드몽 당테스,"), PAPER("나이 열아홉. 파라옹호 일등 항해사."),   // 한 상자로는 넉 줄(160폭) — 대본의 「 / 」 자리에서 둘로
+        PAPER("엘바에 들름 — 죽은 선장의 부탁.\n받은 것: 편지 한 통."),
+        { "op": "p2scan9" },                                                   // [조작: 이름 찾기 — 손가락으로 줄을 훑는다] → 빈 여백만 밝아진다
+        SFX("rewind", 0.22, 0.95), W(300),
+        SAY("p2_vil_mem", "이 이름,\n누구에게든 말한 적 있소?"),               // [되감기: 1부 검사실 — 목소리만]
+        W(400),
+        /* ── 박 5 — 탄원서 ── */
+        BEAT(5),
+        DESK({ "view": "fan", "xf": 500 }), W(500),
+        SPOT('petition', '빽빽한 글씨의 종이'), LOOK('petition'),               // [살핌: 셋째 장 — 모렐의 탄원서]
+        DESK({ "view": "petition", "xf": 500 }), W(800),
+        PAPER("1815년 4월 10일.\n황제께서 돌아오신 이때, 그 길을 도운"),
+        PAPER("젊은 뱃사람이 아직 갇혀 있습니다."), PAPER("하루속히 풀어 주시기를. ─ 모렐"),   // 넉 줄 → 「 / 」 자리에서 둘로
+        SPOT('confirm', '핀으로 꽂은 종이'), LOOK('confirm'),                   // [살핌: 넷째 장 — 탄원서 뒤에 핀으로 꽂은 확인서]
+        DESK({ "view": "confirm", "xf": 500 }), W(800),
+        PAPER("위 청원 내용은 사실임. 당테스는"), PAPER("엘바 귀환에 힘씀. ─ 검사 대리 빌포르"),   // 넉 줄 → 「 / 」 자리에서 둘로
+        DESK({ "view": "pair", "zoom": 0, "xf": 500 }), W(600),
+        DESK({ "zoom": 1, "ms": 1800 }), W(1900),                              // 〔카메라: 두 장의 날짜 「4월」로 다가감〕
+        { "op": "p2news9" }, W(1300),                                          // 〔소리: 창가에서 보빌이 신문을 넘긴다〕
+        { "op": "p2done" }
+      ],
+
+      /* ================================================================ ev_a1_register_3 — ③ 34번 칸 */
+      /* 들어오는 법: ②의 신문 넘기는 소리에 이어, 손이 장부로 돌아간다(화면은 끊기지 않음) */
+      [C('s3')]: [
+        HUDOFF, LBOFF, ...STANDW, ...STUDY, FACE('player', 'up'), { "op": "p2insp9" },
+        when(F('p2g.seam'), [ DESK({ "on": true, "a0": 0, "a": 1, "ms": 600, "view": "book", "year": "1811" }), W(650), { "op": "p2black", "on": false } ],
+          [ FADE(1, 0), DESK({ "on": true, "a0": 1, "view": "book", "year": "1811" }), { "op": "p2black", "on": false }, W(300), FADE(0, 700) ]),
+        ROOM({ "clock": true, "news": true, "city": true }),
+        W(400),
+        /* ── 박 6 — 34번 칸 ── */
+        BEAT(6),
+        { "op": "p2flip9", "years": [ "1815" ] },                              // [조작: 장부를 1815년으로 넘긴다]
+        { "op": "p2cut9", "ms": 4200 },                                        // [컷: cm2_a1_register — 장갑 낀 손 · 손가락 아래 「34」 · 괄호 메모가 손그늘에 반쯤]
+        DESK({ "view": "e34", "br": 0.3, "oth": 0.3, "lyk": 0 }),
+        SFX("rewind", 0.3, 0.85),                                              // [되감기: 1부 엔딩의 장부 — 같은 종이 위에 타자 소리로 세 줄. 「익」 앞 0.8초 멈춤도 1부 그대로]
+        { "op": "p2ledger", "ledger": [ "34번.", "1815년 2월 수감.", "비고: 탈옥 중 익사." ], "pause": [ [2, 9, 800] ], "clankAt": [2, 9], "after": 1200 },
+        PAPER("34번.\n1815년 2월 수감."),
+        PAPER("비고: 탈옥 중 익사."),
+        DESK({ "lyk": 1, "ms": 900 }), W(1000),
+        SPOT('bracket', '이름 곁 여백의 괄호'), LOOK('bracket'),                // [살핌: 여백의 괄호]
+        { "op": "bgm", "id": "plot_dark", "fade": 1500 }, MUS('duck', [ -12, 900000 ]),   // 〔음악: plot_dark −12dB 들어옴. 화면 가장자리가 어두워지기 시작〕
+        DESK({ "br": 1, "ms": 600 }), DESK({ "vig": 0.35, "ms": 6000 }), W(700),
+        PAPER("골수 보나파르트파.\n엘바 귀환에 적극 가담."),
+        PAPER("엄중히 홀로 가두고\n늘 지켜볼 것."),
+        /* ── 박 7 — 같은 손 ── */
+        BEAT(7),
+        { "op": "p2cmp9", "mode": "words" },                                   // [조작: 견주기 ① — 확인서 / 괄호]
+        { "op": "p2cmp9", "mode": "hand" },                                    // [조작: 견주기 ② — 빌포르 서명 / 괄호 메모의 글씨]
+        SFX("rewind", 0.3, 0.85),                                              // [되감기: 1부 검사실 — 벽난로 앞, 등 돌린 빌포르]
+        { "op": "custom", "id": "s4", "args": { "stage": "still", "spr": "cu_villefort_back", "ms": 1400, "max": 2, "y": 0.42, "bg": "#000000", "holdSay": 1, "holdAfter": 60000, "hidePt": true } },
+        SAY("villefort", "됐소. 이제 당신을 붙잡아 둘\n종이는 한 장도 없소."),
+        W(500),
+        { "op": "p2press9" },                                                  // 〔손 인서트: 엄지가 괄호 모서리를 누른다〕〔소리: 신문〕〔엄지가 떨어진다. 종이가 천천히 펴진다〕
+        when(INSP('B'), [ SAY("p2_faria_mem", "감찰관에게 그 이름을\n댔다고? 기록엔 그자\n서명이 있었을 걸세.") ]),   // (1부 세이브의 inspector 값에 따라 한 상자 — 값이 없으면 없음)
+        when(INSP('A'), [ SAY("p2_faria_mem", "재판을 청했다고?\n그자 책상에서 멈췄겠군.") ]),
+        when(INSP('C'), [ SAY("p2_faria_mem", "죄가 없다고 했다고?\n그 말은 여기선 안 적히네.") ]),
+        /* ── 박 8 — 다른 손 ── */
+        BEAT(8),
+        SPOT('other', '괄호 아래, 다른 잉크'), LOOK('other'),                   // [살핌: 괄호 아래, 다른 잉크] → 색이 옅은 잉크, 기울기가 다른 손. 날짜만 1816년
+        DESK({ "oth": 1, "ms": 600 }), W(700),
+        PAPER("위 기록을 볼 것.\n손쓸 길 없음."),
+        // [되감기: 1부 감방의 감찰 — 1부에서 고른 대로 감찰관의 한 줄, 이어 같은 목소리로 「기록을 확인하겠소. / 약속하오.」]
+        ...TO_MEM([ DESK({ "on": false }) ]),
+        when(INSP('A'), [ SAY("inspector", "재판이라. 적어 두지.") ]),
+        when(INSP('B'), [ SAY("inspector", "……빌포르. 적어 두지.") ]),
+        when(INSP('C'), [ SAY("inspector", "여기선 다들 그렇게 말하오.\n적어 두지.") ]),
+        SFX("quill", 0.5, 1.0), W(450), SFX("quill", 0.5, 1.1), W(400),       // (1부 그 자리의 펜 소리 둘)
+        SAY("inspector", "기록을 확인하겠소.\n약속하오."),
+        W(400), FADE('white', 400),
+        MAP('p2_study', 'seat'), HUDOFF, SHOW('player', true), ...STANDW, ...STUDY, FACE('player', 'up'), ZOOM(2, [6.4, 3.6], 0),
+        DESK({ "on": true, "a0": 1, "view": "e34" }), ROOM({ "clock": true, "news": true }),
+        FADE(0, 400), W(400),
+        MUS('duck', [ -6, 900000 ]),                                           // 〔음악: plot_dark −6dB〕
+        { "op": "vignette", "a": 0.35, "ms": 0 },
+        ZOOM(2, [9.4, 2.7], 3000), DESK({ "on": false, "ms": 3000 }), W(3100), // 〔카메라: 종이에서 천천히 들어 올려, 창가에서 신문을 읽는 보빌의 옆얼굴로(3초)〕
+        /* ── 박 9 — 접는 손 ── */
+        BEAT(9),
+        { "op": "p2fold9", "who": "bov_sit", "dir": "down" },                  // [조작: 투서를 접어 안주머니에 — 신문 넘기는 소리에 맞춰]
+        { "op": "p2tie9" },                                                    // [조작: 서류철 끈을 처음처럼 묶는다 — 매듭 둘]
+        { "op": "vignette", "a": 0.16, "ms": 1500 }, W(500),                   // 〔화면 가장자리가 원래 밝기로〕
+        /* ── 박 10 — 영수증 ── */
+        BEAT(10),
+        ZOOM(1, null, 600), W(400),
+        SAY("dantes", "다 봤습니다."),
+        FACE('bov_sit', 'left'), W(200),
+        SAY("p2_boville", "벌써요?\n스승 이야기는 찾았소?"),
+        SAY("dantes", "찾았습니다."),
+        SAY("dantes", "이제 어음을 넘긴다는\n증서 한 장만 써 주십시오."),
+        SAY("p2_boville", "기꺼이!\n받은 돈 영수증도 같이."),
+        ROOM({ "news": false }), SFX("cloth_slip", 0.2, 0.9), SET('p2g.bovup'), W(200),   // > 보빌이 책상으로 와 펜을 든다
+        MOVE('bov_up', 'D L L', 230), FACE('bov_up', 'up'), W(300),
+        SFX("quill", 0.5, 1.0), W(450), SFX("quill", 0.5, 1.1), W(500),       //   펜 소리(1부 quill) 둘
+        TAP('bov_up', 30000), LOOK('receipt'),                                 // [살핌: 보빌이 쓰는 영수증]
+        { "op": "p2split9", "ms": 4200 },                                      // → 위아래로 나뉜다 · 같은 기울기 · 1.5초 뒤 아래가 걷힌다
+        { "op": "bgm", "id": null, "fade": 1500 },                             // 〔음악: plot_dark 빠짐〕
+        SET('p2g.rcpt'),
+        MOVE('bov_up', 'L L D', 230), FACE('bov_up', 'left'), W(200),
+        { "op": "p2count9" },                                                  // [조작: 지폐를 센다 — 넷] 「오만.」 「십만.」 「십오만.」 「이십만.」
+        SET('p2g.paid'), W(300),
+        SAY("p2_boville", "딸아이가\n고마워할 거요."),
+        SAY("dantes", "따님 혼례가\n잘 치러지기를 바랍니다."),
+        W(400),
+        SFX("discover", 0.34, 0.8), W(700),                                    // 〔음악: p2_mask_open — 2부 소리가 없어 1부 발견 소리〕
+        TIP("윌모어 가면을 얻었다."), TIP("은행과 빚 문서를 다룰 수 있다."),   // [안내] 대본 그대로 — 한 띠로는 석 줄이라 문장 자리에서 둘로(앞 장면 「부조니 가면」과 같은 꼴)
+        // 나가는 법: 보빌이 문까지 배웅 → 윌모어가 서재 문을 나서는 뒷모습 → 지도(마르세유 표지 위에 「6월 5일」)
+        MOVE('bov_up', 'U R U', 230, true), W(300),
+        WALKAT([6, 2], 'up'), FACE('bov_up', 'left'), W(500),
+        SFX("door_wood", 0.3, 0.95), W(200), SHOW('player', false), W(700),
+        FADE(1, 700), ROOM({ "clock": false, "news": false, "city": false }), W(200),
+        { "op": "p2map9", "mode": "out" },
+        W(300),
+        { "op": "p2done" }
+      ]
+    });
+  }
+
+  function stateBase(flags) {
+    const st = MC.game.newState();
+    st.name = '에드몽'; st.dispName = '윌모어'; st.year = 1829; st.act = 5;
+    st.vars.growth = 6; st.vars.dantesLook = 'd5';
+    st.vars.introSeen = 'dantes,jacopo,captain,caderousse,mercedes,father,faria,inspector,villefort'; st.vars.roleSeen = 'jacopo,caderousse,mercedes,father,faria,inspector,villefort';   // 1부 사람 소개 카드 · 이름 옆 직업 글은 띄우지 않는다
+    for (const f of flags || []) st.flags[f] = true;
+    try { st.pspr = MC.data.sprites.spr[WIL + '_down_0'] ? WIL : MC.ch1.growth.sprite(6); } catch (_) {}
+    return st;
+  }
+  // ① 끝의 서재 모습(탁자 위 지폐 넷 · 장부와 서류철 · 창가의 보빌)
+  const AFTER1 = ['p2g.study', 'p2g.shelf', 'p2g.bov', 'p2g.bovset', 'p2g.n1', 'p2g.n2', 'p2g.n3', 'p2g.n4', 'p2g.led', 'p2g.bovsit', 'p2g.b5', 'p2g.sat'];
+  const seam = () => (ST.seam ? ['p2g.seam'] : []);
+
+  ST.add('reg1', {
+    title: 'ev_a1_register_1 감찰관의 서재 ①', short: '거래',
+    map: 'p2_hall', at: 'default', start: C('s1'),
+    install, state: () => { install(); return stateBase([]); },
+    optTotal: 2,                                    // 선택 살핌: 책상 위 · 보빌의 신문
+    estimate: '약 3.8분', estimateAll: '4.1분'      // 대본 「상자 33 · 조작 6 · 약 3.8분(살핌(선택) 둘 누르면 +0.3분)」
+  });
+  ST.add('reg2', {
+    title: 'ev_a1_register_2 감찰관의 서재 ②', short: '서류철',
+    map: 'p2_study', at: 'seat', start: C('s2'), seamIn: true,                  // seamIn: 이어 보기에서 ①의 펼친 장부 그대로
+    install, state: () => { install(); return stateBase(AFTER1.concat(seam())); },
+    optTotal: 0, estimate: '약 3.2분', estimateAll: '3.2분'
+  });
+  ST.add('reg3', {
+    title: 'ev_a1_register_3 감찰관의 서재 ③', short: '34번 칸',
+    map: 'p2_study', at: 'seat', start: C('s3'), seamIn: true,                  // seamIn: ②의 마지막 화면에서 끊기지 않고
+    install, state: () => { install(); return stateBase(AFTER1.concat(seam())); },
+    optTotal: 0, estimate: '약 3.5분', estimateAll: '3.5분'
+  });
+})(window.MC);
+
+</script>
 <script>/* ==== monte2/src/p2_story_guide.js ==== */
 // p2_story_guide.js (v1 12-09 라) — 이야기 장면 진행 안내: 지금 할 일 한 줄 · 꼭 볼 것의 금빛 표시 · 선택 살핌의 흐린 반짝임 · 기다리는 대목의 「다음」 단추 · 처음 한 번 설명 상자.
 // 모든 이야기 장면이 함께 쓴다. 장면마다 다른 것은 아래 SCENES 표(할 일 글 · 선택 살핌 목록)만 — 새 장면을 넣으면 표에 한 칸을 더한다.
@@ -103411,7 +105061,24 @@ window.P2_ART = {
       hide: id => ({ cupboard: 1 })[id],
       opt: () => false,
       wait: { cupboard: '찬장 안쪽에 무언가 있다' }
-    }
+    },
+    // [12-10 사] 「감찰관의 서재」 셋(p2_story_pro9.js). 할 일 글은 임시. 금빛은 갈 곳(문 · 자리)에만.
+    //   찾을 것(서가 · 보빌의 얼굴 · 영수증을 쓰는 보빌)은 hide — 단서 글만, 20초 못 찾으면 금빛. 탁자 위 종이에서 찾을 것은 조작 틀 p2spot9가 같은 규칙(단서 글 = 장면 자료의 t)
+    reg1: {
+      free() {
+        if (F('p2g.on') && !F('p2g.hout')) return { t: '시청 문으로 나간다' };
+        if (F('p2g.alley') && !F('p2g.bin')) return { t: '보빌의 집 문으로 간다' };
+        if (F('p2g.study') && !F('p2g.shelf')) return { t: '벽 한 면이 장부로 가득하다' };
+        if (F('p2g.b5') && !F('p2g.sat')) return { t: '탁자 앞 의자에 앉는다' };
+        return null;
+      },
+      order: ['hdoor', 'bdoor', 'shelf', 'seat'],
+      hide: id => ({ shelf: 1, bov: 1 })[id],
+      opt: id => ({ deskset: 1, news: 1 })[id],
+      wait: { bov: '보빌의 눈빛이 달라진다' }
+    },
+    reg2: { free: () => null, order: [], hide: () => false, opt: () => false, wait: {} },
+    reg3: { free: () => null, order: [], hide: id => ({ bov_up: 1 })[id], opt: () => false, wait: { bov_up: '보빌의 펜 끝이 움직인다' } }
   };
   GD.SCENES = SCENES;
   const cur = () => (ST.active && SCENES[ST.active.id]) || null;
@@ -103460,12 +105127,25 @@ window.P2_ART = {
     // [12-10 바] 「퐁뒤가르 여관」의 조작 틀(kit8). 누름 없는 컷(손 인서트 · 기억 카드 · 컷 그림 · 지도)은 글 없음
     p2fing8: () => '눌러서 손가락을 접는다',
     p2wallet8: () => '누른 채 지갑을 감싼다',
-    p2step8: c => c.t || '눌러서 한 걸음씩 걷는다'
+    p2step8: c => c.t || '눌러서 한 걸음씩 걷는다',
+    // [12-10 사] 「감찰관의 서재」의 조작 틀(kit9). 누름 없는 컷(서가 · 초상 · 손 인서트 · 컷 그림 · 영수증 · 지도)과 1부 투서 화면(1부 ▼ 표시)은 글 없음
+    p2flip9: () => '눌러서 장부를 넘긴다',
+    p2spot9: c => c.t || null,
+    p2untie9: () => '눌러서 끈을 푼다',
+    p2turn9: () => '눌러서 종이를 뒤집는다',
+    p2fing9: () => '눌러서 손가락을 접는다',
+    p2scan9: () => '손가락으로 줄을 훑어 내린다',
+    p2cmp9: c => (c.mode === 'hand' ? '같은 버릇의 획을 짚는다' : '같은 낱말을 짚는다'),
+    p2fold9: () => '신문 넘기는 소리에 맞춰 누른다',
+    p2tie9: () => '눌러서 끈을 묶는다',
+    p2count9: () => '눌러서 한 다발씩 민다'
   };
   function K4() { return ST.kit4 || { work: {}, wall: {}, chest: {}, pano: {} }; }
   function K5() { return ST.kit5 || { gems: {}, crew: {}, unrope: {}, trim: {} }; }
   function K6() { return ST.kit6 || { signal: {}, hand: {}, voy: {}, mem: {}, sign: {} }; }
   function K8() { return ST.kit8 || { fing: {}, wal: {}, step: {} }; }
+  function K9() { return ST.kit9 || { flip: {}, untie: {}, fing: {}, cmp: {}, tie: {}, count: {} }; }
+  const CAP_TOP = { p2fold9: 1, p2tie9: 1, p2count9: 1 };                     // [12-10 사] 아래 띠에 손 · 종이가 있는 틀(kit9) — 할 일 글을 화면 위쪽에
   // [12-09 마] 센 수는 글 대신 작은 네모로(채운 것 = 한 만큼)
   const STAGE_PIPS = {
     p2hold: c => (c.mode === 'carry' ? [(F('p2c.c1') ? 1 : 0) + (F('p2c.c2') ? 1 : 0) + (F('p2c.c3') ? 1 : 0), 3] : null),   // 궤짝 셋(나르는 틀 셋에 걸쳐)
@@ -103484,7 +105164,13 @@ window.P2_ART = {
     p2signal: c => [K6().signal.k || 0, c.n || 3],
     p2memstep: c => [K6().mem.k || 0, String(c.path || 'U U U').trim().split(/\s+/).length],
     p2fing8: () => [K8().fing.k || 0, 3],
-    p2step8: c => [K8().step.k || 0, String(c.path || 'U').trim().split(/\s+/).length]
+    p2step8: c => [K8().step.k || 0, String(c.path || 'U').trim().split(/\s+/).length],
+    p2flip9: c => [K9().flip.k || 0, (c.years || [1]).length],
+    p2untie9: () => [K9().untie.k || 0, 2],
+    p2fing9: c => [K9().fing.k || 0, (c.labels || [1, 2, 3]).length],
+    p2cmp9: () => [K9().cmp.k || 0, 3],
+    p2tie9: () => [K9().tie.k || 0, 2],
+    p2count9: c => [K9().count.k || 0, (c.labels || [1, 2, 3, 4]).length]
   };
   const O = MC.events.ops;
   for (const k of Object.keys(STAGE_TXT)) {
@@ -103707,7 +105393,7 @@ window.P2_ART = {
       }
     }
     if (T.t !== GD.capTxt) { GD.capTxt = T.t; GD.capT = now(); }
-    if (T.t) drawCaption(T.t, lost, T.pips, T.kind === 'dlg');
+    if (T.t) drawCaption(T.t, lost, T.pips, T.kind === 'dlg' || (T.kind === 'stage' && GD.stage && CAP_TOP[GD.stage.k]));   // [12-10 사] 손이 아래 띠에 있는 틀은 글을 위로
     if (T.next) drawNext();
   }
 
@@ -103790,7 +105476,7 @@ window.P2_ART = {
     // [12-09 가] 주소 ?scene=amelie: 장사 화면 대신 그 이야기 장면부터(P2.story — p2_story.js). 끝나면 장사 화면으로. [12-09 나] barber · dawn · pro(셋을 이어서) · [12-10 다] diamonds · jacopo · yacht · a1(셋을 이어서) · [12-10 마] catalan · a1(일곱을 이어서) · [12-10 바] inn1~inn4 · inn(넷을 이어서)
     let scene = null; try { scene = new URLSearchParams(location.search).get('scene'); } catch (_) {}
     const root = () => { MC.scene.push(P2.root); try { MC.gfx.landCheck(); } catch (_) {} };
-    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn')) P2.story.open(scene, root); else root(); };
+    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg')) P2.story.open(scene, root); else root(); };
     (P2.ui.fontsReady || Promise.resolve()).then(go, go);
   };
 })(window.MC);
