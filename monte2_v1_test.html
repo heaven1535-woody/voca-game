@@ -91740,7 +91740,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-11 나 (제미나이 2차 · 마당 길 · 고물 글씨 · 이발소)';
+  P2.BUILD = '연습판 v1 · 12-11 다 (이발소 뒤 짧은 머리)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -96173,14 +96173,35 @@ window.P2_ART = {
 
   /* ---------------------------------------------------------------- 그림 이름 바꿔 그리기(팔레트만) */
   // 1부 걷는 그림(ch_dantes5_shirt — 자코포의 셔츠)을 그대로 두고, 같은 칸 · 다른 팔레트의 새 이름을 실행 중에 더한다(gfx 스프라이트 def.base + pal — 그림 파일은 손대지 않음)
-  ST.recolor = function (from, to, palName, over) {
+  ST.recolor = function (from, to, palName, over, skip) {   // skip: 빼는 이름 꼬리(기본 무릎 · 눕기 — 셔츠 그림은 그 자세가 다른 단계 것이라)
     const D = MC.data && MC.data.sprites; if (!D || !D.spr) return 0;
     const src = D.spr[from + '_down_0'] || D.spr[from]; if (!src) return 0;
     const basePal = typeof src.pal === 'string' ? D.pals[src.pal] : src.pal; if (!basePal) return 0;
     D.pals[palName] = Object.assign({}, basePal, over);
+    const sk = skip || /^_(kneel|lie)/;
     let n = 0;
-    for (const k of Object.keys(D.spr)) { if (k !== from && k.indexOf(from + '_') !== 0) continue; const rest = k.slice(from.length); if (/^_(kneel|lie)/.test(rest)) continue; const nk = to + rest; if (!D.spr[nk]) { D.spr[nk] = { base: k, pal: palName }; n++; } }
+    for (const k of Object.keys(D.spr)) { if (k !== from && k.indexOf(from + '_') !== 0) continue; const rest = k.slice(from.length); if (sk.test(rest)) continue; const nk = to + rest; if (!D.spr[nk]) { D.spr[nk] = { base: k, pal: palName }; n++; } }
     return n;
+  };
+
+  // [12-11 나] 이발소 뒤 짧은 머리(사용자 「추천으로」 — 가): 1부 1815 그림(ch_dantes) 칸 그대로 · 색만. 면도 직후(자코포 셔츠) · 갈아입은 뒤(SAIL) 두 벌.
+  //   얼굴 · 머리 색은 1829(ch_dantes5_shirt) 것 — 바닷바람에 그은 살 · 짙은 머리. 1815의 붉은 목수건은 열린 목(살색) / 짙은 남색 수건으로
+  ST.SHAVED = 'ch_p2_dantes_shaved'; ST.SAIL = 'ch_p2_dantes_sail';
+  ST.shortHair = function () {
+    const D = MC.data && MC.data.sprites; if (!D || !D.spr) return;
+    const OLD = { e: '#140a14', h: '#33221a', H: '#56402f', d: '#1c100c', s: '#caa284', S: '#94684c' };
+    if (!D.spr[ST.SHAVED + '_down_0']) ST.recolor('ch_dantes', ST.SHAVED, 'p2_shaved', Object.assign({}, OLD, { w: '#e8dcc0', W: '#b9a888', b: '#e8dcc0', B: '#b9a888', r: '#caa284', R: '#94684c', p: '#56483a', P: '#383026', k: '#94684c' }), /^_prison/);
+    if (!D.spr[ST.SAIL + '_down_0']) ST.recolor('ch_dantes', ST.SAIL, 'p2_sail', Object.assign({}, OLD, { w: '#e4eaf2', W: '#8a9cbc', b: '#e4eaf2', B: '#8a9cbc', r: '#2e3c64', R: '#1e2844', p: '#ece8de', P: '#b8b2a4', k: '#3a2418' }), /^_prison/);
+    const g = MC.ch1 && MC.ch1.growth; if (!g || g.__p2short) return; g.__p2short = 1;
+    const orig = g.sprite;
+    g.sprite = function (n, pose) {   // 1부 grow는 성장 단계 그림(긴 머리 · 수염)으로 세운다 — 지금 짧은 머리 그림이면 같은 벌의 자세로
+      try {
+        const A = MC.field && MC.field.map && MC.field.actor('player'), cur = String((A && A.sprite) || '');
+        const fam = [ST.SAIL, ST.SHAVED].find(f => cur.indexOf(f) === 0);
+        if (fam) { if (!pose || pose === 'stand') return fam; const k = fam + '_' + pose + '_0'; if (D.spr[k]) return k; }
+      } catch (e) {}
+      return orig.apply(this, arguments);
+    };
   };
 
   // 큰 그림을 가로띠로 잘라 여러 이름으로(자르기만 — 칸 · 팔레트 그대로, 빈 줄로 위아래만 채움). 필드는 물건의 아래 칸(y)이 화면 아래보다 4칸 넘게 밖이면 통째로 그리지 않으므로
@@ -98254,7 +98275,8 @@ window.P2_ART = {
       "p2_shop": { "name": "가게 주인", "portrait": null, "color": "#c8c0b0", "voice": "guest" },
       "p2_faria_mem": { "name": "파리아", "portrait": null, "color": "#e8d49a", "voice": "faria_far" }   // (기억) 목소리만 — 초상 없음
     });
-    try { ST.recolor('ch_dantes5_shirt', SAIL, 'p2_sail', { w: '#e4eaf2', W: '#8a9cbc', q: '#8a9cbc', p: '#ece8de', P: '#b8b2a4' }); } catch (e) { console.warn('[p2.story] recolor', e); }
+    try { ST.shortHair(); }   // [12-11 나] 이발소 뒤 짧은 머리 두 벌(1부 1815 그림 색만 — kit2)
+    catch (e) { console.warn('[p2.story] recolor', e); }
 
     MC.addMaps({
       /* 리보르노 부두(아래) → 골목 목(가운데) → 이발소 · 옷 가게 마당(위). 12×32 — 위 12줄이 거리, 그 아래는 물(배가 부두에 이물을 대고 있다) */
@@ -98425,7 +98447,7 @@ window.P2_ART = {
         SAY("dantes", "아니, 이대로 좋소."),
         SFX("coin_plink", 0.6, 1.0), W(160), SFX("coin_plink", 0.55, 1.12),      // 〔몸짓: 동전 두 닢〕
         { "op": "cam", "zoom": 1, "ms": 400 },
-        STAND, { "op": "face", "id": "player", "dir": "down" }, SET('p2b.paid'),   // [12-11 나] 사용자 「에드몽이 사라졌어」: 일어선 뒤 위(거울 쪽)를 보고 서 있어 긴 머리 뒤통수만 — 의자처럼 보였다. 문 쪽(아래)으로 돌려 세운다
+        STAND, { "op": "sprite", "id": "player", "sprite": ST.SHAVED }, { "op": "face", "id": "player", "dir": "down" }, SET('p2b.paid'),   // [12-11 나] 사용자 「에드몽이 사라졌어」: 일어선 뒤 위(거울 쪽)를 보고 서 있어 긴 머리 뒤통수만 — 의자처럼 보였다. 문 쪽(아래)으로 돌려 세운다
         BEAT(5),
         GLOW('door_out')
       ],
@@ -98756,7 +98778,7 @@ window.P2_ART = {
     if (!SPK.p2_smuggler) add.p2_smuggler = { "name": "밀수꾼", "portrait": null, "color": "#c0b8a8", "voice": "sailor" };
     if (!SPK.p2_faria_mem) add.p2_faria_mem = { "name": "파리아", "portrait": null, "color": "#e8d49a", "voice": "faria_far" };   // (기억) 목소리만
     if (Object.keys(add).length) MC.addSpeakers(add);
-    if (!SPR[SAIL + '_down_0']) { try { ST.recolor('ch_dantes5_shirt', SAIL, 'p2_sail', { w: '#e4eaf2', W: '#8a9cbc', q: '#8a9cbc', p: '#ece8de', P: '#b8b2a4' }); } catch (e) { console.warn('[p2.story] recolor', e); } }   // 이발소 장면과 같은 옷(그 장면을 안 거쳤을 때)
+    if (!SPR[SAIL + '_down_0']) { try { ST.shortHair(); } catch (e) { console.warn('[p2.story] recolor', e); } }   // 이발소 장면과 같은 옷(그 장면을 안 거쳤을 때)
     const hullSlices = (y0, cond) => ST.slice('ob_tartane_c5', 'ob_p2hull', 64, 8).slice(0, 3).map((nm, k) => Object.assign({ "id": "bhull" + k, "type": "thing", "x": 4, "y": y0 + k * 4, "w": 7, "solid": false, "z": -1, "sprite": nm }, cond ? { "cond": cond } : {}));   // [12-10 라] 띠 둘 → 셋: 둘이면 배 고물이 잘려 부서진 배처럼 보였다 — 같은 1부 그림을 맵 밑까지 이어 붙인다
 
     MC.addMaps({
