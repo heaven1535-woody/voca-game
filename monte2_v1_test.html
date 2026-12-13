@@ -91740,7 +91740,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-11 다 (이발소 뒤 짧은 머리)';
+  P2.BUILD = '연습판 v1 · 12-13 가 (9월 5일 검은 수염 · 변장 짧은 머리)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -96187,17 +96187,20 @@ window.P2_ART = {
   // [12-11 나] 이발소 뒤 짧은 머리(사용자 「추천으로」 — 가): 1부 1815 그림(ch_dantes) 칸 그대로 · 색만. 면도 직후(자코포 셔츠) · 갈아입은 뒤(SAIL) 두 벌.
   //   얼굴 · 머리 색은 1829(ch_dantes5_shirt) 것 — 바닷바람에 그은 살 · 짙은 머리. 1815의 붉은 목수건은 열린 목(살색) / 짙은 남색 수건으로
   ST.SHAVED = 'ch_p2_dantes_shaved'; ST.SAIL = 'ch_p2_dantes_sail';
+  ST.OLD29 = { e: '#140a14', h: '#33221a', H: '#56402f', d: '#1c100c', s: '#caa284', S: '#94684c' };   // 1829 얼굴 · 머리 색(1부 ch_dantes5_shirt 것) — 변장 그림(pro8 부조니 · pro9 윌모어)도 같이 씀
+  ST.SEPT = 'ch_p2_dantes_sep';   // [12-13 가] 9월 5일 — 대본 4 「맨얼굴 검은 수염」: 1부 ch_dantes3(짧은 머리 · 짧은 수염) 칸 그대로 색만(검은 머리 · 수염, 그은 살, 짙은 남색 외투 — pt2_edmond 얼굴 색)
   ST.shortHair = function () {
     const D = MC.data && MC.data.sprites; if (!D || !D.spr) return;
-    const OLD = { e: '#140a14', h: '#33221a', H: '#56402f', d: '#1c100c', s: '#caa284', S: '#94684c' };
+    const OLD = ST.OLD29;
     if (!D.spr[ST.SHAVED + '_down_0']) ST.recolor('ch_dantes', ST.SHAVED, 'p2_shaved', Object.assign({}, OLD, { w: '#e8dcc0', W: '#b9a888', b: '#e8dcc0', B: '#b9a888', r: '#caa284', R: '#94684c', p: '#56483a', P: '#383026', k: '#94684c' }), /^_prison/);
     if (!D.spr[ST.SAIL + '_down_0']) ST.recolor('ch_dantes', ST.SAIL, 'p2_sail', Object.assign({}, OLD, { w: '#e4eaf2', W: '#8a9cbc', b: '#e4eaf2', B: '#8a9cbc', r: '#2e3c64', R: '#1e2844', p: '#ece8de', P: '#b8b2a4', k: '#3a2418' }), /^_prison/);
+    if (!D.spr[ST.SEPT + '_down_0']) ST.recolor('ch_dantes3', ST.SEPT, 'p2_sept', { e: '#0e0906', h: '#241a14', H: '#3e2e24', d: '#140c08', x: '#1e1612', X: '#120c08', s: '#c88c5e', S: '#96603c', w: '#1e2e3d', W: '#131d29', q: '#151d29', n: '#dad3c1', t: '#1a2835', T: '#10171e', p: '#2e2e2b', P: '#1b1c1b', k: '#1a110b' }, /^_none$/);
     const g = MC.ch1 && MC.ch1.growth; if (!g || g.__p2short) return; g.__p2short = 1;
     const orig = g.sprite;
     g.sprite = function (n, pose) {   // 1부 grow는 성장 단계 그림(긴 머리 · 수염)으로 세운다 — 지금 짧은 머리 그림이면 같은 벌의 자세로
       try {
         const A = MC.field && MC.field.map && MC.field.actor('player'), cur = String((A && A.sprite) || '');
-        const fam = [ST.SAIL, ST.SHAVED].find(f => cur.indexOf(f) === 0);
+        const fam = [ST.SAIL, ST.SHAVED, ST.SEPT, 'ch_p2_busoni', 'ch_p2_wilmore'].find(f => cur.indexOf(f) === 0);
         if (fam) { if (!pose || pose === 'stand') return fam; const k = fam + '_' + pose + '_0'; if (D.spr[k]) return k; }
       } catch (e) {}
       return orig.apply(this, arguments);
@@ -103010,8 +103013,8 @@ window.P2_ART = {
     if (!SPK.p2_cad_mem) add.p2_cad_mem = { "name": "카드루스", "portrait": null, "color": "#b8b0c8", "voice": "caderousse", "text": "#e0c8a0" };   // 1부 정자의 목소리(14년 전) — 그림 없이 소리만
     if (Object.keys(add).length) MC.addSpeakers(add);
     if (ST.kit8 && ST.kit8.makeSprites) ST.kit8.makeSprites();
-    const D = MC.data.sprites, CASS = { w: '#26222c', W: '#17141b', q: '#17141b', p: '#1e1a22', P: '#141118' };   // 검은 사제복(1부 셔츠 · 바지 칸만)
-    if (!D.spr[BUS + '_down_0']) { try { ST.recolor('ch_dantes5_shirt', BUS, 'p2k8_bus', CASS); } catch (e) { console.warn('[p2.story] recolor', e); } }
+    const D = MC.data.sprites, CASS = Object.assign({}, ST.OLD29, { w: '#26222c', W: '#17141b', b: '#26222c', B: '#17141b', r: '#e8e4da', R: '#b4b0a6', p: '#1e1a22', P: '#141118', k: '#0e0c10' });   // [12-13 가] 검은 사제복 + 흰 목띠(라바) — 이발소 뒤라 1부 1815 그림(짧은 머리 · 수염 없음) 칸에 색만
+    if (!D.spr[BUS + '_down_0']) { try { ST.recolor('ch_dantes', BUS, 'p2k8_bus', CASS, /^_prison/); } catch (e) { console.warn('[p2.story] recolor', e); } }
     if (D.pals && !D.pals.p2k8_cad) D.pals.p2k8_cad = { h: '#a82c26', H: '#c84438' };   // 카드루스: 머리에 동여맨 붉은 수건(머리 칸 색만)
     const O_ = (id, x, y, spr, o) => Object.assign({ "id": id, "type": "thing", "x": x, "y": y }, typeof spr === 'string' ? { "sprite": spr } : spr || {}, o || {});
     const NPC = (id, x, y, dir, s, o) => Object.assign({ "id": id, "type": "npc", "x": x, "y": y, "dir": dir }, s, o || {});
@@ -104919,8 +104922,8 @@ window.P2_ART = {
     if (Object.keys(add).length) MC.addSpeakers(add);
     const K9 = ST.kit9;
     if (K9) { K9.makeSprites(); K9.paperPal(); K9.makeBovillePortrait(); }
-    const D = MC.data.sprites, COAT = { w: '#2c3448', W: '#1c2232', q: '#1c2232', p: '#3a3a40', P: '#26262c' };   // 짙은 남색 영국식 프록코트(1부 셔츠 · 바지 칸만)
-    if (!D.spr[WIL + '_down_0']) { try { ST.recolor('ch_dantes5_shirt', WIL, 'p2k9_wil', COAT); } catch (e) { console.warn('[p2.story] recolor', e); } }
+    const D = MC.data.sprites, COAT = Object.assign({}, ST.OLD29, { w: '#2c3448', W: '#1c2232', b: '#2c3448', B: '#1c2232', r: '#e8e6e0', R: '#b4b2aa', p: '#3a3a40', P: '#26262c', k: '#1a1410' });   // [12-13 가] 짙은 남색 프록코트 + 흰 목수건(등 쪽 깃 칸은 외투 색) — 이발소 뒤라 1부 1815 그림 칸에 색만
+    if (!D.spr[WIL + '_down_0']) { try { ST.recolor('ch_dantes', WIL, 'p2k9_wil', COAT, /^_prison/); } catch (e) { console.warn('[p2.story] recolor', e); } }
     const O_ = (id, x, y, spr, o) => Object.assign({ "id": id, "type": "thing", "x": x, "y": y }, typeof spr === 'string' ? { "sprite": spr } : spr || {}, o || {});
     const NPC = (id, x, y, dir, s, o) => Object.assign({ "id": id, "type": "npc", "x": x, "y": y, "dir": dir }, s, o || {});
     const TB = (id, spr, cond) => O_(id, 3, 4, 'p2k9_tb_' + spr, { "w": 3, "solid": false, "z": 40, "cond": cond });   // 읽는 탁자 위 물건(긴 탁자와 같은 자리 · 같은 크기로 겹침)
@@ -107421,7 +107424,7 @@ window.P2_ART = {
   const LOOPOFF = id => ({ "op": "p2loop", "id": id, "on": false });
   const CLOCK = on => ({ "op": "p2room9", "clock": !!on });                  // 벽시계 똑딱(kit9 — 1부 똑딱 소리. 2부 p2_clock이 없어)
   const C = id => '(p2q)' + id;                                              // '('로 시작하는 이벤트 id — 1부 「본 장면」 기록에 남지 않는다
-  const JULP = 'ch_p2_julie', MORP = 'ch_p2_mor29', SAIL = 'ch_p2_dantes_sail';
+  const JULP = 'ch_p2_julie', MORP = 'ch_p2_mor29', SAIL = 'ch_p2_dantes_sep';   // [12-13 가] 9월 5일의 에드몽 = 검은 수염 · 남색 외투(kit2 ST.SEPT) — 상수 이름 SAIL은 그대로
   const AS = spr => ({ "op": "sprite", "id": "player", "sprite": spr });
   const MOR = { "sprite": "ch_morrel", "pal": "p2k10_mor" }, EMM = { "sprite": "ch_guest_b", "pal": "p2k10_emm" }, COC = { "sprite": "ch_father", "pal": "p2k10_coc" };
   const JUL = { "sprite": "ch_mercedes", "pal": "p2k10_jul" }, MME = { "sprite": "ch_guest_a", "pal": "p2k10_mme" }, PEN = { "sprite": "ch_sailor", "pal": "p2k10_pen" };
@@ -107460,6 +107463,7 @@ window.P2_ART = {
     if (installed) return; installed = true;
     const M1 = ST.scenes.mor1 || (ST.wipScenes && ST.wipScenes.mor1);
     if (M1 && M1.install) M1.install();                                        // 앞 장면들의 화자 · 코드 그림 · 「모렐 상회」 맵 · 되감기 맵(p2_cell_mem)
+    try { if (ST.shortHair) ST.shortHair(); } catch (e) { console.warn('[p2.story] recolor', e); }   // [12-13 가] 9월 5일 걷는 그림(ST.SEPT)
     const SPK = (MC.data && MC.data.speakers) || {}, add = {};
     if (!SPK.p2_max) add.p2_max = { "name": "막시밀리앙", "portrait": null, "color": "#b8c8e8", "voice": "guest" };
     if (!SPK.p2_mme) add.p2_mme = { "name": "모렐 부인", "portrait": null, "color": "#e0c8d8", "voice": "guest" };
