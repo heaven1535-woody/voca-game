@@ -91752,7 +91752,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-13 마 (로마 셈방 둘 · 손 그림 뺌)';
+  P2.BUILD = '연습판 v1 · 12-13 바 (튀니스 둘)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -95363,6 +95363,8 @@ window.P2_ART = {
   ST.orderTit = ['tit1', 'tit2'];
   //   [12-13 마] + cre1 · cre2 · cre(「로마 셈방」 둘을 이어서)
   ST.orderCre = ['cre1', 'cre2'];
+  //   [12-13 바] + ali1 · ali2 · ali(「튀니스」 둘을 이어서)
+  ST.orderAli = ['ali1', 'ali2'];
   // [12-10 차] 고르는 화면 · 주소에서 sep3 · sep를 열면 ST.sepPick — 결말 첫 화면이 기본 결말 ㄱ + 은혜 둘(코클레스 · 페늘롱)을 보인다(kit11 endInfo · 주소 &end= &grace=가 먼저). 장면이 끝나면 내림
   ST.open = function (name, back) {
     ST.sepPick = name === 'sep' || name === 'sep3';
@@ -95375,6 +95377,7 @@ window.P2_ART = {
     if (name === 'ber') return ST.playSeq(ST.orderBer, { back });
     if (name === 'tit') return ST.playSeq(ST.orderTit, { back });
     if (name === 'cre') return ST.playSeq(ST.orderCre, { back });
+    if (name === 'ali') return ST.playSeq(ST.orderAli, { back });
     if (name === 'mor') return ST.playSeq(ST.orderMor, { back });
     if (name === 'pro') return ST.playSeq(ST.order, { back });
     if (name === 'a1') return ST.playSeq(ST.orderA1, { back });
@@ -95428,7 +95431,8 @@ window.P2_ART = {
     const list7 = [['ber1', '면회실'], ['ber2', '고해와 증언']].filter(it => ST.scenes[it[0]]);
     const list8 = [['tit1', '섬의 값'], ['tit2', '새 이름']].filter(it => ST.scenes[it[0]]);   // [12-13 라] 「새 이름」 둘(대본 장면 머리의 이름 ① 섬의 값 · ② 새 이름)
     const list9 = [['cre1', '셈방'], ['cre2', '남의 장부']].filter(it => ST.scenes[it[0]]);   // [12-13 마] 「로마 셈방」 둘(대본 장면 머리의 이름 ① 셈방 · ② 남의 장부)
-    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }].filter(q => q.list.length);
+    const list10 = [['ali1', '바르도의 마당'], ['ali2', '떠나는 배']].filter(it => ST.scenes[it[0]]);   // [12-13 바] 「튀니스」 둘(대본 장면 머리의 이름 ① 바르도의 마당 · ② 떠나는 배)
+    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }].filter(q => q.list.length);
     const gap = 10, n = groups.reduce((s, q) => s + q.list.length + 1, 0), fixed = groups.length * (18 + 44 + 16) + 14 + 48 + 12;
     const bh = clamp(Math.floor((H - top - fixed - (n - 1) * gap - 6) / n), 50, 64), bb = Math.min(52, bh);
     const content = groups.reduce((s, q, i) => s + (i ? 8 : 18) + 44 + bh + 16 + q.list.length * (bh + gap), 0) + (14 - gap) + bb + 18;
@@ -95722,7 +95726,8 @@ window.P2_ART = {
     inn1: { caderousse: 'pt2_caderousse', dantes: 'pt2_busoni' }, inn2: { caderousse: 'pt2_caderousse', dantes: 'pt2_busoni' }, inn3: { caderousse: 'pt2_caderousse', dantes: 'pt2_busoni' }, inn4: { caderousse: 'pt2_caderousse', dantes: 'pt2_busoni' },
     ber1: { dantes: 'pt2_busoni' }, ber2: { dantes: 'pt2_busoni' },   // [12-13 다] 님 감옥 둘 — 부조니
     tit1: { dantes: 'pt2_wilmore' }, tit2: { dantes: 'pt2_edmond' },   // [12-13 라] 새 이름 둘 — ① 윌모어 · ② 백작(백작 전용 초상이 아직 없어 짧은 검은 수염 얼굴 pt2_edmond를 임시로)
-    cre1: { dantes: 'pt2_edmond' }, cre2: { dantes: 'pt2_edmond' }   // [12-13 마] 로마 셈방 둘 — 백작(전용 초상이 아직 없어 pt2_edmond 임시)
+    cre1: { dantes: 'pt2_edmond' }, cre2: { dantes: 'pt2_edmond' },   // [12-13 마] 로마 셈방 둘 — 백작(전용 초상이 아직 없어 pt2_edmond 임시)
+    ali1: { dantes: 'pt2_edmond' }, ali2: { dantes: 'pt2_edmond' }   // [12-13 바] 튀니스 둘 — 백작(전용 초상이 아직 없어 pt2_edmond 임시)
   };
   // [12-13 나] 에드몽 시간 흐름: 2월 리보르노 면도 → 6월까지 수염 없음(신드바드 · 부조니 · 윌모어) → 9월 5일 짧은 검은 수염(sep1~3 pt2_edmond, 위)
   //   barber는 장면 첫머리엔 그대로(1부 d5 — 긴 머리 · 수염), 면도 뒤 거울 컷 다음에 op p2pt로 바꿈(pro2). 대사의 face "sad" → pt2_edmond_shaved_sad(1부 portraitOf가 _sad를 먼저 찾음)
@@ -110814,6 +110819,813 @@ window.P2_ART = {
 })(window.MC);
 
 </script>
+<script>/* ==== monte2/src/p2_story_kit15.js ==== */
+// p2_story_kit15.js (v1 12-13 바) — 「튀니스」 두 장면(ev_a2_ali_1 바르도의 마당 · ev_a2_ali_2 떠나는 배)의 새 틀(op)과 코드 임시 그림.
+//   부르는 곳: p2_story_pro15.js. 누르기 틀 · 아래 띠 · 그리기 도구는 kit13이 내보낸 것(ST.kit13.lib)을 빌려 쓴다. 낱말 없는 목소리는 kit12 p2mumble12, 곡은 1부 isle_motif.
+//   [12-13 사용자 「손은 최대한 안 나오는 방향으로」] 손 · 팔 그림은 그리지 않는다 — 알리의 손짓은 걷는 그림의 몸짓(다가섬 · 고개 숙임 같은 작은 뜀 · 돌아섬)과 소리 · 대본 글로만.
+//   1부 파일 · 앞 장면 파일은 고치지 않는다. 1부 그림은 형태를 손대지 않는다(사람 · 타일은 칸 그대로 색표만 바꾼 사본).
+//   그림이 없는 것(흰 둥근 지붕 · 기름 항아리 · 무늬 타일 · 아치 벽 · 물확 · 낮은 자리 · 서기 책상 · 마차 안 · 총 상자 · 칼 상자 · 컷 cm2_a2_ali · 지도 · 그늘 · 멀어지는 도시 · 입가의 흰 천)은 모두 코드 임시 그림 — 화면 오른쪽 위 「임시 그림」.
+//   새 틀: p2ride15(마차 안 — ride 대사 동안 창밖 · face 옆얼굴과 지나가는 빛 · look 선택 살핌 「창밖의 흰 담」) · p2case15(아래 띠의 상자 — latch 걸쇠 둘 · blade 둘째 상자 · ping 칼날 소리 · push 두 상자를 민다)
+//          p2cut15(컷 cm2_a2_ali 대역 — 뒷모습 둘) · p2map15(지도 — 배가 멀어지고 튀니스 표지 위에 빗금 한 줄) · p2shade15(마당 그늘 끝을 옮김) · p2city15(멀어지는 흰 도시)
+//          p2air15(마당 바람 · 비둘기 · 물확 물소리 / 판결의 방 서기의 펜) · p2cloth15(입가의 흰 천 덧그림 켬/끔) · p2name15(말하는 이 이름표 바꿈 — 「젊은이」 → 「알리」)
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ch1 = MC.ch1, G = () => MC.gfx, ST = P2.story;
+  const S4 = () => ch1 && ch1.s4u, U1 = () => ch1 && ch1.u;
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const ease = k => (k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k));
+  const snd = (id, o, fb, fo) => { const s = S4(); if (s) return s.snd(id, o, fb, fo); try { MC.sfx.play(id, o); } catch (_) {} return null; };
+  const later = (ms, f) => setTimeout(() => { if (ST.active) f(); }, ms);
+  const AUTO = 30000;
+  const tempTag = col => { if (ST.tempTag) ST.tempTag(col); };
+  const now = () => performance.now();
+  const LB = (ST.kit13 && ST.kit13.lib) || {};
+  const { tapStage, bandGeo, bandOpen, bandClose, R, PX, LN, ell, hash } = LB;
+  const lerpC = (ST.kit2 && ST.kit2.lerpC) || ((a) => a);
+  const mapId = () => (MC.field && MC.field.map && MC.field.map.id) || '';
+  const K = ST.kit15 = { ALI: 'ch_p2_ali', tap: {}, ride: {}, hall: { latch: 0, open: 0, blade: 0, pushed: 0, pingT: -1 }, shade: { E: 6, tw: null }, city: { on: false, k: 0, tw: null }, cloth: false, air: { kind: null, pause: 0 } };
+
+  /* ================================================================ 색 */
+  const WOOD = ['#1a100a', '#2a1a10', '#3a2616', '#4a321e', '#6a4a2a'];
+  const STEEL = ['#1e2026', '#3a3e48', '#6a7080', '#b8c0cc', '#f0f4fa'];
+  const BRASS = ['#4a3410', '#7a5a20', '#a8822e', '#d0aa4a', '#f0d888'];
+  const LEATH = ['#2a1408', '#4a2612', '#6a3a1c', '#8a5028'];
+  const TILE = { w: '#efe8d8', b: '#2a5a9a', B: '#1c3e70', g: '#3a7a52', y: '#d8a830', k: '#8a7c68' };   // 튀니스 무늬 타일(흰 바탕 · 쪽빛 · 초록 · 노랑)
+  const txt = (s, x, y, col, font, align) => { try { MC.text.draw(String(s), Math.round(x), Math.round(y), { color: col || '#1e1a24', font: font || 'small', align: align || 'left' }); } catch (_) {} };
+
+  /* ================================================================ 사람 색 · 흰 타일 · 맵 물건(코드 임시 그림) */
+  function makeSprites() {
+    const D = MC.data && MC.data.sprites, TS = MC.data && MC.data.tilesets; if (!D || !D.spr) return;
+    const palOf = s => (typeof s.pal === 'string' ? D.pals[s.pal] : s.pal);
+    // 알리: 1부 ch_dantes(1815 짧은 머리) 칸 그대로 · 색만 — 짙은 살빛 · 검은 머리 · 흰 웃옷 한 벌(웃옷 · 셔츠 · 바지 모두 흰 천) · 목수건 자리는 열린 목(살빛) · 구두 자리는 맨발(살빛). 무릎(앉음)도 같은 벌로
+    if (!D.spr[K.ALI + '_down_0'] && ST.recolor) {
+      try { ST.recolor('ch_dantes', K.ALI, 'p2u_ali', { e: '#0a0608', h: '#141010', H: '#2a221e', d: '#0a0806', s: '#7a4e34', S: '#56361f', w: '#ece6d6', W: '#b6ae9c', b: '#f4efe2', B: '#c4bcaa', r: '#7a4e34', R: '#56361f', p: '#e4ddcc', P: '#aea694', k: '#56361f' }, /^_(lie|prison)/); } catch (e) { console.warn('[p2.kit15] recolor', e); }
+    }
+    if (D.pals && !D.pals.p2u_drag) {
+      D.pals.p2u_drag = { x: '#a8201c', X: '#6e1210', g: '#2a1c14', G: '#1a120c', s: '#c08a5e', S: '#8e6040', w: '#2c3a5a', W: '#1c263c', b: '#e8e2d2', B: '#b0a894', p: '#d8d0bc', P: '#a49c88', k: '#2a1e18' };   // 통역(몰타 사람 드라고만): 1부 선장 그림 — 붉은 셰시아 · 짙은 수염 · 쪽빛 저고리
+      D.pals.p2u_bey = { x: '#b0241e', X: '#701410', g: '#3a3430', G: '#24201c', s: '#c49064', S: '#94643e', w: '#1e3a2a', W: '#12261a', b: '#1e3a2a', B: '#12261a', p: '#1a2a20', P: '#10180f', k: '#1a120c' };   // 베이: 같은 그림 — 붉은 셰시아 · 짙은 초록 겉옷
+      D.pals.p2u_guard = { x: '#a8201c', X: '#d03a30', r: '#e8e2d2', R: '#b8b0a0', c: '#2a3a6a', C: '#1a2648', p: '#e0dace', P: '#aaa498', s: '#a87050', S: '#7e5034', h: '#1a120c', d: '#0e0a08' };   // 호위병: 1부 경비 그림 — 붉은 모자 · 쪽빛 저고리 · 흰 바지
+      D.pals.p2u_port1 = { x: '#e4dcc8', X: '#c8bea8', g: '#3a2a1e', G: '#24180e', w: '#d8ccb0', W: '#a89c80', b: '#8a6a44', B: '#6a4e30', s: '#9a6a44', S: '#74492c', p: '#6a5a44', P: '#4a3e2e' };   // 짐꾼: 1부 선원 그림 — 흰 머릿수건 · 거친 천
+      D.pals.p2u_port2 = { x: '#c8a87a', X: '#a8885a', g: '#1e140c', G: '#140c06', w: '#c8b890', W: '#988a6a', b: '#5a4a34', B: '#3e3224', s: '#8a5a38', S: '#643e24', p: '#4a4234', P: '#322c22' };
+      D.pals.p2u_scribe = { x: '#e4dece', X: '#b8b0a0', v: '#3a4a3a', V: '#24302a', h: '#1a120c', d: '#0e0a08', s: '#b88660', S: '#8a5e3e' };   // 판결의 방 서기: 1부 하객 그림 — 흰 겉옷 · 짙은 초록 조끼
+    }
+    // 흰 타일: 1부 마을(town) · 실내(indoor) 타일 칸 그대로, 색표만 흰 회벽 쪽으로 섞은 사본(바다 · 물가 · 풀 · 바위는 그대로)
+    const copy = (sn, k) => { const nn = 'p2u_' + sn; if (D.spr[nn]) return nn; const s = D.spr[sn]; if (!s || !s.rows) return sn; const pn = 'p2u_w_' + (typeof s.pal === 'string' ? s.pal : sn); if (!D.pals[pn]) { const p = palOf(s) || {}, o = {}; for (const c in p) o[c] = (c === 'o' || c === 'e') ? p[c] : lerpC(p[c], '#f4efe4', k); D.pals[pn] = o; } D.spr[nn] = { pal: pn, rows: s.rows.slice() }; return nn; };
+    const white = (name, src, k, keep) => {
+      if (!TS || TS[name] || !TS[src]) return;
+      const tiles = {}, S0 = TS[src].tiles;
+      for (const ch in S0) { const d = Object.assign({}, S0[ch]); if (keep.indexOf(ch) < 0) { const rn = n => copy(n, k); d.spr = Array.isArray(d.spr) ? d.spr.map(rn) : rn(d.spr); if (d.var) d.var = d.var.map(rn); if (d.top) d.top = rn(d.top); } tiles[ch] = d; }
+      TS[name] = { tiles };
+    };
+    white('p2u_town', 'town', 0.58, ['~', '_', '"', 'r', 'T', 'o', ' ']);
+    white('p2u_room', 'indoor', 0.52, [' ', 'F', 'P', 'c']);
+    try { if (G()._invalidate) G()._invalidate(Object.keys(D.spr).filter(k => k.indexOf('p2u_') === 0)); } catch (_) {}
+    const mk = ST.kit4 && ST.kit4.sprMake; if (!mk) return;
+    // 흰 둥근 지붕(32×24, 지붕 칸 위에 겹침)
+    mk('p2u_dome', 32, 24, P => { P.r(6, 16, 20, 8, '#e8e2d4'); P.r(6, 16, 20, 1, '#fbf8f0'); P.e(16, 15, 10, 9, '#f4f0e6'); P.e(13, 12, 5, 5, '#ffffff'); P.r(6, 15, 20, 1, '#c8c0ae'); P.r(15, 3, 2, 4, '#c8b070'); P.p(15, 2, '#e8d080'); P.r(10, 18, 2, 4, '#3a3a44'); P.r(20, 18, 2, 4, '#3a3a44'); });
+    // 기름 항아리 셋(16×16) — 목에 붉은 흙 봉인
+    mk('p2u_jar', 16, 16, P => { for (const q of [[4, 9], [11, 10]]) { P.e(q[0], q[1] + 1, 4, 5, '#a8643a'); P.e(q[0] - 1, q[1], 2, 3, '#c8844e'); P.r(q[0] - 1, q[1] - 6, 3, 3, '#8a4a28'); P.r(q[0] - 2, q[1] - 7, 5, 2, '#b03028'); P.p(q[0] - 1, q[1] - 7, '#d85040'); P.r(q[0] - 2, q[1] + 5, 5, 1, '#5a321a'); } });
+    // 무늬 타일(16×16, 바닥에 깔림) — 흰 바탕에 쪽빛 별 · 초록 마름모 · 노란 점(튀니스 도기 타일 결)
+    mk('p2u_tile', 16, 16, P => { P.r(0, 0, 16, 16, TILE.w); P.r(0, 0, 16, 1, TILE.k); P.r(0, 0, 1, 16, TILE.k); P.l(8, 2, 14, 8, TILE.g); P.l(14, 8, 8, 14, TILE.g); P.l(8, 14, 2, 8, TILE.g); P.l(2, 8, 8, 2, TILE.g); P.r(6, 6, 5, 5, TILE.b); P.r(7, 4, 3, 9, TILE.b); P.r(4, 7, 9, 3, TILE.b); P.r(8, 8, 1, 1, TILE.y); P.p(1, 1, TILE.y); P.p(15, 1, TILE.y); P.p(1, 15, TILE.y); P.p(15, 15, TILE.y); P.r(7, 7, 3, 3, TILE.B); P.p(8, 8, TILE.y); });
+    // 아치 벽 조각(16×16, 북쪽 벽 칸 위에 겹침) — 흰 회벽에 말굽 아치 하나, 안은 그늘
+    mk('p2u_arch', 16, 16, P => { P.r(0, 0, 16, 16, '#ece6d8'); P.r(0, 0, 16, 1, '#fbf8f0'); P.e(8, 7, 5, 5, '#5a5a6a'); P.r(3, 7, 11, 9, '#5a5a6a'); P.e(8, 7, 4, 4, '#44465a'); P.r(4, 7, 9, 9, '#44465a'); P.r(2, 6, 1, 10, '#c8c0ae'); P.r(13, 6, 1, 10, '#c8c0ae'); P.r(0, 15, 16, 1, '#b8b0a0'); });
+    // 회랑 끝 물확(16×16) — 돌 물확 · 물(확인 필요: 바르도 마당의 물확)
+    mk('p2u_basin', 16, 16, P => { P.e(8, 10, 7, 4, '#a8a090'); P.e(8, 9, 6, 3, '#d8d2c4'); P.e(8, 9, 5, 2, '#5a7a8a'); P.p(6, 8, '#bcd8e0'); P.r(7, 3, 2, 6, '#c8c0b0'); P.p(8, 5, '#8ab0c0'); });
+    // 판결의 방 낮은 자리(48×16) — 붉은 방석 · 초록 등받이 쿠션
+    mk('p2u_divan', 48, 16, P => { P.r(2, 6, 44, 9, '#6a1a1a'); P.r(2, 6, 44, 1, '#9a3a2a'); P.r(2, 2, 44, 5, '#2a4a32'); P.r(2, 2, 44, 1, '#3e6a48'); for (let i = 0; i < 4; i++) P.r(6 + i * 11, 3, 6, 3, '#c8a040'); P.r(2, 14, 44, 1, '#3a0e0e'); });
+    // 서기의 낮은 책상(16×16) — 종이 · 잉크병
+    mk('p2u_desk', 16, 16, P => { P.r(1, 7, 14, 5, WOOD[3]); P.r(1, 7, 14, 1, WOOD[4]); P.r(2, 12, 2, 3, WOOD[2]); P.r(12, 12, 2, 3, WOOD[2]); P.r(3, 5, 8, 3, '#efe6cc'); P.r(12, 5, 2, 2, '#141018'); });
+  }
+  K.makeSprites = makeSprites;
+
+  /* ================================================================ 필드 위 덧그림(필드 훅): 마당 그늘 · 부두 세관 그늘 · 멀어지는 도시 · 입가의 흰 천 */
+  let hooked = false;
+  function hook() {
+    if (hooked || !MC.field._hook) return; hooked = true;
+    MC.field._hook({
+      renderLight(cx, cy) {
+        if (!ST.active) return;
+        const g = G(), x = g.ctx, T = 16, P = (tx, ty) => [tx * T - cx, ty * T - cy], m = mapId();
+        if (m === 'p2u_yard') {
+          const S = K.shade; if (S.tw) { const k = clamp((now() - S.tw.t0) / Math.max(1, S.tw.ms), 0, 1); S.E = S.tw.a + (S.tw.b - S.tw.a) * ease(k); if (k >= 1) S.tw = null; }
+          const a = P(1, 2), b = P(S.E, 13);
+          x.save(); x.globalAlpha = 0.3; x.fillStyle = '#28305a'; x.fillRect(Math.round(a[0]), Math.round(a[1]), Math.round(b[0] - a[0]), Math.round(b[1] - a[1])); x.restore();
+          x.save(); x.globalAlpha = 0.14; x.fillStyle = '#28305a'; x.fillRect(Math.round(b[0]), Math.round(a[1]), 2, Math.round(b[1] - a[1])); x.restore();   // 그늘 끝의 부드러운 가장자리
+        }
+        if (m === 'p2u_quay') { const a = P(1, 3), b = P(8, 5); x.save(); x.globalAlpha = 0.26; x.fillStyle = '#2a3058'; x.fillRect(Math.round(a[0]), Math.round(a[1]), Math.round(b[0] - a[0]), Math.round(b[1] - a[1])); x.restore(); }
+        if (m === 'p2u_deck' && K.city.on) drawCity(x, P);
+        if (K.cloth) drawCloth(x, P);
+      },
+      renderHud() {   // 「임시 그림」 글자는 빛 · 테두리 어둠 뒤에(덮이지 않게)
+        if (!ST.active) return; const m = mapId();
+        if (m === 'p2u_quay' || m === 'p2u_yard' || m === 'p2u_hall' || (m === 'p2u_deck' && K.city.on)) tempTag('#2a2418');
+      }
+    });
+  }
+  // 입가의 흰 천: 걷는 그림(형태 그대로) 위에 덧그리는 코드 임시 그림 — 얼굴이 보이는 쪽(아래 · 옆)만. 앉은 그림(뒷모습)에는 그리지 않는다
+  function drawCloth(x, P) {
+    for (const id of ['ali', 'ali5']) clothOn(x, P, MC.field.actor(id));
+  }
+  function clothOn(x, P, a) {
+    if (!a || a.present === false || a.visible === false) return;
+    const spr = String(a.sprite || ''); if (spr.indexOf('kneel') >= 0) return;
+    const d = a.dir || 'down'; if (d === 'up') return;
+    const fx = a.fx != null ? a.fx : a.x, fy = a.fy != null ? a.fy : a.y, jh = a.jumpH && a.jumpT != null ? 0 : 0, p = P(fx, fy);
+    const X = Math.round(p[0]), Y = Math.round(p[1]) - jh;
+    const r = d === 'down' ? [4, 6, 8, 3] : d === 'left' ? [3, 6, 6, 3] : [7, 6, 6, 3];
+    x.save(); x.fillStyle = '#f4f0e6'; x.fillRect(X + r[0], Y + r[1], r[2], r[3]); x.fillStyle = '#c8c2b2'; x.fillRect(X + r[0], Y + r[1] + r[3] - 1, r[2], 1); x.restore();
+  }
+  // 멀어지는 흰 도시: k 0 = 흰 집들 · 둥근 지붕들 / 1 = 한 덩어리, 둥근 지붕 하나만 반짝 / 2 = 수평선의 흰 줄 한 줄. 빛은 오렌지 → 잿빛
+  function drawCity(x, P) {
+    const C = K.city; if (C.tw) { const q = clamp((now() - C.tw.t0) / Math.max(1, C.tw.ms), 0, 1); C.k = C.tw.a + (C.tw.b - C.tw.a) * ease(q); if (q >= 1) C.tw = null; }
+    const k = C.k, c = P(7.5, 21.6), sc = Math.max(0.12, 1 - k * 0.45), w = 84 * sc, h = Math.max(1, 16 * (1 - Math.min(1, k) * 0.6) * (k > 1 ? 2 - k : 1));
+    const warm = clamp(1 - k * 0.5, 0, 1), base = lerpC('#9a9aa4', '#f0c89a', warm), hi = lerpC('#c8c8d0', '#fff0d8', warm);
+    x.save(); x.globalAlpha = 0.95;
+    if (k < 1) {
+      const n = 9; for (let i = 0; i < n; i++) { const bx = c[0] - w / 2 + (i / n) * w, bh = h * (0.5 + hash(i, 3, 15) * 0.6), bw = w / n + 1; const sep = (1 - k) * 2; x.fillStyle = i % 3 ? base : hi; x.fillRect(Math.round(bx + sep * (i % 2)), Math.round(c[1] - bh), Math.round(bw - sep), Math.round(bh)); }
+      for (const dx of [-0.25, 0.08, 0.3]) { x.fillStyle = hi; x.beginPath(); x.arc(c[0] + dx * w, c[1] - h * 0.9, Math.max(1.5, 5 * sc), Math.PI, 0); x.fill(); }
+    } else { x.fillStyle = base; x.fillRect(Math.round(c[0] - w / 2), Math.round(c[1] - h), Math.round(w), Math.max(1, Math.round(h))); }
+    if (k < 1.9) { const gl = 0.5 + 0.5 * Math.sin(now() / 260); x.fillStyle = hi; x.beginPath(); x.arc(c[0] + 0.08 * w, c[1] - h * 0.95, Math.max(1.5, 5 * sc), Math.PI, 0); x.fill(); if (k >= 0.6) { x.globalAlpha = 0.5 * gl; x.fillStyle = '#fff8e0'; x.fillRect(Math.round(c[0] + 0.08 * w - 1), Math.round(c[1] - h * 0.95 - 6 * sc - 2), 2, 2); } }
+    x.restore();
+  }
+  function shadeOp(c) { hook(); const S = K.shade, to = +c.E; if (!c.ms) { S.E = to; S.tw = null; return; } S.tw = { a: S.E, b: to, t0: now(), ms: c.ms }; }
+  function cityOp(c) { hook(); const C = K.city; if (c.on === false) { C.on = false; return; } C.on = true; if (!c.ms) { C.k = +c.k || 0; C.tw = null; return; } C.tw = { a: C.k, b: +c.k, t0: now(), ms: c.ms }; }
+
+  /* ================================================================ 바탕 소리: 마당(마른 바람 · 먼 비둘기 · 물확 물소리 — 2부 p2_fountain이 없어 1부 pour를 높고 작게) · 판결의 방(서기의 펜 — 1부 quill) */
+  let airIv = 0, airT = { pig: 0, wat: 0, wind: 0, pen: 0 };
+  function airTick() {
+    if (!ST.active || !K.air.kind) return;
+    const t = now(), m = mapId();
+    if (K.air.kind === 'yard' && m === 'p2u_yard') {
+      if (t >= airT.wat) { airT.wat = t + 700 + Math.random() * 900; snd('pour', { gain: 0.012 + Math.random() * 0.01, pitch: 2.4 + Math.random() * 0.5 }); }
+      if (t >= airT.pig) { if (airT.pig) snd('_pigeon', { gain: 0.1 + Math.random() * 0.06, pitch: 0.9 + Math.random() * 0.2 }, 'gull', { gain: 0.03, pitch: 1.8 }); airT.pig = t + 5000 + Math.random() * 6000; }
+      if (t >= airT.wind) { if (airT.wind) snd('wind_gust', { gain: 0.04, pitch: 1.3 }); airT.wind = t + 8000 + Math.random() * 6000; }
+    }
+    if (K.air.kind === 'hall' && m === 'p2u_hall' && !K.air.pause && t >= airT.pen) { airT.pen = t + 500 + Math.random() * 1400; snd('quill', { gain: 0.04 + Math.random() * 0.03, pitch: 0.9 + Math.random() * 0.3 }, 'pen', { gain: 0.03 }); }
+  }
+  function airOp(c) {
+    if (c.pause != null) { K.air.pause = !!c.pause; return; }
+    K.air.kind = c.kind || null; K.air.pause = false; airT = { pig: 0, wat: 0, wind: 0, pen: 0 };
+    if (K.air.kind && !airIv) airIv = setInterval(airTick, 120);
+    if (!K.air.kind && airIv) { clearInterval(airIv); airIv = 0; }
+  }
+
+  /* ================================================================ p2ride15 — 마차 안(화면은 끝까지 마차 안과 창밖만). 바퀴 소리: 2부 p2_wheels가 없어 1부 돌길 발소리를 낮게 + 삐걱(앞 장면 kit10과 같은 길)
+     {mode:'ride', lead, hold}  창밖으로 올리브밭 · 낮은 흰 담이 지나간다 — lead ms 뒤 뒤따르는 대사 hold개 동안 그대로
+     {mode:'face', ms}          〔쉼 — 바퀴 소리만〕〔카메라: 백작의 옆얼굴. 창밖 빛이 얼굴 위로 지나간다〕(옆얼굴은 어두운 그림자 꼴만)
+     {mode:'look'}              [살핌(선택): 창밖의 흰 담] 담의 흐린 점을 누르면 사이프러스 끝이 보였다가 사라진다. 5초 뒤 「다음」 · 30초면 저절로 */
+  function rideGeo() { const g = G(), ww = Math.round(g.W * 0.8), wh = Math.round(Math.min(g.H * 0.32, ww * 0.7)), wx = Math.round((g.W - ww) / 2), wy = Math.round(g.H * 0.18); return { wx, wy, ww, wh, wall: [wx, wy + Math.round(wh * 0.6), ww, Math.round(wh * 0.14)] }; }
+  function nextRect() { const g = G(), w = 54, h = 22; return [g.W - w - 6, g.H - h - 8 - (g.safe ? g.safe.bottom : 0), w, h]; }
+  function drawNextBtn(r) {
+    const g = G(); g.rect(r[0] - 1, r[1] - 1, r[2] + 2, r[3] + 2, '#1a120c'); g.rect(r[0], r[1], r[2], r[3], '#2a2a36'); g.rect(r[0], r[1], r[2], 1, '#8a6a28');
+    MC.text.draw('다음', r[0] + 9, r[1] + 5, { color: '#f6e2a8' }); const tx = r[0] + r[2] - 14, ty = r[1] + 7; for (let i = 0; i < 4; i++) g.rect(tx + i, ty + i, 1, 9 - i * 2, '#f6e2a8');
+  }
+  function drawRide(x, t, Q, o) {
+    const g = G(), W = g.W, H = g.H, sp = 0.07;
+    R(x, 0, 0, W, H, '#1a120c'); for (let y = 0; y < H; y += 10) R(x, 0, y, W, 1, '#22160e');                // 마차 안(어두운 나무 · 가죽)
+    x.save(); x.beginPath(); x.rect(Q.wx, Q.wy, Q.ww, Q.wh); x.clip();
+    const sky = x.createLinearGradient(0, Q.wy, 0, Q.wy + Q.wh); sky.addColorStop(0, '#dfe8ee'); sky.addColorStop(1, '#f6eedc'); x.fillStyle = sky; x.fillRect(Q.wx, Q.wy, Q.ww, Q.wh);
+    R(x, Q.wx, Q.wy + Q.wh * 0.52, Q.ww, Q.wh * 0.48, '#c8b48a');                                             // 마른 땅
+    const span = Q.ww + 80;
+    for (let i = 0; i < 7; i++) { const px = Q.wx + ((i * 71 + 400 - t * sp * 0.55) % span + span) % span - 40, py = Q.wy + Q.wh * 0.5; R(x, px - 1, py - 4, 3, 10, '#5a4a32'); ell(x, px, py - 8, 11, 7, '#6a7a44'); ell(x, px - 3, py - 10, 6, 4, '#8a9a5a'); }   // 먼 올리브밭(천천히)
+    if (o.cyp) { const k = clamp((t - o.cyp) / 2200, 0, 1), px = Q.wx + Q.ww * (0.75 - k * 0.9), base = Q.wall[1] + 2, hh = Math.round(Q.wh * 0.34 * Math.sin(Math.min(1, k * 1.6) * Math.PI * 0.5)); x.fillStyle = '#24402a'; x.beginPath(); x.moveTo(px - 6, base); x.lineTo(px, base - hh); x.lineTo(px + 6, base); x.fill(); x.fillStyle = '#34583a'; x.beginPath(); x.moveTo(px - 2, base); x.lineTo(px, base - hh + 4); x.lineTo(px + 1, base); x.fill(); }   // 담 위로 사이프러스 끝
+    const wl = Q.wall; R(x, wl[0], wl[1], wl[2], wl[3], '#efeae0'); R(x, wl[0], wl[1], wl[2], 1, '#ffffff'); R(x, wl[0], wl[1] + wl[3] - 2, wl[2], 2, '#b8b0a0');   // 낮은 흰 담
+    for (let i = 0; i < 9; i++) { const px = Q.wx + ((i * 53 - t * sp) % span + span) % span - 40; R(x, px, wl[1] + 3, 1, wl[3] - 6, '#d8d0c0'); }   // 담의 이음매가 빨리 지나감
+    for (let i = 0; i < 4; i++) { const px = Q.wx + ((i * 131 + 60 - t * sp * 1.6) % span + span) % span - 40; R(x, px - 1, wl[1] + wl[3], 3, Q.wh, '#4a3a26'); ell(x, px, wl[1] + wl[3] + 6, 16, 10, '#4e6234'); ell(x, px + 4, wl[1] + wl[3] + 2, 9, 6, '#6a7e44'); }   // 가까운 올리브(빨리)
+    x.restore();
+    R(x, Q.wx - 6, Q.wy - 6, Q.ww + 12, 6, WOOD[2]); R(x, Q.wx - 6, Q.wy + Q.wh, Q.ww + 12, 8, WOOD[2]); R(x, Q.wx - 6, Q.wy, 6, Q.wh, WOOD[2]); R(x, Q.wx + Q.ww, Q.wy, 6, Q.wh, WOOD[2]); R(x, Q.wx - 6, Q.wy + Q.wh, Q.ww + 12, 1, WOOD[4]);   // 창틀
+    R(x, Q.wx - 2, Q.wy, 10, Q.wh, '#5a1a1e'); R(x, Q.wx + Q.ww - 8, Q.wy, 10, Q.wh, '#5a1a1e');            // 걷어 둔 붉은 휘장
+    const fl = 0.5 + 0.5 * Math.sin(t / 340) * Math.sin(t / 910);                                             // 창빛이 안으로(나무 그림자에 일렁임)
+    x.save(); x.globalAlpha = 0.08 + 0.08 * fl; x.fillStyle = '#fff2d0'; x.beginPath(); x.moveTo(Q.wx, Q.wy + Q.wh + 8); x.lineTo(Q.wx + Q.ww, Q.wy + Q.wh + 8); x.lineTo(Q.wx + Q.ww * 1.1, H); x.lineTo(Q.wx - Q.ww * 0.1, H); x.closePath(); x.fill(); x.restore();
+    R(x, 0, H * 0.78, W, H * 0.22, '#2a1810'); R(x, 0, H * 0.78, W, 2, '#4a2a18');                            // 맞은편 자리(가죽)
+  }
+  function drawProfile(x, t, Q) {                                                                                 // 백작의 옆얼굴 — 어두운 그림자 꼴(얼굴 그림 없음) · 창빛이 위로 지나간다
+    const g = G(), cx = Math.round(g.W * 0.3), cy = Math.round(Q.wy + Q.wh * 0.62), s = Math.max(1, Math.round(g.W / 200));
+    x.save(); x.fillStyle = '#0c0a0c';
+    x.beginPath(); x.ellipse(cx, cy, 20 * s, 25 * s, 0, 0, Math.PI * 2); x.fill();                             // 머리
+    x.beginPath(); x.moveTo(cx + 18 * s, cy - 6 * s); x.lineTo(cx + 25 * s, cy + 4 * s); x.lineTo(cx + 18 * s, cy + 8 * s); x.fill();   // 코
+    x.fillRect(cx - 14 * s, cy + 18 * s, 26 * s, 20 * s); x.fillRect(cx - 40 * s, cy + 34 * s, 80 * s, g.H);   // 목 · 어깨
+    x.fillStyle = '#e8e4dc'; x.fillRect(cx + 2 * s, cy + 30 * s, 10 * s, 4 * s);                                // 흰 깃
+    const k = ((t / 2600) % 1), bx = cx - 40 * s + k * 90 * s;                                                    // 지나가는 빛
+    x.globalCompositeOperation = 'source-atop'; x.globalAlpha = 0.28; x.fillStyle = '#fff0cc'; x.fillRect(bx, cy - 30 * s, 14 * s, 80 * s); x.restore();
+  }
+  function stRide(a) {
+    const s4 = S4(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const mode = a.mode || 'ride', S = { cyp: 0, done: -1, nextR: null, last: 0 };
+    const RD = K.ride = { mode, owner: a, wallT: () => { const Q = rideGeo(); return [Q.wall[0] + Q.wall[2] * 0.5, Q.wall[1] + Q.wall[3] / 2]; }, next: () => S.nextR };
+    let wT = 0;
+    return s4.mount({ hold: a.hold | 0, name: 'p2_ride15', opaque: true, IN: a.IN != null ? a.IN : 450, OUT: a.OUT != null ? a.OUT : 400,
+      exit() { K.ride = {}; },
+      update(sc) {
+        if (sc.t - wT > 380) { wT = sc.t; snd('step_street', { gain: 0.07, pitch: 0.46 + Math.random() * 0.05 }); if (Math.random() < 0.35) snd('_creak', { gain: 0.05, pitch: 0.8 + Math.random() * 0.2 }, 'creak', { gain: 0.04 }); }
+        if (mode === 'ride' && sc.t >= (a.lead || 3000)) sc.end({ ok: true });
+        if (mode === 'face' && sc.t >= (a.ms || 3000)) sc.end({ ok: true });
+        if (mode === 'look') {
+          if (S.done >= 0) { if (sc.t - S.done >= (S.cyp ? 2400 : 300)) sc.end({ ok: true, look: !!S.cyp }); return; }
+          if (sc.t - Math.max(S.last, 0) >= AUTO) S.done = sc.t;
+        }
+      },
+      input(sc, ev) {
+        if (mode !== 'look' || S.done >= 0 || ev.type !== 'tap' || ev.key || sc.t < 450) return;
+        S.last = sc.t;
+        const Q = rideGeo(), w = Q.wall, n = S.nextR;
+        if (ev.x >= w[0] && ev.x <= w[0] + w[2] && ev.y >= w[1] - 24 && ev.y <= w[1] + w[3] + 12) { S.cyp = sc.t; S.done = sc.t; snd('_leaves', { gain: 0.08, pitch: 0.9 }, 'cloth_slip', { gain: 0.04, pitch: 0.6 }); try { MC.events.ops.p2look({ id: 'window', opt: true }); } catch (_) {} return; }
+        if (n && ev.x >= n[0] - 6 && ev.x <= n[0] + n[2] + 6 && ev.y >= n[1] - 6 && ev.y <= n[1] + n[3] + 6) { S.done = sc.t; return; }
+        if (sc.t >= 5000) S.done = sc.t;                                                                          // 5초 뒤에는 다른 곳을 눌러도 넘어간다
+      },
+      render(sc) {
+        const x = g.ctx, Q = rideGeo();
+        drawRide(x, sc.t, Q, { cyp: S.cyp });
+        if (mode === 'face') drawProfile(x, sc.t, Q);
+        if (mode === 'look' && S.done < 0) {
+          const p = RD.wallT(), al = 0.35 + 0.25 * Math.sin(sc.t / 300); x.save(); x.globalAlpha = al; ell(x, p[0], p[1], 4, 4, '#fff6d8'); x.restore();   // 흐린 점(선택 살핌)
+          if (sc.t >= 5000) { S.nextR = nextRect(); drawNextBtn(S.nextR); } else S.nextR = null;
+        } else S.nextR = null;
+        tempTag('#efe4c8');
+      }
+    });
+  }
+
+  /* ================================================================ p2case15 — 판결의 방 바닥(아래 띠): 총 상자 · 칼 상자. 손은 그리지 않는다
+     latch : [조작: 총 상자의 걸쇠를 푼다 — 두 번] 걸쇠 소리 둘 → 기름 먹인 천이 걷히고 쌍발 총, 두 총열에 창빛이 한 줄씩
+     blade : [조작: 둘째 상자를 연다] 가죽 칼집에서 영국 커틀러스가 반쯤 나온다(짧고 넓은 날)
+     ping  : 〔베이가 칼날을 튕긴다 — 손 없이〕 날이 떨며 반짝이고 맑은 쇳소리가 길게(2부 소리가 없어 1부 glass_clink · bell을 높게)
+     push  : [조작: 두 상자를 서기 쪽으로 민다] 나무 상자가 타일 위를 끄는 소리(1부 drag) → 서기가 적고 도장(p2_stamp — 1부 thud + seal 낮게) */
+  function floorTiles(x, r) { const s = 20; for (let yy = r[1]; yy < r[1] + r[3]; yy += s) for (let xx = r[0]; xx < r[0] + r[2]; xx += s) { R(x, xx, yy, s, s, TILE.w); R(x, xx, yy, s, 1, TILE.k); R(x, xx, yy, 1, s, TILE.k); const c = xx + s / 2, d = yy + s / 2; R(x, c - 3, d - 3, 7, 7, TILE.b); R(x, c - 1, d - 5, 3, 11, TILE.b); R(x, c - 5, d - 1, 11, 3, TILE.b); PX(x, c, d, TILE.y); PX(x, xx + 2, yy + 2, TILE.g); } }
+  function caseGeo() { const r = bandGeo(0.3), gw = Math.round(Math.min(r[2] * 0.6, 230)), gh = Math.round(r[3] * 0.36), bw = Math.round(Math.min(r[2] * 0.3, 110)), bh = Math.round(r[3] * 0.3); return { r, gun: [r[0] + 12, r[1] + Math.round(r[3] * 0.34), gw, gh], box: [r[0] + r[2] - bw - 12, r[1] + Math.round(r[3] * 0.38), bw, bh] }; }
+  function drawGunCase(x, b, H, t) {
+    R(x, b[0] + 3, b[1] + 4, b[2], b[3], 'rgba(20,12,6,0.45)'); R(x, b[0], b[1], b[2], b[3], WOOD[3]); R(x, b[0] + 3, b[1] + 3, b[2] - 6, b[3] - 6, H.open ? '#2a1a12' : WOOD[2]);
+    if (H.open) {
+      const k = clamp((t - H.openT) / 500, 0, 1);
+      R(x, b[0] + 6, b[1] + 6, b[2] - 12, b[3] - 12, '#4a1a20');                                                    // 붉은 안감
+      const y1 = b[1] + Math.round(b[3] * 0.42), y2 = y1 + 5, x0 = b[0] + 14, x1 = b[0] + Math.round(b[2] * 0.68);
+      R(x, x0, y1, x1 - x0, 3, STEEL[1]); R(x, x0, y2, x1 - x0, 3, STEEL[1]); R(x, x0, y1, x1 - x0, 1, STEEL[2]); R(x, x0, y2, x1 - x0, 1, STEEL[2]);   // 두 총열
+      R(x, x1, y1 - 1, 10, 10, STEEL[0]); R(x, x1 + 2, y2 + 4, 4, 4, BRASS[2]);                                     // 약실 · 방아쇠울
+      x.fillStyle = WOOD[4]; x.beginPath(); x.moveTo(x1 + 10, y1); x.lineTo(b[0] + b[2] - 10, y1 + 2); x.lineTo(b[0] + b[2] - 10, y2 + 8); x.lineTo(x1 + 10, y2 + 4); x.fill();   // 개머리
+      if (k > 0.3) { const al = 0.5 + 0.3 * Math.sin(t / 380); x.save(); x.globalAlpha = al; R(x, x0 + 8, y1, (x1 - x0) * 0.6, 1, STEEL[4]); R(x, x0 + 20, y2, (x1 - x0) * 0.6, 1, STEEL[4]); x.restore(); }   // 창빛이 한 줄씩
+      const cl = Math.round((1 - ease(k)) * (b[2] - 12)); if (cl > 0) R(x, b[0] + 6, b[1] + 6, cl, b[3] - 12, '#b8a060');   // 기름 먹인 천이 걷힌다
+      R(x, b[0], b[1] - 6, b[2], 6, WOOD[4]);                                                                       // 열린 뚜껑(뒤로)
+    } else { R(x, b[0], b[1], b[2], 2, WOOD[4]); }
+    for (let i = 0; i < 2; i++) { const lx = b[0] + Math.round(b[2] * (i ? 0.74 : 0.26)) - 4, ly = b[1] + b[3] - 7, op = i < (H.latch || 0); R(x, lx, ly, 8, 6, op ? BRASS[1] : BRASS[3]); R(x, lx + 2, ly + (op ? 4 : 1), 4, 2, BRASS[4]); }   // 놋쇠 걸쇠 둘
+  }
+  function drawBladeCase(x, b, H, t) {
+    R(x, b[0] + 3, b[1] + 4, b[2], b[3], 'rgba(20,12,6,0.45)'); R(x, b[0], b[1], b[2], b[3], WOOD[3]); R(x, b[0] + 3, b[1] + 3, b[2] - 6, b[3] - 6, H.blade ? '#2a1a12' : WOOD[2]);
+    if (!H.blade) { R(x, b[0], b[1], b[2], 2, WOOD[4]); return; }
+    const k = clamp((t - H.bladeT) / 600, 0, 1), y = b[1] + Math.round(b[3] * 0.5), sx = b[0] + 8, ex = b[0] + b[2] - 8;
+    R(x, sx, y - 3, Math.round((ex - sx) * 0.55), 7, LEATH[2]); R(x, sx, y - 3, Math.round((ex - sx) * 0.55), 1, LEATH[3]);   // 가죽 칼집
+    const out = Math.round((ex - sx) * 0.45 * ease(k)), bx0 = sx + Math.round((ex - sx) * 0.55) - 2;
+    const pg = H.pingT > 0 ? clamp((now() - H.pingT) / 2200, 0, 1) : 1, wob = pg < 1 ? Math.sin(now() / 18) * 1.6 * (1 - pg) : 0;
+    R(x, bx0, y - 4 + wob, out, 6, STEEL[2]); R(x, bx0, y - 4 + wob, out, 1, STEEL[4]); R(x, bx0 + out - 3, y - 3 + wob, 3, 4, STEEL[3]);   // 짧고 넓은 날
+    R(x, sx - 6, y - 5, 4, 11, BRASS[2]); R(x, sx - 14, y - 2, 9, 5, '#2a1a10');                                    // 놋쇠 코등이 · 자루
+    if (pg < 1) { x.save(); x.globalAlpha = 0.8 * (1 - pg); ell(x, bx0 + out * 0.6, y - 3 + wob, 6 + 10 * pg, 2, '#ffffff'); x.restore(); }
+  }
+  function stCase(a) {
+    const g = G(), kind = a.kind || 'latch', H = K.hall;
+    const scene = (x, sc) => {
+      const Q = caseGeo(), r = Q.r, t = now(), al = Math.min(1, sc.t / 200);
+      bandOpen(x, r, al); floorTiles(x, r);
+      const pk = H.pushT ? clamp((t - H.pushT) / 900, 0, 1) : 0, dx = Math.round(ease(pk) * (r[2] * 0.7));
+      if (!(pk >= 1)) { x.save(); x.translate(dx, 0); drawGunCase(x, Q.gun, H, t); drawBladeCase(x, Q.box, H, t); x.restore(); }
+      bandClose(x, r);
+    };
+    if (kind === 'ping') {
+      const s4 = S4(); if (!s4) return Promise.resolve({ ok: false });
+      H.pingT = now(); snd('glass_clink', { gain: 0.12, pitch: 3.1 }); snd('bell', { gain: 0.05, pitch: 2.6 }); later(120, () => snd('glass_clink', { gain: 0.05, pitch: 3.15 }));
+      return s4.mount({ name: 'p2_case15', opaque: false, IN: 1, OUT: 1, update(sc) { if (sc.t >= (a.ms || 2400)) sc.end({ ok: true }); }, input() {}, render(sc) { scene(g.ctx, sc); tempTag('#e8e4d8'); } });
+    }
+    const n = kind === 'latch' ? 2 : 1, T = K.tap = { kind: 'case_' + kind, owner: a, k: 0, kT: 0 };
+    return tapStage('p2_case15', n, { state: T, endMs: kind === 'push' ? 2600 : 1300, gap: 500,
+      each(k) {
+        if (kind === 'latch') { snd('bolt_slide', { gain: 0.14, pitch: 2.2 + k * 0.1 }, 'chest', { gain: 0.1, pitch: 2.2 }); H.latch = k; if (k >= 2) later(350, () => { H.open = 1; H.openT = now(); snd('cloth_slip', { gain: 0.16, pitch: 0.9 }); }); }
+        if (kind === 'blade') { snd('chest', { gain: 0.14, pitch: 1.6 }); later(250, () => { H.blade = 1; H.bladeT = now(); snd('chisel_slip', { gain: 0.08, pitch: 1.4 }, 'cloth_slip', { gain: 0.1, pitch: 1.6 }); }); }
+        if (kind === 'push') { H.pushT = now(); snd('drag', { gain: 0.22, pitch: 0.9 }); later(450, () => snd('drag', { gain: 0.16, pitch: 1.05 })); for (let i = 0; i < 3; i++) later(1100 + i * 260, () => snd('quill', { gain: 0.14, pitch: 0.9 + i * 0.08 }, 'pen', { gain: 0.15 })); later(2050, () => { snd('thud', { gain: 0.3, pitch: 1.5 }); snd('seal', { gain: 0.16, pitch: 0.7 }); }); }
+      },
+      render(sc) { scene(G().ctx, sc); },
+      hint: () => { const Q = caseGeo(); if (kind === 'latch') { const b = Q.gun, i = Math.min(1, T.k); return [b[0] + Math.round(b[2] * (i ? 0.74 : 0.26)), b[1] + b[3] - 4]; } if (kind === 'blade') return [Q.box[0] + Q.box[2] / 2, Q.box[1] + Q.box[3] / 2]; return [Q.gun[0] + Q.gun[2] * 0.6, Q.gun[1] + Q.gun[3] / 2]; }
+    });
+  }
+
+  /* ================================================================ p2cut15 — [컷: cm2_a2_ali] 대역(코드 임시 그림): 해 진 바다, 수평선의 흰 줄 하나. 고물의 백작과 그 한 걸음 뒤에 선 알리의 뒷모습 — 알리는 바다를 보지 않고 백작의 등을 본다.
+     사람은 등 · 어깨 실루엣만(손을 그리지 않는다). 〔음악: 하프 층에 첼로가 더해진다〕 — 2부 곡이 없어 1부 isle_motif를 −9dB → −4dB로 올림 */
+  function stCut(a) {
+    const s4 = S4(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const MS = a.ms || 7000; let lapT = 0;
+    try { if (MC.music) MC.music.duck(-4, MS + 4000); } catch (_) {}
+    return s4.mount({ name: 'p2_cut15', opaque: true, IN: 700, OUT: 600,
+      update(sc) { if (sc.t - lapT > 1700) { lapT = sc.t; snd('_lap', { gain: 0.08, pitch: 0.9 + Math.random() * 0.1 }, 'wave', { gain: 0.04 }); } if (sc.t >= MS) sc.end({ ok: true }); },
+      input() {},
+      render(sc) {
+        const x = g.ctx, W = g.W, H = g.H, hy = Math.round(H * 0.42), t = sc.t;
+        const sky = x.createLinearGradient(0, 0, 0, hy); sky.addColorStop(0, '#1e2036'); sky.addColorStop(0.6, '#4e3a52'); sky.addColorStop(1, '#a86a5a'); x.fillStyle = sky; x.fillRect(0, 0, W, hy);
+        const sea = x.createLinearGradient(0, hy, 0, H); sea.addColorStop(0, '#3a3448'); sea.addColorStop(1, '#10141e'); x.fillStyle = sea; x.fillRect(0, hy, W, H - hy);
+        for (let i = 0; i < 18; i++) { const yy = hy + 6 + i * i * 1.6, w = 20 + i * 6, xx = (hash(i, 5, 21) * W + t * 0.004 * (i + 2)) % W; R(x, xx, yy, w, 1, 'rgba(200,170,170,' + (0.18 - i * 0.008) + ')'); }
+        R(x, Math.round(W * 0.18), hy - 1, Math.round(W * 0.3), 2, '#efe8e0');                                       // 수평선의 흰 줄 하나(튀니스)
+        const ry = Math.round(H * 0.74); R(x, 0, ry, W, 8, '#1a120c'); R(x, 0, ry, W, 2, '#3a2618'); R(x, 0, ry + 8, W, H - ry, '#120c08');   // 고물 난간 · 갑판
+        for (let i = 0; i < 6; i++) R(x, Math.round(W * (0.08 + i * 0.17)), ry - 26, 4, 26, '#1a120c');
+        // 백작(고물 난간 앞, 멀리 — 작게): 검은 외투의 등
+        const cx = Math.round(W * 0.6), cs = Math.max(1, W / 390);
+        x.fillStyle = '#08070a'; x.beginPath(); x.ellipse(cx, ry - 92 * cs, 11 * cs, 13 * cs, 0, 0, Math.PI * 2); x.fill();
+        x.beginPath(); x.moveTo(cx - 24 * cs, ry - 74 * cs); x.lineTo(cx + 24 * cs, ry - 74 * cs); x.lineTo(cx + 20 * cs, ry + 4); x.lineTo(cx - 20 * cs, ry + 4); x.closePath(); x.fill();
+        // 알리(한 걸음 뒤 왼쪽, 가까이 — 크게): 흰 웃옷의 등 · 짧은 검은 머리 · 고개가 백작 쪽으로 조금
+        const ax = Math.round(W * 0.3), as = cs * 1.35, ay = H + 10;
+        x.fillStyle = '#8a8490'; x.beginPath(); x.moveTo(ax - 30 * as, ay - 96 * as); x.lineTo(ax + 30 * as, ay - 96 * as); x.lineTo(ax + 26 * as, ay); x.lineTo(ax - 26 * as, ay); x.closePath(); x.fill();   // 해 진 빛의 흰 천(잿빛)
+        x.fillStyle = '#a49ea8'; x.fillRect(ax + 6 * as, ay - 94 * as, 14 * as, 80 * as);                         // 오른 어깨 쪽이 노을빛을 받음
+        x.fillStyle = '#3a2418'; x.fillRect(ax - 7 * as, ay - 110 * as, 14 * as, 16 * as);                        // 목
+        x.fillStyle = '#0c0808'; x.beginPath(); x.ellipse(ax + 3 * as, ay - 120 * as, 14 * as, 15 * as, 0.12, 0, Math.PI * 2); x.fill();   // 뒤통수(백작 쪽으로 기움)
+        R(x, 0, 0, W, Math.round(H * 0.06), '#000'); R(x, 0, H - Math.round(H * 0.06), W, Math.round(H * 0.06), '#000');   // 위아래 검은 띠
+        tempTag('#efe4c8');
+      }
+    });
+  }
+
+  /* ================================================================ p2map15 — 지도: 배 표지가 튀니스에서 멀어지고, 튀니스 표지 위에 작은 쇠사슬 아닌 빗금 한 줄(들 수 없는 곳) */
+  function stMap(a) {
+    const s4 = S4(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    const MS = a.ms || 4600; let hatched = false;
+    return s4.mount({ name: 'p2_map15', opaque: true, IN: 500, OUT: 500,
+      update(sc) { if (!hatched && sc.t >= MS * 0.62) { hatched = true; snd('redline', { gain: 0.3, pitch: 0.9 }, 'pen', { gain: 0.3 }); } if (sc.t >= MS) sc.end({ ok: true }); },
+      input() {},
+      render(sc) {
+        const x = g.ctx, W = g.W, H = g.H, t = sc.t;
+        R(x, 0, 0, W, H, '#1c3550'); for (let y = 0; y < H; y += 6) for (let xx = (y % 12) / 2; xx < W; xx += 14) if (hash(xx, y, 7) > 0.8) R(x, xx, y, 4, 1, '#23405e');
+        x.fillStyle = '#b89a62'; x.beginPath(); x.moveTo(0, H * 0.7); x.lineTo(W * 0.3, H * 0.62); x.lineTo(W * 0.42, H * 0.66); x.lineTo(W * 0.5, H * 0.58); x.lineTo(W * 0.56, H * 0.66); x.lineTo(W * 0.7, H * 0.6); x.lineTo(W * 0.78, H * 0.68); x.lineTo(W, H * 0.66); x.lineTo(W, H); x.lineTo(0, H); x.closePath(); x.fill();   // 아프리카 바닷가(튀니스 만)
+        x.strokeStyle = '#d8c08a'; x.lineWidth = 1; x.stroke();
+        x.fillStyle = '#b89a62'; x.beginPath(); x.moveTo(W * 0.62, 0); x.lineTo(W * 0.7, H * 0.08); x.lineTo(W * 0.66, H * 0.16); x.lineTo(W * 0.58, H * 0.1); x.closePath(); x.fill();   // 위쪽 섬 그림자
+        const tx = Math.round(W * 0.5), ty = Math.round(H * 0.6);
+        R(x, tx - 4, ty - 4, 8, 8, '#f0ece0'); R(x, tx - 3, ty - 3, 6, 6, '#c84030'); txt('튀니스', tx + 8, ty + 4, '#f0ece0', 'body');
+        const k = ease(clamp(t / (MS * 0.6), 0, 1)), sx = tx + (W * 0.12) * k, sy = ty - 10 - (H * 0.42) * k;
+        x.fillStyle = '#f6eed8'; x.beginPath(); x.moveTo(sx, sy - 7); x.lineTo(sx - 5, sy + 5); x.lineTo(sx + 5, sy + 5); x.closePath(); x.fill();   // 배 표지
+        for (let i = 1; i < 8; i++) { const q = k - i * 0.04; if (q <= 0) break; R(x, tx + (W * 0.12) * q, ty - 10 - (H * 0.42) * q, 2, 2, 'rgba(240,236,224,' + (0.5 - i * 0.06) + ')'); }   // 지나온 자국
+        if (t >= MS * 0.62) { const h = clamp((t - MS * 0.62) / 400, 0, 1); x.save(); x.strokeStyle = '#e8d8b0'; x.lineWidth = 3; x.beginPath(); x.moveTo(tx - 9, ty + 9); x.lineTo(tx - 9 + 18 * h, ty + 9 - 18 * h); x.stroke(); x.restore(); }   // 빗금 한 줄
+        tempTag('#efe4c8');
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------- 정리 · op */
+  ST.kit15Off = () => { K.tap = {}; K.ride = {}; K.hall = { latch: 0, open: 0, blade: 0, pushed: 0, pingT: -1 }; K.city.on = false; K.city.tw = null; K.shade.tw = null; K.cloth = false; airOp({ kind: null }); };
+  { const po = ST.propsOff; ST.propsOff = () => { if (po) po(); ST.kit15Off(); }; }
+  const O = MC.events.ops, pres = ST.pres || (f => f);
+  O.p2ride15 = pres(stRide);
+  O.p2case15 = pres(stCase);
+  O.p2cut15 = pres(stCut);
+  O.p2map15 = pres(stMap);
+  O.p2shade15 = c => shadeOp(c || {});
+  O.p2city15 = c => cityOp(c || {});
+  O.p2air15 = c => airOp(c || {});
+  O.p2cloth15 = c => { hook(); K.cloth = !!(c && c.on); };
+  O.p2name15 = c => { const SP = MC.data && MC.data.speakers; if (SP && c && SP[c.who]) SP[c.who].name = c.name; };
+  K.hook = hook;
+  if (MC.events.instant && MC.events.instant.add) for (const k of ['p2shade15', 'p2city15', 'p2air15', 'p2cloth15', 'p2name15']) MC.events.instant.add(k);
+})(window.MC);
+
+</script>
+<script>/* ==== monte2/src/p2_story_pro15.js ==== */
+// p2_story_pro15.js (v1 12-13 바) — 「튀니스」 두 장면 자료: ev_a2_ali_1(바르도의 마당) · ev_a2_ali_2(떠나는 배)
+//   (대본 docs/part2_scenario 안 세밀판 파일 6(12-08)의 66~264줄. 본줄기만 — 교역 판 조건(남쪽 바다 열림 · 백작 가면 · 튀니스에 듦)은 이야기 장면만 보는 판에서 따지지 않는다.
+//    ev_a2_ali_late(기한 뒤 회상)는 넣지 않음)
+//   부르는 곳: p2_story.js(P2.story.play · playSeq · ?scene=ali1 · ali2 · ali). 새 틀(op)은 p2_story_kit15.js.
+// 대사는 대본 글자 그대로(「 / 」 자리 = 줄바꿈 \n). 「>」 줄 · 〔 〕 지시 · 괄호 지시 · [몸짓] 표시는 상자가 아니라 움직임 · 소리 · 빛으로. 「(작게)」는 작은 글(small).
+//   [12-13 사용자] 손은 그리지 않는다 — 알리의 손짓은 걷는 그림의 몸짓(한 칸 다가섬 · 작은 뜀(고개 숙임) · 돌아섬 · 멈춤)과 소리, 그리고 대본의 [몸짓] 상자 글로만.
+//   이벤트 머리말 (p2u) · 깃발 p2u. — 앞 장면 머리말 · 깃발과 겹치지 않게(src · 1부 전체에서 찾아 없는 것)
+// 맵(모두 save:false):
+//   p2u_quay = 튀니스 부두(곳 풍경 vs2_tun이 없어 1부 town 칸을 흰 회벽 색으로 — 흰 둥근 지붕 · 기름 항아리는 코드 임시 그림)
+//   p2u_yard = 바르도 바깥마당(같은 흰 타일 — 서쪽 회랑 · 기둥 줄(1부 town 기둥 칸) · 북쪽 아치 벽 · 무늬 타일 마당 · 회랑 끝 물확, 그늘은 필드 덧그림)
+//   p2u_hall = 판결의 방(1부 indoor 칸을 흰 색으로 — 높은 창 · 무늬 타일 바닥 · 안쪽 낮은 자리)
+//   p2u_deck = 백작의 배 갑판(1부 tartane 칸 그대로 — 앞 장면 pro3 DECK과 같은 칸)
+// 사람: 백작 = ch_p2_count(kit13) · 알리 = ch_p2_ali(kit15 — 1부 ch_dantes 색만) · 통역 · 베이 = 1부 선장 그림 색만(붉은 셰시아) · 호위병 = 1부 경비 그림 색만 · 짐꾼 · 선원 = 1부 선원 그림(짐꾼은 색만) · 서기 = 1부 하객 그림 색만
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const SPR = (MC.data && MC.data.sprites && MC.data.sprites.spr) || {};
+  const has = n => !!(SPR[n] || SPR[n + '_0'] || SPR[n + '_down_0']);
+  const one = n => (!SPR[n] && !SPR[n + '_down_0'] && SPR[n + '_0']) ? { "sprite": n, "anim": 400 } : { "sprite": n };
+  const sp = (n, fb) => (has(n) ? one(n) : fb && has(fb) ? one(fb) : {});
+
+  /* ---------- 명령 조각(앞 장면과 같은 꼴) ---------- */
+  const SAY = (who, t, face) => Object.assign({ "op": "say", "who": who, "t": t }, face ? { "face": face } : {});
+  const SMALL = (who, t) => Object.assign(SAY(who, t), { "small": 1 });
+  const W = ms => ({ "op": "wait", "ms": ms });
+  const F = f => ({ "flag": f }), NF = f => ({ "not": { "flag": f } }), ALL = a => ({ "all": a }), ANY = a => ({ "any": a });
+  const when = (c, t, e) => (e ? { "op": "if", "cond": c, "then": t, "else": e } : { "op": "if", "cond": c, "then": t });
+  const END = { "op": "end" };
+  const CLOSE = { "op": "fade", "to": 0, "ms": 0 };
+  const SET = f => ({ "op": "set", "flag": f });
+  const CALL = ev => ({ "op": "call", "ev": ev });
+  const GLOW = id => ({ "op": "glow", "id": id }), GLOWOFF = id => ({ "op": "glow", "id": id, "off": true });
+  const FACE = (id, dir) => ({ "op": "face", "id": id, "dir": dir });
+  const WALK = to => ({ "op": "p2walk", "to": to });
+  const WALKAT = (at, face) => ({ "op": "p2walk", "at": at, "face": face });
+  const LOOK = (id, opt) => ({ "op": "p2look", "id": id, "opt": !!opt });
+  const SFX = (id, gain, pitch) => ({ "op": "sfx", "id": id, "gain": gain, "pitch": pitch });
+  const MOVE = (id, path, speed, async) => Object.assign({ "op": "move", "id": id, "path": path, "speed": speed || 300 }, async ? { "async": true } : {});
+  const GOTO = (id, at, face, async) => Object.assign({ "op": "p2goto", "id": id, "at": at }, face ? { "face": face } : {}, async ? { "async": true } : {});
+  const COME = (id, speed) => ({ "op": "p2come", "id": id, "speed": speed || 260 });
+  const BEAT = n => ({ "op": "p2beat", "n": n });
+  const FADE = (to, ms) => ({ "op": "fade", "to": to, "ms": ms });
+  const MAP = (id, at) => ({ "op": "map", "id": id, "at": at, "trans": "cut" });
+  const HUDOFF = { "op": "hud", "show": false }, LBOFF = { "op": "letterbox", "on": false, "ms": 0 };
+  const LATER = (ms, ev) => ({ "op": "p2later", "ms": ms, "do": [ { "ev": ev } ] });
+  const JUMP = (id, h, ms) => ({ "op": "jump", "id": id, "h": h, "ms": ms || 220 });
+  const ZOOM = (z, at, ms) => Object.assign({ "op": "cam", "zoom": z, "ms": ms != null ? ms : 500 }, at ? { "at": at } : {});
+  const TIP = t => ({ "op": "p2tip", "t": t });
+  const TAP = (id, ms) => ({ "op": "p2waittap", "id": id, "ms": ms || 30000 });
+  const AMB = (id, db, fade) => ({ "op": "p2act", "do": [ { "amb": { "id": id, "db": db || 0, "fade": fade != null ? fade : 1200, "restart": true } } ] });
+  const AMBOFF = ms => ({ "op": "amb", "id": null, "fade": ms || 800 });
+  const MUS = (fn, args) => ({ "op": "music", "fn": fn, "args": args });
+  const HARP = [ { "op": "bgm", "id": "isle_motif", "fade": 1500 }, MUS('duck', [ -9, 900000 ]) ];   // 〔음악: p2_sea_east 하프 층 −9dB〕 — 2부 곡이 없어 1부 섬 동기(isle_motif)를 −9dB로
+  const SPRITE = (id, s) => ({ "op": "sprite", "id": id, "sprite": s });
+  const SHADE = (E, ms) => ({ "op": "p2shade15", "E": E, "ms": ms || 0 });
+  const AIR = kind => ({ "op": "p2air15", "kind": kind });
+  const MUMBLE = (who, ms) => ({ "op": "p2mumble12", "who": who, "ms": ms || 900 });
+  const NAME = (who, name) => ({ "op": "p2name15", "who": who, "name": name });
+  const C = id => '(p2u)' + id;
+  const CNT = 'ch_p2_count', ALI = 'ch_p2_ali', ALIK = 'ch_p2_ali_kneel_0';
+  const AS = spr => ({ "op": "sprite", "id": "player", "sprite": spr });
+  const DRAG = { "sprite": "ch_captain", "pal": "p2u_drag" }, BEY = { "sprite": "ch_captain", "pal": "p2u_bey" }, GUARD = { "sprite": "ch_guard", "pal": "p2u_guard" };
+  const PORT = n => ({ "sprite": "ch_sailor", "pal": "p2u_port" + n }), SCRIBE = { "sprite": "ch_guest_b", "pal": "p2u_scribe" };
+  const BEYSAY = t => [ JUMP('drag', 1, 160), SAY("p2u_bey", t) ];   // 베이의 말은 통역을 거쳐 들린다 — 통역이 입을 여는 몸짓(작은 뜀)만, 글은 옮긴 말로 바로
+
+  /* ---------- 빛 ---------- */
+  const lightOf = (grade, vig, light) => [ { "op": "p2act", "do": [ { "tone": null } ] }, Object.assign({ "op": "grade", "ms": 0 }, grade), { "op": "vignette", "a": vig, "ms": 0 }, Object.assign({ "op": "light", "ms": 0 }, light) ];
+  const QUAYW = lightOf({ "sat": 0.9, "tint": "#ffffff", "ta": 0.5 }, 0.1, { "dark": 0 });                    // 흰 볕으로 열림(처음 0.6초)
+  const QUAYL = { "op": "grade", "ms": 900, "sat": 0.92, "tint": "#fff6e4", "ta": 0.12 };                    // 부두 — 흰 아침 볕
+  const YARDL = lightOf({ "sat": 0.92, "tint": "#fff4e0", "ta": 0.12 }, 0.16, { "dark": 0 });               // 바르도 마당 — 흰 아침 볕(그늘은 덧그림)
+  const HALLL = lightOf({ "sat": 0.86, "tint": "#f4ecdc", "ta": 0.14 }, 0.3, { "dark": 0.1 });              // 판결의 방 — 높은 창의 빛
+  const DUSK = lightOf({ "sat": 0.84, "tint": "#ffb070", "ta": 0.22 }, 0.3, { "dark": 0.1 });               // 해넘이(오렌지 → 잿빛)
+  const DUSK2 = { "op": "grade", "ms": 9000, "sat": 0.66, "tint": "#a8a4b8", "ta": 0.24 };
+
+  /* ---------- 갑판 칸(1부 tartane.js 칸 — 앞 장면 pro3 DECK과 같은 칸) ---------- */
+  const DECK = [
+    "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~",
+    "~~~~~~..~~~~~~", "~~~~~~..~~~~~~", "~~~~~~.~~~~~~~", "~~~~~..~~~~~~~", "~~~~~.~~~~~~~~",
+    "~~~~~.~~..~~~~", "~~~~~..M..~~~~", "~~~~~.....~~~~", "~~~~~...R.~~~~", "~~~~~...R.~~~~",
+    "~~~~~~...~~~~~", "~~~~~~...~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~"
+  ];
+  const HULL = () => Object.assign({ "id": "hull", "type": "thing", "x": 4, "y": 19, "w": 8, "solid": false, "z": -1 }, has('ob_tartane_c5') ? { "sprite": "ob_tartane_c5" } : sp('ob_tartane_hull'));
+
+  let installed = false;
+  function install() {
+    if (installed) return; installed = true;
+    const R1 = ST.scenes.reg1 || (ST.wipScenes && ST.wipScenes.reg1);
+    if (R1 && R1.install) R1.install();                                        // 앞 장면들의 화자 · 코드 그림
+    if (ST.shortHair) { try { ST.shortHair(); } catch (_) {} }
+    if (ST.kit13 && ST.kit13.makeSprites) ST.kit13.makeSprites();              // 백작 걷는 그림(ch_p2_count) — 이 장면만 따로 열어도
+    if (ST.kit10 && ST.kit10.makeSprites) ST.kit10.makeSprites();              // 삯마차 그림(p2k10_coach — 앞 장면 그림 그대로)
+    if (ST.kit15 && ST.kit15.makeSprites) ST.kit15.makeSprites();              // 알리 · 통역 · 베이 · 호위병 · 짐꾼 색, 흰 타일, 코드 그림
+    if (ST.kit15 && ST.kit15.hook) ST.kit15.hook();
+    const SPK = (MC.data && MC.data.speakers) || {}, add = {};
+    if (!SPK.p2u_drag) add.p2u_drag = { "name": "통역", "portrait": null, "color": "#d8c8a8", "voice": "guest" };
+    if (!SPK.p2u_bey) add.p2u_bey = { "name": "베이", "portrait": null, "color": "#e0c8a0", "voice": "governor" };
+    if (!SPK.p2u_ali) add.p2u_ali = { "name": "알리", "portrait": null, "color": "#e8e0cc", "voice": "think" };   // 말이 없다 — 상자 글은 몸짓을 적은 줄(대본). 목소리는 속말과 같은 여린 소리
+    if (Object.keys(add).length) MC.addSpeakers(add);
+    const O_ = (id, x, y, spr, o) => Object.assign({ "id": id, "type": "thing", "x": x, "y": y }, typeof spr === 'string' ? { "sprite": spr } : spr || {}, o || {});
+    const NPC = (id, x, y, dir, s, o) => Object.assign({ "id": id, "type": "npc", "x": x, "y": y, "dir": dir }, s, o || {});
+    const TRIG = (id, x, y, ev, cond, w, h) => Object.assign({ "id": id, "type": "trigger", "x": x, "y": y, "event": ev, "cond": cond }, w ? { "w": w } : {}, h ? { "h": h } : {});
+    const tiles = (x0, x1, y0, y1, skip) => { const o = []; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (!(skip && skip(x, y))) o.push(O_('tl' + x + '_' + y, x, y, 'p2u_tile', { "solid": false, "z": -1 })); return o; };
+    const PIL = [3, 5, 7, 9, 11];
+
+    MC.addMaps({
+      /* 튀니스 부두(12×14) — 흰 벽 · 둥근 지붕 · 세관(문 4,2) 앞 그늘 · 기름 항아리 · 짐꾼 · 삯마차(바르도로) */
+      "p2u_quay": { "tileset": "p2u_town", "ui": "act5", "save": false, "banner": false, "vignette": 0.1, "landZoom": 2,
+        "tiles": [ "^^^^^^^^^^^^", "^^^^^^^^^^^^", "#W##D##W#W##", "............", "............", "............", "............", "............", "............", "............", "____________", "~~~~~~~~~~~~", "~~~~~~~~~~~~", "~~~~~~~~~~~~" ],
+        "spawns": { "default": [6, 9, "up"], "start": [6, 9, "up"] },
+        "objects": [
+          O_('dome1', 1, 1, 'p2u_dome', { "w": 2, "solid": false, "z": 40 }), O_('dome2', 8, 1, 'p2u_dome', { "w": 2, "solid": false, "z": 40 }),
+          O_('boat', 5, 11, sp('ob_rowboat'), { "solid": false, "z": -1 }),
+          O_('jar', 10, 7, 'p2u_jar', { "event": C('jar') }), O_('jar2', 10, 6, 'p2u_jar'), O_('jar3', 9, 7, 'p2u_jar'),   // [살핌(선택): 기름 항아리]
+          O_('coach', 8, 4, 'p2k10_coach', { "w": 3, "event": C('coach') }),
+          NPC('port1', 2, 7, 'right', PORT(1)), NPC('port2', 9, 6, 'left', PORT(2)), NPC('port3', 3, 8, 'up', PORT(1)),
+          NPC('drag', 1, 3, 'down', DRAG),
+          TRIG('tsh', 3, 4, C('sh1'), ALL([ F('p2u.q0'), NF('p2u.sh1') ]), 3)
+        ]
+      },
+      /* 바르도 바깥마당(12×15) — 북쪽 벽(아치) · 마당 문(8,1) · 서쪽 회랑(x1~4) · 기둥 줄(x5, 1부 town 기둥 칸) · 무늬 타일 마당(x6~10) · 판결의 방 문(2,13) */
+      "p2u_yard": { "tileset": "p2u_town", "ui": "act5", "save": false, "banner": false, "vignette": 0.16, "landZoom": 2,
+        "tiles": [ "^^^^^^^^^^^^", "^#######D##^", "^..........^", "^....P.....^", "^..........^", "^....P.....^", "^..........^", "^....P.....^", "^..........^", "^....P.....^", "^..........^", "^....P.....^", "^..........^", "^#D########^", "^^^^^^^^^^^^" ],
+        "spawns": { "default": [8, 2, "down"], "gate": [8, 2, "down"], "b5": [6, 6, "down"] },
+        "objects": [
+          ...[1, 2, 3, 4, 5, 6, 7, 9, 10].map(x => O_('ar' + x, x, 1, 'p2u_arch', { "solid": false, "z": 40 })),
+          ...tiles(6, 10, 2, 12),
+          O_('basin', 1, 2, 'p2u_basin'),                                        // 회랑 끝 물확([확인 필요] 바르도 마당의 물확 · 분수)
+          NPC('ali', 5, 8, 'down', { "sprite": ALIK }, { "event": C('ali'), "cond": NF('p2u.b5') }),   // 기둥 아래 젊은이(앉음 — 1부 무릎 그림)
+          O_('ali_h', 5, 8, null, { "solid": false, "event": C('hand'), "cond": ALL([ F('p2u.ali'), NF('p2u.hand'), NF('p2u.hall') ]) }),   // [살핌(선택): 젊은이의 손] — 같은 자리
+          NPC('ali5', 5, 8, 'down', { "sprite": ALIK }, { "cond": F('p2u.b5') }),
+          NPC('guard1', 6, 7, 'left', GUARD, { "event": C('water') }), NPC('guard2', 6, 9, 'left', GUARD),   // [살핌(선택): 호위병의 물병]
+          O_('shadeT', 6, 8, null, { "solid": false, "event": C('shade') }),       // [살핌: 마당 바닥의 그늘] — 그늘 끝 자리
+          NPC('drag', 3, 12, 'up', DRAG, { "cond": NF('p2u.b5') }), NPC('drag5', 6, 5, 'down', DRAG, { "cond": F('p2u.b5') }),
+          TRIG('tdoor', 2, 12, C('door'), ALL([ F('p2u.door0'), NF('p2u.hall') ]))
+        ]
+      },
+      /* 판결의 방(9×8) — 높은 창 셋 · 무늬 타일 바닥 · 안쪽 낮은 자리의 베이 · 곁에 서기 */
+      "p2u_hall": { "tileset": "p2u_room", "ui": "act5", "save": false, "banner": false, "edgeFill": false, "vignette": 0.3, "landZoom": 2, "camAnchor": "center",
+        "tiles": [ "^^^^^^^^^", "^W##W##W^", "^.......^", "^.......^", "^.......^", "^.......^", "^.......^", "^^^^D^^^^" ],
+        "spawns": { "default": [4, 5, "up"], "in": [4, 5, "up"] },
+        "objects": [
+          ...tiles(1, 7, 2, 6),
+          O_('divan', 3, 2, 'p2u_divan', { "w": 3, "solid": false, "z": -1 }),
+          NPC('bey', 4, 2, 'down', BEY),
+          O_('sdesk', 6, 3, 'p2u_desk', { "solid": false, "z": 30 }), NPC('scribe', 6, 2, 'down', SCRIBE),
+          NPC('drag', 3, 5, 'up', DRAG)
+        ]
+      },
+      /* 백작의 배 갑판 — 1부 tartane 칸. 알리는 고물 난간(8,16), 선원 둘은 이물(6,5 · 7,6). 멀어지는 도시는 고물 너머 바다 위 덧그림 */
+      "p2u_deck": { "tileset": "deck", "ui": "act5", "save": false, "tiles": DECK, "landZoom": 2,
+        "spawns": { "default": [6, 12, "down"] },
+        "objects": [
+          HULL(),
+          NPC('ali', 8, 16, 'down', { "sprite": ALI }, { "event": C('alil') }),
+          NPC('sail_a', 6, 5, 'down', sp('ch_sailor'), { "event": C('bread') }), NPC('sail_b', 7, 6, 'left', Object.assign(sp('ch_guest_b'), { "pal": "wk_b1" })),
+          O_('city', 7, 17, null, { "solid": false, "event": C('city') }),       // [살핌: 멀어지는 도시] — 고물 너머
+          TRIG('tstern', 6, 15, C('stern'), ALL([ F('p2u.d0'), NF('p2u.stern') ]), 1, 2)
+        ]
+      }
+    });
+
+    const ASK = { "op": "choice", "var": "p2u_ask", "opts": [                  // [조작: 묻기 — 세 물음을 아무 차례로, 셋 다 물어야 넘어간다](물은 것은 흐리게)
+      { "t": "이름이 무엇입니까.", "dimIf": F('p2u.q1'), "do": [ when(F('p2u.q1'), [ CALL(C('ask')) ], [ CALL(C('q1')) ]) ] },
+      { "t": "돌아갈 데가 있습니까.", "dimIf": F('p2u.q2'), "do": [ when(F('p2u.q2'), [ CALL(C('ask')) ], [ CALL(C('q2')) ]) ] },
+      { "t": "배를 탈 줄 압니까.", "dimIf": F('p2u.q3'), "do": [ when(F('p2u.q3'), [ CALL(C('ask')) ], [ CALL(C('q3')) ]) ] }
+    ] };
+    const CHEST = [ SFX("cloth_slip", 0.1, 1.5), JUMP('ali5', 1, 200), SAY("p2u_ali", "오른손 바닥을\n가슴에 댄다.") ];   // 몸짓 ① — 손은 그리지 않고 작은 뜀 · 옷 스침
+
+    MC.addEvents({
+      /* ================================================================ ev_a2_ali_1 — 바르도의 마당 */
+      /* 들어오는 법: 지도에서 백작 일행 표지가 튀니스에 닿으면 항구 종 둘(p2_arrive — 2부 소리가 없어 1부 먼 종) → 흰 볕으로 열림(0.6초) */
+      [C('a1')]: [
+        HUDOFF, LBOFF, AS(CNT),
+        FADE(1, 0), { "op": "p2black", "on": false },
+        ...QUAYW, FACE('player', 'up'), { "op": "p2cloth15", "on": false }, NAME('p2u_ali', '젊은이'),
+        W(300), SFX("_bell_far", 0.42, 1.0), W(800), SFX("_bell_far", 0.36, 0.94), W(400),
+        AMB("harbor", -6, 800),                                                 // 〔p2_harbor_s · p2_port −6dB〕 — 1부 항구 소리로
+        FADE(0, 600), QUAYL,
+        /* ── 박 1 — 부두의 기별 ── */
+        BEAT(1),
+        MOVE('port1', 'R R R R', 420, true), MOVE('port3', 'U U L', 460, true),   // > 짐꾼들이 올리브기름 항아리를 나른다(항아리를 든 그림은 없음 — 걸음만)
+        MOVE('drag', 'R D D', 380, true),                                      // > 붉은 셰시아를 쓴 사내가 사람들 사이를 비집고 온다
+        SET('p2u.q0'), GLOW('jar'),                                             // [걷기: 부두 → 세관 앞 그늘] → 발소리가 돌길 · [살핌(선택): 기름 항아리]
+        LATER(30000, C('sh1'))
+      ],
+      [C('jar')]: [                                                            // [살핌(선택): 기름 항아리]
+        when(ANY([ NF('p2u.q0'), F('p2u.jar'), F('p2u.coach') ]), [ END ]),
+        SET('p2u.jar'), GLOWOFF('jar'), WALK([10, 7]), LOOK('jar', true),
+        SFX("thud", 0.1, 1.5), JUMP('port2', 1, 200), W(500),                   // → 항아리 목에 붉은 흙 봉인. 짐꾼이 어깨를 바꿔 멘다
+        SAY("think", "기름 값이\n리보르노의 반이다.")
+      ],
+      [C('sh1')]: [
+        when(ANY([ NF('p2u.q0'), F('p2u.sh1') ]), [ END ]),
+        SET('p2u.sh1'), WALKAT([4, 4], 'up'),
+        COME('drag', 240), W(200),
+        SAY("p2u_drag", "바르도에서 기별이 왔습니다.\n오늘 들르시랍니다."),
+        SAY("dantes", "총은 팔지 않는다고\n전하지 않았습니까."),
+        SAY("p2u_drag", "전했지요. 지난번 그 칼 일도\n베이께서는 안 잊으셨고요."),
+        CLOSE, MOVE('drag', 'R', 300), FACE('drag', 'right'),                   // 통역이 마차 쪽으로
+        SET('p2u.coach0'), GLOW('coach'),
+        LATER(30000, C('coach'))
+      ],
+      [C('coach')]: [
+        when(ANY([ NF('p2u.coach0'), F('p2u.coach') ]), [ END ]),
+        SET('p2u.coach'), GLOWOFF('coach'), WALK([9, 4]),
+        SFX("door_wood", 0.22, 1.2), W(200), FADE(1, 500), AMBOFF(600),
+        /* ── 박 2 — 마차 안 ── 화면은 끝까지 마차 안과 창밖만 */
+        BEAT(2),
+        { "op": "p2ride15", "mode": "ride", "lead": 4000, "hold": 5 },          // [걷기: 마차에 오른다 — 마차가 움직인다] → 창밖으로 올리브밭, 낮은 흰 담
+        SAY("p2u_drag", "오늘 궁이 시끄러울 겁니다.\n누비아 젊은이 하나 때문에요."),
+        SAY("p2u_drag", "하렘 담 밑을\n서성였답니다."),
+        SAY("dantes", "그게 죄가 됩니까."),
+        SAY("p2u_drag", "그 사람 신분으로는\n다가가면 안 되는 담이라서요."),
+        SAY("p2u_drag", "어제 혀를 잃었습니다.\n오늘은 손, 내일은 목이고요."),
+        CLOSE, { "op": "p2ride15", "mode": "face", "ms": 3400, "IN": 1 },       // 〔쉼 1.5초 — 바퀴 소리만〕〔카메라: 백작의 옆얼굴. 창밖 빛이 얼굴 위로〕
+        { "op": "p2ride15", "mode": "look", "IN": 1 },                          // [살핌(선택): 창밖의 흰 담] → 담 위로 사이프러스 끝이 보였다가 사라진다
+        SFX("door_wood", 0.2, 1.1), FADE(1, 0),
+        MAP('p2u_yard', 'gate'), HUDOFF, AS(CNT), ...YARDL, FACE('player', 'down'),
+        SHADE(6), AIR('yard'), { "op": "p2cloth15", "on": true },               // 그늘 끝 = 젊은이의 발끝(기둥 줄 x5 바로 앞)
+        FADE(0, 700),
+        /* ── 박 3 — 그늘 끝 ── 〔음악: 없음. 물확 소리와 비둘기만〕 */
+        BEAT(3),
+        SET('p2u.yard'), GLOW('ali'),                                           // [걷기: 회랑을 따라 판결의 방 문으로 — 그 기둥 앞을 지난다] · [살핌: 젊은이]
+        LATER(30000, C('ali'))
+      ],
+      [C('ali')]: [
+        when(ANY([ NF('p2u.yard'), F('p2u.ali') ]), [ END ]),
+        SET('p2u.ali'), GLOWOFF('ali'), WALKAT([4, 8], 'right'), LOOK('ali'),
+        JUMP('ali', 1, 300), W(200),                                            // → 젊은이가 고개를 든다(앉은 뒷모습 — 작은 뜀으로만)
+        ZOOM(2, [5, 8], 500), W(1500), ZOOM(1, null, 400),                      // 〔카메라: 둘의 눈높이, 1.5초〕 젊은이가 먼저 눈을 내리지 않는다
+        GLOW('shadeT'), GLOW('ali_h'), GLOW('guard1'),                          // 다음 꼭 볼 것 · 선택 둘(흐리게)
+        LATER(30000, C('shade'))
+      ],
+      [C('hand')]: [                                                           // [살핌(선택): 젊은이의 손] — 손은 그리지 않는다: 가까이 보기 · 천 스치는 소리 두 번(한 번, 또 한 번)
+        when(ANY([ NF('p2u.ali'), F('p2u.hand'), F('p2u.hall') ]), [ END ]),
+        SET('p2u.hand'), GLOWOFF('ali_h'), WALKAT([4, 8], 'right'), LOOK('hand', true),
+        ZOOM(2, [5, 8], 500), W(500), SFX("cloth_slip", 0.06, 0.8), W(1100), SFX("cloth_slip", 0.06, 0.78), W(1000), ZOOM(1, null, 400)
+      ],
+      [C('water')]: [                                                          // [살핌(선택): 호위병의 물병]
+        when(ANY([ NF('p2u.ali'), F('p2u.water'), F('p2u.hall') ]), [ END ]),
+        SET('p2u.water'), GLOWOFF('guard1'), WALK([6, 7]), LOOK('water', true),
+        MOVE('guard1', 'D', 360), FACE('guard1', 'left'), SFX("gourd", 0.12, 1.1), W(700),   // 호위병 하나가 젊은이에게 물병을 내민다(1부 호리병 소리 — 물병 그림 · 손은 없음)
+        SFX("breath_out", 0.06, 1.2), JUMP('ali', 1, 200), W(600),             // 젊은이가 눈을 한 번 감았다 뜨며 고개를 옆으로(몸짓 ② — 글 없이, 앉은 뒷모습이라 숨소리 · 작은 뜀만)
+        MOVE('guard1', 'U', 360), FACE('guard1', 'left')                       // 호위병이 물병을 거둔다
+      ],
+      [C('shade')]: [
+        when(ANY([ NF('p2u.ali'), F('p2u.shade') ]), [ END ]),
+        SET('p2u.shade'), GLOWOFF('shadeT'), WALKAT([7, 8], 'left'), LOOK('shadeT'),
+        ZOOM(2, [6, 8], 500), W(1400), ZOOM(1, null, 400),                      // → 그늘 끝이 젊은이의 발끝에 걸려 있다
+        COME('drag', 240),
+        SMALL("p2u_drag", "그늘이 저 기둥 밑을\n벗어나면 부른답니다."),           // (작게)
+        CLOSE, W(1000),                                                         // 〔쉼 1초〕
+        SET('p2u.door0'),                                                       // > 백작이 걸음을 멈추지 않고 판결의 방 문으로 들어간다
+        LATER(30000, C('door'))
+      ],
+      [C('door')]: [
+        when(ANY([ NF('p2u.door0'), F('p2u.hall') ]), [ END ]),
+        SET('p2u.hall'), GLOWOFF('ali_h'), GLOWOFF('guard1'), WALKAT([2, 12], 'down'),
+        SFX("door_wood", 0.22, 1.0), W(200), FADE(1, 500), AIR(null), { "op": "p2cloth15", "on": false },
+        /* ── 박 4 — 판결의 방 ── 곡 없음 */
+        MAP('p2u_hall', 'in'), HUDOFF, AS(CNT), ...HALLL, FACE('player', 'up'),
+        AIR('hall'), ZOOM(1, null, 0),
+        FADE(0, 600),
+        BEAT(4),
+        MUMBLE('p2u_bey', 1100), ...BEYSAY("그 총을\n가져왔소?"),
+        CLOSE, { "op": "p2case15", "kind": "latch" },                          // [조작: 총 상자의 걸쇠를 푼다 — 두 번]
+        JUMP('bey', 1, 300), W(300),                                            // 베이가 몸을 앞으로 숙인다
+        SAY("dantes", "팔지는 않습니다.\n드리겠습니다."),
+        ...BEYSAY("그냥 줄 리가 없지.\n원하는 게 무엇이오?"),
+        SAY("dantes", "마당의 젊은이입니다.\n남은 판결을 거둬 주십시오."),
+        CLOSE, W(900), { "op": "p2air15", "pause": true }, SFX("quill", 0.08, 0.7), W(700),   // 〔쉼 1.5초〕〔소리: 서기의 펜이 멈춘다〕
+        ...BEYSAY("판결은 이미 났소.\n도중에 거두면 말이 많아지오."),
+        CLOSE, { "op": "p2case15", "kind": "blade" },                          // [조작: 둘째 상자를 연다]
+        FACE('bey', 'down'), W(700),                                            // 〔얼굴: 베이 — 눈이 칼에 멈춘다〕(초상 없음 — 멈춤으로만)
+        ...BEYSAY("……그 칼이군.\n내 야타간을 두 동강 낸."),
+        SAY("dantes", "이 칼도\n두고 가겠습니다."),
+        CLOSE, { "op": "p2case15", "kind": "ping", "ms": 2400 },               // 〔몸짓: 베이가 칼날을 튕긴다 — 손 없이〕〔소리: 맑은 쇳소리, 길게〕
+        W(1000),                                                                // 〔쉼 1초〕
+        ...BEYSAY("손과 목은 면해 주겠소.\n대신 조건이 하나."),
+        ...BEYSAY("그자는 다시는\n튀니스 땅을 밟지 말 것."),
+        ...BEYSAY("밟으면 그날로\n남은 벌을 마저 내리겠소."),
+        SAY("dantes", "그대로\n전하겠습니다."),
+        CLOSE, { "op": "p2case15", "kind": "push" },                           // [조작: 두 상자를 서기 쪽으로 민다] → 끄는 소리 · 서기가 적고 도장(p2_stamp)
+        JUMP('scribe', 1, 200), W(500),
+        FADE(1, 500), AIR(null),
+        /* ── 박 5 — 첫 몸짓 ── */
+        MAP('p2u_yard', 'b5'), HUDOFF, AS(CNT), ...YARDL, FACE('player', 'down'),
+        SET('p2u.b5'), SHADE(5.15), AIR('yard'), { "op": "p2cloth15", "on": true }, ZOOM(1, null, 0),
+        FADE(0, 600),
+        BEAT(5),
+        W(500), SHADE(5.0, 1800), W(1900),                                       // > 그늘 끝이 기둥 밑을 막 벗어나려 한다
+        JUMP('guard1', 1, 200), SFX("cloth_slip", 0.12, 1.1), SPRITE('ali5', ALI), FACE('ali5', 'down'), W(500),   // 호위병이 젊은이를 일으켜 세운다
+        GOTO('drag5', [4, 8], 'right'), MUMBLE('p2u_drag', 900), JUMP('drag5', 1, 160), W(300),   // 통역이 그 귀에 몇 마디 한다
+        FACE('ali5', 'player'), W(600),                                         // > 젊은이가 백작을 본다
+        COME('ali5', 300), SPRITE('ali5', ALIK), SFX("cloth_slip", 0.12, 0.9), W(500),   // 걸어온다. 백작 앞에서 무릎을 꿇는다
+        TAP('ali5'),                                                            // [조작: 손을 내민다] — 손은 그리지 않는다: 무릎 꿇은 젊은이를 누름
+        JUMP('ali5', 1, 360), SFX("cloth_slip", 0.1, 1.3), W(1000),             // → (손 대신) 젊은이가 고개를 깊이 숙인다 · 〔쉼 1초〕
+        SPRITE('ali5', ALI), FACE('ali5', 'player'), SFX("cloth_slip", 0.08, 1.0), W(400),   // 백작이 그를 일으킨다
+        SAY("dantes", "일어나십시오.\n몇 가지 묻겠습니다."),
+        CALL(C('ask'))
+      ],
+      [C('ask')]: [ ASK ],
+      [C('q1')]: [                                                             // 「이름이 무엇입니까.」
+        SET('p2u.q1'),
+        JUMP('drag5', 1, 160), SAY("p2u_drag", "궁에서는\n알리라고 불렀답니다."),
+        NAME('p2u_ali', '알리'),
+        ...CHEST,
+        CALL(C('next'))
+      ],
+      [C('q2')]: [                                                             // 「돌아갈 데가 있습니까.」
+        SET('p2u.q2'),
+        SFX("breath_out", 0.05, 1.2), FACE('ali5', 'left'), W(500), FACE('ali5', 'player'),   // 몸짓 ② — 고개를 옆으로
+        SAY("p2u_ali", "눈을 감았다 뜨며\n고개를 옆으로 돌린다."),
+        CLOSE, W(1000),                                                         // 〔쉼 1초〕
+        FACE('ali5', 'down'), SFX("cloth_slip", 0.08, 1.6), W(500),             // 남쪽(화면 아래)으로 돌아선다
+        SAY("p2u_ali", "남쪽 하늘을\n한 번 가리킨다."),
+        FACE('ali5', 'player'),
+        CALL(C('next'))
+      ],
+      [C('q3')]: [                                                             // 「배를 탈 줄 압니까.」
+        SET('p2u.q3'),
+        SFX("arm_thud", 0.3, 1.2), JUMP('ali5', 1, 140),                        // 〔소리: 탁〕(몸짓 ③)
+        SAY("p2u_ali", "손바닥으로\n제 무릎을 탁 친다."),
+        FACE('ali5', 'up'), SFX("cloth_slip", 0.08, 1.6), W(500),               // 마당 문(북쪽) 쪽으로 돌아선다
+        SAY("p2u_ali", "마당 문 너머,\n항구 쪽을 가리킨다."),
+        FACE('ali5', 'player'),
+        CALL(C('next'))
+      ],
+      [C('next')]: [ when(ALL([ F('p2u.q1'), F('p2u.q2'), F('p2u.q3') ]), [ CALL(C('go')) ], [ CALL(C('ask')) ]) ],   // 셋째 뒤 다음
+      [C('go')]: [
+        CLOSE, W(1000),                                                         // 〔쉼 1초〕
+        NAME('p2u_ali', '알리'),
+        SAY("dantes", "이 땅을 다시 밟으면\n남은 벌을 받는다고 합니다."),
+        SAY("dantes", "배는 저쪽에 있습니다.\n가겠습니까."),
+        ...CHEST,
+        CLOSE, W(400), SFX("cloth_slip", 0.05, 0.8), JUMP('player', 1, 260), W(700),   // 〔몸짓: 백작이 아주 잠깐, 제 가슴에 댔다 뗀다. 말 없이〕(손 없이 — 작은 뜀 · 옷 스침)
+        ...HARP,                                                                // 〔음악: p2_sea_east의 하프 층만 −9dB〕
+        GOTO('player', [7, 4], 'up'), GOTO('ali5', [6, 5], 'up'), FACE('player', 'up'), W(800),   // > 알리가 백작의 한 걸음 뒤, 왼쪽에 선다
+        MOVE('ali5', 'U U', 420, true), MOVE('player', 'U U', 420),             // 나가는 법: 둘이 마당 문을 나서는 뒷모습 → 검정
+        FADE(1, 1200), AIR(null), { "op": "p2cloth15", "on": false }, W(300),
+        { "op": "p2done" }
+      ],
+
+      /* ================================================================ ev_a2_ali_2 — 떠나는 배 */
+      /* 들어오는 법: ①의 검정 → 돛이 바람을 받는 소리(p2_sail — 1부 _sail)로 열림 */
+      [C('b1')]: [
+        HUDOFF, LBOFF, AS(CNT),
+        FADE(1, 0), { "op": "p2black", "on": false },
+        ...DUSK, FACE('player', 'down'), { "op": "p2cloth15", "on": false }, NAME('p2u_ali', '알리'),
+        { "op": "p2city15", "k": 0, "ms": 0 },
+        W(300), SFX("_sail", 0.5, 1.0), W(500),
+        AMB("deck", -4, 1000), ...HARP,                                         // 환경 deck · 하프 층 −9dB
+        FADE(0, 900), DUSK2,                                                    // 흰 도시가 오렌지에서 잿빛으로(9초)
+        /* ── 박 1 — 고물 ── */
+        BEAT(1),
+        SET('p2u.d0'),                                                          // [걷기: 갑판 → 고물. 알리의 곁, 한 걸음 떨어진 자리에 선다]
+        LATER(30000, C('stern'))
+      ],
+      [C('stern')]: [
+        when(ANY([ NF('p2u.d0'), F('p2u.stern') ]), [ END ]),
+        SET('p2u.stern'), WALKAT([6, 16], 'down'), W(300),
+        SET('p2u.c0'), GLOW('city'),                                            // [살핌: 멀어지는 도시]
+        LATER(30000, C('city'))
+      ],
+      [C('city')]: [
+        when(ANY([ NF('p2u.c0'), F('p2u.city') ]), [ END ]),
+        SET('p2u.city'), GLOWOFF('city'), FACE('player', 'down'), LOOK('city'),
+        { "op": "p2city15", "k": 1, "ms": 2600 }, W(2800),                     // → 흰 집들이 한 덩어리가 된다. 둥근 지붕 하나만 남아 반짝인다
+        SAY("dantes", "바다는 처음이오?"),
+        CLOSE, SFX("breath_out", 0.05, 1.2), FACE('ali', 'left'), W(500), FACE('ali', 'down'),   // 몸짓 ②
+        SAY("p2u_ali", "눈을 감았다 뜨며\n고개를 옆으로 돌린다."),
+        SAY("dantes", "그럼 그때는\n어디서 어디로 왔소."),
+        CLOSE, FACE('ali', 'down'), W(400), FACE('ali', 'right'), SFX("cloth_slip", 0.06, 1.5), W(700), FACE('ali', 'down'),   // 남쪽 → 천천히 북쪽으로(돌아서는 몸으로만)
+        SAY("p2u_ali", "남쪽을 가리킨 손을\n천천히 북쪽으로 옮긴다."),
+        CLOSE, { "op": "p2city15", "k": 2, "ms": 2000 }, W(2000),              // 〔쉼 2초〕〔카메라: 둘의 등 뒤에서 — 도시가 수평선의 한 줄이 된다〕(카메라는 그대로)
+        /* ── 박 2 — 등을 돌린다 ── */
+        BEAT(2),
+        SET('p2u.b2'), GLOW('ali'),                                             // [살핌: 알리]
+        LATER(30000, C('alil'))
+      ],
+      [C('alil')]: [
+        when(ANY([ NF('p2u.b2'), F('p2u.alil') ]), [ END ]),
+        SET('p2u.alil'), GLOWOFF('ali'), FACE('player', 'right'), LOOK('ali'),
+        W(300), FACE('ali', 'up'), W(500),                                      // → 알리가 난간에서 손을 뗀다(손 없이). 도시 쪽으로 등을 돌린다
+        SFX("step_wood", 0.05, 1.5), MOVE('ali', 'U', 380), SFX("step_wood", 0.05, 1.45), MOVE('ali', 'L', 380), FACE('ali', 'down'),   // 〔소리: 맨발이 갑판을 두 번 딛는 소리〕 백작의 한 걸음 뒤, 왼쪽
+        FACE('player', 'down'), W(400),
+        SAY("dantes", "이 배는\n저 항구에 다시 들지 않소."),
+        SAY("dantes", "그대가 못 드는 곳이면\n이 배도 안 드오."),
+        CLOSE, SFX("cloth_slip", 0.1, 1.5), JUMP('ali', 1, 200),
+        SAY("p2u_ali", "오른손 바닥을\n가슴에 댄다."),
+        CLOSE, SET('p2u.free2'), GLOW('sail_a'),                                // [살핌(선택): 이물에서 밥을 먹는 선원들]
+        LATER(30000, C('cut'))
+      ],
+      [C('bread')]: [
+        when(ANY([ NF('p2u.free2'), F('p2u.bread'), F('p2u.cut') ]), [ END ]),
+        SET('p2u.bread'), GLOWOFF('sail_a'), LOOK('sail_a', true),
+        FACE('player', 'up'), W(300),
+        SFX("bread_tear", 0.1, 1.1), JUMP('sail_a', 1, 180), W(200), JUMP('sail_a', 1, 180), W(300),   // → 선원 하나가 빵 한 덩이를 들어 알리 쪽으로 흔든다(빵 · 손 그림 없음 — 몸짓 · 소리)
+        FACE('ali', 'right'), W(300), FACE('ali', 'left'), W(400),             // 알리가 백작을 본다
+        SAY("dantes", "받으시오.\n그대 몫이오."),
+        CLOSE, SFX("breath_out", 0.08, 1.5),                                    // 몸짓 ④ — 코로 짧게 숨(웃음)
+        SAY("p2u_ali", "코로 짧게\n숨을 내쉰다."),
+        CLOSE, GOTO('ali', [6, 6], 'up'), SFX("bread_tear", 0.08, 1.3), SPRITE('ali', ALIK), W(400),   // > 알리가 이물로 가서 빵을 받는다. 선원들 사이에 앉는다
+        FACE('player', 'down')
+      ],
+      [C('cut')]: [
+        when(ANY([ NF('p2u.free2'), F('p2u.cut') ]), [ END ]),
+        SET('p2u.cut'), GLOWOFF('sail_a'),
+        { "op": "p2cut15", "ms": 7000 },                                        // [컷: cm2_a2_ali] 〔음악: 하프 층에 첼로가 더해진다(4마디)〕
+        { "op": "p2map15", "ms": 4600 },                                        // 나가는 법: 지도 — 배 표지가 멀어지고 튀니스 표지 위에 빗금 한 줄
+        TIP("알리가 백작 일행에 들었다. 알리는 백작 곁을 떠나지 않는다."),           // [안내] — 괄호 「(그곳 장사와 의뢰는 다른 무리가 맡는다)」는 화면에 내지 않음(앞 장면들과 같이) — 메인이 정할 것
+        TIP("그래서 백작 일행은 이제 튀니스 항구에 들지 않는다."),
+        FADE(1, 800), AMBOFF(800), MUS('stop', [ 900 ]), W(300),
+        { "op": "p2done" }
+      ]
+    });
+  }
+
+  function stateBase(name, spr, flags, vars) {
+    const st = MC.game.newState();
+    st.name = '에드몽'; st.dispName = name; st.year = 1830; st.act = 5;
+    st.vars.growth = 6; st.vars.dantesLook = 'd5';
+    st.vars.introSeen = 'dantes,jacopo,captain,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor'; st.vars.roleSeen = 'jacopo,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor';
+    for (const f of flags || []) st.flags[f] = true;
+    Object.assign(st.vars, vars || {});
+    try { st.pspr = MC.data.sprites.spr[spr + '_down_0'] ? spr : MC.ch1.growth.sprite(6); } catch (_) {}
+    return st;
+  }
+
+  ST.add('ali1', {
+    title: 'ev_a2_ali_1 튀니스 ① 바르도의 마당', short: '바르도의 마당',
+    map: 'p2u_quay', at: 'start', start: C('a1'),
+    install, state: () => { install(); return stateBase('백작', CNT, []); },
+    optTotal: 4,
+    estimate: '약 4.9분', estimateAll: '4.9분(선택 넷 포함 약 5.3분)'      // 대본 「상자 30(선택 +2) · 조작 12(선택 +4) · 약 4.9분」
+  });
+  ST.add('ali2', {
+    title: 'ev_a2_ali_2 튀니스 ② 떠나는 배', short: '떠나는 배',
+    map: 'p2u_deck', at: 'default', start: C('b1'),
+    install, state: () => { install(); return stateBase('백작', CNT, []); },
+    optTotal: 1,
+    estimate: '약 1.6분', estimateAll: '1.6분(선택 포함 약 1.9분)'          // 대본 「상자 7(선택 +2) · 조작 4(선택 +1) · 약 1.6분」
+  });
+})(window.MC);
+
+</script>
 <script>/* ==== monte2/src/p2_story_guide.js ==== */
 // p2_story_guide.js (v1 12-09 라) — 이야기 장면 진행 안내: 지금 할 일 한 줄 · 꼭 볼 것의 금빛 표시 · 선택 살핌의 흐린 반짝임 · 기다리는 대목의 「다음」 단추 · 처음 한 번 설명 상자.
 // 모든 이야기 장면이 함께 쓴다. 장면마다 다른 것은 아래 SCENES 표(할 일 글 · 선택 살핌 목록)만 — 새 장면을 넣으면 표에 한 칸을 더한다.
@@ -111206,6 +112018,32 @@ window.P2_ART = {
       opt: () => false,
       wait: {}
     },
+    // [12-13 바] 「튀니스」 둘(pro15). 부두 · 마당 문은 가야 할 칸 표시. 선택 살핌: 기름 항아리 · 젊은이의 손 · 호위병의 물병 / 이물의 선원들(마차 창밖의 흰 담은 마차 틀 안에서)
+    ali1: {
+      free() {
+        if (F('p2u.q0') && !F('p2u.sh1')) return { t: '세관 앞 그늘로 간다', at: [4, 4] };
+        if (F('p2u.coach0') && !F('p2u.coach')) return { t: '마차에 오른다' };
+        if (F('p2u.yard') && !F('p2u.ali')) return { t: '기둥 아래의 젊은이를 본다' };
+        if (F('p2u.ali') && !F('p2u.shade')) return { t: '마당 바닥의 그늘을 본다' };
+        if (F('p2u.door0') && !F('p2u.hall')) return { t: '판결의 방 문으로 간다', at: [2, 12] };
+        return null;
+      },
+      order: ['coach', 'ali', 'shadeT'],
+      opt: id => ({ jar: 1, ali_h: 1, guard1: 1 })[id],
+      wait: { ali5: '눌러서 젊은이를 일으킨다' }
+    },
+    ali2: {
+      free() {
+        if (F('p2u.d0') && !F('p2u.stern')) return { t: '고물로 간다', at: [6, 16] };
+        if (F('p2u.c0') && !F('p2u.city')) return { t: '멀어지는 도시를 본다' };
+        if (F('p2u.b2') && !F('p2u.alil')) return { t: '알리를 본다' };
+        if (F('p2u.free2') && !F('p2u.cut')) return { t: '해가 저문다', next: true };
+        return null;
+      },
+      order: ['city', 'ali'],
+      opt: id => ({ sail_a: 1 })[id],
+      wait: {}
+    },
     ber2: {
       free() {
         if (F('p2o.down') && !F('p2o.judge')) return { t: '간수를 따라 내려간다', at: [3, 15] };
@@ -111300,9 +112138,13 @@ window.P2_ART = {
     p2gold14: () => '눌러서 뚜껑을 연다',
     p2deposit14: () => '눌러서 맡긴다',
     p2seal14: () => '눌러서 봉인한다',
-    p2credit14: () => '눌러서 신용장을 접는다'
+    p2credit14: () => '눌러서 신용장을 접는다',
+    // [12-13 바] 「튀니스」의 조작 틀(kit15). 누름 없는 것(마차 안 · 옆얼굴 · 칼날 소리 · 컷 · 지도)은 글 없음
+    p2ride15: c => (c.mode === 'look' ? '창밖으로 흰 담이 지나간다' : null),
+    p2case15: c => ({ latch: '눌러서 걸쇠를 푼다', blade: '눌러서 둘째 상자를 연다', push: '눌러서 두 상자를 민다' })[c.kind] || null
   };
   function K14() { return ST.kit14 || { tap: {}, scan: {} }; }
+  function K15() { return ST.kit15 || { tap: {}, ride: {} }; }
   function K13() { return ST.kit13 || { tap: {}, hold: {}, sign: {} }; }
   function K11() { return ST.kit11 || { tap: {}, hold: {}, run: {} }; }
   function K12() { return ST.kit12 || { tap: {}, hold: {}, sign: {} }; }
@@ -111312,7 +112154,7 @@ window.P2_ART = {
   function K6() { return ST.kit6 || { signal: {}, hand: {}, voy: {}, mem: {}, sign: {} }; }
   function K8() { return ST.kit8 || { fing: {}, wal: {}, step: {} }; }
   function K9() { return ST.kit9 || { flip: {}, untie: {}, fing: {}, cmp: {}, tie: {}, count: {} }; }
-  const CAP_TOP = { p2fold9: 1, p2tie9: 1, p2count9: 1, p2bills10: 1, p2hold11: 1, p2tap11: 1, p2tap12: 1, p2hold12: 1, p2papers13: 1, p2stamp13: 1, p2ring13: 1 };   // [12-13 라] + 서류 · 도장 · 반지(아래 띠)   // [12-13 다] + 영대 · 편지 · 쥐기 · 담(아래 띠)
+  const CAP_TOP = { p2case15: 1, p2fold9: 1, p2tie9: 1, p2count9: 1, p2bills10: 1, p2hold11: 1, p2tap11: 1, p2tap12: 1, p2hold12: 1, p2papers13: 1, p2stamp13: 1, p2ring13: 1 };   // [12-13 라] + 서류 · 도장 · 반지(아래 띠)   // [12-13 다] + 영대 · 편지 · 쥐기 · 담(아래 띠)
   // [12-10 자] + 앞치마 · 봉투 · 종 · 종이 · 부름(아래 띠 또는 화면 아래 글)   // [12-10 아] + 어음 넷(아래 띠 = 책상)                     // [12-10 사] 아래 띠에 손 · 종이가 있는 틀(kit9) — 할 일 글을 화면 위쪽에
   // [12-09 마] 센 수는 글 대신 작은 네모로(채운 것 = 한 만큼)
   const STAGE_PIPS = {
@@ -111344,6 +112186,7 @@ window.P2_ART = {
     p2papers13: c => [K13().tap.owner === c ? (K13().tap.k || 0) : 0, 3],   // [12-13 라] 서류 석 장
     p2gems14: c => [K14().tap.owner === c ? (K14().tap.k || 0) : 0, 4],   // [12-13 마] 보석 넷
     p2seal14: c => [K14().tap.owner === c ? (K14().tap.k || 0) : 0, 2],   // [12-13 마] 소개장 둘
+    p2case15: c => (c.kind === 'latch' ? [K15().tap.owner === c ? (K15().tap.k || 0) : 0, 2] : null),   // [12-13 바] 걸쇠 둘
     p2tap11: c => (c.kind === 'fold' ? [K11().tap.owner === c ? (K11().tap.k || 0) : 0, 4] : c.kind === 'call' ? [K11().tap.owner === c ? (K11().tap.k || 0) : 0, 3] : null)   // [12-10 자] 네 번 접기 · 세 번 부르기
   };
   const O = MC.events.ops;
@@ -111654,7 +112497,7 @@ window.P2_ART = {
     // [12-09 가] 주소 ?scene=amelie: 장사 화면 대신 그 이야기 장면부터(P2.story — p2_story.js). 끝나면 장사 화면으로. [12-09 나] barber · dawn · pro(셋을 이어서) · [12-10 다] diamonds · jacopo · yacht · a1(셋을 이어서) · [12-10 마] catalan · a1(일곱을 이어서) · [12-10 바] inn1~inn4 · inn(넷을 이어서)
     let scene = null; try { scene = new URLSearchParams(location.search).get('scene'); } catch (_) {}
     const root = () => { MC.scene.push(P2.root); try { MC.gfx.landCheck(); } catch (_) {} };
-    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre')) P2.story.open(scene, root); else root(); };
+    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali')) P2.story.open(scene, root); else root(); };
     (P2.ui.fontsReady || Promise.resolve()).then(go, go);
   };
 })(window.MC);
