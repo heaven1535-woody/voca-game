@@ -91752,7 +91752,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-13 바 (튀니스 둘)';
+  P2.BUILD = '연습판 v1 · 12-13 사 (앞 장면 손 그림 뺌 1)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -95944,7 +95944,7 @@ window.P2_ART = {
   }
 
   /* ================================================================ p2mirror — 손거울(코드 임시 그림) + 1부 「물에 비친 얼굴」 0.6초 겹침 */
-  // 거울 테 · 손잡이 · 쥔 손은 코드, 거울 안은 어두운 얼굴 자리(임시 — cm2_barber 그림이 오면 그 자리). 1부 엔딩 그림(cu_face_water_tilt — 없으면 cu_face_water)을
+  // 거울 테 · 손잡이는 코드, 거울 안은 어두운 얼굴 자리(임시 — cm2_barber 그림이 오면 그 자리). 1부 엔딩 그림(cu_face_water_tilt — 없으면 cu_face_water)을
   //   거울 안에 잘라 0.6초 겹쳤다가 걷는다(그림 형태 그대로 — 배율 · 자르기만, 물결 흔들림은 줄 단위 옮김). {hold, holdAfter}로 다음 상자들 동안 남긴다
   const FACE_ART = ['cu_face_water_tilt_c', 'cu_face_water_tilt', 'cu_face_water_c', 'cu_face_water'];
   function stMirror(a) {
@@ -95986,22 +95986,12 @@ window.P2_ART = {
         const Q = geo(), W = Q.W, H = Q.H, t = sc.t, x = g.ctx, cx = Q.cx, cy = Q.cy, rx = Q.rx, ry = Q.ry;
         g.clear('#1c1510');
         x.save(); x.globalAlpha = 0.1; x.fillStyle = '#f0e0b8'; x.beginPath(); x.moveTo(0, 0); x.lineTo(W * 0.45, 0); x.lineTo(W * 0.05, H); x.lineTo(0, H); x.closePath(); x.fill(); x.restore();   // 창 하나로 드는 비스듬한 빛
-        // 손잡이와 쥔 손(아래 오른쪽 밖에서)
+        // 손잡이(아래 오른쪽 화면 밖까지)
         x.save(); x.lineCap = 'round';
         x.strokeStyle = '#2a1a0e'; x.lineWidth = 14; x.beginPath(); x.moveTo(cx + rx * 0.35, cy + ry * 0.95); x.lineTo(cx + rx * 0.75, H + 10); x.stroke();
         x.strokeStyle = '#6a4626'; x.lineWidth = 10; x.beginPath(); x.moveTo(cx + rx * 0.35, cy + ry * 0.95); x.lineTo(cx + rx * 0.75, H + 10); x.stroke();
         x.restore();
-        // 손잡이를 쥔 주먹 + 팔(셔츠 소매가 오른쪽 아래 화면 밖까지 — 팔 원칙)
-        const hx = Math.round(cx + rx * 0.56), hy = Math.round(cy + ry * 1.32);
-        x.save(); x.lineCap = 'round';
-        x.strokeStyle = '#8a8070'; x.lineWidth = 34; x.beginPath(); x.moveTo(hx + 10, hy + 18); x.lineTo(W + 30, H + 20); x.stroke();
-        x.strokeStyle = '#e8e0d0'; x.lineWidth = 30; x.beginPath(); x.moveTo(hx + 10, hy + 18); x.lineTo(W + 30, H + 20); x.stroke();
-        x.strokeStyle = '#c8c0b0'; x.lineWidth = 2; x.beginPath(); x.moveTo(hx + 24, hy + 26); x.lineTo(W + 30, H - 4); x.stroke();
-        x.restore();
-        x.fillStyle = '#3a2418'; x.beginPath(); x.ellipse(hx, hy, 18, 15, -0.5, 0, Math.PI * 2); x.fill();
-        x.fillStyle = '#c8a084'; x.beginPath(); x.ellipse(hx, hy, 16, 13, -0.5, 0, Math.PI * 2); x.fill();
-        x.fillStyle = '#a88064'; for (let k = 0; k < 3; k++) x.fillRect(hx - 12 + k * 7, hy - 4 + k * 3, 6, 1);                                    // 손가락 마디
-        x.fillStyle = '#d8b494'; x.beginPath(); x.ellipse(hx - 6, hy - 6, 6, 3, -0.5, 0, Math.PI * 2); x.fill();                                 // 엄지
+        // 손은 그리지 않고(사용자 12-13) — 손잡이만 화면 아래로 이어진다
         // 테
         x.fillStyle = '#2a1a0e'; x.beginPath(); x.ellipse(cx, cy, rx + 7, ry + 7, 0, 0, Math.PI * 2); x.fill();
         x.fillStyle = '#8a6438'; x.beginPath(); x.ellipse(cx, cy, rx + 5, ry + 5, 0, 0, Math.PI * 2); x.fill();
@@ -96020,7 +96010,7 @@ window.P2_ART = {
 
   /* ================================================================ p2isle — 어깨 너머 수평선의 섬 */
   // mode 'rise': 잿빛 바다 위 검은 덩어리 — 누르면(15초면 저절로) 해가 오르고 덩어리 꼭대기부터 3초에 걸쳐 장밋빛 · 종 한 번 → 2초 쉼 → 끝(hold로 다음 상자 동안 남김)
-  // mode 'span': 같은 그림(장밋빛) — 누르면(15초면 저절로) 사내의 손이 들어와 엄지와 검지 사이에 섬을 끼운다
+  // mode 'span': 같은 그림(장밋빛) — 누르면(15초면 저절로) 해도용 놋 디바이더(두 다리 컴퍼스)가 들어와 두 끝 사이에 섬을 끼운다(손은 그리지 않고 — 사용자 12-13)
   // 섬 꼴: 1부 타이틀 수평선 끝의 작은 바위섬(높이 표 1,2,2,3,3,3,2,1,1)을 부드럽게 이어 키운 둥근 덩어리
   const ISLE = [1, 2, 2, 3, 3, 3, 2, 1, 1];
   function isleH(f) {                                                         // f 0~1 → 높이 0~1
@@ -96077,19 +96067,17 @@ window.P2_ART = {
         drawSea(Q, mode === 'span' ? 1 : rk, t);
         drawIsle(Q, rk, null);
         drawShoulder(Q);
-        if (mode === 'span' && S.handT >= 0) {                                 // 팔을 뻗은 손: 검지(섬 위) · 엄지(섬 아래) — 소매는 화면 밖까지
-          // 손바닥은 섬 오른쪽, 검지 끝은 섬 꼭대기 위 · 엄지 끝은 섬 밑동 아래에서 섬 가운데쯤까지 — 두 손가락 사이에 섬이 꼭 들어온다
+        if (mode === 'span' && S.handT >= 0) {                                 // 해도용 놋 디바이더(두 다리 컴퍼스) — 손은 그리지 않고(사용자 12-13)
+          // 돌쩌귀는 섬 오른쪽 · 위 다리 끝은 섬 꼭대기 위 · 아래 다리 끝은 섬 밑동 아래 — 두 끝 사이에 섬이 꼭 들어온다(오른쪽 밖에서 미끄러져 들어옴)
           const k = ease((t - S.handT) / 600), x = g.ctx, top = Q.hz - Q.ih - 4, bot = Q.hz + 4, mid = (top + bot) / 2;
-          const px = Math.round(Q.ix + Q.iw + 18 + (1 - k) * (Q.W - Q.ix)), tip = px - Math.round((Q.iw * 0.62 + 18) * k), sx = Q.W + 30, sy = Math.round(mid + 90);
+          const px = Math.round(Q.ix + Q.iw + 30 + (1 - k) * (Q.W - Q.ix)), tip = px - Math.round((Q.iw * 0.62 + 30) * k);
+          const leg = (x1, y1, w, c) => { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.moveTo(px, mid); x.lineTo(x1, y1); x.stroke(); };
           x.save(); x.lineCap = 'round';
-          x.strokeStyle = '#8a8070'; x.lineWidth = 24; x.beginPath(); x.moveTo(px + 14, mid + 6); x.lineTo(sx, sy); x.stroke();                                 // 팔(셔츠 소매 — 어깨 그림자까지)
-          x.strokeStyle = '#e8e0d0'; x.lineWidth = 20; x.beginPath(); x.moveTo(px + 14, mid + 6); x.lineTo(sx, sy); x.stroke();
-          x.fillStyle = '#3a2418'; x.beginPath(); x.ellipse(px + 4, mid, 13, 12, 0, 0, Math.PI * 2); x.fill();
-          x.fillStyle = '#b48c6c'; x.beginPath(); x.ellipse(px + 4, mid, 11, 10, 0, 0, Math.PI * 2); x.fill();                                                    // 손등
-          x.strokeStyle = '#3a2418'; x.lineWidth = 6; x.beginPath(); x.moveTo(px - 2, mid - 6); x.lineTo(px - 6, top); x.lineTo(tip, top); x.stroke();            // 검지(테두리)
-          x.strokeStyle = '#c8a084'; x.lineWidth = 4; x.beginPath(); x.moveTo(px - 2, mid - 6); x.lineTo(px - 6, top); x.lineTo(tip, top); x.stroke();
-          x.strokeStyle = '#3a2418'; x.lineWidth = 7; x.beginPath(); x.moveTo(px - 2, mid + 6); x.lineTo(px - 6, bot); x.lineTo(tip + 8, bot); x.stroke();        // 엄지
-          x.strokeStyle = '#c8a084'; x.lineWidth = 5; x.beginPath(); x.moveTo(px - 2, mid + 6); x.lineTo(px - 6, bot); x.lineTo(tip + 8, bot); x.stroke();
+          leg(tip, top, 6, '#3a2810'); leg(tip, top, 3, '#c8a050'); leg(tip + 8, bot, 6, '#3a2810'); leg(tip + 8, bot, 3, '#b08a40');      // 두 다리(놋)
+          x.fillStyle = '#d8d0c0'; x.fillRect(tip - 2, top - 1, 3, 2); x.fillRect(tip + 6, bot - 1, 3, 2);                                       // 쇠 끝
+          x.fillStyle = '#3a2810'; x.beginPath(); x.arc(px, mid, 7, 0, Math.PI * 2); x.fill();
+          x.fillStyle = '#d8b060'; x.beginPath(); x.arc(px, mid, 5, 0, Math.PI * 2); x.fill();                                                    // 돌쩌귀
+          x.fillStyle = '#6a5020'; x.fillRect(px - 1, mid - 1, 2, 2);
           x.restore();
         }
         const idle = t - S.last;
@@ -96321,11 +96309,10 @@ window.P2_ART = {
   };
   function drawProp(P, X, Y, t) {
     const g = G(), x = g.ctx, k = P.kind, s = P.st || {};
-    if (k === 'body') {                                                       // 어둠 속 덩어리(외투) · 모자 · 손 하나 · 놓친 총(피 없음)
+    if (k === 'body') {                                                       // 어둠 속 덩어리(외투) · 모자 · 놓친 총(피 없음)
       x.fillStyle = '#16131a'; x.beginPath(); x.ellipse(X - 4, Y + 10, 13, 5, -0.1, 0, Math.PI * 2); x.fill();
       x.fillStyle = '#100e14'; x.beginPath(); x.ellipse(X - 17, Y + 9, 4, 4, 0, 0, Math.PI * 2); x.fill();
-      const tw = s.twitch != null && t - s.twitch >= 0 && t - s.twitch < 360 ? (t - s.twitch < 180 ? 1 : 0) : 0;
-      g.rect(X + 8, Y + 9, 5, 3, '#b89a80'); g.rect(X + 13, Y + 9 - tw, 2, 1, '#b89a80'); g.rect(X + 13, Y + 11, 2, 1, '#a88a70');   // 손 · 손가락(한 번 움직이고 멈춘다)
+      // 손 · 손가락 칸은 그리지 않고(사용자 12-13) — 외투 덩어리 · 모자 · 놓친 총만
       g.rect(X + 15, Y + 5, 12, 2, '#2a2018'); g.rect(X + 22, Y + 5, 6, 1, '#6a6a70');                                                   // 놓친 총
       return;
     }
@@ -97274,22 +97261,22 @@ window.P2_ART = {
     });
   }
 
-  /* ================================================================ p2depart — 저녁 고물에서 멀어지는 섬(코드 그림 — 임시) · 품을 누르는 손 → 검정 */
+  /* ================================================================ p2depart — 저녁 고물에서 멀어지는 섬(코드 그림 — 임시) · 품 쪽 천 스치는 소리 → 검정(손은 그리지 않고 — 사용자 12-13) */
   function stDepart(a) {
     const s4 = S4(), g = G(), K2 = ST.kit2 || {}, MS = a.ms != null ? +a.ms : 12000, BL = 1400;
+    let rustled = false;
     if (!s4 || !K2.drawSea) return Promise.resolve({ ok: false });
     return s4.mount({ name: 'p2_depart', opaque: true, IN: 900, OUT: 1,
       exit() { try { MC.fx.fade(1, 0); } catch (_) {} },
-      update(sc) { if (sc.t >= MS + BL) sc.end({ ok: true }); },
+      update(sc) { if (!rustled && sc.t >= MS * 0.55) { rustled = true; snd('cloth_slip', { gain: 0.22, pitch: 0.9 }); } if (sc.t >= MS + BL) sc.end({ ok: true }); },
       render(sc) {
         const t = sc.t, Q0 = K2.isleGeo(), k = ease(t / MS), s = 1.15 - 0.75 * k, iw = Math.max(6, Math.round(Q0.iw * s)), ih = Math.round(iw * 0.3);
         const Q = Object.assign({}, Q0, { iw, ih, ix: Math.round(g.W * 0.42 - iw / 2) });
         K2.drawSea(Q, 0.55 - 0.45 * k, t); K2.drawIsle(Q, 0, 'dusk');
         g.ditherFill('#1a1028', Math.round(k * 7));                                // 어스름에 묻힌다
         g.rect(0, g.H - 30, g.W, 30, '#1a120c'); g.rect(0, g.H - 31, g.W, 2, '#3a281c');   // 고물 뱃전
-        const x = g.ctx, W = g.W, H = g.H, hk = ease((t - MS * 0.55) / 1600);      // 사내의 어깨(오른쪽 아래) — 손이 품으로
+        const x = g.ctx, W = g.W, H = g.H;      // 사내의 어깨(오른쪽 아래)만 — 손은 그리지 않고 천 스치는 소리만(사용자 12-13)
         x.fillStyle = '#0c0908'; x.beginPath(); x.moveTo(W, H - 120); x.quadraticCurveTo(W - 60, H - 110, W - 80, H - 30); x.lineTo(W - 90, H); x.lineTo(W, H); x.closePath(); x.fill(); x.beginPath(); x.ellipse(W - 14, H - 146, 30, 34, 0, 0, Math.PI * 2); x.fill();
-        if (hk > 0) { x.fillStyle = '#2a1e18'; x.beginPath(); x.ellipse(W - 46 + (1 - hk) * 30, H - 70 - hk * 6, 11, 8, -0.4, 0, Math.PI * 2); x.fill(); }
         tempTag('#6a6480');
         if (t > MS) g.ditherFill('#000000', Math.round(clamp((t - MS) / BL, 0, 1) * 16));
       }
@@ -97328,7 +97315,7 @@ window.P2_ART = {
 // p2_story_kit5.js (v1 12-10 다) — 1막 앞 장면 셋(작은 돌 넷 · 자코포의 배 · 영국 양반의 요트)에 쓰는 새 틀(op p2…). 장면 자료는 p2_story_pro5.js.
 // 부르는 곳: 이벤트 목록의 {op:"p2gems" · "p2crew" · "p2unrope" · "p2still" · "p2panel" · "p2voyage" · "p2helm" · "p2trim" · "p2dusk" · "p2tip" · "p2vista" · "p2loop" · "p2fx5"}.
 // 그림 규칙: 1부 AI 그림 · 2부 제미나이 그림은 형태를 손대지 않는다(리보르노 · 제노바 곳 그림은 원본 그대로 화면 폭에 맞춰 얹기만, 1부 궤짝 그림 그대로).
-//   그림이 없는 것(손바닥의 보석 · 저울 · 금화 · 밧줄 기둥 · 침대 판자 · 해도의 배 말 · 요트 · 바다 · 돛)은 코드로 그린 임시 그림이고 화면 구석에 「임시 그림」을 붙인다.
+//   그림이 없는 것(가죽 주머니 위의 보석 · 저울 · 금화 · 밧줄 기둥 · 침대 판자 · 해도의 배 말 · 요트 · 바다 · 돛)은 코드로 그린 임시 그림이고 화면 구석에 「임시 그림」을 붙인다.
 //   맵에 놓이는 코드 그림(진열대 · 작은 배 · 요트 · 조선소 선대 등)은 kit4의 sprMake로 도트 그림으로 구워 1부 물건처럼 놓는다.
 // 조작 규칙: 폰 한 손가락(누르기 · 길게 누르기 · 한 번 끌기). 손을 안 대면 30초 뒤부터 저절로. 고르는 조작(작은 돌 고르기 · 돛줄)은 20초 동안 정답 쪽 손가락을 띄우지 않는다.
 (function (MC) { 'use strict';
@@ -97462,19 +97449,18 @@ window.P2_ART = {
       draw() { if (this.on) drawTip(L[this.i]); } };
   }
 
-  /* ================================================================ 손 · 그림 조각 */
-  function palm(cx, cy, rx, ry, sleeve) {                                       // 펼친 손바닥(아래에서 뻗음) — 엄지 왼쪽
-    const g = G(), x = g.ctx;
-    x.fillStyle = sleeve || '#4a5a7a'; x.fillRect(cx - rx * 0.55, cy + ry * 0.6, rx * 1.1, g.H);                     // 소매(화면 아래 밖까지)
-    x.fillStyle = INK; x.beginPath(); x.ellipse(cx, cy, rx + 2, ry + 2, 0, 0, Math.PI * 2); x.fill();
-    for (let i = 0; i < 4; i++) { const fx = cx - rx * 0.6 + i * rx * 0.42; x.beginPath(); x.ellipse(fx + 4, cy - ry * 0.95, rx * 0.17 + 2, ry * 0.55 + 2, 0, 0, Math.PI * 2); x.fill(); }
-    x.beginPath(); x.ellipse(cx - rx * 1.02, cy - ry * 0.05, rx * 0.2 + 2, ry * 0.5 + 2, -0.6, 0, Math.PI * 2); x.fill();
-    x.fillStyle = SKIN; for (let i = 0; i < 4; i++) { const fx = cx - rx * 0.6 + i * rx * 0.42; x.beginPath(); x.ellipse(fx + 4, cy - ry * 0.95, rx * 0.17, ry * 0.55, 0, 0, Math.PI * 2); x.fill(); }
-    x.beginPath(); x.ellipse(cx - rx * 1.02, cy - ry * 0.05, rx * 0.2, ry * 0.5, -0.6, 0, Math.PI * 2); x.fill();
-    x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); x.fill();
-    x.fillStyle = SKIN_D; x.beginPath(); x.ellipse(cx + 2, cy + 3, rx * 0.7, ry * 0.55, 0, 0, Math.PI * 2); x.fill();
-    x.fillStyle = SKIN; x.beginPath(); x.ellipse(cx, cy, rx * 0.66, ry * 0.5, 0, 0, Math.PI * 2); x.fill();
-    x.strokeStyle = SKIN_D; x.lineWidth = 1; x.beginPath(); x.moveTo(cx - rx * 0.6, cy - ry * 0.2); x.quadraticCurveTo(cx, cy + ry * 0.1, cx + rx * 0.7, cy - ry * 0.35); x.stroke();
+  /* ================================================================ 펼친 가죽 주머니 · 그림 조각 */
+  function palm(cx, cy, rx, ry) {                                               // 펼친 짙은 가죽 주머니(보석 받침) — 손은 그리지 않고(사용자 12-13). 아래로 주머니 목 · 끈이 화면 밖까지
+    const g = G(), x = g.ctx, RX = rx + 10, RY = ry + 8;
+    x.fillStyle = INK; x.fillRect(cx - rx * 0.28 - 1, cy + RY * 0.7, rx * 0.56 + 2, g.H);
+    x.fillStyle = '#3a2416'; x.fillRect(cx - rx * 0.28, cy + RY * 0.7, rx * 0.56, g.H);                               // 주머니 목(아래 화면 밖까지)
+    x.fillStyle = '#5a3a22'; for (let i = 0; i < 3; i++) x.fillRect(cx - rx * 0.2 + i * rx * 0.18, cy + RY * 0.8, 2, g.H);   // 목의 주름
+    x.fillStyle = INK; x.beginPath(); x.ellipse(cx, cy, RX + 2, RY + 2, 0, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#4a2e1a'; x.beginPath(); x.ellipse(cx, cy, RX, RY, 0, 0, Math.PI * 2); x.fill();                    // 펼친 가죽 바깥(짙게)
+    x.fillStyle = '#2e1c10'; for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; x.beginPath(); x.ellipse(cx + Math.cos(a) * RX * 0.86, cy + Math.sin(a) * RY * 0.86, 4, 2, a, 0, Math.PI * 2); x.fill(); }   // 가장자리 주름
+    x.fillStyle = '#6a4428'; x.beginPath(); x.ellipse(cx, cy, rx * 0.82, ry * 0.7, 0, 0, Math.PI * 2); x.fill();          // 안쪽 가죽(조금 밝게)
+    x.fillStyle = '#7a5232'; x.beginPath(); x.ellipse(cx - rx * 0.2, cy - ry * 0.2, rx * 0.4, ry * 0.25, 0, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = '#c8a060'; x.lineWidth = 1; x.beginPath(); x.moveTo(cx + rx * 0.28, cy + RY * 0.75); x.quadraticCurveTo(cx + rx * 0.5, cy + RY * 1.1, cx + rx * 0.4, g.H); x.stroke();   // 여밈 끈
   }
   function gem(X, Y, r, c, lift) {                                               // 세공한 돌 하나(마름모 · 빛)
     const g = G(), x = g.ctx;
@@ -97487,8 +97473,8 @@ window.P2_ART = {
   function coinStack(X, Y, n, big) { const g = G(); for (let j = 0; j < n; j++) { g.rect(X - 1, Y - j * 2 - 1, (big ? 12 : 10) + 2, 3, '#4a3008'); g.rect(X, Y - j * 2, big ? 12 : 10, 2, j % 2 ? '#c89a30' : '#e8c048'); } g.rect(X + 2, Y - n * 2 + 1, big ? 7 : 5, 1, '#fff0a0'); }
   function pouch(X, Y, s) { const g = G(), x = g.ctx; s = s || 1; x.fillStyle = INK; x.beginPath(); x.ellipse(X, Y, 9 * s + 1, 8 * s + 1, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = '#7a5434'; x.beginPath(); x.ellipse(X, Y, 9 * s, 8 * s, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = '#9a7048'; x.beginPath(); x.ellipse(X - 3 * s, Y - 2 * s, 4 * s, 3 * s, 0, 0, Math.PI * 2); x.fill(); g.rect(Math.round(X - 4 * s), Math.round(Y - 9 * s), Math.round(8 * s), Math.round(3 * s), '#5a3a22'); g.rect(Math.round(X - 5 * s), Math.round(Y - 7 * s), Math.round(10 * s), 1, '#c8a060'); }
 
-  /* ================================================================ p2gems — 작은 돌 넷(손바닥에서 고르기 · 확대경 · 저울 · 금화 받기) */
-  // mode 'sort': 품의 보석이 손바닥에 펼쳐진다(열둘). 가장 작은 넷을 끌어 위쪽 천으로 따로 놓는다 — 큰 것을 끌면 손이 멈추고 제자리로. 넷이 모이면 나머지가 품으로
+  /* ================================================================ p2gems — 작은 돌 넷(펼친 주머니에서 고르기 · 확대경 · 저울 · 금화 받기) */
+  // mode 'sort': 품의 보석이 펼친 가죽 주머니 위에(열둘 — 손은 그리지 않고, 사용자 12-13). 가장 작은 넷을 끌어 위쪽 천으로 따로 놓는다 — 큰 것을 끌면 돌이 조금 따라오다 제자리로. 넷이 모이면 주머니가 여며져 아래로
   // mode 'loupe': 보석상이 확대경을 눈에 끼우고 돌 넷을 하나씩 돌린다(오래) — 누름 없음
   // mode 'scale': 저울 — 돌을 올린다, 눈금이 멈추기도 전에 위의 그림자(보석상)가 고개를 든다 — 누름 없음
   // mode 'coins': 금화를 열 닢씩 쌓아 민다 — 누를 때마다 한 무더기(둘), 둘째에 더 무겁게. 끝에 돌 넷이 작은 주머니로
@@ -97577,7 +97563,7 @@ window.P2_ART = {
     return s4.mount({ hold: a.hold | 0, name: 'p2_gems_sort', opaque: true, IN: 500, OUT: 500,
       exit() { K.gems = {}; },
       update(sc) {
-        if (!S.clink0 && sc.t > 300) { S.clink0 = 1; for (let i = 0; i < 4; i++) later(i * 110, () => snd('_clink', { gain: 0.22, pitch: 1.2 + Math.random() * 0.5 })); }   // 돌이 손바닥에서 서로 부딪는 소리
+        if (!S.clink0 && sc.t > 300) { S.clink0 = 1; for (let i = 0; i < 4; i++) later(i * 110, () => snd('_clink', { gain: 0.22, pitch: 1.2 + Math.random() * 0.5 })); }   // 돌이 주머니 위에서 서로 부딪는 소리
         if (S.stuck && sc.t - S.stuck.t0 >= 380) { const s = S.stuck.s, h = home(s); s.ret = { t0: sc.t, x: h[0] + S.stuck.dx, y: h[1] + S.stuck.dy }; S.stuck = null; snd('thud', { gain: 0.12, pitch: 1.6 }); }
         if (S.doneT >= 0) { if (sc.t - S.doneT >= 1500) sc.end({ ok: true }); return; }
         if (sc.t - S.last >= AUTO && !S.drag && (S.auto < 0 || sc.t - S.auto >= AUTO_STEP)) { S.auto = sc.t; const s = L.find(q => q.small && q.placed < 0); if (s) place(sc, s, true); }
@@ -97596,9 +97582,9 @@ window.P2_ART = {
         g.clear('#1e2430'); for (let y = 0; y < H; y += 4) g.rect(0, y, W, 1, '#242a38');       // 외투 안감(어둡게)
         const c = Q.cloth; g.rect(c[0] - 1, c[1] - 1, c[2] + 2, c[3] + 2, '#05060c'); g.rect(c[0], c[1], c[2], c[3], '#3a2e48'); g.rect(c[0], c[1], c[2], 1, '#5a4a6a');   // 따로 놓을 천(손수건)
         for (let n = 0; n < 4; n++) { const p = slot(n); g.rect(p[0] - 1, p[1] + 4, 3, 1, '#2a2238'); }
-        const k = S.doneT >= 0 ? ease((t - S.doneT - 200) / 900) : 0;                // 넷이 모이면 나머지가 품으로(손이 아래로)
+        const k = S.doneT >= 0 ? ease((t - S.doneT - 200) / 900) : 0;                // 넷이 모이면 주머니가 여며져(폭이 좁아지며) 아래로
         const dy = Math.round(k * H * 0.6);
-        palm(Q.cx, Q.cy + dy, Q.rx, Q.ry);
+        palm(Q.cx, Q.cy + dy, Math.round(Q.rx * (1 - 0.4 * k)), Math.round(Q.ry * (1 - 0.15 * k)));
         for (const s of L) { if (s.placed >= 0) continue; const p = posOf(s, t); gem(Math.round(p[0]), Math.round(p[1] + (S.drag && S.drag.s === s ? 0 : dy)), s.r, s.col, S.drag && S.drag.s === s); }
         for (const s of L) if (s.placed >= 0) { const p = posOf(s, t); gem(Math.round(p[0]), Math.round(p[1]), s.r, s.col); }
         const idle = t - Math.max(S.last, 400);
@@ -97612,7 +97598,7 @@ window.P2_ART = {
   }
 
   /* ================================================================ p2still — 짧은 코드 컷(임시 그림) */
-  // kind 'compass': 자코포가 놋 나침반을 두 손으로 들어 해에 비춰 본다 · 'give': 동전 주머니를 자코포 손에(한 번 누름) — 받은 손이 무게에 한 번 내려간다
+  // kind 'compass': 놋 나침반이 해에 비춰 떠오른다 · 'give': 동전 주머니가 자코포 쪽으로 건너간다(한 번 누름) — 받은 자리에서 무게에 한 번 내려간다(손은 그리지 않고 — 사용자 12-13)
   // kind 'jcut': [컷 cm2_a1_jacopo] 돛을 올리는 자코포의 작은 배 · 부두에 선 신드바드(끝에 검정)
   function stStill(a) {
     const s4 = S4(), U = U1(), g = G(), kind = a.kind;
@@ -97634,7 +97620,7 @@ window.P2_ART = {
           for (let y = 0; y < H; y++) g.rect(0, y, W, 1, lerpC('#7ab0e0', '#dceaf4', y / H));
           const sx = Math.round(W * 0.66), sy = Math.round(H * 0.2); for (let i = 5; i >= 1; i--) { x.save(); x.globalAlpha = 0.12; x.fillStyle = '#fff8d8'; x.beginPath(); x.arc(sx, sy, 10 + i * 9, 0, Math.PI * 2); x.fill(); x.restore(); } x.fillStyle = '#fffbe8'; x.beginPath(); x.arc(sx, sy, 11, 0, Math.PI * 2); x.fill();
           const up = ease(t / 1400), cx = Math.round(W * 0.5 + up * W * 0.08), cy = Math.round(H * 0.72 - up * H * 0.36);
-          for (const sd of [-1, 1]) { x.fillStyle = '#5a3a2a'; x.fillRect(cx + sd * 26 - 9, cy + 10, 18, H); x.fillStyle = SKIN; x.beginPath(); x.ellipse(cx + sd * 22, cy + 6, 11, 14, sd * 0.3, 0, Math.PI * 2); x.fill(); x.fillStyle = SKIN_D; x.fillRect(cx + sd * 22 - 6, cy + 14, 12, 3); }   // 두 손(자코포 — 소매는 화면 아래 밖까지)
+          // 두 손은 그리지 않고(사용자 12-13) — 해에 비춘 놋 나침반만 떠오른다
           x.fillStyle = INK; x.beginPath(); x.arc(cx, cy, 19, 0, Math.PI * 2); x.fill(); x.fillStyle = BRASS[1]; x.beginPath(); x.arc(cx, cy, 18, 0, Math.PI * 2); x.fill(); x.fillStyle = '#e8dcc0'; x.beginPath(); x.arc(cx, cy, 13, 0, Math.PI * 2); x.fill();
           x.save(); x.translate(cx, cy); x.rotate(-0.21 + Math.sin(t * 0.012) * 0.25 * Math.exp(-t / 1200)); x.fillStyle = '#a8392a'; x.beginPath(); x.moveTo(0, -11); x.lineTo(3, 0); x.lineTo(-3, 0); x.closePath(); x.fill(); x.fillStyle = '#2a2a30'; x.beginPath(); x.moveTo(0, 11); x.lineTo(3, 0); x.lineTo(-3, 0); x.closePath(); x.fill(); x.restore();
           if (Math.sin(t * 0.008) > 0.3) { g.px(cx - 8, cy - 9, '#ffffff'); g.px(cx - 7, cy - 10, '#ffffff'); g.px(cx - 9, cy - 8, '#fff0c0'); }   // 유리에 비친 해
@@ -97643,10 +97629,8 @@ window.P2_ART = {
         if (kind === 'give') {
           woodBg(g, '#6a6a70', '#5a5a60');                                       // 부두 돌바닥
           const k = S.tapT >= 0 ? ease((t - S.tapT) / 380) : 0, dip = S.tapT >= 0 ? Math.round(Math.sin(clamp((t - S.tapT - 380) / 420, 0, 1) * Math.PI) * 7) : 0;
-          const jx = Math.round(W * 0.5), jy = Math.round(H * 0.3) + dip;          // 자코포의 손(위에서 내민다)
-          x.fillStyle = '#5a3a2a'; x.fillRect(jx - 10, 0, 20, jy - 6); x.fillStyle = SKIN; x.beginPath(); x.ellipse(jx, jy, 16, 11, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = SKIN_D; x.beginPath(); x.ellipse(jx, jy + 2, 11, 6, 0, 0, Math.PI * 2); x.fill();
+          const jx = Math.round(W * 0.5), jy = Math.round(H * 0.3) + dip;          // 주머니가 닿는 자리(자코포 쪽 — 손은 그리지 않고, 무게에 한 번 내려감 · 사용자 12-13)
           const sx = Math.round(W * 0.46), sy = Math.round(H * 0.74), py = Math.round(sy - 12 + (jy - 2 - (sy - 12)) * k);
-          x.fillStyle = '#e8e0d0'; x.fillRect(sx - 9, sy + 6, 18, H); x.fillStyle = SKIN; x.beginPath(); x.ellipse(sx, sy, 14, 10, 0, 0, Math.PI * 2); x.fill();   // 신드바드의 손(아래에서)
           pouch(Math.round(sx + (jx - sx) * k), py, 1.0);
           if (S.tapT < 0 && t > 450 && t - Math.max(S.last, 450) >= (S.last === 0 ? 900 : 4000)) U.hintHand(sx, sy - 10, 12, 'tap', '#6a6a70');
           tempTag('#d8d4cc'); return;
