@@ -91781,7 +91781,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-15 바 (하이데 둘)';
+  P2.BUILD = '연습판 v1 · 12-15 사 (자니나 ①②)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -95398,6 +95398,8 @@ window.P2_ART = {
   ST.orderVam = ['vam1', 'vam2'];
   //   [12-15 차] + hay1 · hay2 · hay(「콘스탄티노플」 둘을 이어서 — 하이데)
   ST.orderHay = ['hay1', 'hay2'];
+  //   [12-15 카] + jan1 · jan2 · jan(「자니나」를 이어서 — 지금 ①②. 다음 담당이 jan3 · jan4를 넣으면 저절로 이어짐 — 없는 장면은 여는 자리에서 거른다)
+  ST.orderJan = ['jan1', 'jan2', 'jan3', 'jan4'];
   // [12-10 차] 고르는 화면 · 주소에서 sep3 · sep를 열면 ST.sepPick — 결말 첫 화면이 기본 결말 ㄱ + 은혜 둘(코클레스 · 페늘롱)을 보인다(kit11 endInfo · 주소 &end= &grace=가 먼저). 장면이 끝나면 내림
   ST.open = function (name, back) {
     ST.sepPick = name === 'sep' || name === 'sep3';
@@ -95413,6 +95415,7 @@ window.P2_ART = {
     if (name === 'ali') return ST.playSeq(ST.orderAli, { back });
     if (name === 'vam') return ST.playSeq(ST.orderVam, { back });
     if (name === 'hay') return ST.playSeq(ST.orderHay, { back });
+    if (name === 'jan') return ST.playSeq(ST.orderJan.filter(id => ST.scenes[id]), { back });
     if (name === 'mor') return ST.playSeq(ST.orderMor, { back });
     if (name === 'pro') return ST.playSeq(ST.order, { back });
     if (name === 'a1') return ST.playSeq(ST.orderA1, { back });
@@ -95469,7 +95472,8 @@ window.P2_ART = {
     const list10 = [['ali1', '바르도의 마당'], ['ali2', '떠나는 배']].filter(it => ST.scenes[it[0]]);   // [12-13 바] 「튀니스」 둘(대본 장면 머리의 이름 ① 바르도의 마당 · ② 떠나는 배)
     const list11 = [['vam1', '로마 길'], ['vam2', '무릎 꿇은 두목']].filter(it => ST.scenes[it[0]]);   // [12-15 자] 「로마 길」 둘(대본 장면 머리의 이름 ① 로마 길 · ② 무릎 꿇은 두목)
     const list12 = [['hay1', '엘 코비르의 방'], ['hay2', '안채의 문']].filter(it => ST.scenes[it[0]]);   // [12-15 차] 「콘스탄티노플」 둘(대본의 곳 이름 · 장면 머리의 이름 ① 엘 코비르의 방 · ② 안채의 문)
-    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }, { title: '「로마 길」', all: 'vam', allT: '둘을 이어서 보기', list: list11 }, { title: '「콘스탄티노플」', all: 'hay', allT: '둘을 이어서 보기', list: list12 }].filter(q => q.list.length);
+    const list13 = [['jan1', '호수와 성채'], ['jan2', '성벽 위'], ['jan3', '섬의 정자 터'], ['jan4', '수도원의 종이']].filter(it => ST.scenes[it[0]]);   // [12-15 카] 「자니나」(대본 장면 머리의 이름 ① 호수와 성채 · ② 성벽 위 · ③ 섬의 정자 터 · ④ 수도원의 종이 — 넣은 것만 보임)
+    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }, { title: '「로마 길」', all: 'vam', allT: '둘을 이어서 보기', list: list11 }, { title: '「콘스탄티노플」', all: 'hay', allT: '둘을 이어서 보기', list: list12 }, { title: '「자니나」', all: 'jan', allT: (['', '', '둘', '셋', '넷'][list13.length] || '') + '을 이어서 보기', list: list13 }].filter(q => q.list.length);
     const gap = 10, n = groups.reduce((s, q) => s + q.list.length + 1, 0), fixed = groups.length * (18 + 44 + 16) + 14 + 48 + 12;
     const bh = clamp(Math.floor((H - top - fixed - (n - 1) * gap - 6) / n), 50, 64), bb = Math.min(52, bh);
     const content = groups.reduce((s, q, i) => s + (i ? 8 : 18) + 44 + bh + 16 + q.list.length * (bh + gap), 0) + (14 - gap) + bb + 18;
@@ -95805,6 +95809,7 @@ window.P2_ART = {
     tit1: { dantes: 'pt2_wilmore' }, tit2: { dantes: 'pt2_edmond' },   // [12-13 라] 새 이름 둘 — ① 윌모어 · ② 백작(백작 전용 초상이 아직 없어 짧은 검은 수염 얼굴 pt2_edmond를 임시로)
     cre1: { dantes: 'pt2_edmond' }, cre2: { dantes: 'pt2_edmond' },   // [12-13 마] 로마 셈방 둘 — 백작(전용 초상이 아직 없어 pt2_edmond 임시)
     ali1: { dantes: 'pt2_edmond' }, ali2: { dantes: 'pt2_edmond' },   // [12-13 바] 튀니스 둘 — 백작(전용 초상이 아직 없어 pt2_edmond 임시)
+    jan1: { dantes: 'pt2_edmond' }, jan2: { dantes: 'pt2_edmond' },   // [12-15 카] 자니나 ①② — 백작(pt2_edmond 임시). 노인 · 보초는 초상 없이 이름표만 (③④도 여기에 더함)
     hay1: { dantes: 'pt2_edmond' }, hay2: { dantes: 'pt2_edmond' },   // [12-15 차] 콘스탄티노플 둘 — 백작(pt2_edmond 임시). 엘 코비르 · 하이데는 초상 없이 이름표만
     vam1: { dantes: 'pt2_edmond' }, vam2: { dantes: 'pt2_edmond' }   // [12-15 자] 로마 길 둘 — 백작(전용 초상이 아직 없어 pt2_edmond 임시). 밤파는 초상 없이 이름표만
   };
@@ -113052,6 +113057,442 @@ window.P2_ART = {
 })(window.MC);
 
 </script>
+<script>/* ==== monte2/src/p2_story_kit18.js ==== */
+// p2_story_kit18.js (v1 12-15 카) — 「자니나」 장면들(ev_a2_janina_1 호수와 성채 · ev_a2_janina_2 성벽 위 — 뒤 둘 ③ 섬의 정자 터 · ④ 수도원의 종이는 다음 담당이 같은 파일에 이어 넣는다)의 걷는 그림 · 틀(op).
+//   부르는 곳: p2_story_pro18.js. 이름 앞가지 p2ja · 깃발 p2ja. · 틀 이름 끝 18.
+//   [12-15 사용자 「그림은 되도록 코드로 그리지 않는다」] 이 파일은 그림을 그리지 않는다:
+//     · 사람 = 1부 걷는 그림의 색만 바꾼 사본(ST.recolor — 칸 그대로). 노인(1부 파리아 절름발이 그림 — 굽은 등) · 오스만 보초(1부 경비병 그림).
+//     · 맵 칸 · 물건은 1부 town 타일과 1부 맵 물건 · 타일 그림만(pro18).
+//     · 무덤 글자 · 문짝의 흰 판자 · 비는 그리지 않는다 — 가까이 당기기 · 대사 · 소리로.
+//   새 틀: p2air18(바탕 소리 — 바람 · 호수 물결 · 노인의 비질. 비질하는 동안 노인이 좌우로 몸을 돌린다)
+//   ③④를 이을 때: K.told('a' 그 딸에게서 · 'b' 뱃사람 노래에서)에 ①의 고름이 남는다(이어 보기 · 시험 주소 &told=b). 하이데 걷는 그림이 필요하면 ST.kit17.makeSprites()(ch_p2h_haydee).
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const S4 = () => MC.ch1 && MC.ch1.s4u;
+  const snd = (id, o, fb, fo) => { const s = S4(); if (s) return s.snd(id, o, fb, fo); try { MC.sfx.play(id, o); } catch (_) {} return null; };
+  const now = () => performance.now();
+  const actor = id => (MC.field && MC.field.actor && MC.field.actor(id)) || null;
+  const q = (MC.cfg && MC.cfg.q) || {};
+  const K = ST.kit18 = { OLD: 'ch_p2ja_old', GUARD: 'ch_p2ja_guard', q, air: { kind: null, broom: false }, told: (q.told === 'b' ? 'b' : null) };
+  K.aliOn = () => q.ali !== '0';                                               // 알리가 일행에 있음(튀니스 뒤 — 기본). 시험 주소 &ali=0 = 없는 판
+  K.toldNow = () => K.told || 'a';                                             // ②만 따로 열 때는 〈가〉(그 딸에게서)
+
+  /* ================================================================ 사람 색(1부 걷는 그림 칸 그대로 · 색만) */
+  function makeSprites() {
+    const D = MC.data && MC.data.sprites; if (!D || !D.spr || !ST.recolor) return;
+    const rc = (from, to, pal, over, skip) => { if (D.spr[to + '_down_0']) return; try { ST.recolor(from, to, pal, over, skip); } catch (e) { console.warn('[p2.kit18] recolor', to, e); } };
+    // 노인(옛 수비대 사람): 1부 파리아 절름발이 그림(굽은 등 · 흰 수염) — 흰 머리 그대로, 겉옷을 해진 흰 옷(c · C)으로, 띠 · 조끼 자리(x · y)를 짙은 밤색으로, 살은 볕에 그을게
+    rc('ch_faria2_limp', K.OLD, 'p2ja_old', { s: '#c8946a', S: '#946446', l: '#dcae86', c: '#e4ddcc', C: '#a8a090', x: '#4a2e22', y: '#5a3626', Y: '#3a2218', n: '#5a3626', N: '#3a2218', i: '#4a2e22', I: '#2e1c14' });
+    // 오스만 보초: 1부 경비병 그림 — 모자(x · X)를 붉은 펠트 모자 색으로, 짙은 남색 윗옷, 흰 바지
+    rc('ch_guard', K.GUARD, 'p2ja_guard', { x: '#9a1c24', X: '#c4343a', r: '#1a1a20', R: '#101014', y: '#b89a48', c: '#1e2a48', C: '#121a30', w: '#e8e2d2', W: '#b0a894', p: '#e8e2d2', P: '#b0a894', s: '#c8946a', S: '#946446' });
+  }
+  K.makeSprites = makeSprites;
+
+  /* ================================================================ p2air18 — 바탕 소리 {kind:'pass'|'fort'|'wall'|null, broom} */
+  //   pass(고개) = 바람이 잦고 호수 물결이 멀리 · fort(성 안) = 바람 약하게 · wall(성벽 위) = 바람 + 물결 가까이.
+  //   broom = 노인의 비질(1부 흙 소리를 높게 · 짧게) — 비질하는 동안 노인(id old)이 좌우로 몸을 돌린다(걷는 그림의 방향만).
+  let airIv = 0, airT = {};
+  function airTick() {
+    if (!ST.active || !K.air.kind) return;
+    const t = now(), k = K.air.kind;
+    if (t >= airT.wind) { airT.wind = t + (k === 'pass' ? 3200 : k === 'wall' ? 4200 : 7000) + Math.random() * 4000; snd('wind_gust', { gain: k === 'fort' ? 0.025 : 0.05, pitch: 0.7 + Math.random() * 0.15 }); }
+    if (k !== 'fort' && t >= airT.lap) { airT.lap = t + 2600 + Math.random() * 2600; snd('_lap', { gain: k === 'wall' ? 0.05 : 0.025, pitch: 0.85 + Math.random() * 0.1 }, 'wave', { gain: 0.015, pitch: 0.8 }); }
+    if (K.air.broom && t >= airT.broom) {
+      airT.broom = t + 1050 + Math.random() * 350;
+      snd('_dirt', { gain: 0.05, pitch: 1.5 + Math.random() * 0.2 }, 'cloth_slip', { gain: 0.04, pitch: 1.7 });
+      const o = actor('old'); if (o && !o.moving) { airT.side = !airT.side; try { MC.field.face('old', airT.side ? 'left' : 'right'); } catch (_) {} }
+    }
+  }
+  function airOp(c) {
+    if (c.kind === undefined) { if (c.broom != null) { K.air.broom = !!c.broom; airT.broom = now() + 300; if (c.broom && !airIv && K.air.kind) airIv = setInterval(airTick, 120); } return; }
+    K.air.kind = c.kind || null; K.air.broom = !!c.broom; airT = { wind: now() + 1200, lap: now() + 800, broom: now() + 300, side: false };
+    if (K.air.kind && !airIv) airIv = setInterval(airTick, 120);
+    if (!K.air.kind && airIv) { clearInterval(airIv); airIv = 0; }
+  }
+
+  /* ---------------------------------------------------------------- 정리 · op */
+  ST.kit18Off = () => { airOp({ kind: null }); };
+  { const po = ST.propsOff; ST.propsOff = () => { if (po) po(); ST.kit18Off(); }; }
+  const O = MC.events.ops;
+  O.p2air18 = c => airOp(c || {});
+  O.p2told18 = c => { K.told = (c && c.v) || null; };                          // ①의 고름(〈가〉 a · 〈나〉 b)을 ②~④에 넘긴다
+  if (MC.events.instant && MC.events.instant.add) for (const k of ['p2air18', 'p2told18']) MC.events.instant.add(k);
+})(window.MC);
+
+</script>
+<script>/* ==== monte2/src/p2_story_pro18.js ==== */
+// p2_story_pro18.js (v1 12-15 카) — 「자니나」 장면 자료: ev_a2_janina_1(호수와 성채) · ev_a2_janina_2(성벽 위)
+//   (대본 docs/part2_scenario 안 세밀판 파일 6(12-08)의 712~860줄. 뒤 둘 ③ ev_a2_janina_3 섬의 정자 터(861~936줄) · ④ ev_a2_janina_4 수도원의 종이(937~1023줄)는 다음 담당이 이 파일 · kit18에 이어 넣는다.)
+//   부르는 곳: p2_story.js(P2.story.play · playSeq · ?scene=jan1 · jan2 · jan). 새 틀(op)과 걷는 그림은 p2_story_kit18.js.
+// 대사는 대본 글자 그대로(「 / 」 자리 = 줄바꿈 \n). 대사 창이 한 줄 13자라 13자를 넘는 줄은 낱말을 그대로 두고 줄만 더 나눴다(석 줄까지).
+//   「>」 줄 · 〔 〕 지시 · 괄호 지시(「(그리스 말)」 「(기억)」)는 상자가 아니라 움직임 · 소리 · 빛으로. (기억) 하이데 = 초상 없는 기억 목소리(누런 글).
+//   [12-15 사용자 「그림은 되도록 코드로 그리지 않는다」] 이 장면에는 코드로 그린 그림이 없다 — 맵은 1부 town 타일 그대로, 물건은 1부 맵 물건 · 타일 그림(돌 뚜껑 ob_stone_lid · 땅굴 쇠창살 tl_tunnel_bars_top)만, 사람은 1부 걷는 그림 색만.
+//     컷 · 카메라 지시는 맵 위에서(가까이 당기기 · 몸짓 · 소리 · 빛). 받을 그림은 docs/part2_practice/제미나이_요청_앞장면컷_12-16.md 11절(c7_01~).
+//   [12-13 사용자] 손은 그리지 않는다 — 동전을 쥐여 줌 · 비가 손에서 미끄러짐 · 쇠살을 잡음은 누르기 · 소리 · 걸음으로.
+//   이벤트 머리말 (p2ja) · 깃발 p2ja. — 앞 장면 머리말(p2j = 첫머리 갑판)과 겹치지 않게
+// 맵(모두 save:false, 1부 town 타일 — 호수 ~ · 물가 _ · 돌 성벽 F · 새로 메운 성벽 # · 문 D · 돌길 . · 흙길 , · 풀 " · 나무 T · 바위 r · 낮은 지붕 ^):
+//   p2ja_pass = 산길 끝 고개(13×22 — 짧은 폰(360×660, 약 20칸)에서도 고개의 백작과 맞은편 성채가 한 화면에 들게 짧게. 390에서는 위아래가 조금 빔). 아래 고갯길 → 호숫가 길(12줄) → 호수와 섬 → 맞은편 호숫가 성채(문 옆 한 칸이 새 돌)
+//   p2ja_fort · p2ja_wall = 호숫가 성채(13×26, 같은 칸 — 위아래 호수 세 줄씩은 세로 폰 화면을 채우는 몫). 아래 호숫가 길 · 성문(문짝 둘 D) → 마당(작은 모스크 · 쇠살 무덤) → 성벽 계단(10,9) → 성벽 길(8줄) · 호수 쪽 성가퀴(7줄) 너머 호수와 섬
+// 사람: 백작 = ch_p2_count(kit13) · 알리 = ch_p2_ali(kit15) · 노인 · 오스만 보초 = kit18(1부 그림 색만)
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const SPR = (MC.data && MC.data.sprites && MC.data.sprites.spr) || {};
+  const has = n => !!(SPR[n] || SPR[n + '_0'] || SPR[n + '_down_0']);
+  const one = n => (!SPR[n] && !SPR[n + '_down_0'] && SPR[n + '_0']) ? { "sprite": n, "anim": 400 } : { "sprite": n };
+  const sp = (n, fb) => (has(n) ? one(n) : fb && has(fb) ? one(fb) : {});
+
+  /* ---------- 명령 조각(앞 장면과 같은 꼴) ---------- */
+  const SAY = (who, t, face) => Object.assign({ "op": "say", "who": who, "t": t }, face ? { "face": face } : {});
+  const OLD = t => SAY("p2ja_old", t), HMEM = t => SAY("p2ja_hmem", t);
+  const W = ms => ({ "op": "wait", "ms": ms });
+  const F = f => ({ "flag": f }), NF = f => ({ "not": { "flag": f } }), ANY = a => ({ "any": a }), ALL = a => ({ "all": a });
+  const when = (c, t, e) => (e ? { "op": "if", "cond": c, "then": t, "else": e } : { "op": "if", "cond": c, "then": t });
+  const END = { "op": "end" };
+  const CLOSE = { "op": "fade", "to": 0, "ms": 0 };
+  const SET = f => ({ "op": "set", "flag": f });
+  const CALL = ev => ({ "op": "call", "ev": ev });
+  const GLOW = id => ({ "op": "glow", "id": id }), GLOWOFF = id => ({ "op": "glow", "id": id, "off": true });
+  const FACE = (id, dir) => ({ "op": "face", "id": id, "dir": dir });
+  const WALK = to => ({ "op": "p2walk", "to": to });
+  const LOOK = (id, opt) => ({ "op": "p2look", "id": id, "opt": !!opt });
+  const SFX = (id, gain, pitch) => ({ "op": "sfx", "id": id, "gain": gain, "pitch": pitch });
+  const MOVE = (id, path, speed, async) => Object.assign({ "op": "move", "id": id, "path": path, "speed": speed || 300 }, async ? { "async": true } : {});
+  const GOTO = (id, at, face, async) => Object.assign({ "op": "p2goto", "id": id, "at": at }, face ? { "face": face } : {}, async ? { "async": true } : {});
+  const BEAT = n => ({ "op": "p2beat", "n": n });
+  const FADE = (to, ms) => ({ "op": "fade", "to": to, "ms": ms });
+  const MAP = (id, at) => ({ "op": "map", "id": id, "at": at, "trans": "cut" });
+  const HUDOFF = { "op": "hud", "show": false }, LBOFF = { "op": "letterbox", "on": false, "ms": 0 };
+  const LATER = (ms, ev) => ({ "op": "p2later", "ms": ms, "do": [ { "ev": ev } ] });
+  const JUMP = (id, h, ms) => ({ "op": "jump", "id": id, "h": h, "ms": ms || 220 });
+  const ZOOM = (z, at, ms) => Object.assign({ "op": "cam", "zoom": z, "ms": ms != null ? ms : 500 }, at ? { "at": at } : {});
+  const TAP = (id, ms) => ({ "op": "p2waittap", "id": id, "ms": ms || 30000 });
+  const MUS = (fn, args) => ({ "op": "music", "fn": fn, "args": args });
+  const TO = (grade, ms) => ({ "op": "p2act", "do": [ { "grade": grade, "ms": ms } ] });
+  const AIR = o => Object.assign({ "op": "p2air18" }, o);
+  const FOLLOW = ids => ({ "op": "p2follow17", "ids": ids });                    // 따라 걷기는 콘스탄티노플 틀(kit17) 그대로
+  const FOLLOWOFF = { "op": "p2follow17", "on": false };
+  const C = id => '(p2ja)' + id;
+  const CNT = 'ch_p2_count', ALI = 'ch_p2_ali', OLDS = 'ch_p2ja_old', GUARD = 'ch_p2ja_guard';
+  const AS = spr => ({ "op": "sprite", "id": "player", "sprite": spr });
+  const ALIQ = F('p2ja.ali');                                                  // 알리가 일행에 있음(시작 상태 — kit18 K.aliOn)
+
+  /* ---------- 빛 ---------- */
+  const lightOf = (grade, vig, light) => [ { "op": "p2act", "do": [ { "tone": null } ] }, Object.assign({ "op": "grade", "ms": 0 }, grade), { "op": "vignette", "a": vig, "ms": 0 }, Object.assign({ "op": "light", "ms": 0 }, light) ];
+  const FOGL = lightOf({ "sat": 0.62, "tint": "#e6ecf0", "ta": 0.46 }, 0.2, { "dark": 0 });                 // ① 박 1 이른 아침 — 호수에 옅은 안개(희게 흐린 빛)
+  const MORN = { "sat": 0.95, "tint": "#ffe2b4", "ta": 0.14 };                                              // 해가 오르며 안개가 걷힌 빛
+  const LIFT = TO(MORN, 2600);                                                                              // 안개가 걷힌다(기다리지 않음)
+  const FORTL = lightOf({ "sat": 0.9, "tint": "#ffe6c4", "ta": 0.16 }, 0.18, { "dark": 0 });               // ① 박 2 · 3 성 안 — 아침, 회색 돌
+  const WALLL = lightOf({ "sat": 1.0, "tint": "#fff6e8", "ta": 0.08 }, 0.12, { "dark": 0 });               // ② 안개가 다 걷힌 아침 — 호수가 해를 받아 희다
+  const SEPIA = { "sat": 0.4, "tint": "#c8a070", "ta": 0.3 };                                               // 되감기(1부 정자의 밤 — 화면은 지금의 호수, 목소리만)
+
+  /* ---------- 맵 칸 ---------- */
+  const PASS = [ "\"T\"\"r\"\"\"T\"r\"\"", "\"FFFFFFF\"\"T\"\"", "\"F.T...F\"\"\"r\"", "\"F.....F\"\"\"\"T", "\"FF#DFFF\"\"T\"\"", "_____________", "~~~~~~~~~~~~~", "~~~~~~\"T^~~~~", "~~~~~~~\"\"~~~~", "~~~~~~~~~~~~~", "~~~~~~~~~~~~~", "_____________", ",,,,,,,,,,,,,", "\"r\"\"\",,\"T\"\"r\"", "\"\"T\"\",,\"\"\"\"T\"", "\"\"\"\"\"\",,\"r\"\"\"", "T\"r\"\"\",,\"\"T\"\"", "\"\"\"\"\",,\"\"\"\"\"r", "\"T\"\",,\"\"\"T\"\"\"", "\"\"T\"\",,\"T\"r\"\"", "\"\"\"\"\"\",,\"\"\"T\"", "T\"\"r\"\",,\"\"\"\"r" ];
+  const FORT = [ "~~~~~~~~~~~~~", "~~~~~~~~~~~~~", "~~~~~~~~~~~~~", "~~~~~~~~~~~~~", "~~~~\"T^~~~~~~", "~~~~~\"\"~~~~~~", "_____________", "FFFFFFFFFFFFF", "F...........F", "FFFFFFFFFF.FF", "FFFFF.......F",
+    "F#W#D.......F", "F...........F", "F...........F", "F.T.......T.F", "F...........F", "F\"\".......\"\"F", "F...........F", "FFFFFD..DFFFF", ",,,,,,..,,,,,",
+    "_____________", "~~~~~~~~~~~~~", "~~~~~~~~~~~~~", "~~~~~~~~~~~~~", "~~~~~~~~~~~~~", "~~~~~~~~~~~~~" ];
+
+  let installed = false;
+  function install() {
+    if (installed) return; installed = true;
+    const R1 = ST.scenes.reg1 || (ST.wipScenes && ST.wipScenes.reg1);
+    if (R1 && R1.install) R1.install();                                        // 앞 장면들의 화자(p2_paper 등)
+    if (ST.kit13 && ST.kit13.makeSprites) ST.kit13.makeSprites();              // 백작 걷는 그림(ch_p2_count)
+    if (ST.kit15 && ST.kit15.makeSprites) ST.kit15.makeSprites();              // 알리(ch_p2_ali)
+    if (ST.kit18 && ST.kit18.makeSprites) ST.kit18.makeSprites();              // 노인 · 오스만 보초 색
+    const SPK = (MC.data && MC.data.speakers) || {}, add = {};
+    if (!SPK.p2ja_old) add.p2ja_old = { "name": "노인", "portrait": null, "color": "#e0d8c4", "voice": "father" };            // 초상 없음(대본 — 새 단역)
+    if (!SPK.p2ja_guard) add.p2ja_guard = { "name": "보초", "portrait": null, "color": "#d8a8a0", "voice": "jailer" };
+    if (!SPK.p2ja_hmem) add.p2ja_hmem = { "name": "하이데", "portrait": null, "color": "#f2c8c4", "voice": "mercedes", "text": "#e0c8a0" };   // (기억) 노래로 들은 말 — 목소리만
+    if (!SPK.p2ja_fmem) add.p2ja_fmem = { "name": "페르낭", "portrait": null, "color": (SPK.fernand && SPK.fernand.color) || "#b8b0c8", "voice": (SPK.fernand && SPK.fernand.voice) || "fernand", "text": "#e0c8a0" };   // (되감기) 1부 정자의 밤 — 목소리만
+    if (Object.keys(add).length) MC.addSpeakers(add);
+    const O_ = (id, x, y, spr, o) => Object.assign({ "id": id, "type": "thing", "x": x, "y": y }, typeof spr === 'string' ? { "sprite": spr } : spr || {}, o || {});
+    const NPC = (id, x, y, dir, s, o) => Object.assign({ "id": id, "type": "npc", "x": x, "y": y, "dir": dir }, s, o || {});
+    const TRIG = (id, x, y, ev, cond, w) => Object.assign({ "id": id, "type": "trigger", "x": x, "y": y, "event": ev, "cond": cond }, w ? { "w": w } : {});
+    const TOMB = [ O_('tomb', 3, 13, sp('ob_stone_lid'), { "event": C('tomb') }),                      // 쇠살 안의 묘석(1부 돌 뚜껑 — 머리 쪽 돌기둥 없음). 글자는 그리지 않음
+      O_('bar1', 2, 13, sp('tl_tunnel_bars_top')), O_('bar2', 4, 13, sp('tl_tunnel_bars_top')) ];      // 쇠살(1부 땅굴 쇠창살 그림)
+    const BASE = { "tileset": "town", "ui": "act5", "save": false, "banner": false, "landZoom": 2, "camAnchor": "center" };
+
+    MC.addMaps({
+      /* 산길 끝 고개 — ① 박 1 */
+      "p2ja_pass": Object.assign({}, BASE, { "vignette": 0.2, "tiles": PASS,
+        "spawns": { "default": [6, 20, "up"] },
+        "objects": [
+          NPC('ali', 6, 21, 'up', { "sprite": ALI }, { "cond": ALIQ, "solid": false }),
+          O_('isl', 7, 7, null, { "solid": false, "event": C('isl') }),              // [살핌: 호수 가운데 섬]
+          O_('shore', 8, 8, null, { "solid": false, "event": C('shore') }),          // [살핌: 섬의 물가] — 그은 기둥은 그림 없음
+          O_('castle', 3, 4, null, { "solid": false, "event": C('castle') }),        // [살핌: 호숫가 성채] — 문 옆 새 돌(# 한 칸 — 둘레 돌 F와 색이 다르다)
+          TRIG('troad', 0, 12, C('road'), ALL([ F('p2ja.castle'), NF('p2ja.road') ]), 13)   // [걷기: 고갯길을 내려가 호숫가 길로]
+        ]
+      }),
+      /* 성채 문 · 성 안 — ① 박 2 · 3 */
+      "p2ja_fort": Object.assign({}, BASE, { "vignette": 0.18, "tiles": FORT,
+        "spawns": { "default": [2, 19, "right"] },
+        "objects": [
+          NPC('guard1', 5, 19, 'down', { "sprite": GUARD }, { "event": C('guard') }),   // 오스만 보초 둘(문 양옆)
+          NPC('guard2', 8, 19, 'down', { "sprite": GUARD }),
+          O_('doorR', 8, 18, null, { "event": C('door') }),                          // [살핌(선택): 문짝] — 오른쪽 문짝(D)
+          ...TOMB,
+          NPC('old', 4, 15, 'left', { "sprite": OLDS }, { "event": C('old') }),       // 비질하는 노인(비 그림 없음 — 소리 · 몸 돌림)
+          NPC('ali', 1, 19, 'right', { "sprite": ALI }, { "cond": ALIQ, "solid": false })
+        ]
+      }),
+      /* 성벽 위(같은 성채의 위쪽 성벽 길) — ② */
+      "p2ja_wall": Object.assign({}, BASE, { "vignette": 0.12, "tiles": FORT,
+        "spawns": { "default": [10, 11, "up"] },
+        "objects": [
+          NPC('old', 10, 10, 'up', { "sprite": OLDS }, { "solid": false }),
+          O_('doorV', 8, 18, null, { "event": C('doorV') }),                         // [살핌: 내려다보이는 문짝]
+          O_('lakeP', 7, 7, null, { "event": C('lakeP') }),                          // [살핌: 호수 쪽 성가퀴]
+          ...TOMB.map(o => Object.assign({}, o, { "event": undefined })),
+          NPC('ali', 10, 12, 'up', { "sprite": ALI }, { "cond": ALIQ }),               // 알리(있으면 계단 아래)
+          TRIG('tspot', 8, 8, C('spot'), ALL([ F('p2ja.up0'), NF('p2ja.spot') ]), 2)
+        ]
+      })
+    });
+
+    MC.addEvents({
+      /* ================================================================ ev_a2_janina_1 — 호수와 성채 */
+      /* 들어오는 법: 지도에서 산길 선 끝 → 고개 위 화면(안개) */
+      [C('a1')]: [
+        HUDOFF, LBOFF, AS(CNT),
+        FADE(1, 0), { "op": "p2black", "on": false },
+        ...FOGL, FACE('player', 'up'), ZOOM(1, null, 0),
+       
+        AIR({ "kind": "pass" }), W(300),                                          // 곡 없음. 바람, 호수 물결(낮게) — 먼 개 짖음은 1부 소리가 없어 뺌
+        FADE(0, 1400),
+        /* ── 박 1 — 고개 ── 〈들은 곳을 처음 본다〉 */
+        BEAT(1), W(900),                                                          // > 발아래 넓은 호수. 안개가 물 위에 낮게. 호수 가운데 작은 섬. 호숫가 바위 위로 성벽(무너진 탑 · 첨탑은 타일에 없음)
+        SET('p2ja.pass'), GLOW('isl'), FOLLOW([ 'ali' ]),
+        LATER(30000, C('isl'))
+      ],
+      [C('isl')]: [                                                               // [살핌: 호수 가운데 섬] → 안개가 걷히며 섬이 드러난다. 물가에 나무 몇, 낮은 지붕 몇
+        when(ANY([ NF('p2ja.pass'), F('p2ja.isl') ]), [ END ]),
+        SET('p2ja.isl'), GLOWOFF('isl'), LOOK('isl'), FACE('player', 'up'),
+        ZOOM(2, [ 7.5, 7.5 ], 900), LIFT, SFX("wind_gust", 0.05, 0.62), W(1800),
+        HMEM("호수 가운데 섬,\n물가에 정자가 있었어요."),                          // (기억) 하이데
+        CLOSE, ZOOM(1, null, 600),
+        GLOW('shore'), LATER(30000, C('shore'))
+      ],
+      [C('shore')]: [                                                             // [살핌: 섬의 물가] → 검게 그은 기둥 몇 개가 서 있다. 지붕은 없다(기둥 그림 없음 — 가까이 · 물결)
+        when(ANY([ NF('p2ja.isl'), F('p2ja.shore') ]), [ END ]),
+        SET('p2ja.shore'), GLOWOFF('shore'), LOOK('shore'), FACE('player', 'up'),
+        ZOOM(2, [ 8.5, 8.5 ], 800), W(600), SFX("_lap", 0.06, 0.8), W(1200),
+        HMEM("셀림은 창끝에\n불을 달고 서 있었어요."),
+        CLOSE, ZOOM(1, null, 600),
+        GLOW('castle'), LATER(30000, C('castle'))
+      ],
+      [C('castle')]: [                                                            // [살핌: 호숫가 성채] → 성벽 한 곳이 새 돌로 메워져 색이 다르다. 문 쪽
+        when(ANY([ NF('p2ja.shore'), F('p2ja.castle') ]), [ END ]),
+        SET('p2ja.castle'), GLOWOFF('castle'), LOOK('castle'), FACE('player', 'up'),
+        ZOOM(2, [ 3.5, 4.5 ], 900), W(1700),
+        HMEM("반지가 오면 불을 끄고,\n칼이 오면 불을 붙여요."),
+        CLOSE, ZOOM(1, null, 700), W(1500),                                       // 〔쉼 1.5초〕
+        LATER(30000, C('road'))
+      ],
+      [C('road')]: [                                                              // [걷기: 고갯길을 내려가 호숫가 길로] → 성채 문
+        when(ANY([ NF('p2ja.castle'), F('p2ja.road') ]), [ END ]),
+        SET('p2ja.road'), FOLLOWOFF, SFX("step_street", 0.06, 0.9), FADE(1, 900), AIR({ "kind": null }), W(300),
+        /* ── 박 2 — 성문 ── 〈낯선 프랑크 사람〉 */
+        BEAT(2),
+        MAP('p2ja_fort', 'default'), HUDOFF, AS(CNT), ...FORTL, FACE('player', 'right'), ZOOM(1, null, 0),
+        AIR({ "kind": "fort" }),
+        FADE(0, 900), W(500),                                                     // > 성채 문. 두꺼운 나무 문짝 둘. 오스만 보초 둘이 문 양옆에 섰다
+        SET('p2ja.gate0'), GLOW('guard1'), FOLLOW([ 'ali' ]),
+        LATER(30000, C('guard'))
+      ],
+      [C('guard')]: [
+        when(ANY([ NF('p2ja.gate0'), F('p2ja.guard') ]), [ END ]),
+        SET('p2ja.guard'), GLOWOFF('guard1'), FOLLOWOFF, WALK([ 5, 19 ]), LOOK('guard'), FACE('player', 'right'), FACE('guard1', 'left'),
+        SAY("p2ja_guard", "프랑크 사람이오?\n성 안에는 볼 게 없소."),
+        SAY("dantes", "옛 성을 보러 왔습니다.\n잠깐이면 됩니다."),
+        CLOSE,
+        TAP('guard1'),                                                            // [조작: 동전을 보초 손에 쥐여 준다] → p2_bribe(작은 동전 — 1부 동전 소리)
+        SFX("coin_plink", 0.12, 1.3), W(200), SFX("cloth_slip", 0.05, 1.4), W(400),
+        FACE('guard1', 'up'), JUMP('guard1', 1, 140), W(600), FACE('guard1', 'down'),   // 보초가 턱으로 안을 가리킨다
+        SET('p2ja.in0'), AIR({ "broom": true }), GLOW('doorR'), GLOW('tomb'), FOLLOW([ 'ali' ]),   // 성 안에서 노인의 비질 소리
+        LATER(30000, C('tomb'))
+      ],
+      [C('door')]: [                                                              // [살핌(선택): 문짝] → 오른쪽 문짝 아래 절반의 판자가 희다. 빗장 고리 둘은 녹슬었고 빗장은 없다(그림 없음 — 가까이 · 소리)
+        when(ANY([ NF('p2ja.in0'), F('p2ja.door'), F('p2ja.tomb') ]), [ END ]),
+        SET('p2ja.door'), GLOWOFF('doorR'), WALK([ 8, 18 ]), LOOK('door', true), FACE('player', 'right'),
+        ZOOM(2, [ 8.5, 18.5 ], 600), W(500), SFX("hollow_knock", 0.05, 1.1), W(500), SFX("clank", 0.03, 0.7), W(600),
+        SAY("think", "문짝을\n새로 덧댔다."),
+        CLOSE, ZOOM(1, null, 500)
+      ],
+      [C('tomb')]: [
+        when(ANY([ NF('p2ja.in0'), F('p2ja.tomb') ]), [ END ]),
+        SET('p2ja.tomb'), GLOWOFF('tomb'), GLOWOFF('doorR'),
+        /* ── 박 3 — 무덤과 비 ── 〈닫힌 입〉 */
+        BEAT(3),
+        WALK([ 3, 13 ]), LOOK('tomb'), FACE('player', 'up'),                     // > 첨탑 하나 있는 작은 모스크(첨탑은 타일에 없음). 그 곁에 쇠살로 둘러친 무덤 하나
+        ZOOM(2, [ 3.5, 13.5 ], 1200), W(2000),                                    // [살핌: 쇠살 무덤] → 묘석에 새긴 글자. 카메라가 글자 위로 천천히(글자 그림 없음)
+        SAY("think", "머리는\n여기 없다고 했지."),
+        CLOSE, ZOOM(1, null, 600),
+        SET('p2ja.old0'), GLOW('old'),
+        LATER(30000, C('old'))
+      ],
+      [C('old')]: [                                                               // [살핌: 비질하는 노인]
+        when(ANY([ NF('p2ja.old0'), F('p2ja.old') ]), [ END ]),
+        SET('p2ja.old'), GLOWOFF('old'), FOLLOWOFF, LOOK('old'), GOTO('player', [ 3, 15 ], 'right'),
+        AIR({ "broom": false }), W(500), FACE('old', 'left'), W(700),             // → 비질이 멎는다. 노인이 백작의 옷을 위아래로 훑어본다
+        JUMP('old', 1, 260), W(700), FACE('old', 'down'), AIR({ "broom": true }), W(900),   // 다시 비질
+        OLD("프랑크 사람한테는\n할 말이 없소."),
+        SAY("dantes", "묻기만 하겠습니다.\n대답은 안 하셔도\n됩니다."),
+        OLD("……묻는 건\n막을 수 없지."),
+        CLOSE,
+        CALL(C('names'))
+      ],
+      [C('names')]: [                                                             // [조작: 이름을 댄다 — 셋 가운데 하나. 「알리 파샤」면 노인이 다시 비질하고 남은 둘에서 다시 고른다]
+        { "op": "choice", "var": "p2ja_name", "opts": [
+          { "t": "알리 파샤", "dimIf": F('p2ja.n_ali'), "do": [ when(F('p2ja.n_ali'), [ CALL(C('names')) ], [ CALL(C('ali')) ]) ] },
+          { "t": "셀림", "do": [ SET('p2ja.n_sel'), CALL(C('drop')) ] },
+          { "t": "바실리키", "do": [ SET('p2ja.n_vas'), CALL(C('drop')) ] }
+        ] }
+      ],
+      [C('ali')]: [
+        SET('p2ja.n_ali'), AIR({ "broom": false }), W(300), FACE('old', 'left'),
+        OLD("그 이름은 이 성에서\n개도 아오. 그래서?"),
+        CLOSE, FACE('old', 'down'), AIR({ "broom": true }), W(1600),              // 노인이 다시 비질한다
+        CALL(C('names'))
+      ],
+      [C('drop')]: [                                                              // > 비가 노인의 손에서 미끄러져 돌바닥에 떨어진다. 〔소리: 마른 비가 돌에 부딪는 소리〕
+        AIR({ "broom": false }), W(200), SFX("drop", 0.12, 0.75), SFX("peg_drop", 0.06, 0.7), JUMP('old', 1, 160), W(400), FACE('old', 'left'), W(300),
+        OLD("……그 이름을\n어디서 들었소."),
+        CLOSE, W(1500),                                                           // 〔쉼 1.5초〕
+        { "op": "choice", "var": "rc_janina_told", "opts": [                        // [고름: 「그 딸에게서 들었다」 / 「뱃사람 노래에서 들었다」] (기록 rc_janina_told 0 · 1 — kit18 K.told a · b)
+          { "t": "그 딸에게서 들었다", "do": [ { "op": "p2told18", "v": "a" }, SET('p2ja.toldA'), CALL(C('ta')) ] },
+          { "t": "뱃사람 노래에서 들었다", "do": [ { "op": "p2told18", "v": "b" }, SET('p2ja.toldB'), CALL(C('tb')) ] }
+        ] }
+      ],
+      [C('ta')]: [                                                                // 〈가〉 그 딸에게서
+        SAY("dantes", "그 딸한테서\n들었습니다."),
+        CLOSE, FACE('old', 'up'), W(500), JUMP('old', 1, 320), W(900),           // 〔얼굴 없음 — 노인의 등. 어깨가 한 번 들렸다 내려간다〕
+        OLD("……아이가\n살았소?"),
+        SAY("dantes", "살았습니다.\n제 집에 있습니다."),
+        CLOSE,
+        MOVE('old', 'U', 420), FACE('old', 'up'), SFX("clank", 0.04, 0.6), W(2400),   // > 노인이 쇠살을 한 손으로 잡는다. 한참 그대로 있다(손 없이 — 쇠살 앞으로 가 등을 보임 · 쇠 소리)
+        OLD("그럼 묻는 대로\n다 말하겠소."),
+        CLOSE, CALL(C('fin'))
+      ],
+      [C('tb')]: [                                                                // 〈나〉 뱃사람 노래에서
+        SAY("dantes", "에게해 뱃사람들 노래에\n그 이름들이 나옵니다."),
+        OLD("노래가 됐나.\n……그렇게 오래됐나."),
+        OLD("노래에 없는 걸\n알고 싶은 게로군."),
+        CLOSE, CALL(C('fin'))
+      ],
+      [C('fin')]: [                                                               // > 노인이 비를 쇠살에 기대 세운다. 성벽 계단 쪽으로 턱짓을 한다
+        FACE('old', 'up'), W(300), SFX("thud", 0.04, 1.6), W(500), FACE('old', 'right'), JUMP('old', 1, 140), W(400),
+        OLD("따라오시오.\n여기선 안 보이오."),
+        CLOSE,
+        MOVE('old', 'R R R R', 400, true), W(900), FACE('player', 'right'), W(700),   // 나가는 법: 노인이 성벽 계단 쪽으로 걷는다 → 검정
+        FADE(1, 1000), AIR({ "kind": null }), W(300),
+        { "op": "p2done" }
+      ],
+
+      /* ================================================================ ev_a2_janina_2 — 성벽 위 */
+      /* 들어오는 법: ①의 「따라오시오」 → 계단을 오르는 발소리(step_stone)로 열림 */
+      [C('b1')]: [
+        HUDOFF, LBOFF, AS(CNT),
+        FADE(1, 0), { "op": "p2black", "on": false },
+        ...WALLL, FACE('player', 'up'), ZOOM(1, null, 0),
+        AIR({ "kind": "wall" }), MUS('stop', [ 300 ]),                           // 곡 없음, 바람과 물결
+        W(300), SFX("step_stone", 0.12, 0.95), W(330), SFX("step_stone", 0.12, 1.0), W(330), SFX("step_stone", 0.12, 0.95), W(330), SFX("step_stone", 0.12, 1.0), W(300),
+        FADE(0, 900),
+        /* ── 박 1 — 문 ── 〈말이 자리를 얻는다〉 */
+        BEAT(1),
+        MOVE('old', 'U U L L L', 400), FACE('old', 'down'),                       // [걷기: 노인을 따라 성벽 계단 → 성문이 내려다보이는 자리]
+        SET('p2ja.up0'),
+        LATER(30000, C('spot'))
+      ],
+      [C('spot')]: [
+        when(ANY([ NF('p2ja.up0'), F('p2ja.spot') ]), [ END ]),
+        SET('p2ja.spot'), GOTO('player', [ 8, 8 ], 'down'), FACE('old', 'down'), W(400),
+        OLD("저 문이오.\n이 성에서\n제일 두꺼운 문."),
+        OLD("파샤가 누구보다 믿던\n프랑크 장교가\n하나 있었소."),
+        OLD("그 사람이 밤에\n저 빗장을 열었소."),
+        CLOSE,
+        SET('p2ja.gv0'), GLOW('doorV'),
+        LATER(30000, C('doorV'))
+      ],
+      [C('doorV')]: [                                                             // [살핌: 내려다보이는 문짝] → ①에서 본 흰 판자. 위에서 보니 문짝 둘의 높이가 어긋난다(그림 없음 — 문 쪽으로 가까이)
+        when(ANY([ NF('p2ja.gv0'), F('p2ja.gv') ]), [ END ]),
+        SET('p2ja.gv'), GLOWOFF('doorV'), LOOK('doorV'), FACE('player', 'down'),
+        ZOOM(2, [ 7, 18.5 ], 900), W(1800), ZOOM(1, null, 600),
+        OLD("아침엔 술탄의 군대가\n저 마당에 있었소."),
+        SAY("dantes", "그 장교의 이름은."),
+        OLD("파샤는 「페르난도」라고\n불렀소.\n성은 모르오."),
+        CLOSE,
+        /* ── 박 2 — 섬 쪽 ── 〈반지〉 몸을 돌려 반대편 성가퀴로 */
+        BEAT(2), W(1000),                                                         // 〔쉼 1초〕
+        SET('p2ja.b2'), GLOW('lakeP'),
+        LATER(30000, C('lakeP'))
+      ],
+      [C('lakeP')]: [                                                             // [살핌: 호수 쪽 성가퀴] → 노인이 성가퀴 너머 섬을 가리킨다(손 없이 — 노인이 몸을 돌려 섬 쪽으로 · 가까이)
+        when(ANY([ NF('p2ja.b2'), F('p2ja.lake') ]), [ END ]),
+        SET('p2ja.lake'), GLOWOFF('lakeP'), LOOK('lakeP'), FACE('player', 'up'), FACE('old', 'up'), W(300), JUMP('old', 1, 160),
+        ZOOM(2, [ 5.5, 4.5 ], 1000), W(900),
+        OLD("파샤는 그 전에\n저 섬으로\n건너가 있었소."),
+        OLD("장교는 파샤의\n반지를 맡아\n콘스탄티노플로 떠났소."),
+        OLD("돌아와서는 술탄의\n사면장이라며\n종이 한 장을 보였지."),
+        CLOSE,
+        { "op": "bgm", "id": "plot_dark", "fade": 1500 }, MUS('duck', [ -12, 900000 ]),   // 〔음악: plot_dark −12dB〕
+        OLD("그 반지를 쥐고\n섬으로 건너가겠다 했소."),
+        OLD("그 배는\n내가 저었소."),
+        CLOSE,
+        SFX("rewind", 0.3, 0.9), TO(SEPIA, 250), W(300),                          // [되감기: 1부 레제르브 정자의 밤 — 페르낭의 목소리. 화면은 지금의 호수, 목소리만]
+        SAY("p2ja_fmem", "……그래서?"),
+        CLOSE, TO({ "sat": 1.0, "tint": "#fff6e8", "ta": 0.08 }, 450), W(500),
+        OLD("그 장교는 배에서\n한마디도 안 했소."),
+        OLD("반지를 쥔 손만\n무릎에 올려놓고."),
+        CLOSE,
+        SFX("_lap", 0.07, 0.85), W(1000), SFX("_lap", 0.05, 0.8), W(1000),        // 〔쉼 2초 — 물결 소리〕
+        when(F('p2ja.toldA'), [                                                    // (〈가〉에서만)
+          OLD("그 아이가\n물가 자갈을 모았소.\n흰 것만."),
+          CLOSE
+        ]),
+        ZOOM(1, null, 700), FACE('old', 'right'), W(300),
+        OLD("섬에 가 보겠소?\n배는 아직 있소."),
+        CLOSE,
+        SET('p2ja.nod0'), TAP('player'),                                          // [조작: 고개를 끄덕인다(한 번 누르기)]
+        SET('p2ja.nod'), JUMP('player', 1, 140), SFX("cloth_slip", 0.05, 1.3), W(500),
+        MOVE('old', 'R R R D D', 400, true), W(500), SFX("step_stone", 0.06, 1.0), W(500), SFX("step_stone", 0.05, 1.0), W(600),   // → 노인이 앞서 성벽 계단을 내려간다. 나루 쪽으로
+        MUS('stop', [ 1400 ]), W(400),                                            // 〔음악: plot_dark가 빠진다〕
+        FADE(1, 1200), AIR({ "kind": null }), W(300),                             // 나가는 법: → 검정. ③이 배 위에서 열린다
+        { "op": "p2done" }
+      ]
+    });
+  }
+
+  function stateBase(name, spr, flags, vars) {
+    const st = MC.game.newState();
+    st.name = '에드몽'; st.dispName = name; st.year = 1831; st.act = 5;
+    st.vars.growth = 6; st.vars.dantesLook = 'd5';
+    st.vars.introSeen = 'dantes,jacopo,captain,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand'; st.vars.roleSeen = 'jacopo,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand';
+    for (const f of flags || []) st.flags[f] = true;
+    Object.assign(st.vars, vars || {});
+    try { st.pspr = MC.data.sprites.spr[spr + '_down_0'] ? spr : MC.ch1.growth.sprite(6); } catch (_) {}
+    return st;
+  }
+  const K = () => ST.kit18 || { aliOn: () => true, toldNow: () => 'a' };
+  const startFlags = () => [].concat(K().aliOn() ? ['p2ja.ali'] : []);
+
+  ST.add('jan1', {
+    title: 'ev_a2_janina_1 자니나 ① 호수와 성채', short: '호수와 성채',
+    map: 'p2ja_pass', at: 'default', start: C('a1'),
+    install, state: () => { install(); if (!(K().q && K().q.told)) ST.kit18 && (ST.kit18.told = null); return stateBase('백작', CNT, startFlags()); },
+    optTotal: 1,
+    estimate: '약 3.3분', estimateAll: '3.3분(선택 살핌 하나 +0.1분)'          // 대본 「상자 15(〈가〉, 선택 +1) · 조작 10 · 약 3.3분」
+  });
+  ST.add('jan2', {
+    title: 'ev_a2_janina_2 자니나 ② 성벽 위', short: '성벽 위',
+    map: 'p2ja_wall', at: 'default', start: C('b1'),
+    install, state: () => { install(); return stateBase('백작', CNT, startFlags().concat(K().toldNow() === 'a' ? ['p2ja.toldA'] : ['p2ja.toldB'])); },
+    optTotal: 0,
+    estimate: '약 2.4분', estimateAll: '2.4분'                                  // 대본 「상자 15(〈가〉) · 조작 5 · 약 2.4분」
+  });
+})(window.MC);
+
+</script>
 <script>/* ==== monte2/src/p2_story_guide.js ==== */
 // p2_story_guide.js (v1 12-09 라) — 이야기 장면 진행 안내: 지금 할 일 한 줄 · 꼭 볼 것의 금빛 표시 · 선택 살핌의 흐린 반짝임 · 기다리는 대목의 「다음」 단추 · 처음 한 번 설명 상자.
 // 모든 이야기 장면이 함께 쓴다. 장면마다 다른 것은 아래 SCENES 표(할 일 글 · 선택 살핌 목록)만 — 새 장면을 넣으면 표에 한 칸을 더한다.
@@ -113512,6 +113953,34 @@ window.P2_ART = {
       opt: id => (id === 'nanny' || (id === 'haydee' && ((F('p2h.gw') && !F('p2h.gwd')) || (F('p2h.cab0') && !F('p2h.cab1'))))) ? 1 : 0,
       wait: { player: '눌러서 무릎을 굽힌다', haydee: () => (F('p2h.cab0') ? '눈에 걸리는 것이 있다' : '기다린다 · 누르면 손을 얹는다'), panel: '눌러서 숨은 칸을 닫는다' }
     },
+    // [12-15 카] 「자니나」(pro18). ① 고개(섬 → 섬의 물가 → 성채, 차례로) → 호숫가 길 → 성문(보초 · 선택: 문짝) → 마당(쇠살 무덤 → 비질하는 노인 · 이름 고름)
+    jan1: {
+      free() {
+        if (F('p2ja.pass') && !F('p2ja.isl')) return { t: '호수 가운데 섬을 본다' };
+        if (F('p2ja.isl') && !F('p2ja.shore')) return { t: '섬의 물가를 본다' };
+        if (F('p2ja.shore') && !F('p2ja.castle')) return { t: '호숫가 성채를 본다' };
+        if (F('p2ja.castle') && !F('p2ja.road')) return { t: '고갯길을 내려간다', at: [6, 12] };
+        if (F('p2ja.gate0') && !F('p2ja.guard')) return { t: '성문의 보초에게 간다' };
+        if (F('p2ja.in0') && !F('p2ja.tomb')) return { t: '쇠살 무덤을 본다' };
+        if (F('p2ja.old0') && !F('p2ja.old')) return { t: '비질하는 노인을 본다' };
+        return null;
+      },
+      order: ['isl', 'shore', 'castle', 'guard1', 'tomb', 'old'],
+      opt: id => ({ doorR: 1 })[id],
+      wait: { guard1: '눌러서 동전을 건넨다' }
+    },
+    // ② 성벽 위(노인을 따라 → 내려다보이는 문짝 → 호수 쪽 성가퀴 → 끄덕임)
+    jan2: {
+      free() {
+        if (F('p2ja.up0') && !F('p2ja.spot')) return { t: '노인을 따라 성벽에 오른다', at: [8, 8] };
+        if (F('p2ja.gv0') && !F('p2ja.gv')) return { t: '내려다보이는 문짝을 본다' };
+        if (F('p2ja.b2') && !F('p2ja.lake')) return { t: '호수 쪽 성가퀴를 본다' };
+        return null;
+      },
+      order: ['doorV', 'lakeP'],
+      opt: () => false,
+      wait: { player: '눌러서 고개를 끄덕인다' }
+    },
     ber2: {
       free() {
         if (F('p2o.down') && !F('p2o.judge')) return { t: '간수를 따라 내려간다', at: [3, 15] };
@@ -113970,7 +114439,7 @@ window.P2_ART = {
     // [12-09 가] 주소 ?scene=amelie: 장사 화면 대신 그 이야기 장면부터(P2.story — p2_story.js). 끝나면 장사 화면으로. [12-09 나] barber · dawn · pro(셋을 이어서) · [12-10 다] diamonds · jacopo · yacht · a1(셋을 이어서) · [12-10 마] catalan · a1(일곱을 이어서) · [12-10 바] inn1~inn4 · inn(넷을 이어서)
     let scene = null; try { scene = new URLSearchParams(location.search).get('scene'); } catch (_) {}
     const root = () => { MC.scene.push(P2.root); try { MC.gfx.landCheck(); } catch (_) {} };
-    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali' || scene === 'vam' || scene === 'hay')) P2.story.open(scene, root); else root(); };
+    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali' || scene === 'vam' || scene === 'hay' || scene === 'jan')) P2.story.open(scene, root); else root(); };
     (P2.ui.fontsReady || Promise.resolve()).then(go, go);
   };
 })(window.MC);
