@@ -91893,7 +91893,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-16 아 (받은 그림 자니나 열셋)';
+  P2.BUILD = '연습판 v1 · 12-16 자 (알리 셋)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -95516,6 +95516,8 @@ window.P2_ART = {
   ST.orderJac = ['jac1', 'jac2', 'jac3'];
   //   [12-16 아] + brt1 · brt2 · brt3 · brt(「베르투치오」 개인 사건 셋을 이어서 — 갈래는 시험 주소 &pick=a|b 로 둘 다 같은 쪽. ber1 · ber2(님 감옥)와 다름)
   ST.orderBrt = ['brt1', 'brt2', 'brt3'];
+  //   [12-16 파] + alp1 · alp2 · alp3 · alp(「알리」 개인 사건 셋을 이어서 — 천에 감싼 노의 지고 넘어간 판은 &debug=1&fight=lose. ali1 · ali2(튀니스)와 다름)
+  ST.orderAlp = ['alp1', 'alp2', 'alp3'];
   // [12-10 차] 고르는 화면 · 주소에서 sep3 · sep를 열면 ST.sepPick — 결말 첫 화면이 기본 결말 ㄱ + 은혜 둘(코클레스 · 페늘롱)을 보인다(kit11 endInfo · 주소 &end= &grace=가 먼저). 장면이 끝나면 내림
   ST.open = function (name, back) {
     ST.sepPick = name === 'sep' || name === 'sep3';
@@ -95534,6 +95536,7 @@ window.P2_ART = {
     if (name === 'jan') return ST.playSeq(ST.orderJan.filter(id => ST.scenes[id]), { back });
     if (name === 'jac') return ST.playSeq(ST.orderJac.filter(id => ST.scenes[id]), { back });
     if (name === 'brt') return ST.playSeq(ST.orderBrt.filter(id => ST.scenes[id]), { back });
+    if (name === 'alp') return ST.playSeq(ST.orderAlp.filter(id => ST.scenes[id]), { back });
     if (name === 'mor') return ST.playSeq(ST.orderMor, { back });
     if (name === 'pro') return ST.playSeq(ST.order, { back });
     if (name === 'a1') return ST.playSeq(ST.orderA1, { back });
@@ -95592,8 +95595,9 @@ window.P2_ART = {
     const list12 = [['hay1', '엘 코비르의 방'], ['hay2', '안채의 문']].filter(it => ST.scenes[it[0]]);   // [12-15 차] 「콘스탄티노플」 둘(대본의 곳 이름 · 장면 머리의 이름 ① 엘 코비르의 방 · ② 안채의 문)
     const list14 = [['jac1', '운하의 거룻배'], ['jac2', '겨울 키'], ['jac3', '이끼 바위']].filter(it => ST.scenes[it[0]]);   // [12-16 사] 「자코포」 개인 사건 셋(대본 장면 이름)
     const list15 = [['brt1', '님의 문과 담'], ['brt2', '론강의 등불'], ['brt3', '고향 젊은이']].filter(it => ST.scenes[it[0]]);   // [12-16 아] 「베르투치오」 개인 사건 셋(대본 장면 이름)
+    const list16 = [['alp1', '짐칸과 흰 도시'], ['alp2', '훈련장의 염소'], ['alp3', '천에 감싼 노']].filter(it => ST.scenes[it[0]]);   // [12-16 파] 「알리」 개인 사건 셋(대본 장면 이름)
     const list13 = [['jan1', '호수와 성채'], ['jan2', '성벽 위'], ['jan3', '섬의 정자 터'], ['jan4', '수도원의 종이']].filter(it => ST.scenes[it[0]]);   // [12-15 카] 「자니나」(대본 장면 머리의 이름 ① 호수와 성채 · ② 성벽 위 · ③ 섬의 정자 터 · ④ 수도원의 종이 — 넣은 것만 보임)
-    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }, { title: '「로마 길」', all: 'vam', allT: '둘을 이어서 보기', list: list11 }, { title: '「콘스탄티노플」', all: 'hay', allT: '둘을 이어서 보기', list: list12 }, { title: '「자니나」', all: 'jan', allT: (['', '', '둘', '셋', '넷'][list13.length] || '') + '을 이어서 보기', list: list13 }, { title: '「자코포」', all: 'jac', allT: '셋을 이어서 보기', list: list14 }, { title: '「베르투치오」', all: 'brt', allT: '셋을 이어서 보기', list: list15 }].filter(q => q.list.length);
+    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }, { title: '「로마 길」', all: 'vam', allT: '둘을 이어서 보기', list: list11 }, { title: '「콘스탄티노플」', all: 'hay', allT: '둘을 이어서 보기', list: list12 }, { title: '「자니나」', all: 'jan', allT: (['', '', '둘', '셋', '넷'][list13.length] || '') + '을 이어서 보기', list: list13 }, { title: '「자코포」', all: 'jac', allT: '셋을 이어서 보기', list: list14 }, { title: '「베르투치오」', all: 'brt', allT: '셋을 이어서 보기', list: list15 }, { title: '「알리」', all: 'alp', allT: '셋을 이어서 보기', list: list16 }].filter(q => q.list.length);
     const gap = 10, n = groups.reduce((s, q) => s + q.list.length + 1, 0), fixed = groups.length * (18 + 44 + 16) + 14 + 48 + 12;
     const bh = clamp(Math.floor((H - top - fixed - (n - 1) * gap - 6) / n), 50, 64), bb = Math.min(52, bh);
     const content = groups.reduce((s, q, i) => s + (i ? 8 : 18) + 44 + bh + 16 + q.list.length * (bh + gap), 0) + (14 - gap) + bb + 18;
@@ -96049,6 +96053,7 @@ window.P2_ART = {
     jan1: { dantes: 'pt2_edmond' }, jan2: { dantes: 'pt2_edmond' }, jan3: { dantes: 'pt2_edmond' }, jan4: { dantes: 'pt2_edmond' },   // [12-15 타] ③④ 더함(신부 · 둘째 노인도 이름표만) [12-15 카] 자니나 ①② — 백작(pt2_edmond 임시). 노인 · 보초는 초상 없이 이름표만 (③④도 여기에 더함)
     jac1: { dantes: 'pt2_edmond' }, jac2: { dantes: 'pt2_edmond' }, jac3: { dantes: 'pt2_edmond' },   // [12-16 사] 자코포 셋 — 백작(pt2_edmond 임시). 옛 동무 · 세관원은 이름표만
     brt1: { dantes: 'pt2_edmond' }, brt2: { dantes: 'pt2_edmond' }, brt3: { dantes: 'pt2_edmond' },   // [12-16 아] 베르투치오 셋 — 백작(pt2_edmond 임시). 베르투치오 · 묘지기 · 사공 · 코르시카 사내는 이름표만
+    alp1: { dantes: 'pt2_edmond' }, alp2: { dantes: 'pt2_edmond' }, alp3: { dantes: 'pt2_edmond' },   // [12-16 파] 알리 셋 — 백작(pt2_edmond 임시). 알리 · 쉬는 사람은 이름표만
     hay1: { dantes: 'pt2_edmond' }, hay2: { dantes: 'pt2_edmond' },   // [12-15 차] 콘스탄티노플 둘 — 백작(pt2_edmond 임시). 엘 코비르 · 하이데는 초상 없이 이름표만
     vam1: { dantes: 'pt2_edmond' }, vam2: { dantes: 'pt2_edmond' }   // [12-15 자] 로마 길 둘 — 백작(전용 초상이 아직 없어 pt2_edmond 임시). 밤파는 초상 없이 이름표만
   };
@@ -116112,6 +116117,577 @@ window.P2_ART = {
 })(window.MC);
 
 </script>
+<script>/* ==== monte2/src/p2_story_kit21.js ==== */
+// p2_story_kit21.js (v1 12-16 파) — 「알리」 개인 사건 셋(q_pc_ali_tunis 짐칸과 흰 도시 · q_pc_ali_lasso 훈련장의 염소 · q_pc_ali_watch 천에 감싼 노)의 걷는 그림 색 · 틀(op).
+//   부르는 곳: p2_story_pro21.js. 이름 앞가지 p2al · 깃발 p2al. · 틀 이름 끝 21.
+//   [12-15 사용자 「그림은 되도록 코드로 그리지 않는다」] 이 파일은 그림을 그리지 않는다:
+//     · 사람 = 알리는 튀니스 장면의 걷는 그림(kit15 ch_p2_ali — 1부 ch_dantes 색만) 그대로. 자는 선원 둘 = 1부 ch_dantes 칸 그대로 · 색만(누운 그림 포함 — ch_p2al_crew1 · 2).
+//     · 흰 도시 = 받아 온 그림(cut_a2_tunis_line 수평선의 흰 줄 · cut_a2_tunis_far 한 덩어리 — 형태 그대로)을 화면 위쪽 띠로만(p2band21). 그림이 없거나 ?cutart=0이면 띠 없이 맵만.
+//     · 짐칸의 해치 빛 · 문틈 달빛은 빛(1부 light) 효과로.
+//   새 틀:
+//     p2band21 {key, key2, ms} / {off:true} — 받아 온 16:9 그림을 화면 위쪽 띠로 깔아 둔다(기다리지 않음). key2가 있으면 ms 동안 칸마다 둘째 그림으로 바뀜.
+//     p2air21 {kind:'hold'|'deck'|'drill'|'night'|null, braid} — 바탕 소리(짐칸: 나무 삐걱 · 밧줄 땋는 소리(braid, 아주 작게) / 갑판: 돛 · 밧줄 / 훈련장: 바람 / 밤 배: 닻줄 삐걱 · 물결).
+//     p2filt21 {hz} — 곡 · 소리를 저역 통과로 묻는다(짐칸 900Hz). hz 없으면 풂.
+//     p2listen21 {on} — 귀를 기울이는 동안(누르고 있기 p2hold19가 차오르는 동안) 바람이 −12dB로 빠지고 천에 감싼 노 소리가 오른다.
+//   시험 주소 &debug=1&fight=lose — 천에 감싼 노의 「지고 넘어간 판」(고물의 짐 자리 몇이 비어 있다).
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story, G = () => MC.gfx;
+  const S4 = () => MC.ch1 && MC.ch1.s4u;
+  const snd = (id, o, fb, fo) => { const s = S4(); if (s) return s.snd(id, o, fb, fo); try { MC.sfx.play(id, o); } catch (_) {} return null; };
+  const now = () => performance.now();
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const q = (MC.cfg && MC.cfg.q) || {};
+  const K = ST.kit21 = { CREW1: 'ch_p2al_crew1', CREW2: 'ch_p2al_crew2', q, air: { kind: null, braid: false }, band: null, listen: false, pick: {} };
+  K.fightLose = () => !!(q.debug && q.fight === 'lose');
+
+  /* ================================================================ 사람 색(1부 그림 칸 그대로 · 색만) */
+  function makeSprites() {
+    if (ST.kit15 && ST.kit15.makeSprites) ST.kit15.makeSprites();             // 알리(ch_p2_ali) — 튀니스 장면 그대로
+    const D = MC.data && MC.data.sprites; if (!D || !D.spr || !ST.recolor) return;
+    const rc = (to, pal, over) => { if (D.spr[to + '_down_0']) return; try { ST.recolor('ch_dantes', to, pal, over, /^_(kneel|prison)/); } catch (e) { console.warn('[p2.kit21] recolor', to, e); } };
+    // 선원 둘(누운 그림까지 — 1부 ch_dantes 칸): 볕에 그은 살 · 짙은 밤색 머리 · 쪽빛 · 갈색 뱃사람 웃옷 · 거친 흰 셔츠 · 잿빛 바지 · 맨발
+    rc(K.CREW1, 'p2al_crew1', { h: '#3a2a1e', H: '#5a4430', d: '#1e140c', s: '#c08a5e', S: '#8e6040', w: '#2c3a5a', W: '#1c263c', b: '#d8d0bc', B: '#a89c88', r: '#8a2a22', R: '#5a1a16', p: '#5a5a60', P: '#3a3a40', k: '#8e6040' });
+    rc(K.CREW2, 'p2al_crew2', { h: '#1e1610', H: '#3a2c20', d: '#140c08', s: '#b07a50', S: '#7e5434', w: '#6a4a2e', W: '#4a321e', b: '#cfc6b0', B: '#9e9480', r: '#2c3a5a', R: '#1c263c', p: '#4a4438', P: '#322e26', k: '#7e5434' });
+  }
+  K.makeSprites = makeSprites;
+
+  /* ================================================================ p2band21 — 받아 온 그림 띠(화면 위쪽) */
+  let hooked = false;
+  function hook() {
+    if (hooked || !MC.field || !MC.field._hook) return; hooked = true;
+    MC.field._hook({ renderHud() {
+      const B = K.band; if (!B) return;
+      if (!ST.active) { K.band = null; return; }
+      const A = ST.art; if (!A || !A.on || !A.band) return;
+      const g = G(), t = now() - B.t0, w = g.W - 12, h = Math.round(w * 9 / 16), r = [6, Math.round(g.H * 0.1) + ((g.safe && g.safe.top) || 0), w, h];
+      const al = B.out ? clamp(1 - (now() - B.out) / 300, 0, 1) : clamp(t / 400, 0, 1);
+      if (B.out && al <= 0) { K.band = null; return; }
+      const lv = B.key2 ? Math.round(clamp(t / Math.max(1, B.ms || 1), 0, 1) * 16) : 0;
+      A.band(B.key, r, al, B.key2 ? { key2: B.key2, lv } : {});
+    } });
+  }
+  function bandOp(c) {
+    hook();
+    if (!c || c.off) { if (K.band && !K.band.out) K.band.out = now(); return; }
+    const A = ST.art; if (!A || !A.on) return;
+    K.band = { key: c.key, key2: c.key2 || null, ms: c.ms || 0, t0: now(), out: 0 };
+  }
+
+  /* ================================================================ p2air21 — 바탕 소리 */
+  //   hold = 짐칸(나무 삐걱 · braid면 밧줄 땋는 소리 아주 작게) · deck = 한낮 갑판(돛 · 밧줄 삐걱) · drill = 훈련장(바람) · night = 밤 배(닻줄 삐걱 · 물결)
+  let airIv = 0, airT = {};
+  function airTick() {
+    if (!ST.active || !K.air.kind) return;
+    const t = now(), k = K.air.kind;
+    if (k === 'hold') {
+      if (t >= airT.creak) { airT.creak = t + 2600 + Math.random() * 2400; snd('_creak', { gain: 0.05, pitch: 0.7 + Math.random() * 0.2 }, 'creak', { gain: 0.04, pitch: 0.7 }); }
+      if (K.air.braid && t >= airT.braid) { airT.braid = t + 700 + Math.random() * 500; snd('_rope', { gain: 0.012, pitch: 1.5 + Math.random() * 0.3 }, 'cloth_slip', { gain: 0.01, pitch: 1.8 }); }
+    }
+    if (k === 'deck' && t >= airT.creak) { airT.creak = t + 4200 + Math.random() * 3000; snd('_creak', { gain: 0.03, pitch: 0.9 + Math.random() * 0.2 }, 'creak', { gain: 0.025, pitch: 0.9 }); }
+    if (k === 'drill' && t >= airT.wind) { airT.wind = t + 3800 + Math.random() * 3000; snd('wind_gust', { gain: 0.04, pitch: 0.9 + Math.random() * 0.2 }); }
+    if (k === 'night') {
+      if (t >= airT.creak) { airT.creak = t + 3600 + Math.random() * 2600; snd('_creak', { gain: 0.03, pitch: 0.6 + Math.random() * 0.1 }, 'creak', { gain: 0.025, pitch: 0.6 }); }
+      if (t >= airT.lap) { airT.lap = t + 2000 + Math.random() * 1800; snd('_lap', { gain: 0.035, pitch: 0.8 + Math.random() * 0.1 }, 'wave', { gain: 0.015, pitch: 0.8 }); }
+      if (!K.listen && t >= airT.wind) { airT.wind = t + 3000 + Math.random() * 2500; snd('wind_gust', { gain: 0.035, pitch: 0.8 + Math.random() * 0.1 }); }
+    }
+    // 귀를 기울이는 동안(누르고 있기가 차오를 때만): 바람 −12dB · 천에 감싼 노 소리(노 소리를 낮게 · 둔하게) — 누른 만큼 커진다
+    if (K.listen) {
+      const H = (ST.kit19 && ST.kit19.hold) || {}, kk = +H.k || 0, moving = kk > (airT.lk || 0); airT.lk = kk;
+      if (moving) { try { if (MC.audio && MC.audio.duckAmb) MC.audio.duckAmb(-12, 500, 80); } catch (_) {} }
+      if (moving && t >= airT.oar) { airT.oar = t + 650 + Math.random() * 250; snd('_oar', { gain: 0.015 + kk * 0.05, pitch: 0.55 + Math.random() * 0.05 }, 'wave', { gain: 0.01 + kk * 0.02, pitch: 0.5 }); }
+    }
+  }
+  function airOp(c) {
+    K.air.kind = c.kind !== undefined ? (c.kind || null) : K.air.kind;
+    if (c.braid != null) K.air.braid = !!c.braid;
+    const t = now(); airT = { creak: t + 900, braid: t + 300, wind: t + 700, lap: t + 500, oar: t, lk: 0 };
+    if ((K.air.kind || K.listen) && !airIv) airIv = setInterval(airTick, 100);
+    if (!K.air.kind && !K.listen && airIv) { clearInterval(airIv); airIv = 0; }
+  }
+  function filtOp(c) { try { if (MC.audio && MC.audio.lowpass) MC.audio.lowpass(c && c.hz ? +c.hz : null, c && c.hz ? 300 : 600); } catch (_) {} K.filt = !!(c && c.hz); }
+  function listenOp(c) { K.listen = !!(c && c.on); airOp({}); }
+
+  /* ---------------------------------------------------------------- 정리 · op */
+  ST.kit21Off = () => { K.listen = false; airOp({ kind: null, braid: false }); K.band = null; if (K.filt) filtOp({}); };
+  { const po = ST.propsOff; ST.propsOff = () => { if (po) po(); ST.kit21Off(); }; }
+  const O = MC.events.ops;
+  O.p2band21 = c => bandOp(c || {});
+  O.p2air21 = c => airOp(c || {});
+  O.p2filt21 = c => filtOp(c || {});
+  O.p2listen21 = c => listenOp(c || {});
+  if (MC.events.instant && MC.events.instant.add) for (const k of ['p2band21', 'p2air21', 'p2filt21', 'p2listen21']) MC.events.instant.add(k);
+})(window.MC);
+
+</script>
+<script>/* ==== monte2/src/p2_story_pro21.js ==== */
+// p2_story_pro21.js (v1 12-16 파) — 「알리」 개인 사건 셋: q_pc_ali_tunis(짐칸과 흰 도시) · q_pc_ali_lasso(훈련장의 염소) · q_pc_ali_watch(천에 감싼 노)
+//   (대본 docs/part2_scenario/대본_세밀판_7_2막개인_12-09.md 469~637줄). 부르는 곳: p2_story.js(P2.story.play · playSeq · ?scene=alp1 · alp2 · alp3 · alp).
+//   튀니스 장면(ali1 · ali2 — pro15)과 다른 장면이다. 알리 걷는 그림 · 갑판 칸은 pro15 · kit15 것을 그대로 다시 쓴다.
+//   새 틀(op)과 선원 색은 p2_story_kit21.js. 끌기 한 번(백작이 던져 본다)은 자니나 틀 p2drag18(kit18), 길게 누르기(귀를 기울인다)는 자코포 틀 p2hold19(kit19) 그대로.
+// 대사는 대본 글자 그대로(「 / 」 자리 = 줄바꿈 \n). 대사 창이 한 줄 13자라 13자를 넘는 줄은 낱말을 그대로 두고 줄만 더 나눴다(석 줄까지).
+//   알리의 [몸짓] 상자 = 이름표 「알리」 + 대본 몸짓 글 그대로(튀니스 장면과 같음). 손은 그리지 않는다 — 몸짓은 걷는 그림의 작은 뜀 · 돌아섬 · 다가섬과 소리로.
+//   「>」 줄 · 〔 〕 지시 · 살핌 「→」 뒤 글 · 괄호 지시는 상자가 아니라 움직임 · 소리 · 빛으로. 「(낮게)」는 작은 글(small). 대본의 [안내]는 안내 띠(p2tip — 문장마다 한 장).
+//   이름표: 「백작」. 조건 표기 · T 표기는 화면에 내지 않는다. 장면 안에서는 시간이 흐르지 않는다. 보상은 깃발만.
+//   [12-15 사용자 「그림은 되도록 코드로 그리지 않는다」] 이 장면에는 코드로 그린 그림이 없다:
+//     · 맵 = 1부 타르탄 갑판 칸(튀니스 ② · 서막과 같은 DECK + 1부 선체 그림) · 1부 house 타일(짐칸 — 작은 방 칸 · 선실 — 하이데 선실 칸 그대로) · 서막 섬 맵 타일(본거지 훈련장 · 비탈 — p2_isle2 칸 그대로)
+//     · 물건 = 1부 맵 물건 그림(줄사다리 · 내려가는 계단 · 밧줄 · 상자 · 물통 · 꺼진 등)
+//     · 받아 온 그림 = 튀니스 띠 둘(cut_a2_tunis_line 수평선의 흰 줄 · cut_a2_tunis_far 흰 점들이 한 덩어리 — 형태 그대로, 화면 위쪽 띠)
+//     · 사람 = 백작(kit13) · 알리(kit15) · 선원(1부 선원 · 하객 그림) · 자는 선원 둘(kit21 — 1부 ch_dantes 색만, 누운 그림)
+//     · 없는 그림(맨발 자국 · 땋은 밧줄 · 짐칸 한 화면 · 한낮의 흰 도시 · 들염소 · 감긴 앞다리 · 밤의 만 어귀 · 물새)은 그리지 않고 docs/part2_practice/제미나이_요청_앞장면컷_12-16.md 14절(c10_01~)에 적음.
+//       들염소는 그림 없이 살핌 반짝임 자리 + 발굽 소리로만 — 반짝임이 염소가 있는 바위 · 바위 틈을 짚는다.
+//   이벤트 머리말 (p2al) · 깃발 p2al. — 앞 장면 머리말 · 깃발과 겹치지 않게(src 전체에서 찾아 없는 것). 알리 액터 id는 'al'(튀니스 kit15의 덧그림이 'ali' · 'ali5'에 붙으므로 피함)
+// 맵(모두 save:false):
+//   p2al_deck  = 백작의 배 갑판(한낮) — 고물 빈 자리(8,16) · 해치(6,13) · 난간(7,16)
+//   p2al_hold  = 짐칸(1부 house 칸 8×7 — 줄사다리(2,2) · 밧줄 더미 · 상자 · 물통. 위에서 드는 빛 = 빛 효과)
+//   p2al_drill = 본거지 훈련장 → 위 바위 비탈(서막 섬 칸 그대로 12×36). 염소 바위(7,14) · 바위 틈(8,17)
+//   p2al_cabin = 백작의 배 선실(하이데 선실 칸 그대로 9×8, 기름 등잔 꺼짐)
+//   p2al_night = 밤의 갑판(같은 DECK) — 만 어귀(6,3) · 갈대 둑(3,9) · 자는 선원 셋
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const SPR = (MC.data && MC.data.sprites && MC.data.sprites.spr) || {};
+  const has = n => !!(SPR[n] || SPR[n + '_0'] || SPR[n + '_down_0']);
+  const one = n => (!SPR[n] && !SPR[n + '_down_0'] && SPR[n + '_0']) ? { "sprite": n, "anim": 400 } : { "sprite": n };
+  const sp = (n, fb) => (has(n) ? one(n) : fb && has(fb) ? one(fb) : {});
+
+  /* ---------- 명령 조각(앞 장면과 같은 꼴) ---------- */
+  const SAY = (who, t, face) => Object.assign({ "op": "say", "who": who, "t": t }, face ? { "face": face } : {});
+  const SMALL = (who, t) => Object.assign(SAY(who, t), { "small": 1 });
+  const CNTS = t => SAY("dantes", t), ALI = t => SAY("p2al_ali", t), REST = t => SAY("p2al_rest", t);
+  const W = ms => ({ "op": "wait", "ms": ms });
+  const F = f => ({ "flag": f }), NF = f => ({ "not": { "flag": f } }), ANY = a => ({ "any": a });
+  const when = (c, t, e) => (e ? { "op": "if", "cond": c, "then": t, "else": e } : { "op": "if", "cond": c, "then": t });
+  const END = { "op": "end" };
+  const CLOSE = { "op": "fade", "to": 0, "ms": 0 };
+  const SET = f => ({ "op": "set", "flag": f });
+  const GLOW = id => ({ "op": "glow", "id": id }), GLOWOFF = id => ({ "op": "glow", "id": id, "off": true });
+  const FACE = (id, dir) => ({ "op": "face", "id": id, "dir": dir });
+  const LOOK = (id, opt) => ({ "op": "p2look", "id": id, "opt": !!opt });
+  const SFX = (id, gain, pitch) => ({ "op": "sfx", "id": id, "gain": gain, "pitch": pitch });
+  const MOVE = (id, path, speed, async) => Object.assign({ "op": "move", "id": id, "path": path, "speed": speed || 300 }, async ? { "async": true } : {});
+  const GOTO = (id, at, face, async) => Object.assign({ "op": "p2goto", "id": id, "at": at }, face ? { "face": face } : {}, async ? { "async": true } : {});
+  const SHOW = (id, v) => ({ "op": "show", "id": id, "v": v !== false });
+  const PLACE = (id, x, y, d) => ({ "op": "place", "id": id, "at": [x, y, d] });
+  const SPRITE = (id, s) => ({ "op": "sprite", "id": id, "sprite": s });
+  const BEAT = n => ({ "op": "p2beat", "n": n });
+  const FADE = (to, ms) => ({ "op": "fade", "to": to, "ms": ms });
+  const MAP = (id, at) => ({ "op": "map", "id": id, "at": at, "trans": "cut" });
+  const HUDOFF = { "op": "hud", "show": false }, LBOFF = { "op": "letterbox", "on": false, "ms": 0 };
+  const LATER = (ms, ev) => ({ "op": "p2later", "ms": ms, "do": [ { "ev": ev } ] });
+  const JUMP = (id, h, ms) => ({ "op": "jump", "id": id, "h": h, "ms": ms || 220 });
+  const ZOOM = (z, at, ms) => Object.assign({ "op": "cam", "zoom": z, "ms": ms != null ? ms : 500 }, at ? { "at": at } : {});
+  const TAP = (id, ms, vr) => Object.assign({ "op": "p2waittap", "id": id, "ms": ms || 30000 }, vr ? { "var": vr } : {});
+  const TIP = t => ({ "op": "p2tip", "t": t });
+  const AMB = (id, db, fade) => ({ "op": "p2act", "do": [ { "amb": { "id": id, "db": db || 0, "fade": fade != null ? fade : 1200, "restart": true } } ] });
+  const AMBOFF = ms => ({ "op": "amb", "id": null, "fade": ms || 800 });
+  const MUS = (fn, args) => ({ "op": "music", "fn": fn, "args": args });
+  const BGM = (id, fade) => ({ "op": "bgm", "id": id, "fade": fade != null ? fade : 1200 });
+  const LIGHT = o => Object.assign({ "op": "light", "ms": 600 }, o);
+  const TO = (grade, ms) => ({ "op": "p2act", "do": [ { "grade": grade, "ms": ms } ] });
+  const AIR = (k, braid) => Object.assign({ "op": "p2air21", "kind": k }, braid != null ? { "braid": braid } : {});
+  const BAND = (key, key2, ms) => Object.assign({ "op": "p2band21", "key": key }, key2 ? { "key2": key2, "ms": ms || 1500 } : {});
+  const BANDOFF = { "op": "p2band21", "off": true };
+  const FILT = hz => ({ "op": "p2filt21", "hz": hz || null });
+  const C = id => '(p2al)' + id;
+  const CNT = 'ch_p2_count', ALIS = 'ch_p2_ali', ALIK = 'ch_p2_ali_kneel_0', CNTK = 'ch_p2_count_kneel_0', CNTL = 'ch_p2_count_lie_0';
+  const CREW1 = 'ch_p2al_crew1', CREW2 = 'ch_p2al_crew2';
+  const AS = spr => ({ "op": "sprite", "id": "player", "sprite": spr });
+  const HARP = [ BGM("isle_motif", 1500), MUS('duck', [ -9, 900000 ]) ];      // 〔음악: p2_sea_east 하프 층 −9dB〕 — 튀니스 장면과 같이 1부 섬 동기(isle_motif)를 −9dB로
+  const OUT = [ FADE(1, 1200), AIR(null, false), BANDOFF, FILT(null), AMBOFF(1000), BGM(null, 1000), W(300), { "op": "p2done" } ];
+  const START = (light) => [ HUDOFF, LBOFF, AS(CNT), FADE(1, 0), { "op": "p2black", "on": false }, ...light, ZOOM(1, null, 0) ];
+  // 알리의 몸짓(손 그림 없음) — ① 가슴: 옷 스침 + 작은 뜀 / ② 고개: 숨 + 돌아섰다 되돌아봄 / ④ 웃음: 코로 짧은 숨
+  const G1 = id => [ CLOSE, SFX("cloth_slip", 0.08, 1.5), JUMP(id, 1, 200), ALI("오른손 바닥을\n가슴에 댄다.") ];
+  const G2 = (id, back) => [ CLOSE, SFX("breath_out", 0.05, 1.2), FACE(id, 'left'), W(450), FACE(id, back || 'down'), ALI("눈을 감았다 뜨며\n고개를 옆으로 돌린다.") ];
+  const G4 = () => [ CLOSE, SFX("breath_out", 0.08, 1.5), ALI("코로 짧게\n숨을 내쉰다.") ];
+  const PAT = id => [ CLOSE, FACE('player', 'right'), SFX("cloth_slip", 0.05, 1.6), W(260), SFX("cloth_slip", 0.05, 1.7), JUMP(id, 1, 140), W(500) ];   // 백작이 알리의 어깨를 가볍게 두 번(손 없이 — 옷 소리 둘 · 작은 뜀)
+  const HOOF = (n, gain, pitch) => { const o = []; for (let i = 0; i < n; i++) o.push(SFX("step_stone", gain || 0.06, (pitch || 1.7) + (i % 2) * 0.15), W(120)); return o; };   // 염소 발굽이 바위를 차는 소리(1부 돌 발소리를 높고 짧게)
+
+  /* ---------- 빛 ---------- */
+  const lightOf = (grade, vig, light, tone) => [ { "op": "p2act", "do": [ { "tone": tone || null } ] }, Object.assign({ "op": "grade", "ms": 0 }, grade), { "op": "vignette", "a": vig, "ms": 0 }, Object.assign({ "op": "light", "ms": 0 }, light) ];
+  const NOON = lightOf({ "sat": 1.0, "tint": "#fff6e0", "ta": 0.1 }, 0.12, { "dark": 0 });                                            // ① 한낮 갑판
+  const HOLDL = lightOf({ "sat": 0.72, "tint": "#8a6a48", "ta": 0.2 }, 0.45, { "dark": 0.8, "r": 34, "at": "beam", "color": "#fff2d0", "flicker": false, "post": false });   // ① 짐칸 — 해치로 드는 빛 한 줄
+  const DRILLL = lightOf({ "sat": 1.0, "tint": "#fff4d8", "ta": 0.08 }, 0.1, { "dark": 0 });                                          // ② 맑은 낮 · 비탈에 볕
+  const CABL = lightOf({ "sat": 0.5, "tint": "#2a3460", "ta": 0.42 }, 0.5, { "dark": 0.8, "r": 18, "at": "door", "color": "#b8c8f0", "flicker": false, "post": false }, 'night');   // ③ 한밤 선실 — 문틈 달빛 한 줄
+  const NIGHTL = lightOf({ "sat": 0.45, "tint": "#24305a", "ta": 0.44 }, 0.5, { "dark": 0.8, "r": 42, "at": "player", "color": "#8898c8", "flicker": false, "post": false }, 'night');   // ③ 달이 구름에 든 갑판(거의 캄캄)
+  const DAWNL = lightOf({ "sat": 0.5, "tint": "#a8a8b4", "ta": 0.3 }, 0.3, { "dark": 0.14 });                                         // ③ 잿빛 새벽
+
+  /* ---------- 맵 칸 ---------- */
+  const DECK = [   // 1부 tartane 칸(튀니스 ② · 서막과 같은 칸) — 위가 이물, 아래가 고물
+    "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~",
+    "~~~~~~..~~~~~~", "~~~~~~..~~~~~~", "~~~~~~.~~~~~~~", "~~~~~..~~~~~~~", "~~~~~.~~~~~~~~",
+    "~~~~~.~~..~~~~", "~~~~~..M..~~~~", "~~~~~.....~~~~", "~~~~~...R.~~~~", "~~~~~...R.~~~~",
+    "~~~~~~...~~~~~", "~~~~~~...~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~"
+  ];
+  const HOLDT = [ "^^^^^^^^", "^######^", "^......^", "^......^", "^......^", "^......^", "^^^^^^^^" ];   // 짐칸(1부 house 칸 — 창 없는 작은 방)
+  const CABIN = [ "^^^^^^^^^", "^##W####^", "^.......^", "^.......^", "^^^^.^^^^", "^.......^", "^#####S#^", "^^^^^^^^^" ];   // 하이데 선실 칸 그대로
+
+  let installed = false;
+  function install() {
+    if (installed) return; installed = true;
+    const R1 = ST.scenes.reg1 || (ST.wipScenes && ST.wipScenes.reg1);
+    if (R1 && R1.install) R1.install();                                        // 앞 장면들의 화자(narr 등)
+    const L = ST.scenes.left || (ST.wipScenes && ST.wipScenes.left);
+    if (L && L.install) L.install();                                           // 서막 섬 맵(p2_isle2 — 본거지 훈련장 칸)
+    if (ST.kit13 && ST.kit13.makeSprites) ST.kit13.makeSprites();              // 백작 걷는 그림(ch_p2_count · 앉음 · 누움)
+    if (ST.kit21 && ST.kit21.makeSprites) ST.kit21.makeSprites();              // 알리(kit15) · 자는 선원 둘
+    const SPK = (MC.data && MC.data.speakers) || {}, add = {};
+    if (!SPK.p2al_ali) add.p2al_ali = { "name": "알리", "portrait": null, "color": "#e8e0cc", "voice": "think" };   // 말이 없다 — 상자 글은 몸짓을 적은 줄(튀니스 장면 p2u_ali와 같은 꼴)
+    if (!SPK.p2al_rest) add.p2al_rest = { "name": "쉬는 사람", "portrait": null, "color": "#c8c0a8", "voice": "sailor" };
+    if (Object.keys(add).length) MC.addSpeakers(add);
+    const O_ = (id, x, y, spr, o) => Object.assign({ "id": id, "type": "thing", "x": x, "y": y }, typeof spr === 'string' ? { "sprite": spr } : spr || {}, o || {});
+    const NPC = (id, x, y, dir, s, o) => Object.assign({ "id": id, "type": "npc", "x": x, "y": y, "dir": dir }, s, o || {});
+    const HULL = () => Object.assign({ "id": "hull", "type": "thing", "x": 4, "y": 19, "w": 8, "solid": false, "z": -1 }, has('ob_tartane_c5') ? { "sprite": "ob_tartane_c5" } : sp('ob_tartane_hull'));
+    const isle = (MC.data.maps.p2_isle2 && MC.data.maps.p2_isle2.tiles) || (MC.data.maps.p2_isle && MC.data.maps.p2_isle.tiles) || [];
+    const BASE = { "ui": "act5", "save": false, "banner": false, "landZoom": 2 };
+
+    MC.addMaps({
+      /* 한낮의 갑판 — ① 박 1 · 2 */
+      "p2al_deck": Object.assign({}, BASE, { "tileset": "deck", "tiles": DECK,
+        "spawns": { "default": [6, 12, "down"], "up": [6, 13, "down"] },
+        "objects": [
+          HULL(),
+          O_('spot', 8, 16, null, { "solid": false, "event": C('spot') }),                             // 고물, 알리가 늘 서던 자리(비어 있음 — 살핌 자리)
+          O_('hatch', 6, 13, sp('ob_stairs_down'), { "solid": false, "z": -1, "event": C('down') }),  // 짐칸으로 내려가는 해치(1부 내려가는 계단 그림)
+          NPC('al', 7, 16, 'down', { "sprite": ALIS }, { "solid": false, "event": C('face') }),        // 박 2에서 난간을 잡고 남쪽을 보는 알리(처음엔 감춤)
+          NPC('sail_a', 6, 5, 'down', sp('ch_sailor'), { "solid": false }), NPC('sail_b', 7, 6, 'left', Object.assign(sp('ch_guest_b'), { "pal": "wk_b1" }), { "solid": false })   // 선원들(멀리, 말 없음)
+        ]
+      }),
+      /* 짐칸 — ① 박 1 */
+      "p2al_hold": Object.assign({}, BASE, { "tileset": "house", "edgeFill": false, "camAnchor": "center", "vignette": 0.45, "tiles": HOLDT,
+        "spawns": { "default": [2, 3, "right"] },
+        "objects": [
+          O_('beam', 2, 2, null, { "solid": false }),                                                    // 해치로 드는 빛 자리
+          O_('ladder', 2, 2, sp('ob_ladder_rope'), { "solid": false, "z": -1 }),                        // 사다리(1부 줄사다리 그림)
+          O_('rope1', 4, 2, sp('ob_rope'), { "solid": false, "z": -1 }), O_('rope2', 6, 4, sp('ob_rope'), { "solid": false, "z": -1 }), O_('rope3', 5, 2, sp('ob_rope'), { "solid": false, "z": -1 }),   // 밧줄 더미
+          O_('box1', 6, 2, sp('ob_chest')), O_('box2', 1, 5, sp('ob_chest')), O_('pail', 6, 5, sp('ob_bucket')),   // 상자 · 물통(1부 그림 — 통 그림이 없어)
+          O_('seat', 4, 3, null, { "solid": false }),                                                    // 곁에 앉을 자리
+          NPC('al', 5, 3, 'left', { "sprite": ALIK }, { "solid": false })                                // 밧줄 더미 사이에 앉은 알리(1부 무릎 그림 — 앉은 뒷모습)
+        ]
+      }),
+      /* 본거지 훈련장 → 위 바위 비탈 — ② (서막 섬 칸 그대로) */
+      "p2al_drill": Object.assign({}, BASE, { "tileset": "town", "vignette": 0.1, "tiles": isle.slice(),
+        "spawns": { "default": [6, 22, "up"] },
+        "objects": [
+          O_('goat', 7, 14, null, { "solid": false, "event": C('goat') }),                              // 비탈 위 바위의 들염소(그림 없음 — 반짝임 자리 · 발굽 소리)
+          O_('gap', 8, 17, null, { "solid": false }),                                                    // 바위 틈
+          NPC('al', 7, 22, 'up', { "sprite": ALIS }, { "solid": false, "event": C('rope') }),
+          NPC('r1', 3, 22, 'right', sp('ch_sailor'), { "solid": false }),                               // 쉬는 사람들(일반 얼굴 — 1부 선원 · 하객 그림)
+          NPC('r2', 4, 23, 'up', Object.assign(sp('ch_guest_b'), { "pal": "wk_b2" }), { "solid": false }),
+          NPC('r3', 9, 23, 'left', { "sprite": CREW2 }, { "solid": false })
+        ]
+      }),
+      /* 선실 — ③ 박 1 (하이데 선실 칸 그대로, 등잔 꺼짐) */
+      "p2al_cabin": Object.assign({}, BASE, { "tileset": "house", "edgeFill": false, "camAnchor": "center", "vignette": 0.5, "tiles": CABIN,
+        "spawns": { "default": [2, 3, "down"] },
+        "objects": [
+          O_('lamp', 6, 2, sp('ob_lamp_off', 'ob_lamp_fat')),                                           // 꺼진 등잔
+          O_('door', 4, 4, null, { "solid": false, "event": C('go') }),                                  // 문(틈으로 달빛)
+          NPC('al', 4, 5, 'up', { "sprite": ALIS }, { "solid": false })
+        ]
+      }),
+      /* 밤의 갑판 — ③ 박 2 · 3 */
+      "p2al_night": Object.assign({}, BASE, { "tileset": "deck", "tiles": DECK,
+        "spawns": { "default": [6, 13, "up"] },
+        "objects": [
+          HULL(),
+          O_('mouth', 6, 3, null, { "solid": false, "event": C('mouth') }),                              // 만 어귀(이물 너머 — 검다)
+          O_('reed', 3, 9, null, { "solid": false, "event": C('reed') }),                                // 갈대 둑(뱃전 왼쪽 너머)
+          O_('post', 5, 8, null, { "solid": false }),                                                    // 백작과 맞닿은 칸(대열)
+          O_('cargo1', 6, 16, sp('ob_chest'), { "solid": false }), O_('cargo2', 7, 16, sp('ob_chest'), { "solid": false }), O_('cargo3', 8, 16, sp('ob_chest'), { "solid": false }),   // 고물의 짐 자리
+          NPC('c1', 5, 12, 'down', { "sprite": CREW1 + '_lie_0' }, { "solid": false }),                  // 자는 선원(1부 누운 그림 색만)
+          NPC('c2', 9, 12, 'down', { "sprite": CREW2 + '_lie_0' }, { "solid": false }),
+          NPC('c3', 7, 15, 'down', { "sprite": CREW1 + '_lie_0' }, { "solid": false }),
+          NPC('al', 7, 13, 'up', { "sprite": ALIS }, { "solid": false })
+        ]
+      })
+    });
+
+    const WAKE = (id, spr, x, y) => [ GOTO('al', [ x, y ], null), SFX("cloth_slip", 0.03, 1.7), W(200), SFX("cloth_slip", 0.03, 1.8), W(250), SPRITE(id, spr), FACE(id, 'up'), JUMP(id, 1, 160), SFX("clank", 0.025, 0.7), W(300) ];   // 손등을 두 번씩(손 없이 — 옷 소리 둘) → 하나씩 일어나 총을 든다(쇠 소리 낮게)
+
+    MC.addEvents({
+      /* ================================================================ q_pc_ali_tunis — 짐칸과 흰 도시 */
+      /* 들어오는 법: 지도에서 배 표지가 남쪽 바닷길에 오를 때(이야기 예고) → 갑판 */
+      [C('a1')]: [
+        ...START(NOON), FACE('player', 'down'), SHOW('al', false),
+        W(300), SFX("_bell_far", 0.3, 1.0), W(900),                               // 이야기 예고
+        AMB("deck", -6, 1000), ...HARP, AIR('deck'),
+        FADE(0, 1000), W(300),
+        /* ── 박 1 — 짐칸 ── 〈숨는 버릇〉 */
+        BEAT(1),
+        BAND('cut_a2_tunis_line'), W(2600), BANDOFF, W(400),                      // > 남쪽 수평선에 흰 줄 하나 — 아프리카 바닷가(받아 온 그림 띠)
+        SET('p2al.s0'), GLOW('spot'), LATER(30000, C('spot'))                     // 고물, 알리가 늘 서던 자리가 비어 있다
+      ],
+      [C('spot')]: [                                                              // [살핌: 비어 있는 자리] → 갑판 널에 맨발 자국 둘이 말라 간다(그림 없음 — 가까이 · 볕 · 바람)
+        when(ANY([ NF('p2al.s0'), F('p2al.spot') ]), [ END ]),
+        SET('p2al.spot'), GLOWOFF('spot'), LOOK('spot'), FACE('player', 'down'),
+        ZOOM(3, [ 8.5, 16.5 ], 800), W(600), SFX("wind_gust", 0.03, 1.2), W(1400), ZOOM(1, null, 600), W(200),
+        SET('p2al.h0'), GLOW('hatch'), LATER(30000, C('down'))
+      ],
+      [C('down')]: [                                                              // [걷기: 갑판 → 해치 → 짐칸]
+        when(ANY([ NF('p2al.h0'), F('p2al.down') ]), [ END ]),
+        SET('p2al.down'), GLOWOFF('hatch'),
+        GOTO('player', [ 6, 12 ], 'down'), W(200),
+        SFX("step_wood", 0.08, 0.8), W(380), SFX("_creak", 0.05, 0.8), W(300), SFX("step_wood", 0.07, 0.75), W(380), SFX("step_wood", 0.06, 0.7), W(300),   // 사다리를 내려간다
+        FADE(1, 700), AIR(null), W(200),
+        MAP('p2al_hold', 'default'), ...HOLDL, AS(CNT), FACE('player', 'right'), ZOOM(1, null, 0),
+        FILT(900), AMB("deck", -14, 600), AIR('hold', true),                     // 짐칸에서는 곡이 반쯤 묻히고(필터 900Hz) 나무 삐걱임 · 밧줄 땋는 소리(아주 작게)
+        FADE(0, 900), W(700),                                                     // > 짐칸. 위에서 드는 빛 한 줄. 알리가 밧줄 더미 사이에 앉아, 헌 밧줄 끝 세 가닥을 땋고 있다
+        CNTS("바닷가가\n보이오."),
+        ...G1('al'),
+        CLOSE,
+        SET('p2al.seat0'), GLOW('seat'),
+        TAP('seat'),                                                              // [조작: 곁에 앉는다]
+        GLOWOFF('seat'), GOTO('player', [ 4, 3 ], 'right'), AS(CNTK), SFX("cloth_slip", 0.05, 0.9), W(200),   // → 백작이 밧줄 더미에 앉는다(1부 앉은 그림)
+        SFX("_creak", 0.07, 0.65), W(900),                                        // 배가 삐걱인다. 땋는 손은 멈추지 않는다(땋는 소리 그대로)
+        W(2000),                                                                  // 〔쉼 2초〕
+        CNTS("다 지나가면\n부르겠소."),
+        ...G2('al', 'left'),
+        CLOSE,
+        AIR('hold', false), SFX("_rope", 0.06, 1.0), W(300), SFX("cloth_slip", 0.06, 1.1), SPRITE('al', ALIS), FACE('al', 'left'), JUMP('al', 1, 180), W(500),   // > 알리가 땋던 밧줄을 허리에 감고 일어선다
+        MOVE('al', 'U L L', 360), FACE('al', 'up'), SFX("step_wood", 0.06, 1.3), W(260), SFX("_creak", 0.05, 1.0), W(260), SFX("step_wood", 0.05, 1.35), SHOW('al', false), W(500),   // 사다리를 오른다
+        AS(CNT), FACE('player', 'up'), W(300),
+        /* ── 박 2 — 흰 도시 ── 〈바라본다〉 */
+        FADE(1, 800), AIR(null), FILT(null), W(200),
+        MAP('p2al_deck', 'up'), ...NOON, AS(CNT), FACE('player', 'down'), ZOOM(1, null, 0),
+        SHOW('al', true), PLACE('al', 7, 16, 'down'),
+        AMB("deck", -6, 800), AIR('deck'),
+        FADE(0, 900),
+        BEAT(2),
+        BAND('cut_a2_tunis_line', 'cut_a2_tunis_far', 2600), W(3400),             // > 알리가 난간을 두 손으로 잡고 남쪽을 본다. 수평선 위 흰 점들이 한 덩어리 — 튀니스(받아 온 그림 띠, 긴 바라봄)
+        SET('p2al.f0'), GLOW('al'), LATER(30000, C('face'))
+      ],
+      [C('face')]: [                                                              // [살핌: 알리의 얼굴] → 눈을 돌리지 않는다. 턱이 한 번 움직인다(얼굴 그림 없음 — 가까이 · 작은 뜀 · 숨)
+        when(ANY([ NF('p2al.f0'), F('p2al.face') ]), [ END ]),
+        SET('p2al.face'), GLOWOFF('al'), LOOK('al'),
+        GOTO('player', [ 6, 16 ], 'down'), W(200),
+        ZOOM(3, [ 7.5, 16.5 ], 700), W(900), SFX("breath", 0.04, 1.2), JUMP('al', 1, 120), W(900), ZOOM(1, null, 600),
+        SFX("cloth_slip", 0.05, 1.3), JUMP('al', 1, 180),                         // 가리킨다(손 없이 — 작은 뜀)
+        ALI("튀니스보다 더 남쪽,\n하늘 끝을 가리킨다."),
+        FACE('player', 'right'),
+        CNTS("그쪽으로 가는 배를\n찾아 주겠소."),
+        CLOSE, W(1500),                                                           // 〔쉼 1.5초〕
+        ...G2('al', 'down'),
+        ...G1('al'),
+        CLOSE, BANDOFF,
+        SFX("step_wood", 0.05, 1.5), MOVE('al', 'U', 380), FACE('al', 'down'), FACE('player', 'down'), W(500),   // > 알리가 난간에서 손을 뗀다. 백작의 한 걸음 뒤, 왼쪽 자리로 간다
+        SET('p2al.r0'), GLOW('al'),
+        TAP('al'),                                                                // [살핌: 알리 허리의 밧줄] → 세 가닥이 촘촘히 땋였다. 한끝에 손바닥만 한 고리(그림 없음 — 가까이 · 밧줄 소리)
+        GLOWOFF('al'), LOOK('rope'), FACE('player', 'up'),
+        ZOOM(3, [ 7.5, 15.6 ], 700), SFX("_rope", 0.06, 1.1), W(1400), ZOOM(1, null, 500),
+        CNTS("그 밧줄은\n어디 쓰오?"),
+        CLOSE, SFX("swing", 0.04, 0.8), JUMP('al', 1, 160), W(300), SFX("swing", 0.04, 0.85), W(250), SFX("swing_throw", 0.05, 0.8), JUMP('al', 1, 200),   // 고리를 돌리다 던지는 시늉(손 · 밧줄 그림 없음 — 소리 · 작은 뜀)
+        ALI("머리 위로 고리를\n돌리다 던지는\n시늉을 한다."),
+        CLOSE,
+        SET('p2al.loyal'),                                                        // 보상(깃발만): 알리의 충성
+        SFX("clue", 0.3, 1.0), W(300),
+        TIP("알리의 충성이 올랐다."),
+        W(600),                                                                   // 나가는 법: 알리가 백작의 한 걸음 뒤 왼쪽에 선다 → 지도
+        ...OUT
+      ],
+
+      /* ================================================================ q_pc_ali_lasso — 훈련장의 염소 */
+      /* 들어오는 법: 본거지 화면에서 이야기 예고 → 훈련장 */
+      [C('b1')]: [
+        ...START(DRILLL), FACE('player', 'up'),
+        W(300), SFX("_bell_far", 0.3, 1.0), W(900),                               // 이야기 예고
+        BGM("opening", 0), MUS('duck', [ -6, 900000 ]), AIR('drill'),           // 〔음악: p2_sea_west −6dB(본거지 곡)〕 — 2부 곡이 없어 1부 곡(요트 장면과 같음) · 바람(염소 방울 없음)
+        FADE(0, 1000),
+        /* ── 박 1 — 땋은 밧줄 ── 〈솜씨〉 */
+        BEAT(1),
+        SFX("hollow_knock", 0.06, 1.4), W(220), SFX("hollow_knock", 0.05, 1.5), W(420), FACE('r1', 'up'), FACE('r2', 'up'), FACE('r3', 'up'), W(500),   // > 쉬는 사람들이 나무칼을 맞대다 멈췄다
+        ZOOM(1, [ 7, 16 ], 800), ...HOOF(2, 0.04, 1.8), W(800), ZOOM(1, null, 600),   // 비탈 위 바위에 들염소 한 마리(그림 없음 — 발굽 소리)
+        SET('p2al.l0'), GLOW('al'), LATER(30000, C('rope'))
+      ],
+      [C('rope')]: [                                                              // [살핌: 알리의 밧줄] → 배에서 땋던 그 밧줄. 고리 매듭이 반들반들하다(그림 없음 — 가까이 · 밧줄 소리)
+        when(ANY([ NF('p2al.l0'), F('p2al.rope') ]), [ END ]),
+        SET('p2al.rope'), GLOWOFF('al'), LOOK('al'), FACE('player', 'right'), FACE('al', 'left'),
+        ZOOM(3, [ 7.5, 22.6 ], 700), SFX("_rope", 0.06, 1.0), W(1300), ZOOM(1, null, 500),
+        CNTS("배에서 땋던\n그 밧줄이오?"),
+        ...G1('al'),
+        CLOSE, FACE('player', 'up'), FACE('al', 'up'),
+        SET('p2al.t0'), GLOW('goat'),
+        { "op": "p2drag18", "target": "goat", "n": 1, "dir": "up", "sfx": "swing_throw", "gain": 0.08, "last": [ [ "_dirt", 0.06, 0.9 ] ], "lastAt": 500, "t": "끌어서 염소 쪽으로 던진다" },   // [조작: 백작이 던져 본다 — 염소 쪽으로 끌기 한 번](어디로 긋든 같다)
+        GLOWOFF('goat'), SET('p2al.threw'),
+        ...HOOF(3, 0.07, 1.6), MOVE('goat', 'U L U', 160, true), W(300),         // → 고리가 반쯤 날다가 풀밭에 떨어진다. 염소가 바위 위로 뛴다
+        JUMP('r1', 1, 140), SFX("breath_out", 0.05, 0.8), W(260), FACE('r1', 'down'), SFX("cloth_slip", 0.03, 1.2), W(600),   // 〔소리: 쉬는 사람들 사이에서 웃음 하나, 얼른 삼킨다〕(1부에 웃음소리가 없어 짧은 숨 · 고개)
+        FACE('r1', 'up'), FACE('al', 'left'),
+        ...G4(),
+        FACE('player', 'right'),
+        CNTS("……그대 차례요."),
+        CLOSE,
+        /* ── 박 2 — 세 겹 ── 〈숨죽임〉 */
+        BEAT(2), FACE('al', 'up'),
+        SET('p2al.a0'), GLOW('al'),
+        TAP('al'),                                                                // [살핌: 알리] → 몸을 낮춘다. 고리를 머리 위로 한 번, 두 번 돌린다. 염소가 비탈을 내려온다
+        GLOWOFF('al'), LOOK('al2'), FACE('player', 'up'),
+        MOVE('al', 'U', 520), SFX("cloth_slip", 0.05, 0.9), JUMP('al', 1, 160), W(300),
+        SFX("swing", 0.05, 0.75), W(450), SFX("swing", 0.05, 0.8), W(300),
+        ...HOOF(2, 0.05, 1.7), MOVE('goat', 'D R D D D D', 240, true), ...HOOF(3, 0.05, 1.6), W(400),
+        SET('p2al.g0'), GLOW('gap'),
+        TAP('gap'),                                                               // [조작: 신호 — 염소가 바위 틈에 들 때 누른다](언제 눌러도 알리가 그 틈에 맞춰 던진다)
+        GLOWOFF('gap'), PLACE('goat', 8, 17),
+        SFX("swing_throw", 0.1, 0.75), W(380), SFX("rope_wrap", 0.06, 1.1), W(170), SFX("rope_wrap", 0.06, 1.2), W(170), SFX("rope_wrap", 0.06, 1.3), W(200), SFX("thud", 0.05, 1.4), W(300),   // → 밧줄이 쉭. 앞다리에 세 겹으로 감긴다. 염소가 풀밭에 눕는다
+        ZOOM(3, [ 8.5, 17.5 ], 400), W(1000), ZOOM(1, null, 500),                // 〔카메라: 감긴 앞다리, 1초〕(그림 없음 — 바위 틈 가까이)
+        GOTO('al', [ 8, 18 ], 'up'), SFX("_rope", 0.06, 1.0), W(500), SFX("_rope", 0.05, 1.2), W(400),   // > 알리가 다가가 매듭을 푼다
+        ...HOOF(4, 0.05, 1.7), MOVE('goat', 'U U U U', 200, true), W(500),       // 염소가 일어나 바위 위로 달아난다. 다친 데 없다
+        FACE('r2', 'right'), JUMP('r2', 1, 160),
+        REST("묶기만 하고\n놓아주네."),
+        CLOSE,
+        GOTO('al', [ 7, 21 ], 'down'), FACE('player', 'right'), FACE('al', 'left'),
+        /* ── 박 3 — 사자 ── 〈말 없는 내력〉 */
+        BEAT(3),
+        CNTS("고향에서는\n무엇을 잡았소?"),
+        CLOSE, SFX("cloth_slip", 0.06, 1.2), JUMP('al', 1, 200),                 // 갈기 시늉(손 없이 — 작은 뜀 · 옷 소리)
+        ALI("두 손으로 머리 둘레에\n갈기를 그려 보인다."),
+        CNTS("……사자를?"),
+        CLOSE, SFX("cloth_slip", 0.05, 1.5), JUMP('al', 1, 140), W(300), SFX("cloth_slip", 0.05, 1.5), JUMP('al', 1, 140),   // 손가락 열을 두 번(손 없이 — 작은 뜀 둘)
+        ALI("손가락 열을 폈다가,\n한 번 더 편다."),
+        CLOSE, FACE('r1', 'right'), FACE('r2', 'left'), W(1000), FACE('r1', 'up'), FACE('r2', 'up'),   // 〔쉼 1초 — 쉬는 사람들이 서로 얼굴을 본다〕
+        SET('p2al.p0'), GLOW('al'),
+        TAP('al'),                                                                // [조작: 어깨를 두드린다]
+        GLOWOFF('al'), ...PAT('al'),
+        FACE('al', 'left'),
+        ...G4(),
+        CLOSE,
+        SET('p2al.lasso'),                                                        // 보상(깃발만): 재주 「올가미」
+        SFX("clue", 0.3, 1.0), W(300),
+        TIP("알리가 재주 「올가미」를 익혔다."), TIP("싸움에서 가까운 적 하나를 다음 차례에 묶어 둔다."),
+        W(600),                                                                   // 나가는 법: 알리의 ④ → 본거지 화면
+        ...OUT
+      ],
+      [C('goat')]: [ END ],                                                       // 염소 자리(끌기 대상 — 누르기는 끌기 틀이 받음)
+
+      /* ================================================================ q_pc_ali_watch — 천에 감싼 노 */
+      /* 들어오는 법: 습격 덮개 없이 바로 캄캄한 선실(경고 소리를 내지 않는다) */
+      [C('c1')]: [
+        ...START(CABL), AS(CNTL), FACE('player', 'down'),
+        BGM(null, 0), AMB("night_sea", -10, 800), AIR('night'),                   // 곡 없음. 파도 · 닻줄 삐걱임
+        FADE(0, 1400), W(600),
+        /* ── 박 1 — 손등 ── 〈먼저 깬 사람〉 */
+        BEAT(1),
+        W(900),                                                                   // > 한밤. 선실. 백작이 잠들어 있다. 문틈으로 달빛 한 줄
+        MOVE('al', 'U', 520), W(200), GOTO('al', [ 3, 3 ], 'left'), SPRITE('al', ALIK), W(300),   // > 문이 소리 없이 열린다. 알리가 무릎을 꿇고
+        SFX("cloth_slip", 0.025, 1.8), W(220), SFX("cloth_slip", 0.025, 1.9), W(400),   // 백작의 손등을 두 번 누른다(손 없이 — 아주 작은 옷 소리 둘)
+        SET('p2al.e0'),
+        TAP('player'),                                                            // [조작: 눈을 뜬다]
+        JUMP('player', 1, 160), SFX("breath", 0.04, 1.0), W(400),                 // → 백작이 눈을 뜬다. 알리가 제 입술에 손가락을 댄다(손 없이 — 작은 뜀)
+        JUMP('al', 1, 120), W(500),
+        CLOSE, JUMP('al', 1, 200), W(200),                                        // 내리치려다 멈춤 — 〔탁〕 소리를 내지 않는다
+        ALI("손바닥을 바닥에\n내리치려다\n닿기 전에 멈춘다."),
+        CLOSE, FACE('al', 'up'), W(200),
+        ALI("뱃전 너머,\n만 어귀를 가리킨다."),
+        CLOSE,
+        SET('p2al.go0'), GLOW('door'), LATER(30000, C('go'))
+      ],
+      [C('go')]: [                                                                // [걷기: 선실 → 갑판, 몸을 낮춰]
+        when(ANY([ NF('p2al.go0'), F('p2al.go') ]), [ END ]),
+        SET('p2al.go'), GLOWOFF('door'), AS(CNT), SPRITE('al', ALIS),
+        GOTO('al', [ 4, 5 ], 'up', true), GOTO('player', [ 4, 4 ], 'up'), SFX("step_wood", 0.025, 0.8), W(500), SFX("step_wood", 0.02, 0.8), W(400),
+        FADE(1, 700), W(200),
+        /* ── 박 2 — 듣는다 ── 〈숨죽임〉 */
+        MAP('p2al_night', 'default'), ...NIGHTL, AS(CNT), FACE('player', 'up'), ZOOM(1, null, 0), PLACE('al', 7, 13, 'up'),
+        FADE(0, 900),
+        BEAT(2),
+        SFX("step_wood", 0.02, 0.8), GOTO('player', [ 6, 8 ], 'up'), SFX("step_wood", 0.02, 0.82),   // 몸을 낮춰 이물 쪽으로(낮은 발소리)
+        GOTO('al', [ 5, 9 ], 'up'), SFX("step_wood", 0.02, 0.8),
+        W(500),                                                                   // > 갑판. 달이 구름에 들었다. 만 어귀는 검다
+        SET('p2al.m0'), GLOW('mouth'), LATER(30000, C('mouth'))
+      ],
+      [C('mouth')]: [                                                             // [살핌: 만 어귀] → 아무것도 보이지 않는다
+        when(ANY([ NF('p2al.m0'), F('p2al.mouth') ]), [ END ]),
+        SET('p2al.mouth'), GLOWOFF('mouth'), LOOK('mouth'), FACE('player', 'up'),
+        ZOOM(2, [ 6.5, 3.5 ], 800), W(500), SFX("_lap", 0.04, 0.7), W(1300), ZOOM(1, null, 600),
+        SET('p2al.d0'), GLOW('reed'), LATER(30000, C('reed'))
+      ],
+      [C('reed')]: [                                                              // [살핌: 갈대 둑] → 물새 몇 마리가 한꺼번에 날아오른다. 울지 않고(그림 없음 — 날갯짓 소리만)
+        when(ANY([ NF('p2al.d0'), F('p2al.reed') ]), [ END ]),
+        SET('p2al.reed'), GLOWOFF('reed'), LOOK('reed'), FACE('player', 'left'),
+        ZOOM(2, [ 3.5, 9.5 ], 700), W(400),
+        SFX("cloth_slip", 0.05, 2.2), W(90), SFX("cloth_slip", 0.05, 2.4), W(80), SFX("cloth_slip", 0.04, 2.1), W(90), SFX("_leaves", 0.04, 1.6), W(100), SFX("cloth_slip", 0.03, 2.3), W(900),
+        ZOOM(1, null, 600), FACE('player', 'up'), W(300),
+        SET('p2al.ear0'),
+        { "op": "p2listen21", "on": true },
+        { "op": "p2hold19", "target": "mouth", "ms": 2800, "sfx": "_lap", "end": [ "_oar", 0.06, 0.55 ], "t": "누른 채 귀를 기울인다" },   // [조작: 귀를 기울인다 — 길게 누르기. 누르는 동안 바람 소리가 줄어든다]
+        { "op": "p2listen21", "on": false },
+        SFX("_oar", 0.05, 0.55), W(700), SFX("_oar", 0.05, 0.58), W(600), SFX("_oar", 0.045, 0.55), W(800),   // → 바람 아래에서 둔한 소리. 천으로 감싼 노가 물을 미는 소리, 여럿
+        SET('p2al.ear'),
+        FACE('player', 'down'),
+        SMALL("dantes", "모두 깨우시오.\n소리 없이."),                            // (낮게)
+        CLOSE,
+        ...WAKE('c1', CREW1, 5, 11), ...WAKE('c2', CREW2, 9, 11), ...WAKE('c3', CREW1, 7, 14),   // > 알리가 갑판을 돌며 자는 사람들의 손등을 두 번씩 누른다. 하나씩 일어나 총을 든다
+        GOTO('al', [ 5, 9 ], 'up'), FACE('player', 'down'),
+        CNTS("뱃전에 손이 닿을 때까지\n쏘지 마시오."),
+        CLOSE, FACE('player', 'up'),
+        SET('p2al.post0'), GLOW('post'),
+        TAP('post'),                                                              // [조작: 대열 — 시작 칸에 사람을 놓는다(알리는 백작과 맞닿은 칸)]
+        GLOWOFF('post'), GOTO('al', [ 5, 8 ], 'up'), SFX("cloth_slip", 0.03, 1.4), W(500),
+        // → 싸움판으로(「우리 매복」 시작 · 싸움 시간은 셈 밖) — 싸움 코드를 부르지 않는 대역(로마 길과 같음)
+        BGM("battle", 300), MUS('duck', [ -4, 900000 ]), W(900),
+        FADE(1, 700), AIR(null), W(200),
+        TIP("싸움은 연습판에서 건너뜁니다."),                                        // 연습판 알림(이야기 글 아님)
+        MUS('stop', [ 600 ]), W(400),
+        /* ── 박 3 — 새벽 ── 〈맡긴 밤〉 */
+        ...DAWNL, AS(CNT), PLACE('player', 6, 7, 'up'), PLACE('al', 6, 5, 'up'), SPRITE('al', ALIK),
+        PLACE('c1', 5, 12, 'down'), PLACE('c2', 9, 12, 'left'), PLACE('c3', 7, 13, 'up'),
+        when(F('p2al.lose'), [ SHOW('cargo1', false), SHOW('cargo3', false) ]),  // (지고 넘어간 판 — 고물의 짐 자리 몇이 비어 있다)
+        AMB("sea_calm", -8, 1200), AIR('deck'),
+        FADE(0, 1400),
+        BEAT(3),
+        W(900),                                                                   // > 잿빛 새벽. 갑판에 물기. 알리가 이물에 앉아 만 어귀를 보고 있다
+        when(F('p2al.lose'), [ ZOOM(1, [ 7, 14 ], 900), W(1600), ZOOM(1, null, 700) ]),   // 지고 넘어간 판 — 고물의 빈 짐 자리를 비춘다
+        CNTS("그대는\n언제 자오?"),
+        CLOSE, SPRITE('al', ALIS), FACE('al', 'right'), SFX("cloth_slip", 0.05, 1.3), JUMP('al', 1, 180), W(200), FACE('al', 'down'), SFX("cloth_slip", 0.04, 1.6),   // 해 뜨는 쪽을 가리키고, 두 손을 모아 뺨에 댄다(손 없이 — 돌아섬 · 옷 소리)
+        ALI("해 뜨는 쪽을 가리키고,\n두 손을 모아\n뺨에 댄다."),
+        CLOSE,
+        SET('p2al.p1'), GLOW('al'),
+        TAP('al'),                                                                // [조작: 어깨를 두드린다]
+        GLOWOFF('al'), ...PAT('al'),
+        ...G1('al'),
+        CLOSE,
+        SET('p2al.watch'), SET('p2al.bond'),                                      // 보상(깃발만): 재주 「경계」 · 인연(알리–백작)
+        SFX("clue", 0.3, 1.0), W(300),
+        TIP("알리가 재주 「경계」를 익혔다."), TIP("알리와 백작 사이에 인연이 생겼다."),
+        W(600),                                                                   // 나가는 법: 박 3 끝 → 지도
+        ...OUT
+      ]
+    });
+  }
+
+  function stateBase(name, spr, flags) {
+    const st = MC.game.newState();
+    st.name = '에드몽'; st.dispName = name; st.year = 1830; st.act = 5;
+    st.vars.growth = 6; st.vars.dantesLook = 'd5';
+    st.vars.introSeen = 'dantes,jacopo,captain,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand'; st.vars.roleSeen = 'jacopo,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand';
+    for (const f of flags || []) st.flags[f] = true;
+    try { st.pspr = MC.data.sprites.spr[spr + '_down_0'] ? spr : MC.ch1.growth.sprite(6); } catch (_) {}
+    return st;
+  }
+  const K = () => ST.kit21 || { fightLose: () => false };
+
+  ST.add('alp1', {
+    title: 'q_pc_ali_tunis 알리 ① 짐칸과 흰 도시', short: '짐칸과 흰 도시',
+    map: 'p2al_deck', at: 'default', start: C('a1'),
+    install, state: () => { install(); return stateBase('백작', CNT, []); },
+    optTotal: 0,
+    estimate: '약 1.9분', estimateAll: '1.9분'                                  // 대본 「상자 10 · 조작 5 · 약 1.9분」
+  });
+  ST.add('alp2', {
+    title: 'q_pc_ali_lasso 알리 ② 훈련장의 염소', short: '훈련장의 염소',
+    map: 'p2al_drill', at: 'default', start: C('b1'),
+    install, state: () => { install(); return stateBase('백작', CNT, []); },
+    optTotal: 0,
+    estimate: '약 1.7분', estimateAll: '1.7분'                                  // 대본 「상자 10 · 조작 5 · 약 1.7분」
+  });
+  ST.add('alp3', {
+    title: 'q_pc_ali_watch 알리 ③ 천에 감싼 노', short: '천에 감싼 노',
+    map: 'p2al_cabin', at: 'default', start: C('c1'),
+    install, state: () => { install(); return stateBase('백작', CNT, K().fightLose() ? [ 'p2al.lose' ] : []); },   // &debug=1&fight=lose → 지고 넘어간 판
+    optTotal: 0,
+    estimate: '약 1.8분', estimateAll: '1.8분(싸움 빼고)'                       // 대본 「상자 7 · 조작 7 · 약 1.8분」
+  });
+})(window.MC);
+
+</script>
 <script>/* ==== monte2/src/p2_story_guide.js ==== */
 // p2_story_guide.js (v1 12-09 라) — 이야기 장면 진행 안내: 지금 할 일 한 줄 · 꼭 볼 것의 금빛 표시 · 선택 살핌의 흐린 반짝임 · 기다리는 대목의 「다음」 단추 · 처음 한 번 설명 상자.
 // 모든 이야기 장면이 함께 쓴다. 장면마다 다른 것은 아래 SCENES 표(할 일 글 · 선택 살핌 목록)만 — 새 장면을 넣으면 표에 한 칸을 더한다.
@@ -116674,6 +117250,27 @@ window.P2_ART = {
       opt: id => (id === 'youth' && F('p2bt.o2w') && !F('p2bt.o2d')) ? 1 : 0,
       wait: { youth: '사내의 손을 본다 · 누르면 넘어간다', bert: '베르투치오를 본다' }
     },
+    // [12-16 파] 「알리」(pro21). ① 빈 자리 → 해치(짐칸으로) → 곁에 앉음 → 알리의 얼굴 → 허리의 밧줄
+    alp1: {
+      free() { return null; },
+      order: ['spot', 'hatch', 'al'],
+      opt: () => false,
+      wait: { seat: '눌러서 곁에 앉는다', al: '알리 허리의 밧줄을 본다' }
+    },
+    // ② 알리의 밧줄 → 던져 봄(끌기) → 알리 → 신호(바위 틈) → 어깨를 두드림
+    alp2: {
+      free() { return null; },
+      order: ['al'],
+      opt: () => false,
+      wait: { al: () => (F('p2al.p0') ? '눌러서 어깨를 두드린다' : '알리를 본다'), gap: '염소가 바위 틈에 들 때 누른다' }
+    },
+    // ③ 눈을 뜸 → 문(갑판으로) → 만 어귀 → 갈대 둑 → 누른 채 귀를 기울임 → 대열 → 새벽: 어깨를 두드림
+    alp3: {
+      free() { return null; },
+      order: ['door', 'mouth', 'reed'],
+      opt: () => false,
+      wait: { player: '눌러서 눈을 뜬다', post: '눌러서 알리를 곁 칸에 세운다', al: '눌러서 어깨를 두드린다' }
+    },
     ber2: {
       free() {
         if (F('p2o.down') && !F('p2o.judge')) return { t: '간수를 따라 내려간다', at: [3, 15] };
@@ -117138,7 +117735,7 @@ window.P2_ART = {
     // [12-09 가] 주소 ?scene=amelie: 장사 화면 대신 그 이야기 장면부터(P2.story — p2_story.js). 끝나면 장사 화면으로. [12-09 나] barber · dawn · pro(셋을 이어서) · [12-10 다] diamonds · jacopo · yacht · a1(셋을 이어서) · [12-10 마] catalan · a1(일곱을 이어서) · [12-10 바] inn1~inn4 · inn(넷을 이어서)
     let scene = null; try { scene = new URLSearchParams(location.search).get('scene'); } catch (_) {}
     const root = () => { MC.scene.push(P2.root); try { MC.gfx.landCheck(); } catch (_) {} };
-    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali' || scene === 'vam' || scene === 'hay' || scene === 'jan' || scene === 'jac' || scene === 'brt')) P2.story.open(scene, root); else root(); };
+    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali' || scene === 'vam' || scene === 'hay' || scene === 'jan' || scene === 'jac' || scene === 'brt' || scene === 'alp')) P2.story.open(scene, root); else root(); };
     (P2.ui.fontsReady || Promise.resolve()).then(go, go);
   };
 })(window.MC);
