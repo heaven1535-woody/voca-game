@@ -91848,7 +91848,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-16 다 (받은 그림 1막 앞 열다섯)';
+  P2.BUILD = '연습판 v1 · 12-16 라 (자코포 셋)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -95467,6 +95467,8 @@ window.P2_ART = {
   ST.orderHay = ['hay1', 'hay2'];
   //   [12-15 카] + jan1 · jan2 · jan(「자니나」를 이어서 — 지금 ①②. 다음 담당이 jan3 · jan4를 넣으면 저절로 이어짐 — 없는 장면은 여는 자리에서 거른다)
   ST.orderJan = ['jan1', 'jan2', 'jan3', 'jan4'];
+  //   [12-16 사] + jac1 · jac2 · jac3 · jac(「자코포」 개인 사건 셋을 이어서 — 갈래는 시험 주소 &pick=a|b 로 둘 다 같은 쪽)
+  ST.orderJac = ['jac1', 'jac2', 'jac3'];
   // [12-10 차] 고르는 화면 · 주소에서 sep3 · sep를 열면 ST.sepPick — 결말 첫 화면이 기본 결말 ㄱ + 은혜 둘(코클레스 · 페늘롱)을 보인다(kit11 endInfo · 주소 &end= &grace=가 먼저). 장면이 끝나면 내림
   ST.open = function (name, back) {
     ST.sepPick = name === 'sep' || name === 'sep3';
@@ -95483,6 +95485,7 @@ window.P2_ART = {
     if (name === 'vam') return ST.playSeq(ST.orderVam, { back });
     if (name === 'hay') return ST.playSeq(ST.orderHay, { back });
     if (name === 'jan') return ST.playSeq(ST.orderJan.filter(id => ST.scenes[id]), { back });
+    if (name === 'jac') return ST.playSeq(ST.orderJac.filter(id => ST.scenes[id]), { back });
     if (name === 'mor') return ST.playSeq(ST.orderMor, { back });
     if (name === 'pro') return ST.playSeq(ST.order, { back });
     if (name === 'a1') return ST.playSeq(ST.orderA1, { back });
@@ -95539,8 +95542,9 @@ window.P2_ART = {
     const list10 = [['ali1', '바르도의 마당'], ['ali2', '떠나는 배']].filter(it => ST.scenes[it[0]]);   // [12-13 바] 「튀니스」 둘(대본 장면 머리의 이름 ① 바르도의 마당 · ② 떠나는 배)
     const list11 = [['vam1', '로마 길'], ['vam2', '무릎 꿇은 두목']].filter(it => ST.scenes[it[0]]);   // [12-15 자] 「로마 길」 둘(대본 장면 머리의 이름 ① 로마 길 · ② 무릎 꿇은 두목)
     const list12 = [['hay1', '엘 코비르의 방'], ['hay2', '안채의 문']].filter(it => ST.scenes[it[0]]);   // [12-15 차] 「콘스탄티노플」 둘(대본의 곳 이름 · 장면 머리의 이름 ① 엘 코비르의 방 · ② 안채의 문)
+    const list14 = [['jac1', '운하의 거룻배'], ['jac2', '겨울 키'], ['jac3', '이끼 바위']].filter(it => ST.scenes[it[0]]);   // [12-16 사] 「자코포」 개인 사건 셋(대본 장면 이름)
     const list13 = [['jan1', '호수와 성채'], ['jan2', '성벽 위'], ['jan3', '섬의 정자 터'], ['jan4', '수도원의 종이']].filter(it => ST.scenes[it[0]]);   // [12-15 카] 「자니나」(대본 장면 머리의 이름 ① 호수와 성채 · ② 성벽 위 · ③ 섬의 정자 터 · ④ 수도원의 종이 — 넣은 것만 보임)
-    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }, { title: '「로마 길」', all: 'vam', allT: '둘을 이어서 보기', list: list11 }, { title: '「콘스탄티노플」', all: 'hay', allT: '둘을 이어서 보기', list: list12 }, { title: '「자니나」', all: 'jan', allT: (['', '', '둘', '셋', '넷'][list13.length] || '') + '을 이어서 보기', list: list13 }].filter(q => q.list.length);
+    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }, { title: '「로마 길」', all: 'vam', allT: '둘을 이어서 보기', list: list11 }, { title: '「콘스탄티노플」', all: 'hay', allT: '둘을 이어서 보기', list: list12 }, { title: '「자니나」', all: 'jan', allT: (['', '', '둘', '셋', '넷'][list13.length] || '') + '을 이어서 보기', list: list13 }, { title: '「자코포」', all: 'jac', allT: '셋을 이어서 보기', list: list14 }].filter(q => q.list.length);
     const gap = 10, n = groups.reduce((s, q) => s + q.list.length + 1, 0), fixed = groups.length * (18 + 44 + 16) + 14 + 48 + 12;
     const bh = clamp(Math.floor((H - top - fixed - (n - 1) * gap - 6) / n), 50, 64), bb = Math.min(52, bh);
     const content = groups.reduce((s, q, i) => s + (i ? 8 : 18) + 44 + bh + 16 + q.list.length * (bh + gap), 0) + (14 - gap) + bb + 18;
@@ -95970,6 +95974,7 @@ window.P2_ART = {
     cre1: { dantes: 'pt2_edmond' }, cre2: { dantes: 'pt2_edmond' },   // [12-13 마] 로마 셈방 둘 — 백작(전용 초상이 아직 없어 pt2_edmond 임시)
     ali1: { dantes: 'pt2_edmond' }, ali2: { dantes: 'pt2_edmond' },   // [12-13 바] 튀니스 둘 — 백작(전용 초상이 아직 없어 pt2_edmond 임시)
     jan1: { dantes: 'pt2_edmond' }, jan2: { dantes: 'pt2_edmond' }, jan3: { dantes: 'pt2_edmond' }, jan4: { dantes: 'pt2_edmond' },   // [12-15 타] ③④ 더함(신부 · 둘째 노인도 이름표만) [12-15 카] 자니나 ①② — 백작(pt2_edmond 임시). 노인 · 보초는 초상 없이 이름표만 (③④도 여기에 더함)
+    jac1: { dantes: 'pt2_edmond' }, jac2: { dantes: 'pt2_edmond' }, jac3: { dantes: 'pt2_edmond' },   // [12-16 사] 자코포 셋 — 백작(pt2_edmond 임시). 옛 동무 · 세관원은 이름표만
     hay1: { dantes: 'pt2_edmond' }, hay2: { dantes: 'pt2_edmond' },   // [12-15 차] 콘스탄티노플 둘 — 백작(pt2_edmond 임시). 엘 코비르 · 하이데는 초상 없이 이름표만
     vam1: { dantes: 'pt2_edmond' }, vam2: { dantes: 'pt2_edmond' }   // [12-15 자] 로마 길 둘 — 백작(전용 초상이 아직 없어 pt2_edmond 임시). 밤파는 초상 없이 이름표만
   };
@@ -114520,6 +114525,641 @@ window.P2_ART = {
 })(window.MC);
 
 </script>
+<script>/* ==== monte2/src/p2_story_kit19.js ==== */
+// p2_story_kit19.js (v1 12-16 사) — 「자코포」 개인 사건 셋(q_pc_jacopo_mates 운하의 거룻배 · q_pc_jacopo_helm 겨울 키 · q_pc_jacopo_why 이끼 바위)의 걷는 그림 · 틀(op).
+//   부르는 곳: p2_story_pro19.js. 이름 앞가지 p2jc · 깃발 p2jc. · 틀 이름 끝 19.
+//   [12-15 사용자 「그림은 되도록 코드로 그리지 않는다」] 이 파일은 그림을 그리지 않는다:
+//     · 사람 = 1부 걷는 그림의 색만 바꾼 사본(ST.recolor — 칸 그대로). 세관원(1부 경비병 그림 — 검은 모자 · 짙은 겉옷).
+//     · 맵 칸 · 물건은 1부 town · deck 타일과 1부 맵 물건 그림만(pro19). 등불 · 번개 · 비 · 물보라는 빛 · 화면 효과(1부 weather · fx)로.
+//   새 틀:
+//     p2hold19 {path, step, target, ms, sfx, t} — 누르고 있는 동안만. path가 있으면 한 걸음씩 걷고(떼면 그 자리에서 버팀), 없으면 ms 동안 채워짐(그물 한쪽을 잡아 줌).
+//       30초 손이 없으면 저절로 끝까지. 손가락 표시는 U.hintHand 'hold' 그대로.
+//     p2air19 {kind:'canal'|'storm'|'dawn'|'isle'|null, net} — 바탕 소리(운하 물결 · 노 / 폭풍 · 번개 · 비 · 돛대 삐걱 / 잦아든 바다 / 섬 파도 · 그물 바늘).
+//     p2wave19 {} — 큰 파도가 고물을 덮친다(소리 + 화면이 하얘졌다 걷힘 + 흔들림). 기다리지 않음.
+//     p2pick19 {k, v} — 고름(〈가〉 a · 〈나〉 b)을 ST.kit19.pick[k]에 적는다(보상 셈이 없어 기록만). 시험 주소 &pick=a|b는 pro19가 시작 깃발로 받는다.
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const S4 = () => MC.ch1 && MC.ch1.s4u;
+  const snd = (id, o, fb, fo) => { const s = S4(); if (s) return s.snd(id, o, fb, fo); try { MC.sfx.play(id, o); } catch (_) {} return null; };
+  const now = () => performance.now();
+  const actor = id => (MC.field && MC.field.actor && MC.field.actor(id)) || null;
+  const q = (MC.cfg && MC.cfg.q) || {};
+  const K = ST.kit19 = { CUST: 'ch_p2jc_customs', q, air: { kind: null, net: false }, hold: {}, pick: {} };
+  K.pickQ = () => (q.pick === 'a' || q.pick === 'b' ? q.pick : null);        // 시험 주소 &pick=a|b — 고름을 건너뛰고 그 갈래로(jac1 · jac3 둘 다)
+
+  /* ================================================================ 사람 색(1부 걷는 그림 칸 그대로 · 색만) */
+  function makeSprites() {
+    const D = MC.data && MC.data.sprites; if (!D || !D.spr || !ST.recolor) return;
+    if (D.spr[K.CUST + '_down_0']) return;
+    // 세관원: 1부 경비병 그림 — 모자(x · X)를 검게, 겉옷(c · C)을 짙은 쪽빛, 바지 잿빛. 얼굴은 등불 그늘(살빛을 조금 어둡게)
+    try { ST.recolor('ch_guard', K.CUST, 'p2jc_customs', { x: '#1c1c22', X: '#2c2c34', r: '#16161a', R: '#0e0e12', y: '#8a7a48', c: '#26303e', C: '#18202a', w: '#8a8c90', W: '#5e6064', p: '#4a4a52', P: '#34343a', s: '#a87a58', S: '#7a543c' }); } catch (e) { console.warn('[p2.kit19] recolor', e); }
+  }
+  K.makeSprites = makeSprites;
+
+  /* ================================================================ p2air19 — 바탕 소리 */
+  //   canal = 운하 물결(_lap) · 세관 배가 들면 노(_oar — K.air.oar) · storm = 돛대 삐걱 · 파도가 갑판을 덮음 · 번개(1부 weather flash + 화면 흰빛) · 흔들림
+  //   dawn = 잦아든 바다(물결 · 삐걱 작게) · isle = 섬 파도 · net = 그물 바늘(1부 stitch를 아주 작게)
+  let airIv = 0, airT = {};
+  function airTick() {
+    if (!ST.active || !K.air.kind) return;
+    const t = now(), k = K.air.kind;
+    if ((k === 'canal' || k === 'isle' || k === 'dawn') && t >= airT.lap) { airT.lap = t + (k === 'isle' ? 3600 : 2400) + Math.random() * 2400; snd('_lap', { gain: k === 'isle' ? 0.05 : 0.035, pitch: 0.85 + Math.random() * 0.12 }, 'wave', { gain: 0.015, pitch: 0.8 }); }
+    if (k === 'canal' && K.air.oar && t >= airT.oar) { airT.oar = t + 2100 + Math.random() * 500; snd('_oar', { gain: 0.05, pitch: 0.9 + Math.random() * 0.08 }, 'splash', { gain: 0.02, pitch: 1.4 }); }
+    if (k === 'storm') {
+      if (t >= airT.creak) { airT.creak = t + 1600 + Math.random() * 1800; snd('_creak', { gain: 0.06, pitch: 0.6 + Math.random() * 0.2 }, 'creak', { gain: 0.04, pitch: 0.6 }); }
+      if (t >= airT.wave) { airT.wave = t + 3800 + Math.random() * 3000; snd('sea_wall', { gain: 0.07, pitch: 0.8 + Math.random() * 0.15 }); try { MC.fx.shake(0.12); } catch (_) {} }
+      if (t >= airT.bolt) {
+        airT.bolt = t + 6500 + Math.random() * 5000;
+        try { MC.field.weather({ flash: true, ms: 180 }); } catch (_) {}
+        try { MC.fx.flash('#e4ecff', 0.55, 200); } catch (_) {}            // 번개가 칠 때만 돛대와 파도가 하얗게 보인다(화면 흰빛 — 그림 없음)
+        setTimeout(() => snd('thunder', { gain: 0.32, pitch: 0.8 + Math.random() * 0.2 }), 260 + Math.random() * 500);
+      }
+    }
+    if (k === 'dawn' && t >= airT.creak) { airT.creak = t + 3600 + Math.random() * 2600; snd('_creak', { gain: 0.03, pitch: 0.7 }, 'creak', { gain: 0.02, pitch: 0.7 }); }
+    if (K.air.net && t >= airT.net) { airT.net = t + 1300 + Math.random() * 700; snd('stitch', { gain: 0.018, pitch: 1.3 + Math.random() * 0.2 }); }
+  }
+  function airOp(c) {
+    if (c.oar != null) K.air.oar = !!c.oar;
+    if (c.net != null) { K.air.net = !!c.net; airT.net = now() + 400; }
+    if (c.kind === undefined) { if ((K.air.oar || K.air.net) && !airIv && K.air.kind) airIv = setInterval(airTick, 120); return; }
+    K.air.kind = c.kind || null;
+    const t = now(); airT = Object.assign(airT, { lap: t + 600, oar: t + 400, creak: t + 900, wave: t + 2500, bolt: t + 1800, net: t + 500 });
+    if (K.air.kind && !airIv) airIv = setInterval(airTick, 120);
+    if (!K.air.kind && airIv) { clearInterval(airIv); airIv = 0; K.air.oar = false; K.air.net = false; }
+  }
+
+  /* ================================================================ p2wave19 — 큰 파도가 고물을 덮친다 */
+  function waveOp(c) {
+    snd('sea_wall', { gain: 0.16, pitch: 0.7 }); snd('splash', { gain: 0.1, pitch: 0.6 });
+    try { MC.fx.flash('#f4f8ff', c.a != null ? +c.a : 0.85, c.ms || 700); } catch (_) {}   // 화면이 하얘졌다 걷힌다
+    try { MC.fx.shake(0.35); } catch (_) {}
+  }
+
+  /* ================================================================ p2hold19 — 누르고 있는 동안만(걷기 · 채우기) */
+  const G = () => MC.gfx, U1 = () => MC.ch1 && MC.ch1.u;
+  const AUTO = 30000;
+  function stHold(a) {
+    const s4 = S4(), U = U1(); if (!s4) return Promise.resolve({ ok: false });
+    const steps = String(a.path || '').trim() ? String(a.path).trim().split(/\s+/) : null;
+    const N = steps ? steps.length : 1, STEP = a.step || 900, MS = a.ms || 2200;
+    const S = { down: null, acc: 0, i: 0, k: 0, moving: false, last: 0, done: -1, auto: false, tick: 0 }, H = K.hold = { owner: a, i: 0, n: N, k: 0, walk: !!steps };
+    const at = () => { const o = actor(a.target || 'player'); if (!o) { const g = G(); return [g.W / 2, g.H / 2]; } const p = MC.field.tileToScreen(o.x, o.y), q2 = MC.field.tileToScreen(o.x + (o.w || 1), o.y + 1); return [(p[0] + q2[0]) / 2, (p[1] + q2[1]) / 2]; };
+    H.at = at;
+    function stepOne() {
+      if (S.moving || S.i >= N) return;
+      const dir = steps[S.i]; S.moving = true;
+      snd(a.sfx || 'step_wood', { gain: 0.08, pitch: 0.85 + Math.random() * 0.1 });
+      if (a.grip) snd(a.grip, { gain: 0.04, pitch: 0.7 + Math.random() * 0.2 });
+      Promise.resolve((() => { try { return MC.field.moveActor('player', dir, a.speed || 420); } catch (_) { return null; } })()).then(() => { S.moving = false; S.i++; H.i = S.i; });
+    }
+    return s4.mount({ name: 'p2_hold19', opaque: false, IN: 1, OUT: 1,
+      exit() { K.hold = {}; },
+      update(sc, dt) {
+        dt = dt || 16;
+        if (S.done >= 0) { if (sc.t - S.done >= (a.hold != null ? +a.hold : 700)) sc.end({ ok: true, auto: S.auto }); return; }
+        const on = S.down != null || S.auto;
+        if (steps) {
+          if (S.i >= N && !S.moving) { S.done = sc.t; return; }
+          if (on) { S.acc += dt; if (S.acc >= STEP && !S.moving) { S.acc = 0; stepOne(); } }
+        } else if (on) {
+          S.k = Math.min(1, S.k + dt / MS); H.k = S.k;
+          if (sc.t - S.tick > 520) { S.tick = sc.t; snd(a.sfx || 'stitch', { gain: 0.05, pitch: 1.1 + S.k * 0.3 }); }
+          if (S.k >= 1) { S.done = sc.t; if (a.end) snd(a.end[0], { gain: a.end[1], pitch: a.end[2] }); }
+        }
+        if (!on && sc.t - Math.max(S.last, 300) >= AUTO) S.auto = true;     // 30초 손이 없으면 저절로 끝까지
+      },
+      input(sc, ev) {
+        if (S.done >= 0 || ev.key) return;
+        if (ev.type === 'down') { S.down = ev.id; S.last = sc.t; if (steps && !S.moving) S.acc = Math.max(S.acc, STEP - 250); return; }   // 누르면 곧 첫 걸음
+        if ((ev.type === 'up' || ev.type === 'cancel') && S.down === ev.id) { S.down = null; S.last = sc.t; S.acc = 0; }   // 떼면 그 자리에서 버틴다
+      },
+      render(sc) {
+        if (S.done < 0 && S.down == null && !S.auto && sc.t - Math.max(S.last, 300) >= (S.last === 0 ? 700 : 1800)) { const p = at(); U.hintHand(p[0], p[1] - 4, 12, 'hold', '#2a1a10'); }
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------- 정리 · op */
+  ST.kit19Off = () => { airOp({ kind: null }); K.hold = {}; if (K.wx) { K.wx = false; try { MC.field.weather({ rain: 0, wind: 0 }); } catch (_) {} } };
+  { const po = ST.propsOff; ST.propsOff = () => { if (po) po(); ST.kit19Off(); }; }
+  const O = MC.events.ops;
+  O.p2air19 = c => airOp(c || {});
+  O.p2wave19 = c => waveOp(c || {});
+  O.p2pick19 = c => { if (c && c.k) K.pick[c.k] = c.v || null; };
+  O.p2rain19 = c => { c = c || {}; K.wx = (+c.rain || 0) > 0; try { MC.field.weather({ rain: +c.rain || 0, wind: c.wind != null ? +c.wind : 0 }); } catch (_) {} };   // 비(1부 weather) — 장면이 끝나면 걷음
+  O.p2hold19 = (ST.pres || (f => f))(stHold);
+  if (MC.events.instant && MC.events.instant.add) for (const k of ['p2air19', 'p2wave19', 'p2pick19', 'p2rain19']) MC.events.instant.add(k);
+})(window.MC);
+
+</script>
+<script>/* ==== monte2/src/p2_story_pro19.js ==== */
+// p2_story_pro19.js (v1 12-16 사) — 「자코포」 개인 사건 셋: q_pc_jacopo_mates(운하의 거룻배) · q_pc_jacopo_helm(겨울 키) · q_pc_jacopo_why(이끼 바위)
+//   (대본 docs/part2_scenario/대본_세밀판_7_2막개인_12-09.md 86~282줄). 부르는 곳: p2_story.js(P2.story.play · playSeq · ?scene=jac1 · jac2 · jac3 · jac).
+//   새 틀(op)과 걷는 그림 색은 p2_story_kit19.js. 끌기 한 번(밧줄)은 자니나 틀 p2drag18(kit18) 그대로.
+// 대사는 대본 글자 그대로(「 / 」 자리 = 줄바꿈 \n). 대사 창이 한 줄 13자라 13자를 넘는 줄은 낱말을 그대로 두고 줄만 더 나눴다(석 줄까지).
+//   「>」 줄 · 〔 〕 지시 · 살핌 「→」 뒤 글은 상자가 아니라 움직임 · 소리 · 빛으로. 대본의 [안내]는 안내 띠(p2tip — 석 줄까지라 긴 것은 두 장).
+//   이름표: 백작 가면이 있는 판으로(「백작」). 조건 표기(T3 등)는 화면에 내지 않는다. 장면 안에서는 시간이 흐르지 않는다.
+//   [12-15 사용자 「그림은 되도록 코드로 그리지 않는다」] 이 장면에는 코드로 그린 그림이 없다:
+//     · 맵 = 1부 town 타일(운하 · 섬) · 1부 deck 타일(브릭 갑판 — 서막 타르탄 갑판 칸 그대로 + 1부 선체 그림)
+//     · 물건 = 1부 맵 물건 그림(거룻배 · 세관 배 = ob_rowboat, 등불 = ob_lamp_floor · ob_lamp_off, 줄사다리 ob_ladder_rope, 물통 ob_bucket, 돛대 ob_mast, 선실 문 ob_stairs_down, 키 ob_tiller, 그물 ob_net)
+//     · 받아 온 그림 = 1막 요트의 숨은 칸 판자(cut_a1_bunk_panel_open → cut_a1_bunk_panel, 형태 그대로 — 두 장 바꿔 끼우기만)
+//     · 사람 = 1부 걷는 그림(자코포 · 선원 · 손님 색) · 세관원(1부 경비병 그림 색만 — kit19)
+//     · 없는 그림(운하 끝 한 화면 · 나침반 함 · 브릭 갑판 · 달밤의 만)은 그리지 않고 docs/part2_practice/제미나이_요청_앞장면컷_12-16.md 12절(c8_01~)에 적음
+//   [12-13 · 12-15 사용자] 손은 그리지 않는다 — 돈주머니를 던짐 · 가리킴 · 손가락을 뗌 · 손바닥을 봄은 걷는 그림의 몸짓(돌아섬 · 작은 뜀) · 소리로.
+//   이벤트 머리말 (p2jc) · 깃발 p2jc. — 앞 장면 머리말 · 깃발과 겹치지 않게(src 전체에서 찾아 없는 것)
+// 맵(모두 save:false):
+//   p2jc_canal = 리보르노 운하 끝(13×26, 1부 town 타일): 위 운하 안쪽 → 낮은 돌다리(5~7줄 · 난간 F) → 오른쪽 창고 사이 좁은 물길(9~10줄) → 요트(갑판 : 5~7열 · 12~19줄) → 아래 운하 어귀
+//   p2jc_brig  = 브릭 고물(1부 deck 타일 — 서막 타르탄 갑판 칸 DECK 그대로 + 1부 선체 그림). 선실 문(5,11) → 나침반 함(6,16) · 키(7,16) · 자코포(8,16)
+//   p2jc_isle  = 본거지 섬(서막 「남겨진 사람」의 섬 칸 그대로 — 1부 town 타일). 이끼 바위 = 1부 바위 칸(1,15)
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const SPR = (MC.data && MC.data.sprites && MC.data.sprites.spr) || {};
+  const has = n => !!(SPR[n] || SPR[n + '_0'] || SPR[n + '_down_0']);
+  const one = n => (!SPR[n] && !SPR[n + '_down_0'] && SPR[n + '_0']) ? { "sprite": n, "anim": 400 } : { "sprite": n };
+  const sp = (n, fb) => (has(n) ? one(n) : fb && has(fb) ? one(fb) : {});
+
+  /* ---------- 명령 조각(앞 장면과 같은 꼴) ---------- */
+  const SAY = (who, t, face) => Object.assign({ "op": "say", "who": who, "t": t }, face ? { "face": face } : {});
+  const JAC = t => SAY("jacopo", t), CNTS = t => SAY("dantes", t), MATE = t => SAY("p2jc_mate", t), CUS = t => SAY("p2jc_customs", t);
+  const W = ms => ({ "op": "wait", "ms": ms });
+  const F = f => ({ "flag": f }), NF = f => ({ "not": { "flag": f } }), ANY = a => ({ "any": a }), ALL = a => ({ "all": a });
+  const when = (c, t, e) => (e ? { "op": "if", "cond": c, "then": t, "else": e } : { "op": "if", "cond": c, "then": t });
+  const END = { "op": "end" };
+  const CLOSE = { "op": "fade", "to": 0, "ms": 0 };
+  const SET = f => ({ "op": "set", "flag": f });
+  const CALL = ev => ({ "op": "call", "ev": ev });
+  const GLOW = id => ({ "op": "glow", "id": id }), GLOWOFF = id => ({ "op": "glow", "id": id, "off": true });
+  const FACE = (id, dir) => ({ "op": "face", "id": id, "dir": dir });
+  const LOOK = (id, opt) => ({ "op": "p2look", "id": id, "opt": !!opt });
+  const SFX = (id, gain, pitch) => ({ "op": "sfx", "id": id, "gain": gain, "pitch": pitch });
+  const MOVE = (id, path, speed, async) => Object.assign({ "op": "move", "id": id, "path": path, "speed": speed || 300 }, async ? { "async": true } : {});
+  const GOTO = (id, at, face, async) => Object.assign({ "op": "p2goto", "id": id, "at": at }, face ? { "face": face } : {}, async ? { "async": true } : {});
+  const SHOW = (id, v) => ({ "op": "show", "id": id, "v": v !== false });
+  const PLACE = (id, x, y, d) => ({ "op": "place", "id": id, "at": [x, y, d] });
+  const BEAT = n => ({ "op": "p2beat", "n": n });
+  const FADE = (to, ms) => ({ "op": "fade", "to": to, "ms": ms });
+  const MAP = (id, at) => ({ "op": "map", "id": id, "at": at, "trans": "cut" });
+  const HUDOFF = { "op": "hud", "show": false }, LBOFF = { "op": "letterbox", "on": false, "ms": 0 };
+  const LATER = (ms, ev) => ({ "op": "p2later", "ms": ms, "do": [ { "ev": ev } ] });
+  const JUMP = (id, h, ms) => ({ "op": "jump", "id": id, "h": h, "ms": ms || 220 });
+  const ZOOM = (z, at, ms) => Object.assign({ "op": "cam", "zoom": z, "ms": ms != null ? ms : 500 }, at ? { "at": at } : {});
+  const TAP = (id, ms) => ({ "op": "p2waittap", "id": id, "ms": ms || 30000 });
+  const TIP = t => ({ "op": "p2tip", "t": t });
+  const AMB = (id, db, fade) => ({ "op": "p2act", "do": [ { "amb": { "id": id, "db": db || 0, "fade": fade != null ? fade : 1200, "restart": true } } ] });
+  const AMBOFF = ms => ({ "op": "amb", "id": null, "fade": ms || 800 });
+  const MUS = (fn, args) => ({ "op": "music", "fn": fn, "args": args });
+  const BGM = (id, fade) => ({ "op": "bgm", "id": id, "fade": fade != null ? fade : 1200 });
+  const TO = (grade, ms) => ({ "op": "p2act", "do": [ { "grade": grade, "ms": ms } ] });
+  const LIGHT = o => Object.assign({ "op": "light", "ms": 600 }, o);
+  const AIR = o => Object.assign({ "op": "p2air19" }, o);
+  const PICK = (k, v) => ({ "op": "p2pick19", "k": k, "v": v });
+  const C = id => '(p2jc)' + id;
+  const CNT = 'ch_p2_count', CUST = 'ch_p2jc_customs';
+  const AS = spr => ({ "op": "sprite", "id": "player", "sprite": spr });
+  const JACS = sp('ch_jacopo', 'ch_sailor');
+  const each = (ids, f) => ids.map(f);
+
+  /* ---------- 빛 ---------- */
+  const lightOf = (grade, vig, light, tone) => [ { "op": "p2act", "do": [ { "tone": tone || null } ] }, Object.assign({ "op": "grade", "ms": 0 }, grade), { "op": "vignette", "a": vig, "ms": 0 }, Object.assign({ "op": "light", "ms": 0 }, light) ];
+  const DUSKL = lightOf({ "sat": 0.95, "tint": "#e06a38", "ta": 0.3 }, 0.24, { "dark": 0.1, "r": 120, "at": "player", "flicker": false, "post": false }, 'dusk');   // ① 해가 운하 끝 창고 지붕에 걸림
+  const DUSK2 = { "sat": 0.8, "tint": "#6a5a9a", "ta": 0.34 };                                                                                              // 세관 배가 들 무렵 — 해가 넘어가 어스름
+  const STORML = lightOf({ "sat": 0.45, "tint": "#2a3448", "ta": 0.42 }, 0.4, { "dark": 0.84, "r": 26, "at": "player", "flicker": false, "post": false });  // ② 캄캄한 밤(번개 때만 하얗게)
+  const DAWN = { "sat": 0.5, "tint": "#b8c0c8", "ta": 0.3 };                                                                                                // ② 박 3 잿빛 새벽
+  const MOONL = lightOf({ "sat": 0.7, "tint": "#7a90c8", "ta": 0.3 }, 0.3, { "dark": 0.32, "r": 96, "at": "player", "flicker": false, "post": false }, 'night');   // ③ 달밤
+
+  /* ---------- 맵 칸 ---------- */
+  //   운하 끝(13×26): ~ 물 · . 돌길 · F 다리 난간 · : 요트 갑판 널 · ^ # W D 창고 · B C 통 · 상자 · _ 물가
+  const CANAL = [ "^^^~~~~~~~^^^", "#W#~~~~~~~#D#", "...~~~~~~~...", "...~~~~~~~...", "..B~~~~~~~C..", "...FFFFFFF...", ".............", "...FFFFFFF...",
+    "...~~~~~~~^^^", "...~~~~~~~~~~", "#W.~~~~~~~~~~", "...~~~~~~~^^^", "...~~:::~~#W#", "...~~:::~~...", "C..~~:::~~...", "...~~:::~~...", "...~~:::~~..B", "...~~:::~~...",
+    "...~~:::~~...", "...~~:::~~...", "...~~~~~~~...", "___~~~~~~~___", "~~~~~~~~~~~~~", "~~~~~~~~~~~~~", "~~~~~~~~~~~~~", "~~~~~~~~~~~~~" ];
+  //   브릭 고물 = 서막 타르탄 갑판 칸(p2_story_pro3 DECK) 그대로
+  const DECK = [
+    "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~",
+    "~~~~~~..~~~~~~", "~~~~~~..~~~~~~", "~~~~~~.~~~~~~~", "~~~~~..~~~~~~~", "~~~~~.~~~~~~~~",
+    "~~~~~.~~..~~~~", "~~~~~..M..~~~~", "~~~~~.....~~~~", "~~~~~...R.~~~~", "~~~~~...R.~~~~",
+    "~~~~~~...~~~~~", "~~~~~~...~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~"
+  ];
+  const HULL = () => Object.assign({ "id": "hull", "type": "thing", "x": 4, "y": 19, "w": 8, "solid": false, "z": -1 }, has('ob_tartane_c5') ? { "sprite": "ob_tartane_c5" } : sp('ob_tartane_hull'));
+  const CUSG = [ 'cboat', 'cust', 'cl1', 'cl2', 'cl3' ];                       // 세관 배 한 무리(배 · 세관원 · 등불 셋)
+  const MEN = [ 's1', 's2', 'mate' ];                                           // 거룻배의 사내 셋(옛 동무 · 젊은 아멜리 선원 둘)
+  const CMOVE = (path, speed) => each(CUSG, id => MOVE(id, path, speed || 700, true));
+
+  let installed = false;
+  function install() {
+    if (installed) return; installed = true;
+    const R1 = ST.scenes.reg1 || (ST.wipScenes && ST.wipScenes.reg1);
+    if (R1 && R1.install) R1.install();                                        // 앞 장면들의 화자
+    const L = ST.scenes.left || (ST.wipScenes && ST.wipScenes.left);
+    if (L && L.install) L.install();                                           // 서막 섬 맵(p2_isle2) · 밀수꾼 화자
+    if (ST.kit13 && ST.kit13.makeSprites) ST.kit13.makeSprites();              // 백작 걷는 그림(ch_p2_count)
+    if (ST.kit19 && ST.kit19.makeSprites) ST.kit19.makeSprites();              // 세관원 색
+    const SPK = (MC.data && MC.data.speakers) || {}, add = {};
+    if (!SPK.p2jc_mate) add.p2jc_mate = { "name": "옛 동무", "portrait": null, "color": "#c0b8a8", "voice": "sailor" };      // 서막 밀수꾼(같은 걷는 그림) — 초상 없음
+    if (!SPK.p2jc_customs) add.p2jc_customs = { "name": "세관원", "portrait": null, "color": "#b8c0cc", "voice": "jailer" };  // 이름 없음 · 얼굴은 등불 그늘
+    if (Object.keys(add).length) MC.addSpeakers(add);
+    const O_ = (id, x, y, spr, o) => Object.assign({ "id": id, "type": "thing", "x": x, "y": y }, typeof spr === 'string' ? { "sprite": spr } : spr || {}, o || {});
+    const NPC = (id, x, y, dir, s, o) => Object.assign({ "id": id, "type": "npc", "x": x, "y": y, "dir": dir }, s, o || {});
+    const TRIG = (id, x, y, ev, cond, w) => Object.assign({ "id": id, "type": "trigger", "x": x, "y": y, "event": ev, "cond": cond }, w ? { "w": w } : {});
+    const isle = (MC.data.maps.p2_isle2 && MC.data.maps.p2_isle2.tiles) || (MC.data.maps.p2_isle && MC.data.maps.p2_isle.tiles) || [];
+    const BASE = { "ui": "act5", "save": false, "banner": false, "landZoom": 2 };
+
+    MC.addMaps({
+      /* 리보르노 운하 끝 — ① */
+      "p2jc_canal": Object.assign({}, BASE, { "tileset": "town", "vignette": 0.22, "tiles": CANAL,
+        "spawns": { "default": [6, 18, "left"] },
+        "objects": [
+          O_('mast', 6, 13, sp('ob_mast')),                                                              // 요트 돛대(1부 그림)
+          O_('hatch', 5, 15, sp('ob_stairs_down'), { "solid": false, "z": -1 }),                        // 선실 문(숨은 칸으로 — 1부 내려가는 계단 그림)
+          O_('ylamp', 7, 18, sp('ob_lamp_floor', 'ob_lamp_fat')),                                           // 고물의 등잔
+          O_('bucket', 7, 19, sp('ob_bucket')),                                                          // 물통
+          O_('rail', 4, 18, null, { "solid": false }),                                                   // 뱃전(줄사다리를 내릴 자리)
+          O_('ladder', 4, 18, sp('ob_ladder_rope'), { "solid": false, "z": -1 }),                        // 줄사다리
+          O_('barge', 3, 8, sp('ob_rowboat'), { "w": 2, "solid": false, "z": -1 }),                       // 다리 그늘의 거룻배
+          NPC('s1', 3, 8, 'down', sp('ch_sailor'), { "solid": false }),                                  // 젊은 아멜리 선원 둘(말 없음)
+          NPC('s2', 4, 8, 'down', Object.assign(sp('ch_guest_b'), { "pal": "wk_b2" }), { "solid": false }),
+          NPC('mate', 4, 8, 'up', Object.assign(sp('ch_guest_b'), { "pal": "wk_b1" }), { "solid": false }),   // 옛 동무(서막 밀수꾼 그림)
+          O_('cboat', 8, 24, sp('ob_rowboat'), { "w": 2, "solid": false, "z": -1 }),                      // 세관 배(지도 배 그림이 없어 1부 나룻배)
+          NPC('cust', 8, 24, 'up', { "sprite": CUST }, { "solid": false }),
+          O_('cl1', 9, 24, sp('ob_lamp_floor', 'ob_lantern'), { "solid": false }), O_('cl2', 8, 25, sp('ob_lamp_floor', 'ob_lantern'), { "solid": false }), O_('cl3', 9, 25, sp('ob_lamp_floor', 'ob_lantern'), { "solid": false }),   // 등불 셋(1부 바닥 등불 그림)
+          O_('mouth', 8, 23, null, { "solid": false, "event": C('mouth') }),                             // [살핌: 운하 어귀]
+          O_('bridge', 3, 8, null, { "w": 2, "solid": false, "event": C('bridge') }),                    // [살핌: 돌다리 밑] — 거룻배 자리
+          NPC('jacopo', 2, 17, 'right', JACS, { "solid": false, "event": C('jlook') })
+        ]
+      }),
+      /* 브릭 고물 — ② */
+      "p2jc_brig": Object.assign({}, BASE, { "tileset": "deck", "tiles": DECK,
+        "spawns": { "default": [5, 11, "down"] },
+        "objects": [
+          HULL(),
+          O_('binn', 6, 16, sp('ob_lamp_off', 'ob_lantern'), { "event": C('binn') }),                   // 나침반 함(그림이 없어 1부 꺼진 등 — 켜면 바닥 등불 ob_lamp_floor)
+          O_('tiller', 7, 16, sp('ob_tiller')),                                                          // 키 손잡이
+          NPC('jacopo', 8, 16, 'left', JACS, { "event": C('jl2') }),
+          NPC('sea_a', 6, 6, 'down', sp('ch_sailor')), NPC('sea_b', 7, 5, 'down', Object.assign(sp('ch_guest_b'), { "pal": "wk_b1" }))   // 선원들(멀리)
+        ]
+      }),
+      /* 본거지 섬의 만 — ③ (서막 「남겨진 사람」 섬 칸 그대로) */
+      "p2jc_isle": Object.assign({}, BASE, { "tileset": "town", "tiles": isle.slice(),
+        "spawns": { "default": [6, 6, "down"] },
+        "objects": [
+          O_('moss', 1, 15, null, { "solid": false, "event": C('moss') }),                              // 이끼 낀 바위(1부 바위 칸 위 살핌 자리 — 그림 없음)
+          O_('net', 2, 16, sp('ob_net'), { "w": 2, "solid": false, "z": -1 }),                           // 그물(1부 그물 그림)
+          O_('seat', 3, 15, null, { "solid": false }),                                                   // 곁에 앉을 자리
+          O_('sea', 6, 25, null, { "solid": false }),                                                    // 달빛 줄 끝(만 어귀)
+          NPC('jacopo', 2, 15, 'down', JACS),
+          TRIG('tmoss', 2, 13, C('arrive'), ALL([ F('p2jc.i0'), NF('p2jc.arrive') ]), 4)                  // [걷기: 동굴 입구 → 만의 바위]
+        ]
+      })
+    });
+
+    MC.addEvents({
+      /* ================================================================ q_pc_jacopo_mates — 운하의 거룻배 */
+      /* 들어오는 법: 곳 화면에 들 때 이야기 예고(종 하나) → 요트 고물 */
+      [C('a1')]: [
+        HUDOFF, LBOFF, AS(CNT),
+        FADE(1, 0), { "op": "p2black", "on": false },
+        ...DUSKL, FACE('player', 'left'), ZOOM(1, null, 0),
+        ...each(CUSG.concat([ 'ladder', 's2' ]), id => SHOW(id, false)),
+        W(300), SFX("_bell_far", 0.3, 1.0), W(900),                               // 이야기 예고(종 하나 — 1부 먼 종)
+        BGM("marseille", 0), MUS('duck', [ -6, 900000 ]),                         // 〔음악: p2_port −6dB〕 — 2부 곡이 없어 1부 항구 곡으로
+        AMB("harbor", -12, 1200), AIR({ "kind": "canal" }),
+        FADE(0, 1200), W(400),
+        /* ── 박 1 — 다리 밑 ── 〈옛 얼굴〉 */
+        BEAT(1),
+        SFX("step_street", 0.1, 1.1), MOVE('jacopo', 'R R R', 150), SFX("thud", 0.08, 1.2), SFX("step_wood", 0.1, 1.0),   // > 자코포가 둑에서 뱃전으로 뛰어 건너온다
+        MOVE('jacopo', 'R', 260), FACE('jacopo', 'down'), FACE('player', 'up'),
+        SFX("breath_out", 0.12, 1.1), W(300), SFX("breath_out", 0.1, 1.15), W(400),   // 숨이 차다
+        JAC("나리.\n아멜리 애들이에요."),
+        JAC("세관에 쫓겨서\n저 다리 밑에 숨었어요."),
+        CLOSE,
+        SET('p2jc.b1'), GLOW('bridge'),
+        LATER(30000, C('bridge'))
+      ],
+      [C('bridge')]: [                                                            // [살핌: 돌다리 밑] → 거룻배 · 사내 셋 · 하나가 고개를 든다(서막 섬의 얼굴)
+        when(ANY([ NF('p2jc.b1'), F('p2jc.bridge') ]), [ END ]),
+        SET('p2jc.bridge'), GLOWOFF('bridge'), LOOK('bridge'), FACE('player', 'up'),
+        ZOOM(2, [ 4, 8.5 ], 900), W(900),
+        FACE('mate', 'down'), JUMP('mate', 1, 260), W(1500),
+        ZOOM(1, null, 600), W(300),
+        GLOW('mouth'), LATER(30000, C('mouth'))
+      ],
+      [C('mouth')]: [                                                             // [살핌: 운하 어귀] → 등불 셋이 물 위로 들어온다. 노를 천천히 젓는 세관 배
+        when(ANY([ NF('p2jc.bridge'), F('p2jc.mouth') ]), [ END ]),
+        SET('p2jc.mouth'), GLOWOFF('mouth'), LOOK('mouth'), FACE('player', 'down'),
+        ...each(CUSG, id => SHOW(id, true)),
+        ZOOM(2, [ 8.5, 23 ], 900),
+        BGM(null, 1800), AMB("night_sea", -14, 1800), AIR({ "oar": true }),   // 세관 배가 들면 곡이 빠지고 물소리 · 노(먼 개 짖음은 1부 소리가 없어 뺌)
+        TO(DUSK2, 2400), LIGHT({ "dark": 0.3, "r": 52, "at": "cboat", "color": "#ffb860", "flicker": true, "ms": 1800 }),
+        ...CMOVE('U U U', 900), W(2900),
+        ZOOM(1, null, 600), FACE('player', 'up'),
+        JAC("배를 뺏겼대요.\n짐째로."),
+        JAC("우리 배 숨은 칸이면\n셋은 들어가요."),
+        CLOSE,
+        FACE('jacopo', 'down'), W(1000),                                          // 〔쉼 1초 — 자코포가 대답을 기다린다. 손이 뱃전을 쥐고 있다〕
+        when(F('p2jc.pa'), [ CALL(C('ga')) ], [ when(F('p2jc.pb'), [ CALL(C('na')) ], [
+          { "op": "choice", "var": "p2jc_mates", "opts": [                           // [고름: 「숨겨 준다」 / 「거리를 둔다」]
+            { "t": "숨겨 준다", "do": [ CALL(C('ga')) ] },
+            { "t": "거리를 둔다", "do": [ CALL(C('na')) ] }
+          ] }
+        ]) ])
+      ],
+      [C('ga')]: [                                                                // 〈가〉 숨겨 준다
+        PICK('mates', 'a'),
+        CNTS("들이시오.\n고물 쪽으로."),
+        CLOSE,
+        SET('p2jc.lad0'), GLOW('rail'),
+        TAP('rail'),                                                              // [조작: 줄사다리를 내린다] → 사다리가 뱃전을 치는 소리
+        GLOWOFF('rail'), SHOW('ladder', true), SFX("_rope", 0.08, 1.0), W(200), SFX("thud", 0.07, 1.4), W(150), SFX("hollow_knock", 0.05, 1.2),
+        SHOW('s2', true),
+        MOVE('barge', 'D D D D D D D D D D', 260, true), MOVE('s1', 'D D D D D D D D D D', 260, true), MOVE('s2', 'D D D D D D D D D D', 260, true), MOVE('mate', 'D D D D D D D D D D', 260),
+        SFX("_oar", 0.05, 1.0), W(300),
+        // 셋이 차례로 오른다. 옷에서 물이 뚝뚝 떨어진다
+        MOVE('s1', 'R R', 260), SFX("drip", 0.06, 1.1), MOVE('s1', 'U U', 240, true), W(300),
+        MOVE('s2', 'R', 260), SFX("drip", 0.06, 1.2), W(300), SHOW('s1', false), SFX("cloth_slip", 0.04, 1.4), MOVE('s2', 'U U', 240, true), W(400),
+        MOVE('mate', 'R', 300), SFX("drip", 0.06, 1.0), W(200), SFX("drip", 0.05, 1.15), SHOW('s2', false),
+        LIGHT({ "dark": 0.32, "r": 40, "at": "ylamp", "color": "#ffc070", "flicker": true, "ms": 500 }),
+        FACE('mate', 'right'), W(900),                                            // > 마지막으로 오른 사내가 등잔 빛 속의 백작을 보고 멈춘다
+        MATE("……몰타 양반?\n그 섬에서\n허리 다쳤다던."),
+        CNTS("지금은\n이 배 주인이오."),
+        CLOSE,
+        MOVE('mate', 'U U', 260), SHOW('mate', false), SFX("cloth_slip", 0.05, 1.2), W(200),
+        SHOW('barge', false), SFX("_oar", 0.04, 0.9), W(300),                    // 빈 거룻배는 밀어 보냄(소리만)
+        SET('p2jc.pan0'), GLOW('hatch'),
+        TAP('hatch'),                                                             // [조작: 숨은 칸 판자를 닫는다] → 1막의 그 소리. 판자 틈이 벽 무늬에 묻힌다
+        GLOWOFF('hatch'), SFX("cloth_slip", 0.06, 1.6),
+        { "op": "p2artcut", "key": "cut_a1_bunk_panel_open", "key2": "cut_a1_bunk_panel", "swapAt": 500, "swapMs": 650, "ms": 2200 },   // 받아 온 1막 그림(열린 칸 → 닫힌 판자)
+        SET('p2jc.pan'), GLOW('bucket'),
+        TAP('bucket'),                                                            // [조작: 물통을 엎는다] → 물이 갑판을 쓸고 간다(젖은 발자국은 그리지 않음 — 소리)
+        GLOWOFF('bucket'), SFX("pour", 0.12, 0.8), SFX("_wash", 0.08, 1.0), W(700), SFX("splash", 0.05, 1.2), W(600),
+        SET('p2jc.wash'),
+        // > 세관 배가 뱃전에 닿는다. 등불이 갑판을 훑는다
+        ...CMOVE('U U U', 700), W(2300), SFX("hollow_knock", 0.06, 0.8), FACE('cust', 'left'), FACE('player', 'right'),
+        LIGHT({ "dark": 0.32, "r": 40, "at": [ 7, 19 ], "color": "#ffb860", "flicker": true, "ms": 500 }), W(500),
+        LIGHT({ "dark": 0.32, "r": 40, "at": [ 6, 17 ], "color": "#ffb860", "flicker": true, "ms": 500 }), W(500),
+        CUS("거룻배 하나\n못 봤소?"),
+        CNTS("갑판을\n닦던 참입니다."),
+        CLOSE,
+        LIGHT({ "dark": 0.32, "r": 40, "at": [ 5, 15 ], "color": "#ffb860", "flicker": true, "ms": 400 }), W(1500),   // 〔쉼 1.5초 — 등불이 숨은 칸 판자 위에서 멈췄다가 지나간다〕
+        LIGHT({ "dark": 0.32, "r": 40, "at": [ 7, 18 ], "color": "#ffb860", "flicker": true, "ms": 500 }),
+        CUS("……밤에 갑판 닦는 배는\n처음 보오."),
+        CLOSE,
+        ...CMOVE('D D D D D D D D', 600), W(1200), LIGHT({ "dark": 0.32, "r": 44, "at": "ylamp", "color": "#ffc070", "flicker": true, "ms": 1200 }), W(3000),   // > 세관 배가 멀어진다
+        ...each(CUSG, id => SHOW(id, false)), AIR({ "oar": false }),
+        // > 판자가 열리고 셋이 기어 나온다. 옛 동무가 자코포의 어깨를 한 번 친다
+        SFX("cloth_slip", 0.06, 1.5), PLACE('s1', 5, 16, 'down'), SHOW('s1', true), W(400), PLACE('s2', 5, 16, 'down'), MOVE('s1', 'D D D', 260, true), SHOW('s2', true), W(500),
+        MOVE('s2', 'D D', 260, true), W(300), PLACE('mate', 5, 16, 'down'), SHOW('mate', true), W(500),
+        FACE('mate', 'right'), FACE('jacopo', 'left'), W(300), JUMP('mate', 1, 140), SFX("thud", 0.05, 1.6), JUMP('jacopo', 1, 180), W(700),
+        FACE('mate', 'down'), FACE('player', 'left'),
+        MATE("배는 잃었고\n돌아갈 데도 없소."),
+        MATE("이 배에서\n노를 젓게 해 주시오."),
+        CLOSE,
+        SET('p2jc.mate_join'), SET('p2jc.sus_up'),                                // 보상(연습판엔 셈이 없어 깃발만): 밀수꾼 한 명 · 의심이 오름
+        SFX("clue", 0.3, 1.0), W(300),
+        TIP("밀수꾼 한 사람이 무리에 들었다."), TIP("이 배 주인의 얼굴을 알아본 사람이다(의심이 오른다)."),
+        CALL(C('out'))
+      ],
+      [C('na')]: [                                                                // 〈나〉 거리를 둔다
+        PICK('mates', 'b'),
+        CNTS("이 배는\n안 되오."),
+        CLOSE, W(1000),                                                           // 〔쉼 1초 — 자코포가 대답하지 않는다〕
+        SET('p2jc.jl0'), GLOW('jacopo'),
+        LATER(30000, C('jlook'))
+      ],
+      [C('jlook')]: [                                                             // [살핌: 자코포] → 허리춤의 돈주머니를 푼다. 둑으로 뛰어내린다
+        when(ANY([ NF('p2jc.jl0'), F('p2jc.jl') ]), [ END ]),
+        SET('p2jc.jl'), GLOWOFF('jacopo'), LOOK('jacopo'), FACE('player', 'up'),
+        FACE('jacopo', 'down'), SFX("cloth_slip", 0.06, 1.3), W(300), SFX("coin_plink", 0.05, 0.9), W(500),
+        MOVE('jacopo', 'L', 240), MOVE('jacopo', 'L L L', 150), SFX("thud", 0.07, 1.1),
+        MOVE('jacopo', 'U U U U U U U U U', 200), FACE('jacopo', 'right'),
+        ZOOM(2, [ 3, 8.5 ], 800), W(400),                                         // > 다리 밑. 자코포가 돈주머니를 거룻배에 던지고, 창고 사이 좁은 물길을 가리킨다(손 없이 — 돌아섬 · 작은 뜀)
+        JUMP('jacopo', 2, 200), SFX("coin_plink", 0.08, 0.8), SFX("thud", 0.04, 1.6), W(600),
+        FACE('jacopo', 'down'), W(300), JUMP('jacopo', 1, 160), W(500),
+        MOVE('barge', 'D R R R R R R R R', 420, true), MOVE('s1', 'D R R R R R R R R', 420, true), MOVE('mate', 'D R R R R R R R R', 420, true),
+        SFX("_oar", 0.04, 1.0), W(1500), SFX("_oar", 0.03, 1.05), W(1800),
+        ...each([ 'barge', 's1', 's2', 'mate' ], id => SHOW(id, false)), W(200),
+        ZOOM(1, null, 600),
+        SET('p2jc.w0'),
+        ...CMOVE('U U U U U U U U U U U U', 650),                                  // [조작: 기다린다] → 세관 배의 등불이 요트 곁을 지나간다. 좁은 물길 쪽은 비추지 않는다
+        TAP('player', 5000),
+        SET('p2jc.wd'), W(1200),
+        ...CMOVE('U U U', 500), W(1600), ...each(CUSG, id => SHOW(id, false)), AIR({ "oar": false }),
+        LIGHT({ "dark": 0.3, "r": 44, "at": "ylamp", "color": "#ffc070", "flicker": true, "ms": 900 }),
+        // > 자코포가 뱃전을 넘어 돌아온다. 허리춤이 가볍다
+        MOVE('jacopo', 'D D D D D D D D D', 180), MOVE('jacopo', 'R R R', 150), SFX("thud", 0.07, 1.2), MOVE('jacopo', 'R', 260),
+        FACE('jacopo', 'down'), FACE('player', 'up'), W(400),
+        JAC("내 주머니에서\n나간 거예요."),
+        CNTS("……알았소."),
+        JAC("그 형이 구운 염소,\n나리는 안 먹었죠."),
+        CLOSE,
+        SET('p2jc.unseen'),                                                       // 보상: 의심 안 오름(깃발만)
+        TIP("세관의 눈에 띄지 않았다."),
+        FACE('jacopo', 'up'), W(1400),                                            // 나가는 법: 자코포가 운하 안쪽을 본다
+        CALL(C('out'))
+      ],
+      [C('out')]: [
+        FADE(1, 1200), AIR({ "kind": null }), AMBOFF(1000), BGM(null, 1000), W(300),
+        { "op": "p2done" }
+      ],
+
+      /* ================================================================ q_pc_jacopo_helm — 겨울 키 */
+      /* 들어오는 법: 지도의 폭풍 덮개 → 판정 대신 장면(검정 속 폭풍 소리부터) */
+      [C('b1')]: [
+        HUDOFF, LBOFF, AS(CNT),
+        FADE(1, 0), { "op": "p2black", "on": false },
+        ...STORML, FACE('player', 'down'), ZOOM(1, null, 0),
+        BGM(null, 0),                                                             // 곡 없음
+        AMB("storm", -4, 600), AIR({ "kind": "storm" }), { "op": "p2rain19", "rain": 0.9, "wind": -0.6 },
+        W(700), SFX("thunder", 0.3, 0.8), W(600),
+        FADE(0, 900), W(500),
+        /* ── 박 1 — 키 ── 〈놓지 않는 손〉 */
+        BEAT(1),                                                                  // > 돛을 다 줄인 브릭이 파도 골에 처박혔다가 솟는다(흔들림). 자코포가 키 손잡이를 붙들고 버틴다
+        { "op": "p2hold19", "path": "D R D D D", "step": 1100, "speed": 460, "sfx": "step_wood", "grip": "_creak", "t": "누른 채 난간을 잡고 고물로 간다" },   // [조작: 선실 문에서 고물로]
+        FACE('player', 'down'), FACE('jacopo', 'left'),
+        JAC("들어가요, 나리!\n여긴 내가 해요!"),
+        CLOSE,
+        SET('p2jc.h1'), GLOW('binn'),
+        LATER(30000, C('binn'))
+      ],
+      [C('binn')]: [                                                              // [살핌: 나침반 함] → 등불이 꺼져 있다. 유리 아래 바늘이 안 보인다(그림 없음 — 가까이)
+        when(ANY([ NF('p2jc.h1'), F('p2jc.binn') ]), [ END ]),
+        SET('p2jc.binn'), GLOWOFF('binn'), LOOK('binn'), FACE('player', 'down'),
+        ZOOM(2, [ 6.5, 16.5 ], 700), W(1400),
+        /* ── 박 2 — 바늘 ── 〈배운 것을 쓴다〉 */
+        BEAT(2),
+        TAP('binn'),                                                              // [조작: 등불을 켠다 — 부싯돌 두 번]
+        SFX("scratch", 0.1, 1.4), { "op": "light", "dark": 0.7, "r": 34, "at": "binn", "ms": 80 }, W(160), { "op": "light", "dark": 0.84, "r": 26, "at": "player", "ms": 200 },
+        SET('p2jc.flint1'),
+        TAP('binn'),
+        SFX("scratch", 0.1, 1.3), W(200), SFX("candle_light", 0.12, 1.0),        // 둘째에 심지가 붙는다
+        { "op": "sprite", "id": "binn", "sprite": has('ob_lamp_floor_0') ? 'ob_lamp_floor_0' : 'ob_lamp_fat' },
+        LIGHT({ "dark": 0.72, "r": 40, "at": "binn", "color": "#ffc070", "flicker": true, "ms": 400 }),
+        SET('p2jc.lit'), W(400),
+        SFX("_tick", 0.04, 1.4), W(300), SFX("_tick", 0.04, 1.2), W(300), SFX("_tick", 0.03, 1.5), W(500),   // 유리 아래 바늘이 떨며 돈다(그림 없음 — 작은 소리)
+        ZOOM(1, null, 500),
+        CNTS("바람을\n고물로 받으시오."),
+        JAC("바늘이\n또 비껴 서요!"),
+        CNTS("그만큼을\n셈에서 빼시오."),
+        CLOSE,
+        { "op": "p2wave19" }, W(1200),                                            // 〔소리: 큰 파도가 고물을 덮친다. 화면이 하얘졌다 걷힌다〕
+        SET('p2jc.wv'), GLOW('jacopo'),
+        LATER(30000, C('jl2'))
+      ],
+      [C('jl2')]: [                                                               // [살핌: 자코포] → 키에 매달린 자코포의 발이 갑판에서 떴다가 내려온다
+        when(ANY([ NF('p2jc.wv'), F('p2jc.jl') ]), [ END ]),
+        SET('p2jc.jl'), GLOWOFF('jacopo'), LOOK('jacopo'),
+        JUMP('jacopo', 6, 420), SFX("thud", 0.08, 0.9), W(500),
+        { "op": "p2drag18", "target": "jacopo", "n": 1, "dir": "left", "sfx": "_rope", "gain": 0.1, "last": [ [ "rope_wrap", 0.12, 0.9 ] ], "lastAt": 300, "t": "끌어서 자코포를 키 기둥에 묶는다" },   // [조작: 밧줄 — 끌기 한 번] → 매듭이 조여지는 소리
+        SET('p2jc.tied'),
+        JAC("이러면\n나 못 도망가잖아요."),
+        CNTS("도망갈 생각이었소?"),
+        JAC("……아뇨."),
+        CLOSE,
+        /* ── 박 3 — 새벽 ── 〈맡긴다〉 */
+        BEAT(3),
+        AIR({ "kind": "dawn" }), AMB("sea_calm", -6, 2000), { "op": "p2rain19", "rain": 0.25, "wind": -0.2 }, W(2000),   // 〔쉼 2초 — 폭풍 소리가 서서히 가라앉는다〕
+        { "op": "p2rain19", "rain": 0 },
+        TO(DAWN, 2200), LIGHT({ "dark": 0.18, "r": 140, "at": "player", "color": null, "flicker": false, "ms": 2200 }), W(2400),   // > 잿빛 새벽. 자코포가 키를 쥔 채 서 있다
+        SET('p2jc.f0'),
+        TAP('jacopo'),                                                            // [조작: 밧줄을 풀고, 손가락을 편다 — 누를 때마다 하나씩, 넷] → 매듭이 풀린다
+        SFX("_rope", 0.08, 1.2), W(200), SFX("finger_fold", 0.06, 1.1), SET('p2jc.knot'),
+        TAP('jacopo'), SFX("finger_fold", 0.06, 1.15), SET('p2jc.f2'),
+        TAP('jacopo'), SFX("finger_fold", 0.06, 1.2), SET('p2jc.f3'),
+        TAP('jacopo'), SFX("finger_fold", 0.06, 1.25), W(300),
+        FACE('jacopo', 'down'), JUMP('jacopo', 1, 200), SFX("thud", 0.08, 0.8), W(700),   // 넷째에 자코포가 갑판에 주저앉는다(앉은 그림 없음 — 몸짓 · 소리)
+        FACE('jacopo', 'left'),
+        CNTS("이 배는\n그대가 맡으시오."),
+        JAC("브릭을요?\n코르시카 촌놈이?"),
+        CNTS("그 말은\n전에도 들었소."),
+        CLOSE,
+        SFX("breath_out", 0.1, 1.3), JUMP('jacopo', 1, 160), W(500), FACE('jacopo', 'down'), W(1200),   // 〔몸짓: 자코포가 웃다가 손바닥을 내려다본다〕
+        BGM("opening", 1500), MUS('duck', [ -9, 900000 ]),                       // 〔음악: 그 바다의 곡 −9dB〕 — 2부 곡이 없어 1부 곡으로
+        SET('p2jc.captain'), SET('p2jc.winter_low'), SET('p2jc.bond'),            // 보상(깃발만): 선장 자리 · 겨울 위험 내림 · 인연
+        SFX("clue", 0.3, 1.0), W(300),
+        TIP("자코포가 이 배의 선장이 되었다."), TIP("겨울 바다의 위험이 줄어든다. 자코포와 백작 사이에 인연이 생겼다."),
+        JUMP('jacopo', 1, 140), W(800),                                           // 나가는 법: 자코포가 손바닥을 본다 → 지도
+        FADE(1, 1200), AIR({ "kind": null }), AMBOFF(1000), MUS('stop', [ 1200 ]), W(300),
+        { "op": "p2done" }
+      ],
+
+      /* ================================================================ q_pc_jacopo_why — 이끼 바위 */
+      /* 들어오는 법: 본거지 화면에서 이야기 예고 → 동굴 입구 */
+      [C('c1')]: [
+        HUDOFF, LBOFF, AS(CNT),
+        FADE(1, 0), { "op": "p2black", "on": false },
+        ...MOONL, FACE('player', 'down'), ZOOM(1, null, 0),
+        W(300), SFX("_bell_far", 0.3, 1.0), W(900),                               // 이야기 예고(종 하나)
+        BGM("isle_motif", 1200), MUS('duck', [ -12, 900000 ]),                   // 〔p2_cave의 종 층만 −12dB〕 — 2부 곡이 없어 1부 섬 동기
+        AMB("sea_calm", -10, 1200), AIR({ "kind": "isle", "net": true }),         // 파도 · 그물 바늘
+        FADE(0, 1200), W(300),
+        /* ── 박 1 — 바위 ── 〈다 봤다〉 */
+        BEAT(1),
+        SET('p2jc.i0')                                                            // [걷기: 동굴 입구 → 만의 바위]
+      ],
+      [C('arrive')]: [                                                            // > 자코포가 이끼 낀 바위에 걸터앉아 그물을 깁고 있다
+        when(F('p2jc.arrive'), [ END ]),
+        SET('p2jc.arrive'), GOTO('player', [ 3, 14 ], 'down'), FACE('jacopo', 'down'), W(600),
+        GLOW('moss'), LATER(30000, C('moss'))
+      ],
+      [C('moss')]: [                                                              // [살핌: 바위] → 이끼가 한쪽만 눌려 닳았다. 사람이 등을 기댔던 자리(그림 없음 — 가까이)
+        when(ANY([ NF('p2jc.arrive'), F('p2jc.moss') ]), [ END ]),
+        SET('p2jc.moss'), GLOWOFF('moss'), LOOK('moss'), FACE('player', 'left'),
+        ZOOM(2, [ 1.5, 15.5 ], 800), W(1600), ZOOM(1, null, 500),
+        FACE('jacopo', 'right'), AIR({ "net": false }),
+        JAC("여기서 나리를\n들것에 실을 뻔했죠."),
+        JAC("그날 나리 허리,\n멀쩡했던 거 알아요."),
+        JAC("그 뒤로 다 봤어요.\n배도, 동굴도,\n나리 이름들도."),
+        JAC("근데 하나는\n모르겠어요."),
+        CLOSE,
+        SET('p2jc.st0'), GLOW('seat'),
+        TAP('seat'),                                                              // [조작: 곁에 앉는다] → 백작이 바위 끝에 앉는다. 그물 자락이 두 사람 무릎에 걸친다
+        GLOWOFF('seat'), GOTO('player', [ 3, 15 ], 'left'), SFX("cloth_slip", 0.06, 0.9), W(500),
+        JAC("왜 이걸\n다 해요?"),
+        CLOSE,
+        SFX("_lap", 0.07, 0.8), W(750), SFX("_lap", 0.07, 0.85), W(750),          // 〔쉼 1.5초 — 파도 두 번〕
+        when(F('p2jc.pa'), [ CALL(C('wa')) ], [ when(F('p2jc.pb'), [ CALL(C('wb')) ], [
+          { "op": "choice", "var": "p2jc_why", "opts": [                             // [고름: 「답한다」 / 「(말없이 바다를 본다)」]
+            { "t": "답한다", "do": [ CALL(C('wa')) ] },
+            { "t": "(말없이 바다를 본다)", "do": [ CALL(C('wb')) ] }
+          ] }
+        ]) ])
+      ],
+      [C('wa')]: [                                                                // 〈가〉 답한다
+        PICK('why', 'a'), SET('p2jc.why_answered'),                               // 기록 jacopo_why = answered(작별 ②의 한 상자)
+        CNTS("열네 해 동안\n셈해 둔 것이 있소."),
+        CNTS("그 셈을\n맞추러 가는 길이오."),
+        JAC("무슨 셈인데요?"),
+        CNTS("이름 넷."),
+        CLOSE, W(1000),                                                           // 〔쉼 1초 — 자코포의 그물 바늘이 멈춘다〕
+        JAC("……나리 셈은\n늘 머리 아파요."),
+        CLOSE,
+        CALL(C('net'))
+      ],
+      [C('wb')]: [                                                                // 〈나〉 말없이 바다를 본다
+        PICK('why', 'b'), SET('p2jc.why_silent'),                                 // 기록 jacopo_why = silent
+        FACE('player', 'down'), ZOOM(2, [ 4, 19 ], 1400),
+        SET('p2jc.s0'),
+        TAP('sea', 5000),                                                         // [조작: 바다를 본다 — 누르지 않아도 5초 뒤 넘어간다] → 백작은 달빛 줄 끝만 본다. 자코포가 그 얼굴을 한참 본다
+        SET('p2jc.sd'), FACE('jacopo', 'right'), W(1200), ZOOM(1, null, 700),
+        JAC("알았어요.\n안 물을게요."),
+        JAC("대답 안 해도\n배는 내가 몰아요."),
+        CLOSE,
+        CALL(C('net'))
+      ],
+      [C('net')]: [
+        /* ── 박 2 — 그물 ── 〈곁〉 */
+        BEAT(2), FACE('player', 'left'), FACE('jacopo', 'right'),
+        { "op": "p2hold19", "target": "net", "ms": 2400, "sfx": "stitch", "end": [ "cloth_slip", 0.05, 1.5 ], "t": "누른 채 그물 한쪽을 잡아 준다" },   // [조작: 그물 한쪽을 잡아 준다 — 길게 누르기] → 찢어진 코 하나가 메워진다
+        AIR({ "net": true }),
+        JAC("그날 내가 준 화약,\n다 썼어요?"),
+        CNTS("다 썼소.\n축축하지 않았소."),
+        JAC("거봐요."),
+        CLOSE,
+        SET('p2jc.bond2'),                                                        // 보상(깃발만): 인연
+        SFX("clue", 0.3, 1.0), W(300),
+        TIP("자코포와 백작 사이의 인연이 깊어졌다."),
+        AIR({ "net": false }), SFX("stitch", 0.03, 1.2), W(900),                  // 나가는 법: 그물 코가 메워진다 → 본거지 화면
+        FADE(1, 1200), AIR({ "kind": null }), AMBOFF(1000), MUS('stop', [ 1200 ]), W(300),
+        { "op": "p2done" }
+      ]
+    });
+  }
+
+  function stateBase(name, spr, flags, year) {
+    const st = MC.game.newState();
+    st.name = '에드몽'; st.dispName = name; st.year = year || 1830; st.act = 5;
+    st.vars.growth = 6; st.vars.dantesLook = 'd5';
+    st.vars.introSeen = 'dantes,jacopo,captain,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand'; st.vars.roleSeen = 'jacopo,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand';
+    for (const f of flags || []) st.flags[f] = true;
+    try { st.pspr = MC.data.sprites.spr[spr + '_down_0'] ? spr : MC.ch1.growth.sprite(6); } catch (_) {}
+    return st;
+  }
+  const K = () => ST.kit19 || { pickQ: () => null };
+  const pickFlags = () => { const v = K().pickQ && K().pickQ(); return v === 'a' ? [ 'p2jc.pa' ] : v === 'b' ? [ 'p2jc.pb' ] : []; };   // 시험 주소 &pick=a|b — 고름을 건너뛰고 그 갈래로
+
+  ST.add('jac1', {
+    title: 'q_pc_jacopo_mates 자코포 ① 운하의 거룻배', short: '운하의 거룻배',
+    map: 'p2jc_canal', at: 'default', start: C('a1'),
+    install, state: () => { install(); return stateBase('백작', CNT, pickFlags(), 1830); },
+    optTotal: 0,
+    estimate: '약 2.0분', estimateAll: '2.0분'                                  // 대본 「상자 12(〈가〉, 〈나〉는 7) · 조작 6 · 약 2.0분」
+  });
+  ST.add('jac2', {
+    title: 'q_pc_jacopo_helm 자코포 ② 겨울 키', short: '겨울 키',
+    map: 'p2jc_brig', at: 'default', start: C('b1'),
+    install, state: () => { install(); return stateBase('백작', CNT, [], 1830); },
+    optTotal: 0,
+    estimate: '약 1.9분', estimateAll: '1.9분'                                  // 대본 「상자 10 · 조작 6 · 약 1.9분」
+  });
+  ST.add('jac3', {
+    title: 'q_pc_jacopo_why 자코포 ③ 이끼 바위', short: '이끼 바위',
+    map: 'p2jc_isle', at: 'default', start: C('c1'),
+    install, state: () => { install(); return stateBase('백작', CNT, pickFlags(), 1830); },
+    optTotal: 0,
+    estimate: '약 2.0분', estimateAll: '2.0분'                                  // 대본 「상자 13(〈가〉, 〈나〉는 10) · 조작 5 · 약 2.0분」
+  });
+})(window.MC);
+
+</script>
 <script>/* ==== monte2/src/p2_story_guide.js ==== */
 // p2_story_guide.js (v1 12-09 라) — 이야기 장면 진행 안내: 지금 할 일 한 줄 · 꼭 볼 것의 금빛 표시 · 선택 살핌의 흐린 반짝임 · 기다리는 대목의 「다음」 단추 · 처음 한 번 설명 상자.
 // 모든 이야기 장면이 함께 쓴다. 장면마다 다른 것은 아래 SCENES 표(할 일 글 · 선택 살핌 목록)만 — 새 장면을 넣으면 표에 한 칸을 더한다.
@@ -115034,6 +115674,30 @@ window.P2_ART = {
       opt: () => false,
       wait: { desk: () => (F('p2ja.s0') && !F('p2ja.seal') ? '눌러서 봉인을 받는다' : '눌러서 한 줄 적는다'), player: () => (F('p2ja.peb0') ? '눌러서 손을 오므린다' : '눌러서 품에 넣는다') }
     },
+    // [12-16 사] 「자코포」(pro19). ① 요트 고물(돌다리 밑 → 운하 어귀 → 고름) → 〈가〉 줄사다리 · 숨은 칸 · 물통 / 〈나〉 자코포 → 기다림 5초(선택 — 누르면 넘어감)
+    jac1: {
+      free() { return null; },
+      order: ['bridge', 'mouth', 'rail', 'hatch', 'bucket', 'jacopo'],
+      opt: id => (id === 'player' && F('p2jc.w0') && !F('p2jc.wd')) ? 1 : 0,
+      wait: { rail: '눌러서 줄사다리를 내린다', hatch: '눌러서 숨은 칸 판자를 닫는다', bucket: '눌러서 물통을 엎는다', player: '기다린다 · 누르면 넘어간다' }
+    },
+    // ② 브릭 고물(누른 채 걷기 → 나침반 함 → 부싯돌 둘 → 자코포 → 밧줄 끌기 → 새벽: 손가락 넷)
+    jac2: {
+      free() { return null; },
+      order: ['binn', 'jacopo'],
+      opt: () => false,
+      wait: { binn: () => (F('p2jc.flint1') ? '눌러서 부싯돌을 한 번 더' : '눌러서 부싯돌을 친다'), jacopo: () => (F('p2jc.f3') ? '눌러서 넷째 손가락을 뗀다' : F('p2jc.f2') ? '눌러서 셋째 손가락을 뗀다' : F('p2jc.knot') ? '눌러서 손가락을 하나 더 뗀다' : '눌러서 밧줄을 풀고 손가락을 뗀다') }
+    },
+    // ③ 섬(동굴 입구 → 만의 바위 걷기 → 바위 → 곁에 앉음 → 고름 → 〈나〉 바다 5초(선택) → 그물 누른 채)
+    jac3: {
+      free() {
+        if (F('p2jc.i0') && !F('p2jc.arrive')) return { t: '만의 바위로 내려간다', at: [3, 13] };
+        return null;
+      },
+      order: ['moss', 'seat'],
+      opt: id => (id === 'sea' && F('p2jc.s0') && !F('p2jc.sd')) ? 1 : 0,
+      wait: { seat: '눌러서 곁에 앉는다', sea: '바다를 본다 · 누르면 넘어간다' }
+    },
     ber2: {
       free() {
         if (F('p2o.down') && !F('p2o.judge')) return { t: '간수를 따라 내려간다', at: [3, 15] };
@@ -115138,7 +115802,9 @@ window.P2_ART = {
     p2read17: c => (c.n === 1 ? '끌어서 첫째 줄을 짚는다' : c.n === 2 ? '끌어서 둘째 줄을 짚는다' : '끌어서 셋째 줄을 짚는다'),
     p2hold17: () => '누른 채 문을 닫는다',
     // [12-15 타] 「자니나」 ③④(kit18) — 끌기 n번(노 · 장부 · 십자): 글은 이벤트가 준 t
-    p2drag18: c => c.t || '끌어서 움직인다'
+    p2drag18: c => c.t || '끌어서 움직인다',
+    // [12-16 사] 「자코포」(kit19) — 누른 채 걷기(브릭 고물) · 누른 채 그물 잡아 주기: 글은 이벤트가 준 t
+    p2hold19: c => c.t || '누른 채 있는다'
   };
   function K14() { return ST.kit14 || { tap: {}, scan: {} }; }
   function K15() { return ST.kit15 || { tap: {}, ride: {} }; }
@@ -115185,7 +115851,8 @@ window.P2_ART = {
     p2seal14: c => [K14().tap.owner === c ? (K14().tap.k || 0) : 0, 2],   // [12-13 마] 소개장 둘
     p2case15: c => (c.kind === 'latch' ? [K15().tap.owner === c ? (K15().tap.k || 0) : 0, 2] : null),   // [12-13 바] 걸쇠 둘
     p2tap11: c => (c.kind === 'fold' ? [K11().tap.owner === c ? (K11().tap.k || 0) : 0, 4] : c.kind === 'call' ? [K11().tap.owner === c ? (K11().tap.k || 0) : 0, 3] : null),   // [12-10 자] 네 번 접기 · 세 번 부르기
-    p2drag18: c => ((c.n || 1) > 1 ? [(ST.kit18 && ST.kit18.drag && ST.kit18.drag.owner === c) ? (ST.kit18.drag.k || 0) : 0, c.n] : null)   // [12-15 타] 노 넷 · 장부 셋
+    p2drag18: c => ((c.n || 1) > 1 ? [(ST.kit18 && ST.kit18.drag && ST.kit18.drag.owner === c) ? (ST.kit18.drag.k || 0) : 0, c.n] : null),   // [12-15 타] 노 넷 · 장부 셋
+    p2hold19: c => (c.path ? [(ST.kit19 && ST.kit19.hold && ST.kit19.hold.owner === c) ? (ST.kit19.hold.i || 0) : 0, String(c.path).trim().split(/\s+/).length] : null)   // [12-16 사] 걸음 수
   };
   const O = MC.events.ops;
   for (const k of Object.keys(STAGE_TXT)) {
@@ -115495,7 +116162,7 @@ window.P2_ART = {
     // [12-09 가] 주소 ?scene=amelie: 장사 화면 대신 그 이야기 장면부터(P2.story — p2_story.js). 끝나면 장사 화면으로. [12-09 나] barber · dawn · pro(셋을 이어서) · [12-10 다] diamonds · jacopo · yacht · a1(셋을 이어서) · [12-10 마] catalan · a1(일곱을 이어서) · [12-10 바] inn1~inn4 · inn(넷을 이어서)
     let scene = null; try { scene = new URLSearchParams(location.search).get('scene'); } catch (_) {}
     const root = () => { MC.scene.push(P2.root); try { MC.gfx.landCheck(); } catch (_) {} };
-    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali' || scene === 'vam' || scene === 'hay' || scene === 'jan')) P2.story.open(scene, root); else root(); };
+    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali' || scene === 'vam' || scene === 'hay' || scene === 'jan' || scene === 'jac')) P2.story.open(scene, root); else root(); };
     (P2.ui.fontsReady || Promise.resolve()).then(go, go);
   };
 })(window.MC);
