@@ -91752,7 +91752,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-13 사 (앞 장면 손 그림 뺌 1)';
+  P2.BUILD = '연습판 v1 · 12-15 가 (앞 장면 손 그림 뺌 2)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -96310,7 +96310,9 @@ window.P2_ART = {
   function drawProp(P, X, Y, t) {
     const g = G(), x = g.ctx, k = P.kind, s = P.st || {};
     if (k === 'body') {                                                       // 어둠 속 덩어리(외투) · 모자 · 놓친 총(피 없음)
-      x.fillStyle = '#16131a'; x.beginPath(); x.ellipse(X - 4, Y + 10, 13, 5, -0.1, 0, Math.PI * 2); x.fill();
+      const tw = s.twitch != null ? t - s.twitch : -1, up = tw < 0 ? 0 : tw < 160 ? 2 : tw < 320 ? 1 : 0;   // twitch(pro3): 외투 덩어리가 한 칸 들썩였다 가라앉는다 + 작은 천 소리 하나(손 · 피 없음 — 사용자 12-13)
+      if (tw >= 0 && s.twSnd !== s.twitch) { s.twSnd = s.twitch; snd('cloth_slip', { gain: 0.16, pitch: 0.8 }); }
+      x.fillStyle = '#16131a'; x.beginPath(); x.ellipse(X - 4, Y + 10 - up, 13, 5 + up * 0.4, -0.1, 0, Math.PI * 2); x.fill();
       x.fillStyle = '#100e14'; x.beginPath(); x.ellipse(X - 17, Y + 9, 4, 4, 0, 0, Math.PI * 2); x.fill();
       // 손 · 손가락 칸은 그리지 않고(사용자 12-13) — 외투 덩어리 · 모자 · 놓친 총만
       g.rect(X + 15, Y + 5, 12, 2, '#2a2018'); g.rect(X + 22, Y + 5, 6, 1, '#6a6a70');                                                   // 놓친 총
@@ -97450,17 +97452,25 @@ window.P2_ART = {
   }
 
   /* ================================================================ 펼친 가죽 주머니 · 그림 조각 */
-  function palm(cx, cy, rx, ry) {                                               // 펼친 짙은 가죽 주머니(보석 받침) — 손은 그리지 않고(사용자 12-13). 아래로 주머니 목 · 끈이 화면 밖까지
-    const g = G(), x = g.ctx, RX = rx + 10, RY = ry + 8;
-    x.fillStyle = INK; x.fillRect(cx - rx * 0.28 - 1, cy + RY * 0.7, rx * 0.56 + 2, g.H);
-    x.fillStyle = '#3a2416'; x.fillRect(cx - rx * 0.28, cy + RY * 0.7, rx * 0.56, g.H);                               // 주머니 목(아래 화면 밖까지)
-    x.fillStyle = '#5a3a22'; for (let i = 0; i < 3; i++) x.fillRect(cx - rx * 0.2 + i * rx * 0.18, cy + RY * 0.8, 2, g.H);   // 목의 주름
-    x.fillStyle = INK; x.beginPath(); x.ellipse(cx, cy, RX + 2, RY + 2, 0, 0, Math.PI * 2); x.fill();
-    x.fillStyle = '#4a2e1a'; x.beginPath(); x.ellipse(cx, cy, RX, RY, 0, 0, Math.PI * 2); x.fill();                    // 펼친 가죽 바깥(짙게)
-    x.fillStyle = '#2e1c10'; for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; x.beginPath(); x.ellipse(cx + Math.cos(a) * RX * 0.86, cy + Math.sin(a) * RY * 0.86, 4, 2, a, 0, Math.PI * 2); x.fill(); }   // 가장자리 주름
-    x.fillStyle = '#6a4428'; x.beginPath(); x.ellipse(cx, cy, rx * 0.82, ry * 0.7, 0, 0, Math.PI * 2); x.fill();          // 안쪽 가죽(조금 밝게)
-    x.fillStyle = '#7a5232'; x.beginPath(); x.ellipse(cx - rx * 0.2, cy - ry * 0.2, rx * 0.4, ry * 0.25, 0, 0, Math.PI * 2); x.fill();
-    x.strokeStyle = '#c8a060'; x.lineWidth = 1; x.beginPath(); x.moveTo(cx + rx * 0.28, cy + RY * 0.75); x.quadraticCurveTo(cx + rx * 0.5, cy + RY * 1.1, cx + rx * 0.4, g.H); x.stroke();   // 여밈 끈
+  function palm(cx, cy, rx, ry, k) {                                            // 펼친 네모난 짙은 가죽 조각(보석 받침) — 손은 그리지 않고(사용자 12-13). 위쪽 손수건(보랏빛 · 밝은 테)과 달리 밤색 · 가죽 바늘땀 테
+    const g = G(), x = g.ctx; k = k || 0;
+    const L = Math.round(cx - rx - 10), T = Math.round(cy - ry - 8), R2 = Math.round(cx + rx + 10), B = Math.round(cy + ry + 8), w = R2 - L, h = B - T, fh = Math.round(h * 0.25 * k);   // fh: 위 · 아래 자락이 가운데로 접혀 든 깊이
+    const t0 = T + fh, b0 = B - fh;
+    g.rect(L - 1, t0 - 1, w + 2, b0 - t0 + 2, INK); g.rect(L, t0, w, b0 - t0, '#3e2616');                   // 가죽(짙은 밤색)
+    g.rect(L + 3, t0 + 3, w - 6, b0 - t0 - 6, '#4e3220');                                                  // 안쪽(조금 밝게)
+    if (!fh) { g.rect(L + 6, t0 + 5, Math.round(w * 0.35), 2, '#5e3e26'); for (const q of [[L, T], [R2 - 2, T], [L, B - 2], [R2 - 2, B - 2]]) g.rect(q[0], q[1], 2, 2, '#1e2430'); }   // 빛 한 줄 · 잘라 낸 귀퉁이
+    for (let X = L + 4; X < R2 - 4; X += 5) { if (!fh) g.rect(X, T + 2, 2, 1, '#a07848'); g.rect(X, b0 - (fh ? 0 : 3), 2, 1, fh ? '#2a180c' : '#a07848'); }   // 바늘땀(테)
+    for (let Y = t0 + 4; Y < b0 - 4; Y += 5) { g.rect(L + 2, Y, 1, 2, '#a07848'); g.rect(R2 - 3, Y, 1, 2, '#a07848'); }
+    if (!fh) { x.strokeStyle = '#c8a060'; x.lineWidth = 1; x.beginPath(); x.moveTo(R2 - 1, cy + 4); x.quadraticCurveTo(R2 + 8, cy + 12, R2 + 4, cy + 26); x.stroke(); }   // 여밈 가죽끈 한 가닥
+    return { L, T, R2, B, w, h, fh, t0, b0 };
+  }
+  function palmFold(P) {                                                         // 위 · 아래 자락이 접혀 덮인다(뒷면 — 조금 밝은 가죽 뒷면)
+    if (!P.fh) return; const g = G();
+    for (const top of [true, false]) {
+      const y0 = top ? P.t0 : P.b0 - P.fh;
+      g.rect(P.L - 1, y0 - 1, P.w + 2, P.fh + 2, INK); g.rect(P.L, y0, P.w, P.fh, '#6a4a30'); g.rect(P.L, top ? y0 : y0 + P.fh - 1, P.w, 1, '#8a6a46');   // 접힌 자락 · 접힌 선
+      for (let X = P.L + 4; X < P.R2 - 4; X += 5) g.rect(X, top ? y0 + P.fh - 3 : y0 + 2, 2, 1, '#a07848');   // 자락 끝의 바늘땀
+    }
   }
   function gem(X, Y, r, c, lift) {                                               // 세공한 돌 하나(마름모 · 빛)
     const g = G(), x = g.ctx;
@@ -97582,10 +97592,13 @@ window.P2_ART = {
         g.clear('#1e2430'); for (let y = 0; y < H; y += 4) g.rect(0, y, W, 1, '#242a38');       // 외투 안감(어둡게)
         const c = Q.cloth; g.rect(c[0] - 1, c[1] - 1, c[2] + 2, c[3] + 2, '#05060c'); g.rect(c[0], c[1], c[2], c[3], '#3a2e48'); g.rect(c[0], c[1], c[2], 1, '#5a4a6a');   // 따로 놓을 천(손수건)
         for (let n = 0; n < 4; n++) { const p = slot(n); g.rect(p[0] - 1, p[1] + 4, 3, 1, '#2a2238'); }
-        const k = S.doneT >= 0 ? ease((t - S.doneT - 200) / 900) : 0;                // 넷이 모이면 주머니가 여며져(폭이 좁아지며) 아래로
-        const dy = Math.round(k * H * 0.6);
-        palm(Q.cx, Q.cy + dy, Math.round(Q.rx * (1 - 0.4 * k)), Math.round(Q.ry * (1 - 0.15 * k)));
-        for (const s of L) { if (s.placed >= 0) continue; const p = posOf(s, t); gem(Math.round(p[0]), Math.round(p[1] + (S.drag && S.drag.s === s ? 0 : dy)), s.r, s.col, S.drag && S.drag.s === s); }
+        const k = S.doneT >= 0 ? ease((t - S.doneT - 200) / 900) : 0;                // 넷이 모이면 가죽 조각의 위 · 아래 자락이 접혀 들어 남은 돌을 덮고 아래로
+        const dy = Math.round(clamp((k - 0.45) / 0.55, 0, 1) * H * 0.6);
+        const P = palm(Q.cx, Q.cy + dy, Q.rx, Q.ry, k);
+        const x = g.ctx; x.save(); if (P.fh) { x.beginPath(); x.rect(0, P.t0, W, P.b0 - P.t0); x.clip(); }
+        for (const s of L) { if (s.placed >= 0 || (S.drag && S.drag.s === s)) continue; const p = posOf(s, t); gem(Math.round(p[0]), Math.round(p[1] + dy), s.r, s.col, false); }
+        x.restore(); palmFold(P);
+        if (S.drag) { const s = S.drag.s, p = posOf(s, t); gem(Math.round(p[0]), Math.round(p[1]), s.r, s.col, true); }
         for (const s of L) if (s.placed >= 0) { const p = posOf(s, t); gem(Math.round(p[0]), Math.round(p[1]), s.r, s.col); }
         const idle = t - Math.max(S.last, 400);
         if (S.doneT < 0 && !S.drag && !S.stuck) {
@@ -100869,8 +100882,9 @@ window.P2_ART = {
         const fly = S.doneT >= 0 ? 1 : 0.55, wv = t * 0.012;                     // 깃발(붉은 천 · 흰 띠) — 다 오르면 바람을 받아 펄럭인다
         x.fillStyle = '#c83a2a'; x.beginPath(); x.moveTo(hx, fy); for (let i = 0; i <= 10; i++) { const k = i / 10; x.lineTo(hx + k * 30 * fly + 2, fy + Math.sin(wv + k * 4) * 3 * k); } for (let i = 10; i >= 0; i--) { const k = i / 10; x.lineTo(hx + k * 30 * fly + 2, fy + 18 - (1 - fly) * 6 * k + Math.sin(wv + k * 4) * 3 * k); } x.closePath(); x.fill();
         x.fillStyle = '#f4ecdc'; x.beginPath(); for (let i = 0; i <= 10; i++) { const k = i / 10; x.lineTo(hx + k * 30 * fly + 2, fy + 7 + Math.sin(wv + k * 4) * 3 * k); } for (let i = 10; i >= 0; i--) { const k = i / 10; x.lineTo(hx + k * 30 * fly + 2, fy + 11 - (1 - fly) * 3 * k + Math.sin(wv + k * 4) * 3 * k); } x.closePath(); x.fill();
-        const pullK = S.k && t - S.upT[S.k - 1] < 420 ? Math.sin((t - S.upT[S.k - 1]) / 420 * Math.PI) : 0, ny = Math.round(H * 0.62 + pullK * H * 0.08);   // 줄을 잡은 손(아래로 당길 때 내려감 — 아래 안내 글과 겹치지 않게 화면 6할 높이)
-        x.fillStyle = SLEEVE; x.fillRect(hx - 8, ny + 10, 16, H); x.fillStyle = INK; x.beginPath(); x.ellipse(hx, ny + 4, 10, 9, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = SKIN; x.beginPath(); x.ellipse(hx, ny + 4, 9, 8, 0, 0, Math.PI * 2); x.fill(); g.rect(hx - 6, ny, 12, 1, SKIN_D); g.rect(hx - 6, ny + 3, 12, 1, SKIN_D);
+        const pullK = S.k && t - S.upT[S.k - 1] < 420 ? Math.sin((t - S.upT[S.k - 1]) / 420 * Math.PI) : 0, ny = Math.round(H * 0.62 + pullK * H * 0.08);   // 줄의 매듭 자리(아래로 당길 때 내려감 — 아래 안내 글과 겹치지 않게 화면 6할 높이)
+        // 손은 그리지 않고(사용자 12-13) — 줄에 묶인 나무 토글(매듭)만 당길 때 내려간다
+        g.rect(hx - 2, ny - 2, 5, 3, '#5a3a22'); g.rect(hx - 6, ny + 1, 13, 5, '#3a2414'); g.rect(hx - 5, ny + 2, 11, 3, '#8a6a42'); g.rect(hx - 5, ny + 2, 11, 1, '#b08a5a'); g.rect(hx - 2, ny + 6, 5, 3, '#5a3a22');
         g.rect(0, deck, W, H - deck, '#8a6a46'); for (let X = 0; X < W; X += 18) g.rect(X, deck, 1, H - deck, '#6a4a2e'); g.rect(0, deck, W, 2, '#b08a5a');   // 갑판 끝
         if (S.doneT < 0 && !S.P.size && t - Math.max(S.last, 250) >= (S.last === 0 ? 1000 : 4000)) U.hintHand(hx + 24, ny - 30, 12, 'drag', '#8aa8c8', 'down');
         tempTag('#3a4a6a');
@@ -100878,7 +100892,7 @@ window.P2_ART = {
     });
   }
 
-  /* ================================================================ p2hand — 손 컷(임시 그림). kind: fist(바위를 짚은 손가락이 오므라듦 — 누름 없음) · passport · coin1 · coin2 · bribe(한 번 누름) */
+  /* ================================================================ p2hand — 물건 컷(12-13 사용자 지시로 손은 그리지 않음 — palmUp · fistAt는 남겨 두되 부르지 않는다). kind: fist(바위를 짚은 손가락이 오므라듦 — 누름 없음) · passport · coin1 · coin2 · bribe(한 번 누름) */
   function coin(X, Y, r, tilt) { const g = G(), x = g.ctx; x.fillStyle = '#5a3a08'; x.beginPath(); x.ellipse(X, Y, r + 1, (r + 1) * (tilt || 1), 0, 0, Math.PI * 2); x.fill(); x.fillStyle = '#d8a830'; x.beginPath(); x.ellipse(X, Y, r, r * (tilt || 1), 0, 0, Math.PI * 2); x.fill(); x.fillStyle = '#f0d060'; x.beginPath(); x.ellipse(X - r * 0.15, Y - r * 0.15 * (tilt || 1), r * 0.65, r * 0.65 * (tilt || 1), 0, 0, Math.PI * 2); x.fill(); g.px(Math.round(X - r * 0.4), Math.round(Y - r * 0.4 * (tilt || 1)), '#fff4c0'); }
   function palmUp(cx, cy, s, rot, sleeve, skin, skinD) {                       // 펼친 손바닥(rot = 손목 쪽 방향 — 0이면 아래에서 뻗음)
     const g = G(), x = g.ctx; x.save(); x.translate(cx, cy); x.rotate(rot || 0);
@@ -100915,8 +100929,8 @@ window.P2_ART = {
     return s4.mount({ hold: a.hold | 0, name: 'p2_hand_' + kind, opaque: true, IN: 450, OUT: 450,
       exit() { K.hand = {}; },
       update(sc) {
-        if (kind === 'fist') {                                                 // 손가락 넷 · 엄지가 하나씩 오므라든다(finger_fold)
-          for (let i = 0; i < 5; i++) if (!(S.s1 & (1 << i)) && sc.t >= 700 + i * 560) { S.s1 |= 1 << i; snd('finger_fold', { gain: 0.26 + i * 0.03, pitch: 1.0 - i * 0.04 }, 'cloth_slip', { gain: 0.15 }); }
+        if (kind === 'fist') {                                                 // 손은 그리지 않고(사용자 12-13) — 바위 턱이 다섯 번 부스러진다(잔돌 · 모래 소리 · 끝에 숨)
+          for (let i = 0; i < 5; i++) if (!(S.s1 & (1 << i)) && sc.t >= 700 + i * 560) { S.s1 |= 1 << i; snd('_dirt', { gain: 0.2 + i * 0.03, pitch: 1.3 - i * 0.06 }, 'cloth_slip', { gain: 0.15 }); if (i === 1 || i === 3) snd('cloth_slip', { gain: 0.12, pitch: 0.9 }); if (i === 4) later(420, () => snd('breath', { gain: 0.22, pitch: 0.95 }, 'breath_out', { gain: 0.2 })); }
           if (sc.t >= MS) sc.end({ ok: true }); return;
         }
         if (S.tapT < 0 && sc.t >= AUTO) go(sc, true);
@@ -100929,44 +100943,43 @@ window.P2_ART = {
           for (let y = 0; y < H; y++) g.rect(0, y, W, 1, lerpC('#8a8680', '#4e4a46', y / H));   // 볕 받은 바위 면
           for (let i = 0; i < 60; i++) { const X = Math.floor(hash(i, 3, 2) * W), Y = Math.floor(hash(i, 4, 2) * H); g.rect(X, Y, 2 + (i % 3), 1, i % 4 ? '#6a6660' : '#a8a49c'); }
           for (let i = 0; i < 5; i++) { x.strokeStyle = '#3e3a36'; x.lineWidth = 1; x.beginPath(); let X = hash(i, 5, 2) * W, Y = hash(i, 6, 2) * H; x.moveTo(X, Y); for (let j = 0; j < 5; j++) { X += (hash(i, j, 7) - 0.3) * 24; Y += (hash(i, j, 8) - 0.5) * 18; x.lineTo(X, Y); } x.stroke(); }
-          const cx = Math.round(W * 0.5), cy = Math.round(H * 0.6);
-          x.fillStyle = SLEEVE; x.save(); x.translate(cx, cy); x.rotate(0.45); x.fillRect(-12 * s, 10 * s, 26 * s, H); x.restore();   // 소매(오른쪽 아래 화면 밖까지)
-          const curl = i => clamp((t - 700 - i * 560) / 380, 0, 1);
-          const FG = [[-13, -0.32, 30], [-5, -0.12, 34], [3, 0.06, 33], [11, 0.24, 27]];
-          x.lineCap = 'round';
-          for (let pass = 0; pass < 2; pass++) for (let i = 0; i < 4; i++) {
-            const c = ease(curl(i)), f = FG[i], bx = cx + f[0] * s, by = cy - 11 * s, L = f[2] * s * (1 - 0.66 * c), an = f[1] + c * 0.15;
-            const ex = bx + Math.sin(an) * L, ey = by - Math.cos(an) * L;
-            x.strokeStyle = pass ? SKIN : INK; x.lineWidth = pass ? 7 * s : 7 * s + 3; x.beginPath(); x.moveTo(bx, by); x.lineTo(ex, ey); x.stroke();
-            if (pass && c > 0.3) { x.fillStyle = SKIN_D; x.beginPath(); x.ellipse(ex, ey + 1, 3.2 * s, 2.4 * s, 0, 0, Math.PI * 2); x.fill(); }   // 마디(손톱이 바위를 긁으며 안으로)
-            else if (pass) { g.rect(Math.round(ex - 2 * s), Math.round(ey - 1), Math.round(4 * s), 2, '#e8c0a0'); }
+          // 손은 그리지 않고(사용자 12-13) — 가까이 본 바위 턱. 0.7초부터 0.56초마다 턱 끝이 한 군데씩 부스러져 잔돌 · 모래가 흘러내린다(다섯 번)
+          const cy = Math.round(H * 0.5), lw = Math.round(W * 0.86), lx = Math.round((W - lw) / 2), lh = Math.round(14 * s);
+          x.fillStyle = '#3a3632'; x.fillRect(lx, cy + lh, lw, Math.round(5 * s));                          // 턱 아래 그늘
+          x.fillStyle = '#6a6660'; x.fillRect(lx, cy, lw, lh); g.rect(lx, cy, lw, 2, '#b0aaa0'); g.rect(lx, cy + lh - 2, lw, 2, '#4a4640');   // 바위 턱(볕 받은 윗면 · 어두운 아랫면)
+          for (let X = lx; X < lx + lw; X += 6) { const hh = Math.round(hash(X, 1, 5) * 5 * s); g.rect(X, cy - hh, 6, hh, '#7a766e'); g.rect(X, cy - hh, 6, 1, '#b0aaa0'); if (hash(X, 2, 5) > 0.6) g.rect(X, cy + 3 + Math.round(hash(X, 3, 5) * (lh - 6)), 4, 1, '#56524c'); }   // 울퉁불퉁한 턱 끝 · 결
+          const SP = [-0.32, -0.14, 0.03, 0.19, 0.34];
+          for (let i = 0; i < 5; i++) {
+            const T0 = 700 + i * 560, d = t - T0, px = Math.round(W * 0.5 + SP[i] * W);
+            if (d < 0) continue;
+            const nw = Math.round((5 + (i % 3)) * s), nd = Math.round(Math.min(1, d / 160) * 6 * s);   // 떨어져 나간 자리(턱 끝이 패임)
+            g.rect(px - nw, Math.round(cy - 5 * s), nw * 2, Math.round(5 * s), lerpC('#8a8680', '#4e4a46', (cy - 3 * s) / H));   // 떨어져 나간 턱 끝(바위 면이 드러남)
+            x.fillStyle = '#3e3a36'; x.beginPath(); x.moveTo(px - nw, cy); x.lineTo(px + nw, cy); x.lineTo(px + nw * 0.4, cy + nd); x.lineTo(px - nw * 0.5, cy + nd * 0.8); x.closePath(); x.fill();
+            g.rect(px - nw, cy + nd, nw * 2, 1, '#8a8680');
+            for (let j = 0; j < 14; j++) {                                                                  // 잔돌 · 모래(떨어지며 흩어지고 1.2초 뒤 사라짐)
+              const dd = d - j * 30; if (dd < 0 || dd > 1400) continue;
+              const vx = (hash(i, j, 11) - 0.5) * 0.05, gy = 0.0012 + hash(i, j, 12) * 0.0008, sz = j < 3 ? Math.round(3 * s) : j < 7 ? Math.round(2 * s) : Math.max(2, Math.round(s));
+              const X = px + (hash(i, j, 13) - 0.5) * nw * 1.4 + vx * dd, Y = cy + nd + 2 + gy * dd * dd;
+              if (Y > H) continue;
+              x.globalAlpha = dd > 1000 ? 1 - (dd - 1000) / 400 : 1; g.rect(Math.round(X), Math.round(Y), sz, sz, j % 3 ? '#9a948a' : '#c8c0b0'); x.globalAlpha = 1;
+            }
+            if (d < 700) { x.save(); x.globalAlpha = 0.25 * (1 - d / 700); x.fillStyle = '#d8d0c0'; x.beginPath(); x.ellipse(px, cy + nd + 8 + d * 0.02, 8 * s + d * 0.03, 4 * s, 0, 0, Math.PI * 2); x.fill(); x.restore(); }   // 흙먼지
           }
-          { const c = ease(curl(4)), bx = cx - 18 * s, by = cy + 2 * s, L = 20 * s * (1 - 0.5 * c), an = -1.15 + c * 0.6, ex = bx + Math.sin(an) * L, ey = by - Math.cos(an) * L;   // 엄지(마지막)
-            for (let pass = 0; pass < 2; pass++) { x.strokeStyle = pass ? SKIN : INK; x.lineWidth = pass ? 8 * s : 8 * s + 3; x.beginPath(); x.moveTo(bx, by); x.lineTo(ex, ey); x.stroke(); } }
-          x.fillStyle = INK; x.beginPath(); x.ellipse(cx, cy, 21 * s + 1.5, 16 * s + 1.5, 0.25, 0, Math.PI * 2); x.fill();   // 손등
-          x.fillStyle = SKIN; x.beginPath(); x.ellipse(cx, cy, 21 * s, 16 * s, 0.25, 0, Math.PI * 2); x.fill();
-          const tight = ease(clamp((t - 700) / 2600, 0, 1)); x.strokeStyle = SKIN_D; x.lineWidth = 1;   // 힘줄(오므릴수록 또렷)
-          for (let i = 0; i < 4; i++) { x.globalAlpha = 0.3 + tight * 0.6; x.beginPath(); x.moveTo(cx + (-12 + i * 8) * s, cy - 9 * s); x.lineTo(cx + (-6 + i * 5) * s, cy + 10 * s); x.stroke(); } x.globalAlpha = 1;
-          for (let i = 0; i < 4; i++) g.rect(Math.round(cx + (-15 + i * 8) * s), Math.round(cy - 12 * s), Math.round(4 * s), 2, '#c89a74');   // 손마디
-          x.lineCap = 'butt';
           tempTag('#d8d4cc'); return;
         }
         if (kind === 'passport') {
           g.clear('#9a7a52'); for (let y = 0; y < H; y += 14) { g.rect(0, y, W, 1, '#7a5a3a'); for (let X = (y * 5) % 47; X < W; X += 61) g.rect(X, y + 4, 7, 1, '#8a6a46'); }   // 요트 갑판(한낮)
-          const ox = Math.round(W * 0.56), oy = Math.round(H * 0.24);           // 검역관의 손(위에서 — 짙은 쪽빛 소매 · 흰 소맷부리)
+          const ox = Math.round(W * 0.56), oy = Math.round(H * 0.24);           // 여권이 건너가는 자리(검역관 쪽) — 손은 그리지 않고(사용자 12-13) 여권만 펴져서 건너간다
           const up = k < 0 ? 0 : ease((k - 350) / 550), lift = k < 0 ? 0 : ease((k - 950) / 700), stampK = k >= 2150 ? ease((k - 2150) / 160) : 0;
           const px0 = W * 0.42, py0 = H * 0.7, pw = 22 + 22 * (k < 0 ? 0 : ease(k / 350)), ph = 30;
           let PX = px0 + (ox - px0) * up, PY = py0 + (oy + 26 - py0) * up - lift * H * 0.1 + (k >= 2900 ? 0 : 0);
           if (lift > 0) { const sx = W * 0.62, sy = H * 0.12; for (let i = 5; i >= 1; i--) { x.save(); x.globalAlpha = 0.1 * lift; x.fillStyle = '#fff8d8'; x.beginPath(); x.arc(sx, sy, 10 + i * 11, 0, Math.PI * 2); x.fill(); x.restore(); } }   // 해에 비춰 본다
-          x.fillStyle = '#2a3a5a'; x.fillRect(ox - 9 * s, 0, 18 * s, oy + PY - (oy + 26) - 6 * lift); g.rect(Math.round(ox - 9 * s), Math.round(oy + PY - (oy + 26) - 10 - 6 * lift), Math.round(18 * s), 3, '#f0ece0');
-          if (up < 1) fistAt(px0 + (ox - px0) * up * 0.2, py0 + 10, s, SLEEVE, 'bottom');                // 신드바드의 손(내밀고 나면 빠짐)
           x.save(); x.globalAlpha = lift > 0.2 ? 0.86 : 1;
           g.rect(Math.round(PX - pw / 2) - 1, Math.round(PY - ph / 2) - 1, Math.round(pw) + 2, ph + 2, '#5a4a30'); g.rect(Math.round(PX - pw / 2), Math.round(PY - ph / 2), Math.round(pw), ph, lift > 0.2 ? '#fff6dc' : '#ece2c8');
           if (pw > 30) { g.rect(Math.round(PX), Math.round(PY - ph / 2), 1, ph, '#c8bca0'); for (let i = 0; i < 5; i++) { g.rect(Math.round(PX - pw / 2 + 3), Math.round(PY - ph / 2 + 5 + i * 4), Math.round(pw / 2 - 6), 1, '#b8ac90'); g.rect(Math.round(PX + 3), Math.round(PY - ph / 2 + 5 + i * 4), Math.round(pw / 2 - 6), 1, '#b8ac90'); } x.strokeStyle = lift > 0.2 ? '#c8b890' : '#a89870'; x.lineWidth = 1; x.beginPath(); x.arc(PX - pw / 4, PY + 6, 4, 0, Math.PI * 2); x.stroke(); }   // 펼친 여권(글자 없음 — 줄 · 문장 자리)
           else g.rect(Math.round(PX - pw / 2 + 2), Math.round(PY - 2), Math.round(pw - 4), 1, '#c8bca0');
           if (stampK > 0) { x.strokeStyle = '#7a1a1a'; x.lineWidth = 1.6; x.globalAlpha = stampK; x.beginPath(); x.arc(PX + pw / 4, PY + 5, 5, 0, Math.PI * 2); x.stroke(); x.beginPath(); x.arc(PX + pw / 4, PY + 5, 2, 0, Math.PI * 2); x.stroke(); }
           x.restore();
-          if (up > 0) fistAt(ox, oy + PY - (oy + 26) - 4 - 6 * lift, s * 0.9, '#2a3a5a', 'top');
           if (S.tapT < 0 && t > 450 && t - Math.max(S.last, 450) >= (S.last === 0 ? 900 : 4000)) U.hintHand(px0, py0 - 10, 12, 'tap', '#9a7a52');
           tempTag('#3a2818'); return;
         }
@@ -100974,12 +100987,11 @@ window.P2_ART = {
           g.clear('#7a746a'); for (let j = 0; j < 9; j++) for (let i = 0; i < 6; i++) { const X = (i + (j % 2) * 0.5) * W / 5.5, Y = j * H / 8.5; x.fillStyle = j % 3 ? '#8e887c' : '#968f84'; x.beginPath(); x.ellipse(X, Y, W / 12, H / 22, 0, 0, Math.PI * 2); x.fill(); }   // 길 포석
           x.strokeStyle = '#6a5a3a'; x.lineWidth = 1; for (let i = -6; i < 14; i++) { x.beginPath(); x.moveTo(i * 16, 0); x.lineTo(i * 16 + H * 0.35, H * 0.35); x.stroke(); x.beginPath(); x.moveTo(i * 16 + H * 0.35, 0); x.lineTo(i * 16, H * 0.35); x.stroke(); }   // 무릎에 걸친 그물(위쪽)
           const dip = k >= 0 ? Math.round(Math.sin(clamp((k - 400) / 420, 0, 1) * Math.PI) * (kind === 'coin2' ? 9 : 6)) : 0;
-          const jx = Math.round(W * 0.42), jy = Math.round(H * 0.36) + dip;
-          palmUp(jx, jy, s * 0.95, Math.PI, '#4a5a6a', SKIN_O, SKIN_OD);         // 늙은 뱃사람의 손바닥(위에서 — 볕에 그은 손)
+          const jx = Math.round(W * 0.42), jy = Math.round(H * 0.3) + dip;
+          // 손은 그리지 않고(사용자 12-13) — 동전은 뱃사람 무릎의 그물 위(위쪽)에 놓인다
           if (kind === 'coin2') coin(jx - 2, jy + 1, 5 * s, 0.85);
           const fx0 = W * 0.66, fy0 = H * 0.76, kk = k < 0 ? 0 : ease(k / 380), back = k < 0 ? 0 : ease((k - 520) / 400);
           const fx = fx0 + (jx + 4 - fx0) * kk * (1 - back), fy = fy0 + (jy - 8 - fy0) * kk * (1 - back);
-          fistAt(fx, fy + 12, s, SLEEVE, 'bottom');                              // 신드바드의 손(금화를 집어 내민다)
           if (k < 380) coin(fx, fy, 5 * s, 0.9); else coin(jx + (kind === 'coin2' ? 3 : 1), jy - (kind === 'coin2' ? 2 : 0), 5 * s, 0.85);
           if (S.tapT < 0 && t > 450 && t - Math.max(S.last, 450) >= (S.last === 0 ? 900 : 4000)) U.hintHand(fx0, fy0 - 6, 12, 'tap', '#7a746a');
           tempTag('#e8e4d8'); return;
@@ -100991,12 +101003,13 @@ window.P2_ART = {
           x.strokeStyle = WOOD[1]; x.lineWidth = 1; for (let i = -4; i <= 4; i++) { x.beginPath(); x.moveTo(bx + i * 9 * s, by - 18 * s); x.lineTo(bx + i * 9 * s, by + 26 * s); x.stroke(); }
           x.fillStyle = '#5a8a32'; x.beginPath(); x.ellipse(bx, by, 34 * s, 18 * s, 0, 0, Math.PI * 2); x.fill();
           for (let i = 0; i < 22; i++) { const X = bx + (hash(i, 1, 4) - 0.5) * 58 * s, Y = by + (hash(i, 2, 4) - 0.5) * 28 * s; x.fillStyle = i % 3 ? '#8aba4a' : '#6a9a3a'; x.save(); x.translate(X, Y); x.rotate(hash(i, 3, 4) * 3); x.beginPath(); x.ellipse(0, 0, 7 * s, 2.2 * s, 0, 0, Math.PI * 2); x.fill(); x.restore(); }
-          const still = S.tapT >= 0 && k > 420, wob = still ? 0 : Math.sin(t * 0.009), wob2 = still ? 0 : Math.sin(t * 0.009 + 2.2);   // 콩 까던 손(돈이 놓이면 멈춘다)
-          for (const sd of [-1, 1]) { const hx = bx + sd * 16 * s, hy = by - 26 * s + (sd < 0 ? wob : wob2) * 3 * s; x.fillStyle = '#2a2430'; x.fillRect(hx - 8 * s, 0, 16 * s, hy - 4 * s); x.fillStyle = INK; x.beginPath(); x.ellipse(hx, hy, 10 * s + 1.5, 8 * s + 1.5, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = SKIN_O; x.beginPath(); x.ellipse(hx, hy, 10 * s, 8 * s, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = '#6a9a3a'; x.beginPath(); x.ellipse(hx + sd * 2 * s, hy + 6 * s, 6 * s, 2 * s, 0.3 * sd, 0, Math.PI * 2); x.fill(); g.rect(Math.round(hx - 6 * s), Math.round(hy + 2 * s), Math.round(12 * s), 1, SKIN_OD); }
+          // 손은 그리지 않고(사용자 12-13) — 위(화면 밖)에서 깐 콩알이 바구니로 톡톡 떨어지다가, 돈이 놓이면 멈춘다
+          const still = S.tapT >= 0 && k > 420, stopAt = still ? S.tapT + 420 : 1e12;
+          for (let j = Math.max(0, Math.floor((t - 900) / 520)); j <= Math.floor(t / 520); j++) { const T0 = j * 520 + (j % 3) * 90; if (T0 > stopAt) break; const d = t - T0; if (d < 0 || d > 700) continue; const X = bx + (hash(j, 1, 6) - 0.5) * 40 * s, Y = -6 + d * d * 0.0011 * H / 400, Yb = by + (hash(j, 2, 6) - 0.5) * 14 * s; if (Y > Yb) continue; x.fillStyle = '#7aaa3e'; x.beginPath(); x.arc(X, Y, 2.2 * s, 0, Math.PI * 2); x.fill(); g.px(Math.round(X - s), Math.round(Y - s), '#b8e07a'); }
           const cx0 = W * 0.7, cy0 = H * 0.82, tx = W * 0.72, ty = H * 0.62, kk = k < 0 ? 0 : ease(k / 400), back = k < 0 ? 0 : ease((k - 520) / 400);
           const fx = cx0 + (tx - cx0) * kk * (1 - back), fy = cy0 + (ty + 8 - cy0) * kk * (1 - back);
           if (k >= 400) coin(tx, ty, 5 * s, 0.6);
-          fistAt(fx, fy + 10, s, SLEEVE, 'bottom'); if (k < 400) coin(fx, fy, 5 * s, 0.8);
+          if (k < 400) coin(fx, fy, 5 * s, 0.8);                                   // 손은 그리지 않고(사용자 12-13) — 동전만 바구니 곁으로 미끄러진다
           if (S.tapT < 0 && t > 450 && t - Math.max(S.last, 450) >= (S.last === 0 ? 900 : 4000)) U.hintHand(cx0, cy0 - 8, 12, 'tap', '#6e665e');
           tempTag('#e8e4d8'); return;
         }
@@ -102497,6 +102510,7 @@ window.P2_ART = {
   const tempTag = col => { if (ST.tempTag) ST.tempTag(col); };
   const K = ST.kit8 = { A: { a: 0, dx: 0, w: 1, lie: 0 }, B: { a: 0, w: 1 }, tw: [], dot: null, barge: null, lead: false, dust: [], bright: 0, fing: {}, wal: {}, step: {}, map: {}, ins: {} };   // 검사용(자동 치르기 · 안내 글)
   const SKIN = '#d8a880', SKIN_D = '#b08058', INK = '#1a1014';
+  const AI_HANDS = true;                                                       // 받아 온 그림(art\의 손 그림 띠 · 장갑 그림)은 사용자가 그대로 두기로 정함(12-13). false면 그 그림도 빼고 손 없는 코드 그림으로
   const CASS = '#1e1a22', CASS_L = '#34303a';                                   // 부조니의 검은 사제복 소매
   const WOOD = ['#2a1a10', '#4a2e1c', '#6a4a30', '#8a6a48'];
   function hash(a, b, c) { const U = U1(); if (U && U.hash) return U.hash(a, b, c); const s = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return s - Math.floor(s); }
@@ -102684,10 +102698,10 @@ window.P2_ART = {
   function stIns(a) {
     const s4 = S4(), g = G(); if (!s4) return Promise.resolve({ ok: false });
     const kind = a.kind || 'dog', MS = a.ms || 1400;
-    K.ins = { kind };
+    K.ins = { kind }; let fb = false, fbSnd = false;                         // fb: 받아 온 그림 띠가 없어 코드 그림으로 그리는 중(그때만 소리 하나)
     return s4.mount({ hold: a.hold | 0, name: 'p2_ins8', opaque: false, IN: 1, OUT: 1,
       exit() { K.ins = {}; },
-      update(sc) { if (sc.t >= MS + 400) sc.end({ ok: true }); },
+      update(sc) { if (fb && !fbSnd && sc.t >= (kind === 'dog' ? 900 : 300)) { fbSnd = true; if (kind === 'dog') snd('breath', { gain: 0.14, pitch: 1.4 }); else snd('cloth_slip', { gain: 0.18, pitch: kind === 'wrist' ? 0.9 : 1.1 }); } if (sc.t >= MS + 400) sc.end({ ok: true }); },
       input() {},
       render(sc) {
         const t = sc.t, W = g.W, H = g.H, x = g.ctx, s = Math.max(1, W / 190);
@@ -102695,39 +102709,37 @@ window.P2_ART = {
         // [12-11 나] 2차 그림 띠(c2_23 — 넷 다 160×90칸 한 격자: 개 · 손목은 원래 격자 그대로 / 잔은 반으로 / 사제복 주먹은 안쪽(원본 x452~2269 · y238~1291)만 잘라 160칸으로, 형태 그대로)
         //   개: 손이 머리 위에서 멈춤(dog_hover) → 0.9초부터 쓰다듬음(dog_stroke)으로 칸마다 Bayer 디더. 띠 네모만 기기 해상도(p2_story_art.js 띠 틀) · 남는 좌우는 띠 테 색
         const AK = { dog: 'cut_ins8_dog0', cassock: 'cut_ins8_cassock', glass: 'cut_ins8_glass', wrist: 'cut_ins8_wrist' }[kind];
-        if (AK && ST.art && ST.art.on && ST.art.img(AK) && (kind !== 'dog' || ST.art.img('cut_ins8_dog1'))) {
+        if (AI_HANDS && AK && ST.art && ST.art.on && ST.art.img(AK) && (kind !== 'dog' || ST.art.img('cut_ins8_dog1'))) {
           x.save(); x.globalAlpha = al; g.rect(4, y0 - 2, W - 8, bh + 4, '#05060c');
           const AF = ST.art.frame(AK, { rect: [6, y0, W - 12, bh], alpha: al, back: '#05060c' });
           if (AF && kind === 'dog') { const lv = Math.round(clamp((t - 900) / 400, 0, 1) * 16); if (lv > 0) AF.layer(ST.art.mix('cut_ins8_dog1', lv), 0, 0); }
           x.restore();
           if (AF) { AF.top(); const c = g.ctx; c.save(); c.globalAlpha = al; c.fillStyle = '#8a6a28'; c.fillRect(6, y0, W - 12, 1); c.restore(); return; }
         }
+        fb = true;
+        if (kind === 'wrist') return;                                            // 손은 그리지 않고(사용자 12-13) — 손목 인서트는 띄우지 않는다(맵 화면 + 천 소리 + 같은 시간)
         x.save(); x.globalAlpha = al;
         g.rect(4, y0 - 2, W - 8, bh + 4, '#05060c'); g.rect(6, y0, W - 12, bh, '#2a1c14'); g.rect(6, y0, W - 12, 1, '#8a6a28');
         x.save(); x.beginPath(); x.rect(6, y0 + 1, W - 12, bh - 1); x.clip();
         const cx = W / 2, cy = y0 + bh / 2;
-        if (kind === 'dog') {                                                    // 검은 개 머리 · 그 위에서 멈췄다가 한 번 쓰다듬는 손
+        if (kind === 'dog') {                                                    // 검은 개 머리만 — 손은 그리지 않고(사용자 12-13) 0.9초에 머리를 한 번 숙였다 든다(숨소리)
           for (let yy = y0; yy < y0 + bh; yy += 6) g.rect(6, yy, W - 12, 1, '#20160f');
-          put(dogHead(), cx + 6, cy + 14, 2);
-          const k1 = ease(t / 500), k2 = t < 900 ? 0 : ease((t - 900) / 500), hx = cx - 36 + k2 * 16, hy = y0 - 12 + k1 * 26 + (k2 > 0 && k2 < 1 ? Math.sin(k2 * Math.PI) * 3 : 0);   // 손끝이 개 정수리에 닿는다
-          arm('dog', hx, hy, 0.42, 'flat', -1);
+          put(dogHead(), cx + 6, cy + 14 + Math.round(t < 900 ? 0 : Math.sin(clamp((t - 900) / 600, 0, 1) * Math.PI) * 5), 2);
         } else if (kind === 'cassock') {                                         // 탁자 아래 — 무릎 위 사제복 자락을 움켜쥔 손(떨림 없이 꽉)
           g.rect(6, y0, W - 12, bh, '#141018');
           const fx = cx + 4, fy = cy + 4;
           for (let i = 0; i < 9; i++) { const bx = cx - 70 + i * 18; for (let yy = y0; yy < y0 + bh; yy += 2) { const q = bx + Math.round(Math.sin(yy * 0.07 + i) * 3); px(x, q, yy, 2, 2, '#221e2a'); px(x, q + 2, yy, 1, 2, '#2e2a36'); } }   // 사제복 자락의 세로 주름(도트)
           for (const d of [[-34, -18], [-30, 14], [30, -20], [34, 12], [6, -26], [4, 26], [36, -2]]) for (let j = 3; j <= 16; j++) { const X = fx + d[0] * j / 16, Y = fy + d[1] * j / 16; px(x, X, Y, 2, 2, '#0c0a10'); px(x, X + 1, Y - 1, 1, 1, '#3a3644'); }   // 움켜쥔 데로 모이는 주름(골 · 빛 한 줄)
           g.rect(6, y0, W - 12, 7, '#3a2416'); g.rect(6, y0 + 6, W - 12, 1, '#24160c');   // 탁자 가장자리
-          arm('cas', fx - 18, fy + 9, -0.46, 'fist', -1);
+          // 손은 그리지 않고(사용자 12-13) — 한데 모인 사제복 주름만
         } else if (kind === 'glass') {                                           // 잔을 쥔 손 — 붉은 술 표면이 잔 가장자리에서 잘게 떨린다
           for (let yy = y0; yy < y0 + bh; yy += 6) g.rect(6, yy, W - 12, 1, '#20160f');
           const gx = cx + 14, gy = cy - 2, tr = Math.round(Math.sin(t * 0.09) * 0.6);
           put(glassArt(), gx + tr, gy, 2);
           for (let i = 0; i < 6; i++) px(x, gx - 12 + i * 4 + tr, gy - 10 + (Math.sin(t * 0.08 + i * 1.7) > 0.2 ? -2 : 0), 4, 2, i % 2 ? '#b8404c' : '#d8606a');   // 술 표면(떨림)
-          arm('gls', gx - 30 + tr, gy + 12, -0.12, 'flat', -1, { hs: 6.5 });
+          // 손은 그리지 않고(사용자 12-13) — 탁자 위의 잔만(술이 떨린다)
         } else if (kind === 'wrist') {                                           // 오른손이 왼손 손목을 쥔다. 놓지 않는다
           for (let yy = y0; yy < y0 + bh; yy += 6) g.rect(6, yy, W - 12, 1, '#20160f');
-          arm('wl', cx - 2, cy + 2, 0.05, 'flat', 1, { len: 70 });                // 왼손(탁자 위에 누운)
-          arm('wr', cx + 8, cy + 18, -2.5, 'fist', -1, { len: 60 });              // 그 손목을 쥔 오른손(왼손 소맷부리 바로 앞)
         }
         x.restore(); x.restore();
         tempTag('#e8e4d8');
@@ -102795,7 +102807,7 @@ window.P2_ART = {
         const t = sc.t, W = g.W, H = g.H, x = g.ctx, s = Math.max(1, W / 190), k = ease(S.k);
         const cx = W / 2, cy = H * 0.5;
         // [12-11 나] 2차 그림(c2_22 g1 둘 — cut_inn_open: 지갑 양옆에 편 두 손 → cut_inn_hold: 두 손이 지갑을 감쌈, 144×256칸 · 형태 그대로): 누르는 만큼 칸마다 Bayer 디더로 바뀐다
-        const AF = ST.art && ST.art.frame('cut_inn_open', { need: ['cut_inn_hold'], back: '#140c08' });
+        const AF = AI_HANDS && ST.art && ST.art.frame('cut_inn_open', { need: ['cut_inn_hold'], back: '#140c08' });
         if (AF) {
           const lv = Math.round(k * 16); if (lv > 0) AF.layer(ST.art.mix('cut_inn_hold', lv), 0, 0);
           AF.top();
@@ -102805,10 +102817,8 @@ window.P2_ART = {
         g.clear('#140c08'); for (let y = 0; y < H; y += 9) g.rect(0, y, W, 1, '#22150e');
         // [12-10 차] 지갑은 5막 모렐 집에서 놓는 것과 같은 붉은 비단 그물 지갑(kit11 purseArt — 구리 고리 · 그물 무늬) · 두 손은 도트 팔
         const KP = KA(), pim = KP && KP.purseArt ? KP.purseArt(false) : null;
-        if (pim) { x.save(); x.imageSmoothingEnabled = false; x.drawImage(pim, Math.round(cx - 42), Math.round(cy - 51), 84, 102); x.restore(); }
-        const gap = Math.round(52 - k * 26), kd = 'cup';                        // 누르면 두 손이 지갑을 감싼다(떨리지 않는다)
-        arm('wal_l', cx - gap - 16, cy + 34, -0.62, kd, -1, { len: 70, hs: 7.5 });
-        arm('wal_r', cx + gap + 16, cy + 34, -Math.PI + 0.62, kd, 1, { len: 70, hs: 7.5 });
+        if (pim) { const sq = Math.round(k * 6); x.save(); x.imageSmoothingEnabled = false; x.drawImage(pim, Math.round(cx - 42 + sq), Math.round(cy - 51 + sq), 84 - sq * 2, 102 - sq); x.restore(); }
+        // 손은 그리지 않고(사용자 12-13) — 탁자 위의 지갑만(누르는 동안 조금 오므라든다)
         if (S.down == null && !S.autoOn && S.doneT < 0 && t - Math.max(S.last, 450) >= (S.last === 0 ? 1200 : 3500)) U.hintHand(cx, cy + 50 * s, 12, 'hold', '#140c08');
         tempTag('#e8e4d8');
       }
@@ -102855,8 +102865,7 @@ window.P2_ART = {
         const ty = Math.round(H * 0.3); g.rect(0, ty, W, H - ty, '#3e2616'); for (let y = ty; y < H; y += 8) g.rect(0, y, W, 1, ((y - ty) / 8) % 3 ? '#4a2e1c' : '#33200f'); g.rect(0, ty, W, 2, '#6a4a30');
         quad(x, [[W * 0.62, 0], [W * 0.68, 0], [W * 0.46, H], [W * 0.36, H]], '#fff0c0', 0.12);   // 덧문 틈 빛 한 줄
         // [12-10 차] 모두 도트 그림: 저편 신부의 검은 소매와 두 손(오른손은 쥠 · 왼손은 폄) · 번진 술(점 무늬) · 열린 검은 상자와 다이아몬드 반지 · 젖은 세모 모자 · 접힌 붉은 손수건
-        arm('cut_r', W * 0.3, ty + 4, 1.0, 'fist', -1, { len: 70 });
-        arm('cut_l', W * 0.7, ty + 2, Math.PI - 1.0, 'flat', 1, { len: 70 });
+        // 손은 그리지 않고(사용자 12-13) — 신부의 소매 · 두 손은 뺀다
         { const KE = KA(), ex = Math.round(W * 0.5), ey = Math.round(H * 0.66);   // 번진 술 자국
           if (KE && KE.ell) { KE.ell(x, ex, ey, 40, 9, '#3e0c14'); KE.ell(x, ex - 2, ey, 34, 7, '#561420'); for (let i = 0; i < 14; i++) px(x, ex - 30 + Math.floor(hash(i, 4, 8) * 60), ey - 5 + Math.floor(hash(i, 5, 8) * 10), 2, 1, '#7a2030'); } }
         const bx = Math.round(W * 0.5), by = Math.round(H * 0.5);                // 열린 검은 상자와 다이아몬드
@@ -103716,6 +103725,7 @@ window.P2_ART = {
   const PAPER_O = ['#9a8458', '#dccca2', '#eadcb8', '#bca878'];           // 오래 묵은 종이(탄원서)
   const WOOD = ['#1a100a', '#2a1a10', '#3a2616', '#4a321e', '#5e4228'];
   const GLOVE = ['#36323c', '#4e4956', '#67626f', '#827d8a', '#9e99a6'], GLOVE_W = ['#a8a4ae', '#c8c5cc', '#e0dee4', '#f0eff2', '#ffffff'];   // 짙은 회색 염소 가죽 장갑 · 세게 짚은 손끝(희게)
+  const AI_HANDS = true;                                                       // 받아 온 그림(art\의 손 그림 띠 · 장갑 그림)은 사용자가 그대로 두기로 정함(12-13). false면 그 그림도 빼고 손 없는 코드 그림으로
   const COAT = ['#121624', '#1c2232', '#283046', '#36405a', '#465270'], SHIRT = ['#8e897f', '#b8b3a8', '#d8d4ca', '#ece9e2', '#fbfaf6'];
   const OL = '#16121a';
 
@@ -103834,12 +103844,8 @@ window.P2_ART = {
   // 그린 손(2배)을 놓는다 — 손끝(tip) 자리를 맞춰(grip은 마디 줄 = 탁자 모서리)
   const HTIP = { flat: [18, 5], point: [12, 1], thumb: [6, 7], grip: [20, 15] };
   function putHand(kind, X, Y, o) {
-    if (ST.art && ST.art.glove && ST.art.glove(kind, X, Y)) return;   // [12-11 나] 2차 그림 장갑 손(c2_24 — 가리킴 g2 · 편 손 g1, 형태 그대로 · 뒤집기 없음 — 엄지 누름도 편 손으로). 쥔 손(grip)은 코드 그림
-    o = o || {}; const g = G(), x = g.ctx, im = handArt(kind, o.white), s = o.s || 2, tp = HTIP[kind];
-    x.save(); x.imageSmoothingEnabled = false;
-    if (o.flip) { x.translate(Math.round(X + tp[0] * s), Math.round(Y - tp[1] * s)); x.scale(-1, 1); x.drawImage(im, 0, 0, 40 * s, 46 * s); }
-    else x.drawImage(im, Math.round(X - tp[0] * s), Math.round(Y - tp[1] * s), 40 * s, 46 * s);
-    x.restore();
+    // 손은 그리지 않고(사용자 12-13) — 코드로 그린 장갑 손(handArt)은 부르지 않는다. 받아 온 장갑 그림(art\ cut_glove_*)만 AI_HANDS가 켜져 있을 때 놓는다
+    if (AI_HANDS && ST.art && ST.art.glove) ST.art.glove(kind, X, Y);
   }
   // 지폐 다발(1829 은행 지폐 — 크림색 종이 · 검은 무늬 테 · 종이 띠) 36×20
   function bundleArt() {
@@ -104442,36 +104448,27 @@ window.P2_ART = {
   function stIns(a) {
     const s4 = S4(), g = G(); if (!s4) return Promise.resolve({ ok: false });
     const kind = a.kind || 'edge', MS = a.ms || 1600;
-    K.ins = { kind };
+    K.ins = { kind }; let fb = false, fbSnd = false;                         // fb: 받아 온 띠가 없어(또는 AI_HANDS 끔) 코드 쪽으로 온 때 — 그때만 가죽 소리 하나
     return s4.mount({ name: 'p2_ins9', opaque: false, IN: 1, OUT: 1,
       exit() { K.ins = {}; },
-      update(sc) { if (sc.t >= MS + 400) sc.end({ ok: true }); },
+      update(sc) { if (fb && !fbSnd && sc.t >= 300) { fbSnd = true; snd('cloth_slip', { gain: 0.2, pitch: 0.7 }); later(260, () => snd('cloth_slip', { gain: 0.12, pitch: 0.6 })); } if (sc.t >= MS + 400) sc.end({ ok: true }); },
       input() {},
       render(sc) {
         const t = sc.t, W = g.W, H = g.H, x = g.ctx, al = Math.min(clamp(t / 200, 0, 1), clamp((MS + 400 - t) / 220, 0, 1));
         if (kind === 'trace') {
           const s = K.strike; if (!s) return; const k = ease((t - 200) / (MS - 400));
+          // 손은 그리지 않고(사용자 12-13) — 「생존」 낱말 칸이 줄을 따라 밝아진다(kit14 p2scan14처럼). 받아 온 장갑 그림은 AI_HANDS일 때만 위에
+          x.save(); x.globalCompositeOperation = 'multiply'; x.globalAlpha = al * 0.35; R(x, s[0] - 2, s[1] - 9, s[2] + 4, 15, '#f0c860'); x.globalAlpha = al * 0.55; R(x, s[0] - 2, s[1] - 9, Math.round((s[2] + 4) * k), 15, '#f0c050'); x.restore();   // 글자는 가리지 않게 곱하기로 물들임
           x.save(); x.globalAlpha = al; putHand('point', s[0] + s[2] * k, s[1] + 3, {}); x.restore(); tempTag('#e8e4d8'); return;
         }
         const bh = Math.round(H * 0.26), y0 = H - bh - 6 - safeB();
-        if (kind === 'edge' && ST.art && ST.art.on && ST.art.img('cut_ins9_edge')) {   // [12-11 나] 2차 그림 띠(c2_24 edge g1 → 160×90칸 — 짙은 장갑 손이 탁자 모서리를 쥠, 형태 그대로)
+        if (AI_HANDS && kind === 'edge' && ST.art && ST.art.on && ST.art.img('cut_ins9_edge')) {   // [12-11 나] 2차 그림 띠(c2_24 edge g1 → 160×90칸 — 짙은 장갑 손이 탁자 모서리를 쥠, 형태 그대로)
           x.save(); x.globalAlpha = al; R(x, 4, y0 - 2, W - 8, bh + 4, '#05060c');
           const AF = ST.art.frame('cut_ins9_edge', { rect: [6, y0, W - 12, bh], alpha: al, back: '#05060c' });
           x.restore();
           if (AF) { AF.top(); const c = G().ctx; c.save(); c.globalAlpha = al; R(c, 6, y0, W - 12, 1, '#8a6a28'); c.restore(); return; }
         }
-        x.save(); x.globalAlpha = al;
-        R(x, 4, y0 - 2, W - 8, bh + 4, '#05060c');
-        x.save(); x.beginPath(); x.rect(6, y0, W - 12, bh); x.clip();
-        const ey = y0 + Math.round(bh * 0.58);
-        R(x, 6, y0, W - 12, ey - y0, WOOD[3]); for (let yy = y0 + 2; yy < ey; yy += 3) R(x, 6, yy, W - 12, 1, (yy % 2) ? WOOD[2] : WOOD[4]);   // 탁자 윗면
-        R(x, 6, ey, W - 12, 3, WOOD[4]); R(x, 6, ey + 3, W - 12, bh, WOOD[1]); R(x, 6, ey + 3, W - 12, 1, WOOD[0]);                               // 모서리 · 앞면
-        const press = clamp((t - 300) / 500, 0, 1);
-        x.save(); x.globalAlpha = 0.35; R(x, W * 0.5 - 16, ey - 16, 36, 13, '#140c08'); x.restore();   // 손가락이 윗면에 지는 그늘
-        putHand('grip', W * 0.5, ey + Math.round(press), { white: press > 0.5 });
-        x.restore(); R(x, 6, y0, W - 12, 1, '#8a6a28');
-        x.restore();
-        tempTag('#e8e4d8');
+        fb = true; return;                                                       // 손은 그리지 않고(사용자 12-13) — 띠를 띄우지 않는다(맵 화면 + 가죽 스치는 소리 + 같은 시간)
       }
     });
   }
