@@ -91781,7 +91781,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-15 라 (받은 그림 스물)';
+  P2.BUILD = '연습판 v1 · 12-15 마 (로마 길 둘)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -95394,6 +95394,8 @@ window.P2_ART = {
   ST.orderCre = ['cre1', 'cre2'];
   //   [12-13 바] + ali1 · ali2 · ali(「튀니스」 둘을 이어서)
   ST.orderAli = ['ali1', 'ali2'];
+  //   [12-15 자] + vam1 · vam2 · vam(「로마 길」 둘을 이어서)
+  ST.orderVam = ['vam1', 'vam2'];
   // [12-10 차] 고르는 화면 · 주소에서 sep3 · sep를 열면 ST.sepPick — 결말 첫 화면이 기본 결말 ㄱ + 은혜 둘(코클레스 · 페늘롱)을 보인다(kit11 endInfo · 주소 &end= &grace=가 먼저). 장면이 끝나면 내림
   ST.open = function (name, back) {
     ST.sepPick = name === 'sep' || name === 'sep3';
@@ -95407,6 +95409,7 @@ window.P2_ART = {
     if (name === 'tit') return ST.playSeq(ST.orderTit, { back });
     if (name === 'cre') return ST.playSeq(ST.orderCre, { back });
     if (name === 'ali') return ST.playSeq(ST.orderAli, { back });
+    if (name === 'vam') return ST.playSeq(ST.orderVam, { back });
     if (name === 'mor') return ST.playSeq(ST.orderMor, { back });
     if (name === 'pro') return ST.playSeq(ST.order, { back });
     if (name === 'a1') return ST.playSeq(ST.orderA1, { back });
@@ -95461,7 +95464,8 @@ window.P2_ART = {
     const list8 = [['tit1', '섬의 값'], ['tit2', '새 이름']].filter(it => ST.scenes[it[0]]);   // [12-13 라] 「새 이름」 둘(대본 장면 머리의 이름 ① 섬의 값 · ② 새 이름)
     const list9 = [['cre1', '셈방'], ['cre2', '남의 장부']].filter(it => ST.scenes[it[0]]);   // [12-13 마] 「로마 셈방」 둘(대본 장면 머리의 이름 ① 셈방 · ② 남의 장부)
     const list10 = [['ali1', '바르도의 마당'], ['ali2', '떠나는 배']].filter(it => ST.scenes[it[0]]);   // [12-13 바] 「튀니스」 둘(대본 장면 머리의 이름 ① 바르도의 마당 · ② 떠나는 배)
-    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }].filter(q => q.list.length);
+    const list11 = [['vam1', '로마 길'], ['vam2', '무릎 꿇은 두목']].filter(it => ST.scenes[it[0]]);   // [12-15 자] 「로마 길」 둘(대본 장면 머리의 이름 ① 로마 길 · ② 무릎 꿇은 두목)
+    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }, { title: '「로마 길」', all: 'vam', allT: '둘을 이어서 보기', list: list11 }].filter(q => q.list.length);
     const gap = 10, n = groups.reduce((s, q) => s + q.list.length + 1, 0), fixed = groups.length * (18 + 44 + 16) + 14 + 48 + 12;
     const bh = clamp(Math.floor((H - top - fixed - (n - 1) * gap - 6) / n), 50, 64), bb = Math.min(52, bh);
     const content = groups.reduce((s, q, i) => s + (i ? 8 : 18) + 44 + bh + 16 + q.list.length * (bh + gap), 0) + (14 - gap) + bb + 18;
@@ -95796,7 +95800,8 @@ window.P2_ART = {
     ber1: { dantes: 'pt2_busoni' }, ber2: { dantes: 'pt2_busoni' },   // [12-13 다] 님 감옥 둘 — 부조니
     tit1: { dantes: 'pt2_wilmore' }, tit2: { dantes: 'pt2_edmond' },   // [12-13 라] 새 이름 둘 — ① 윌모어 · ② 백작(백작 전용 초상이 아직 없어 짧은 검은 수염 얼굴 pt2_edmond를 임시로)
     cre1: { dantes: 'pt2_edmond' }, cre2: { dantes: 'pt2_edmond' },   // [12-13 마] 로마 셈방 둘 — 백작(전용 초상이 아직 없어 pt2_edmond 임시)
-    ali1: { dantes: 'pt2_edmond' }, ali2: { dantes: 'pt2_edmond' }   // [12-13 바] 튀니스 둘 — 백작(전용 초상이 아직 없어 pt2_edmond 임시)
+    ali1: { dantes: 'pt2_edmond' }, ali2: { dantes: 'pt2_edmond' },   // [12-13 바] 튀니스 둘 — 백작(전용 초상이 아직 없어 pt2_edmond 임시)
+    vam1: { dantes: 'pt2_edmond' }, vam2: { dantes: 'pt2_edmond' }   // [12-15 자] 로마 길 둘 — 백작(전용 초상이 아직 없어 pt2_edmond 임시). 밤파는 초상 없이 이름표만
   };
   // [12-13 나] 에드몽 시간 흐름: 2월 리보르노 면도 → 6월까지 수염 없음(신드바드 · 부조니 · 윌모어) → 9월 5일 짧은 검은 수염(sep1~3 pt2_edmond, 위)
   //   barber는 장면 첫머리엔 그대로(1부 d5 — 긴 머리 · 수염), 면도 뒤 거울 컷 다음에 op p2pt로 바꿈(pro2). 대사의 face "sad" → pt2_edmond_shaved_sad(1부 portraitOf가 _sad를 먼저 찾음)
@@ -111779,6 +111784,727 @@ window.P2_ART = {
 })(window.MC);
 
 </script>
+<script>/* ==== monte2/src/p2_story_kit16.js ==== */
+// p2_story_kit16.js (v1 12-15 자) — 「로마 길」 두 장면(ev_a2_vampa_1 로마 길 · ev_a2_vampa_2 무릎 꿇은 두목)의 걷는 그림 · 틀(op).
+//   부르는 곳: p2_story_pro16.js. 이름 앞가지 p2v · 깃발 p2v. · 틀 이름 끝 16.
+//   [12-15 사용자 「그림은 되도록 코드로 그리지 않는다」] 이 파일은 그림을 그리지 않는다:
+//     · 사람 = 1부 걷는 그림의 색만 바꾼 사본(ST.recolor — 칸 그대로). 밤파(선 모습 = 1부 페르낭 그림 · 무릎 = 1부 에드몽 무릎 그림) · 산적 · 양치기 소년 · 헌병 · 일행.
+//     · 마차 = 받아 온 그림 travel_wagon_0~2(교역 지도에 쓰는 포장마차 그림)를 맵 물건 칸으로 옮긴 것 — 형태 그대로 반으로 줄이고(교역 지도도 반 · 삼분의 일로 줄여 씀) 바깥 테 한 칸만(교역 지도와 같음).
+//     · 맵 칸 · 물건은 1부 타일(town) · 1부 맵 물건(ob_knife · ob_torch · ob_clue_glint)만.
+//     · 누를 자리 표시(U.hintHand)는 그림이 아니라 둔다.
+//   새 틀: p2ride16(마차 길 — 일행이 저절로 천천히 나아가고, 끌면 조금 빨리. 지나간 살핌 자리는 닫힘 · 알리가 처음 놓친 하나를 알림)
+//          p2branch16(알아챈 수로 박 2 갈래를 깃발로) · p2drag16(끌기 한 번 — 칼자루를 돌려 본다, 맵 위에 손가락 표시만)
+//          p2air16(바탕 소리 — 들판 바람 · 양 방울 / 저녁 횃불) · p2whistle16(휘파람 · 피리 한 소절 — 1부 소리를 높낮이로)
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story, G = () => MC.gfx;
+  const S4 = () => MC.ch1 && MC.ch1.s4u, U1 = () => MC.ch1 && MC.ch1.u;
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const snd = (id, o, fb, fo) => { const s = S4(); if (s) return s.snd(id, o, fb, fo); try { MC.sfx.play(id, o); } catch (_) {} return null; };
+  const now = () => performance.now();
+  const AUTO = 30000;
+  const flag = f => !!(MC.game && MC.game.flag && MC.game.flag(f));
+  const setF = f => { try { MC.events.ops.set({ flag: f }); } catch (_) {} };
+  const actor = id => (MC.field && MC.field.actor && MC.field.actor(id)) || null;
+  const q = (MC.cfg && MC.cfg.q) || {};
+  const K = ST.kit16 = { VAMPA: 'ch_p2v_vampa', VAMPAK: 'ch_p2v_vampak', q, ride: { on: false }, drag: {}, air: { kind: null }, seen: 0 };
+  K.aliOn = () => q.ali !== '0';                                               // 알리가 일행에 있음(튀니스 뒤 — 기본). 시험 주소 &ali=0 = 없는 판
+  K.fightLose = () => !!(q.debug && q.fight === 'lose');                       // 싸움 진 판(넘어간 판)은 ?debug=1&fight=lose 로만
+  K.mem = () => q.mem !== '0';                                                 // 되감기(1부 기록 a4.lesson_lang) — 연습판은 1부를 마친 것으로 보고 기본으로 들림. &mem=0 = 없는 판
+
+  /* ================================================================ 사람 색(1부 걷는 그림 칸 그대로 · 색만) */
+  function makeSprites() {
+    const D = MC.data && MC.data.sprites; if (!D || !D.spr || !ST.recolor) return;
+    const rc = (from, to, pal, over, skip) => { if (D.spr[to + '_down_0'] || D.spr[to + '_kneel_0']) return; try { ST.recolor(from, to, pal, over, skip); } catch (e) { console.warn('[p2.kit16] recolor', to, e); } };
+    const HAIR = { h: '#1c140e', H: '#3a2a1c', d: '#0e0a08' };
+    // 밤파(선 모습): 1부 페르낭 그림 — 붉은 벨벳 조끼 · 금빛 띠(금단추 자리) · 흰 셔츠 · 하늘색 바지 · 검은 머리 · 그은 살
+    rc('ch_fernand', K.VAMPA, 'p2v_vampa', Object.assign({}, HAIR, { s: '#cf9a6c', S: '#9a6844', w: '#efe8d6', W: '#bcb29c', v: '#9a1c24', V: '#5e1016', a: '#d8b048', A: '#8e6a22', p: '#7eaad8', P: '#4c74a8', k: '#3a2618' }));
+    // 밤파(무릎): 1부 에드몽 무릎 그림(뒷모습) — 같은 옷 색
+    rc('ch_dantes', K.VAMPAK, 'p2v_vampak', Object.assign({}, HAIR, { s: '#cf9a6c', S: '#9a6844', w: '#9a1c24', W: '#5e1016', b: '#efe8d6', B: '#bcb29c', r: '#d8b048', R: '#8e6a22', p: '#7eaad8', P: '#4c74a8', k: '#3a2618' }), /^_(lie|prison)/);
+    // 산적 둘(선 모습 — 1부 선원 · 페르낭 그림) · 사로잡혀 앉은 산적 둘(1부 에드몽 무릎 그림)
+    rc('ch_sailor', 'ch_p2v_band1', 'p2v_band1', { x: '#3a2a1c', X: '#5a4430', g: '#1a120c', G: '#120c08', s: '#b88058', S: '#865636', w: '#cabd9c', W: '#968a6c', b: '#5a4630', B: '#3e3020', p: '#3e3a30', P: '#28261e', k: '#2a1a10' });
+    rc('ch_fernand', 'ch_p2v_band2', 'p2v_band2', Object.assign({}, HAIR, { s: '#b47c54', S: '#845432', w: '#c8bc9e', W: '#948a6e', v: '#2e3a2a', V: '#1c241a', a: '#8a2a1c', A: '#5a1a12', p: '#4a3e2e', P: '#30281c', k: '#2a1a10' }));
+    rc('ch_dantes', 'ch_p2v_bandk1', 'p2v_bandk1', Object.assign({}, HAIR, { h: '#6a4a2e', H: '#8a6440', s: '#b88058', S: '#865636', w: '#9a7a4e', W: '#6a5234', b: '#cabd9c', B: '#968a6c', r: '#8a2a1c', R: '#5a1a12', p: '#3e3a30', P: '#28261e', k: '#2a1a10' }), /^_(lie|prison)/);
+    rc('ch_dantes', 'ch_p2v_bandk2', 'p2v_bandk2', Object.assign({}, HAIR, { h: '#5a3e26', H: '#7a5636', s: '#b47c54', S: '#845432', w: '#6a7a50', W: '#48563a', b: '#c8bc9e', B: '#948a6e', r: '#a87a2a', R: '#6a4c18', p: '#4a3e2e', P: '#30281c', k: '#2a1a10' }), /^_(lie|prison)/);
+    // 양치기 소년: 1부 소년 그림 — 검은 머리 · 거친 베옷
+    rc('ch_boy', 'ch_p2v_shep', 'p2v_shep', { h: '#2a1c12', H: '#4a3422', d: '#160e08', s: '#d4a078', S: '#a07048', c: '#bfae88', C: '#8e8062', p: '#6a5038', P: '#483624', k: '#a07048' });
+    // 교황령 헌병 넷: 1부 경찰 그림 — 검은 모자 · 짙은 남색 웃옷 · 흰 띠 · 흰 바지
+    rc('ch_police', 'ch_p2v_gend', 'p2v_gend', { x: '#16161e', X: '#34343e', y: '#f0ece0', c: '#1e2a4a', C: '#121a32', g: '#c8a040', p: '#dcd6c8', P: '#a8a294' });
+    // 데려간 사람(일행): 1부 선원 그림 — 갈색 웃옷 · 짙은 모자
+    rc('ch_sailor', 'ch_p2v_crew', 'p2v_crew', { x: '#2a2a30', X: '#4a4a54', g: '#e8e2d2', G: '#b0a894', b: '#6a4a30', B: '#4a321e', p: '#3a3a44', P: '#26262e' });
+    wagonSprites();
+  }
+  K.makeSprites = makeSprites;
+
+  /* ================================================================ 마차 = 받아 온 그림 travel_wagon_0~2 → 맵 물건 칸(형태 그대로 반으로) */
+  const WAG = ['wagon_0', 'wagon_1', 'wagon_2'];
+  let wagonAsked = false;
+  function wagonSprites() {
+    const D = MC.data.sprites; if (wagonAsked) return; wagonAsked = true;
+    const W2 = 53, H2 = 27, blank = []; for (let y = 0; y < H2; y++) blank.push('.'.repeat(W2));
+    for (let i = 0; i < 3; i++) if (!D.spr['p2v_wagon_' + i]) D.spr['p2v_wagon_' + i] = { pal: {}, rows: blank.slice() };   // 불러오기 전 빈 칸(그리지 않음)
+    if (!D.spr.p2v_wagon_still) D.spr.p2v_wagon_still = { pal: {}, rows: blank.slice() };
+    WAG.forEach((n, i) => {
+      const im = new Image();
+      im.onload = () => { try { toSprite(im, 'p2v_wagon_' + i); if (i === 0) toSprite(im, 'p2v_wagon_still'); } catch (e) { console.warn('[p2.kit16] wagon', e); } };
+      im.onerror = () => { console.warn('[p2.kit16] wagon art missing', n); };
+      im.src = (window.P2_ART && window.P2_ART['travel_' + n]) || '../monte2_v1/art/travel_' + n + '.png';
+    });
+  }
+  const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&*+-/:;<=>?@^_~|';
+  function toSprite(im, name) {
+    const w0 = im.naturalWidth || im.width, h0 = im.naturalHeight || im.height, w = Math.ceil(w0 / 2), h = Math.ceil(h0 / 2);
+    const c = document.createElement('canvas'); c.width = w0; c.height = h0; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+    const src = x.getImageData(0, 0, w0, h0).data, W = w + 2, H = h + 2, px = new Array(W * H).fill(null);
+    for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) {                // 두 칸마다 한 칸(가장 가까운 칸 — 교역 지도와 같은 줄임)
+      const sx = Math.min(w0 - 1, xx * 2), sy = Math.min(h0 - 1, y * 2), o = (sy * w0 + sx) * 4;
+      if (src[o + 3] < 128) continue;
+      px[(y + 1) * W + xx + 1] = [src[o], src[o + 1], src[o + 2]];
+    }
+    for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) {               // 바깥 테 한 칸(교역 지도와 같은 짙은 밤색)
+      const i = y * W + xx; if (px[i]) continue;
+      const nb = (xx > 0 && px[i - 1] && !px[i - 1].ol) || (xx < W - 1 && px[i + 1] && !px[i + 1].ol) || (y > 0 && px[i - W] && !px[i - W].ol) || (y < H - 1 && px[i + W] && !px[i + W].ol);
+      if (nb) { const q2 = [20, 16, 14]; q2.ol = true; px[i] = q2; }
+    }
+    let step = 0, pal, rows;
+    for (;;) {                                                                // 색이 칸 글자 수보다 많으면 끝자리만 눌러 묶음
+      const map = new Map(); pal = {}; rows = []; let ok = true;
+      for (let y = 0; y < H && ok; y++) {
+        let r = '';
+        for (let xx = 0; xx < W; xx++) {
+          const p = px[y * W + xx]; if (!p) { r += '.'; continue; }
+          const m = step ? (v => Math.min(255, Math.round(v / step) * step)) : (v => v);
+          const hex = '#' + [m(p[0]), m(p[1]), m(p[2])].map(v => v.toString(16).padStart(2, '0')).join('');
+          let ch = map.get(hex); if (!ch) { if (map.size >= CH.length) { ok = false; break; } ch = CH[map.size]; map.set(hex, ch); pal[ch] = hex; }
+          r += ch;
+        }
+        rows.push(r);
+      }
+      if (ok) break; step = step ? step * 2 : 8;
+    }
+    const D = MC.data.sprites, pn = 'p2v_pal_' + name; D.pals[pn] = pal; D.spr[name] = { pal: pn, rows };
+    try { if (G()._invalidate) G()._invalidate([name]); } catch (_) {}
+  }
+
+  /* ================================================================ p2ride16 — 마차 길 {on, stopX, spots:[{id, pass, ev}], ali:ev접두} */
+  //   일행(백작 · 알리 · 마차 둘 · 데려간 사람)이 길(줄 roadY)을 따라 저절로 천천히 오른쪽으로 간다 — 백작이 0.85초에 한 칸. 끌면 1부 걷기 빠르기(조금 빨리).
+  //   살핌 자리는 백작이 pass 칸을 지나면 닫힌다(깃발 p2v.gone_<id>). 처음 닫힌 것 하나는 알리가 알린다(알리가 있으면 — 이벤트 ali+id).
+  //   stopX에 닿으면 멈추고 stop 이벤트(박 2). 이벤트가 도는 동안 · 대사 창이 떠 있는 동안은 서 있다(필드가 풀렸을 때만 움직임).
+  let rideIv = 0;
+  function rideOp(c) {
+    const R = K.ride;
+    if (!c || c.on === false) { R.on = false; if (rideIv) { clearInterval(rideIv); rideIv = 0; } return; }
+    Object.assign(R, { on: true, stopX: c.stopX, roadY: c.roadY || 8, spots: (c.spots || []).map(s => Object.assign({}, s)), aliEv: c.ali || null, stopEv: c.stop, last: now(), aliUsed: false, stopped: false, creep: c.creep || 850 });
+    if (!rideIv) rideIv = setInterval(rideTick, 100);
+  }
+  function fieldFree() { const GD = ST.guide; return !!(GD && GD.fieldFree && GD.fieldFree()); }
+  function follow(id, tx, ty, speed) {                                         // 그 사람(물건)을 (tx, ty)로 한 칸씩 — 오른쪽 · 위아래만
+    const a = actor(id); if (!a || a.moving) return;
+    let d = null; if (a.x < tx) d = 'R'; else if (ty != null && a.y < ty) d = 'D'; else if (ty != null && a.y > ty) d = 'U';
+    if (d) { try { MC.field.moveActor(id, d, speed); } catch (_) {} }
+  }
+  function rideTick() {
+    const R = K.ride;
+    if (!R.on || !ST.active || ST.active.id !== 'vam1') { if (!ST.active) rideOp({ on: false }); return; }
+    const p = actor('player'); if (!p) return;
+    // 일행이 백작을 따른다(마차 1은 백작의 한 칸 앞 윗줄, 마차 2는 그 네 칸 뒤, 알리는 백작 한 칸 뒤, 데려간 사람은 마차 2 곁)
+    const w1 = actor('wagon1'), w2 = actor('wagon2');
+    follow('wagon1', p.x + 1, R.roadY - 1, 300);
+    if (w1) follow('wagon2', w1.x - 4, R.roadY - 1, 300);
+    follow('ali', p.x - 1, R.roadY, 300);
+    if (w2) { follow('crew1', w2.x, R.roadY + 1, 320); follow('crew2', w2.x - 1, R.roadY + 1, 320); }
+    wheelTick();
+    if (!fieldFree() || MC.events.running) return;
+    // 지나간 살핌 자리 닫기 · 알리가 처음 놓친 하나를 알림
+    for (const s of R.spots) {
+      if (s.gone || flag('p2v.seen_' + s.id)) continue;
+      if (p.x >= s.pass) {
+        s.gone = true; setF('p2v.gone_' + s.id);
+        try { MC.events.ops.glow({ id: s.obj || s.id, off: true }); } catch (_) {}
+        if (K.aliOn() && !R.aliUsed && R.aliEv) { R.aliUsed = true; MC.events.run(R.aliEv + s.id); return; }
+      }
+    }
+    if (p.x >= R.stopX) { if (!R.stopped) { R.stopped = true; R.on = false; MC.events.run(R.stopEv); } return; }
+    if (p.moving) { R.last = now(); return; }
+    if (now() - R.last < 350) return;
+    R.last = now() + R.creep;                                                  // 저절로 한 걸음(천천히)
+    const d = p.y < R.roadY ? 'D' : p.y > R.roadY ? 'U' : 'R';
+    try { Promise.resolve(MC.field.moveActor('player', d, R.creep - 60)).then(() => { try { MC.field.face('player', 'right'); } catch (_) {} }); } catch (_) {}
+  }
+  // 마차 바퀴: 움직이는 동안만 받아 온 그림 세 장(wagon_0~2)을 차례로, 서 있으면 첫 장
+  function wheelTick() {
+    const f = Math.floor(now() / 140) % 3;
+    for (const id of ['wagon1', 'wagon2']) { const a = actor(id); if (!a) continue; const want = a.moving ? 'p2v_wagon_' + f : 'p2v_wagon_still'; if (a._p2vs !== want) { a._p2vs = want; try { MC.field.setSprite(id, want); } catch (_) {} } }
+  }
+  K.wheelTick = wheelTick;
+  K.rideSpots =() => (K.ride.spots || []).map(s => s.id + (s.gone ? ':gone' : flag('p2v.seen_' + s.id) ? ':seen' : ''));
+
+  /* ================================================================ p2branch16 — 알아챈 수(살핌 + 알리가 알린 것)로 박 2 갈래 */
+  function branchOp() {
+    const n = ['boy', 'br', 'tomb', 'man'].filter(id => flag('p2v.seen_' + id)).length;
+    K.seen = n;
+    setF(n >= 3 ? 'p2v.amb' : n >= 1 ? 'p2v.enc' : 'p2v.sur');
+  }
+
+  /* ================================================================ p2drag16 — 끌기 한 번 {target: 맵 사람 · 물건 id} — 그림 없음(누를 자리 손가락만) */
+  function stDrag(a) {
+    const s4 = S4(), U = U1(); if (!s4) return Promise.resolve({ ok: false });
+    const S = { down: null, x0: 0, y0: 0, done: -1, last: 0, auto: false }, D = K.drag = { owner: a, k: 0 };
+    const at = () => { const o = actor(a.target || 'player'); if (!o) { const g = G(); return [g.W / 2, g.H / 2]; } const p = MC.field.tileToScreen(o.x, o.y), q2 = MC.field.tileToScreen(o.x + 1, o.y + 1); return [(p[0] + q2[0]) / 2, (p[1] + q2[1]) / 2]; };
+    D.at = at;
+    return s4.mount({ name: 'p2_drag16', opaque: false, IN: 1, OUT: 1,
+      exit() { K.drag = {}; },
+      update(sc) {
+        if (S.done >= 0) { if (sc.t - S.done >= 900) sc.end({ ok: true }); return; }
+        if (S.down == null && sc.t - Math.max(S.last, 300) >= AUTO) finish(sc);
+      },
+      input(sc, ev) {
+        if (S.done >= 0 || ev.key) return;
+        if (ev.type === 'down') { S.down = ev.id; S.x0 = ev.x; S.y0 = ev.y; S.last = sc.t; snd('cloth_slip', { gain: 0.06, pitch: 1.5 }); return; }
+        if (ev.type === 'move' && S.down === ev.id) { const d = Math.hypot(ev.x - S.x0, ev.y - S.y0); D.k = clamp(d / 28, 0, 1); if (d >= 28) finish(sc); return; }
+        if ((ev.type === 'up' || ev.type === 'cancel') && S.down === ev.id) { S.down = null; S.last = sc.t; D.k = 0; }
+      },
+      render(sc) {
+        if (S.done < 0 && S.down == null && sc.t - Math.max(S.last, 300) >= (S.last === 0 ? 900 : 3000)) { const p = at(); U.hintHand(p[0], p[1] - 4, 12, 'drag', '#2a1a10', 'right'); }
+      }
+    });
+    function finish(sc) { if (S.done >= 0) return; S.done = sc.t; D.k = 1; snd('knife_carve', { gain: 0.05, pitch: 1.6 }); setTimeout(() => snd('glass_clink', { gain: 0.05, pitch: 1.8 }), 260); }
+  }
+
+  /* ================================================================ p2air16 — 바탕 소리 {kind:'road'|'eve'|null, sheep:false} */
+  let airIv = 0, airT = {};
+  function airTick() {
+    if (!ST.active || !K.air.kind) return;
+    const t = now();
+    if (K.air.kind === 'road') {
+      if (t >= airT.wind) { airT.wind = t + 5000 + Math.random() * 6000; snd('wind_gust', { gain: 0.035 + Math.random() * 0.02, pitch: 0.7 + Math.random() * 0.15 }); }
+      if (t >= airT.grass) { airT.grass = t + 2600 + Math.random() * 3000; snd('_leaves', { gain: 0.04 + Math.random() * 0.03, pitch: 0.8 + Math.random() * 0.3 }, 'cloth_slip', { gain: 0.02, pitch: 0.6 }); }
+      if (K.air.sheep && t >= airT.bell) { airT.bell = t + 1400 + Math.random() * 2600; snd('glass_clink', { gain: 0.02 + Math.random() * 0.015, pitch: 1.9 + Math.random() * 0.5 }); }   // 양 방울(2부 소리가 없어 1부 잔 소리를 높고 작게)
+    }
+    if (K.air.kind === 'eve') {
+      if (K.air.fire && t >= airT.fire) { airT.fire = t + 500 + Math.random() * 900; snd('_crackle', { gain: 0.05 + Math.random() * 0.04, pitch: 0.9 + Math.random() * 0.3 }, 'candle_out', { gain: 0.02, pitch: 1.6 }); }   // 횃불 타는 소리(1부 화덕 불꽃)
+      if (t >= airT.wind) { airT.wind = t + 7000 + Math.random() * 7000; snd('wind_gust', { gain: 0.025, pitch: 0.6 }); }
+    }
+  }
+  function airOp(c) {
+    if (c.kind === undefined) { if (c.sheep != null) K.air.sheep = !!c.sheep; if (c.fire != null) K.air.fire = !!c.fire; return; }
+    K.air.kind = c.kind || null; K.air.sheep = !!c.sheep; K.air.fire = !!c.fire; airT = { wind: now() + 1500, grass: now() + 800, bell: now() + 600, fire: now() };
+    if (K.air.kind && !airIv) airIv = setInterval(airTick, 120);
+    if (!K.air.kind && airIv) { clearInterval(airIv); airIv = 0; }
+  }
+
+  /* ================================================================ p2whistle16 — 한 소절(1부 오르골 한 음을 높낮이로 이어서 — 2부 소리가 없어서) {kind:'flute'|'signal'|'tune'} */
+  const TUNES = {
+    flute: [[0, 1.5], [280, 1.68], [560, 1.5], [840, 1.34], [1260, 1.5]],
+    signal: [[0, 2.0], [180, 2.24], [520, 2.0]],
+    tune: [[0, 1.5], [300, 1.68], [600, 1.78], [900, 2.0], [1350, 1.78], [1650, 1.68], [1950, 1.5], [2500, 1.34], [2800, 1.5]]
+  };
+  function whistleOp(c) {
+    const T = TUNES[c.kind || 'tune'] || TUNES.tune, gain = c.gain || 0.06;
+    for (const n of T) setTimeout(() => { if (ST.active) snd('orgel_note', { gain, pitch: n[1] }); }, n[0]);
+    return new Promise(res => setTimeout(res, c.wait ? T[T.length - 1][0] + 400 : 0));
+  }
+
+  /* ---------------------------------------------------------------- 정리 · op */
+  ST.kit16Off = () => { rideOp({ on: false }); K.drag = {}; airOp({ kind: null }); };
+  { const po = ST.propsOff; ST.propsOff = () => { if (po) po(); ST.kit16Off(); }; }
+  const O = MC.events.ops, pres = ST.pres || (f => f);
+  O.p2ride16 = c => rideOp(c || {});
+  O.p2branch16 = () => branchOp();
+  O.p2drag16 = pres(stDrag);
+  O.p2air16 = c => airOp(c || {});
+  O.p2whistle16 = c => whistleOp(c || {});
+  if (MC.events.instant && MC.events.instant.add) for (const k of ['p2ride16', 'p2branch16', 'p2air16']) MC.events.instant.add(k);
+})(window.MC);
+
+</script>
+<script>/* ==== monte2/src/p2_story_pro16.js ==== */
+// p2_story_pro16.js (v1 12-15 자) — 「로마 길」 두 장면 자료: ev_a2_vampa_1(로마 길 — 매복과 싸움) · ev_a2_vampa_2(무릎 꿇은 두목 — 문답과 고름)
+//   (대본 docs/part2_scenario 안 세밀판 파일 6(12-08)의 289~510줄. 교역 판 조건(로마 길을 처음 지나는 때 · 데려간 사람 수 · 신용)은 이야기 장면만 보는 판에서 따지지 않는다.)
+//   부르는 곳: p2_story.js(P2.story.play · playSeq · ?scene=vam1 · vam2 · vam). 새 틀(op)과 걷는 그림은 p2_story_kit16.js.
+// 대사는 대본 글자 그대로(「 / 」 자리 = 줄바꿈 \n). 「>」 줄 · 〔 〕 지시 · 괄호 지시 · [몸짓] 표시는 상자가 아니라 움직임 · 소리 · 빛으로. 「종이:」 = 누런 종이 창(p2_paper — pro9).
+//   [12-15 사용자 「그림은 되도록 코드로 그리지 않는다」] 이 장면에는 코드로 그린 그림이 없다 — 맵은 1부 town 타일 그대로, 사람은 1부 걷는 그림 색만, 마차는 받아 온 그림(travel_wagon).
+//     컷 · 클로즈업은 맵 위에서(가까이 당기기 · 몸짓 · 소리 · 어두워짐). 받을 그림은 docs/part2_practice/제미나이_요청_앞장면컷_12-16.md 9절(c5_01~).
+//   [12-13 사용자] 손은 그리지 않는다 — 책을 뽑음 · 칼을 돌려줌 · 넘김은 다가섬 · 작은 뜀 · 소리로.
+//   싸움(「두목 잡기」 bf_road_rom)은 싸움 코드를 부르지 않는 대역: 어두워짐 + 소리 + 연습판 알림 한 줄 → 대본의 이긴 뒤로. 넘어간 판은 ?debug=1&fight=lose 로만.
+//   이벤트 머리말 (p2v) · 깃발 p2v. — 앞 장면 머리말 · 깃발과 겹치지 않게
+// 맵(모두 save:false, 1부 town 타일 칸 그대로 — 풀 " · 흙길 , · 나무 T · 바위 r · 낮은 담 F · 기둥 P):
+//   p2v_road  = 캄파냐 길(34×13) — 왼쪽 언덕의 양치기 · 가운데 무너진 옛 무덤 터(바위 · 낮은 담 · 기둥) · 오른쪽 언덕 떡갈나무 아래 책 읽는 사내 · 길 앞 가지(그림 없음 — 빈 칸)
+//   p2v_roadW = 같은 길, 싸움 뒤(이김) · p2v_roadL = 같은 길, 넘어간 판
+//   p2v_tomb  = 무덤 터 곁 길가(16×12) — ②
+// 사람: 백작 = ch_p2_count(kit13) · 알리 = ch_p2_ali(kit15) · 밤파 · 산적 · 양치기 · 헌병 · 일행 = kit16(1부 그림 색만)
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const SPR = (MC.data && MC.data.sprites && MC.data.sprites.spr) || {};
+  const has = n => !!(SPR[n] || SPR[n + '_0'] || SPR[n + '_down_0']);
+  const one = n => (!SPR[n] && !SPR[n + '_down_0'] && SPR[n + '_0']) ? { "sprite": n, "anim": 400 } : { "sprite": n };
+  const sp = (n, fb) => (has(n) ? one(n) : fb && has(fb) ? one(fb) : {});
+
+  /* ---------- 명령 조각(앞 장면과 같은 꼴) ---------- */
+  const SAY = (who, t, face) => Object.assign({ "op": "say", "who": who, "t": t }, face ? { "face": face } : {});
+  const PAPER = t => SAY("p2_paper", t);                                      // 대본 「종이:」
+  const W = ms => ({ "op": "wait", "ms": ms });
+  const F = f => ({ "flag": f }), NF = f => ({ "not": { "flag": f } }), ALL = a => ({ "all": a }), ANY = a => ({ "any": a });
+  const when = (c, t, e) => (e ? { "op": "if", "cond": c, "then": t, "else": e } : { "op": "if", "cond": c, "then": t });
+  const END = { "op": "end" };
+  const CLOSE = { "op": "fade", "to": 0, "ms": 0 };
+  const SET = f => ({ "op": "set", "flag": f });
+  const CALL = ev => ({ "op": "call", "ev": ev });
+  const GLOW = id => ({ "op": "glow", "id": id }), GLOWOFF = id => ({ "op": "glow", "id": id, "off": true });
+  const FACE = (id, dir) => ({ "op": "face", "id": id, "dir": dir });
+  const WALK = to => ({ "op": "p2walk", "to": to });
+  const LOOK = (id, opt) => ({ "op": "p2look", "id": id, "opt": !!opt });
+  const SFX = (id, gain, pitch) => ({ "op": "sfx", "id": id, "gain": gain, "pitch": pitch });
+  const MOVE = (id, path, speed, async) => Object.assign({ "op": "move", "id": id, "path": path, "speed": speed || 300 }, async ? { "async": true } : {});
+  const GOTO = (id, at, face, async) => Object.assign({ "op": "p2goto", "id": id, "at": at }, face ? { "face": face } : {}, async ? { "async": true } : {});
+  const BEAT = n => ({ "op": "p2beat", "n": n });
+  const FADE = (to, ms) => ({ "op": "fade", "to": to, "ms": ms });
+  const MAP = (id, at) => ({ "op": "map", "id": id, "at": at, "trans": "cut" });
+  const HUDOFF = { "op": "hud", "show": false }, LBOFF = { "op": "letterbox", "on": false, "ms": 0 };
+  const LATER = (ms, ev) => ({ "op": "p2later", "ms": ms, "do": [ { "ev": ev } ] });
+  const JUMP = (id, h, ms) => ({ "op": "jump", "id": id, "h": h, "ms": ms || 220 });
+  const ZOOM = (z, at, ms) => Object.assign({ "op": "cam", "zoom": z, "ms": ms != null ? ms : 500 }, at ? { "at": at } : {});
+  const TIP = t => ({ "op": "p2tip", "t": t });
+  const TAP = (id, ms) => ({ "op": "p2waittap", "id": id, "ms": ms || 30000 });
+  const AMB = (id, db, fade) => ({ "op": "p2act", "do": [ { "amb": { "id": id, "db": db || 0, "fade": fade != null ? fade : 1200, "restart": true } } ] });
+  const AMBOFF = ms => ({ "op": "amb", "id": null, "fade": ms || 800 });
+  const MUS = (fn, args) => ({ "op": "music", "fn": fn, "args": args });
+  const ROADM = [ { "op": "bgm", "id": "marseille_evening", "fade": 1500 }, MUS('duck', [ -6, 900000 ]) ];   // 〔음악: p2_road −6dB〕 — 2부 곡이 없어 1부 저녁 마르세유를 −6dB로
+  const SPRITE = (id, s) => ({ "op": "sprite", "id": id, "sprite": s });
+  const SHOW = (id, v) => ({ "op": "show", "id": id, "v": v !== false });
+  const SHAKE = p => ({ "op": "shake", "p": p });
+  const AIR = o => Object.assign({ "op": "p2air16" }, o);
+  const C = id => '(p2v)' + id;
+  const CNT = 'ch_p2_count', ALI = 'ch_p2_ali';
+  const VAMPA = 'ch_p2v_vampa', VAMPAK = 'ch_p2v_vampak_kneel_0';
+  const AS = spr => ({ "op": "sprite", "id": "player", "sprite": spr });
+  const ALIQ = F('p2v.ali');                                                   // 알리가 일행에 있음(시작 상태 — kit16 K.aliOn)
+  const WAGON = { "sprite": "p2v_wagon_still" };
+
+  /* ---------- 빛 ---------- */
+  const lightOf = (grade, vig, light) => [ { "op": "p2act", "do": [ { "tone": null } ] }, Object.assign({ "op": "grade", "ms": 0 }, grade), { "op": "vignette", "a": vig, "ms": 0 }, Object.assign({ "op": "light", "ms": 0 }, light) ];
+  const NOONL = lightOf({ "sat": 0.96, "tint": "#ffd890", "ta": 0.16 }, 0.16, { "dark": 0 });            // 낮게 기운 해 — 금빛 들판
+  const GOLD2 = { "op": "p2act", "do": [ { "grade": { "sat": 0.9, "tint": "#ffb868", "ta": 0.24 }, "ms": 20000 } ] };   // (기다리지 않음)              // 마차 길 동안 조금씩 해질녘 쪽으로
+  const DUSKL = lightOf({ "sat": 0.82, "tint": "#ff9858", "ta": 0.28 }, 0.26, { "dark": 0.06 });           // 해가 언덕에 걸렸다(넘어간 판 · 싸움 뒤)
+  const BLUEL = lightOf({ "sat": 0.66, "tint": "#6a78b0", "ta": 0.32 }, 0.32, { "dark": 0.12 });           // ② 해가 넘어간 직후의 푸른 빛
+  const TORCHL = { "op": "grade", "ms": 1400, "sat": 0.72, "tint": "#8a7a98", "ta": 0.3 };                // 박 4 횃불 둘 — 푸른 빛에 따뜻함이 조금
+
+  /* ---------- 맵 칸(1부 town 타일) ---------- */
+  function grid(w, h, put) { const g = []; for (let y = 0; y < h; y++) g.push(new Array(w).fill('"')); put((x, y, c) => { if (y >= 0 && y < h && x >= 0 && x < w) g[y][x] = c; }); return g.map(r => r.join('')); }
+  const RY = 7;                                                                // 길 맵은 폰 세로를 채우게 위아래로 풀밭 일곱 줄씩 늘림(아래 좌표는 늘리기 전 칸 + RY)
+  const ROAD = grid(34, 13 + 2 * RY, s0 => {
+    const s = (x, y, c) => s0(x, y + RY, c);
+    for (const p of [[2, 1], [6, 3], [11, 2], [15, 0], [19, 4], [25, 2], [29, 5], [32, 2], [8, 6], [3, 21], [9, 23], [16, 22], [22, 24], [27, 21], [31, 25], [12, 26], [0, 24], [20, 26]]) s0(p[0], p[1], 'T');
+    for (const p of [[13, 4], [24, 23], [5, 25]]) s0(p[0], p[1], 'r');
+    for (let x = 0; x < 34; x++) { s(x, 7, ','); s(x, 8, ','); }                                      // 흙길 두 줄
+    for (const p of [[0, 0], [1, 0], [2, 0], [0, 1], [4, 1], [9, 0], [10, 0], [20, 0], [21, 0], [22, 0], [21, 1], [23, 0], [26, 0], [27, 1], [31, 0], [32, 0], [33, 0], [33, 1],
+      [0, 12], [1, 12], [6, 12], [12, 12], [13, 11], [19, 12], [30, 12], [31, 11], [33, 12]]) s(p[0], p[1], 'T');   // 떡갈나무 몇 · 언덕 가장자리
+    for (const p of [[13, 5], [16, 5], [17, 4], [28, 3], [7, 10], [24, 11]]) s(p[0], p[1], 'r');        // 무덤 터 벽돌 더미 · 흩어진 바위
+    s(14, 5, 'F'); s(15, 5, 'F'); s(14, 4, 'r'); s(16, 4, 'r');                                        // 무너진 옛 무덤(낮은 담 · 기둥 동강)
+  });
+  const TOMB = grid(16, 12 + 2 * RY, s0 => {
+    const s = (x, y, c) => s0(x, y + RY, c);
+    for (const p of [[1, 2], [5, 0], [9, 3], [14, 1], [3, 5], [12, 6], [2, 21], [7, 23], [11, 20], [14, 24], [0, 25]]) s0(p[0], p[1], 'T');
+    for (const p of [[7, 1], [12, 22], [4, 24]]) s0(p[0], p[1], 'r');
+    for (let x = 0; x < 16; x++) { s(x, 9, ','); s(x, 10, ','); }
+    for (const p of [[1, 1], [0, 2], [13, 1], [14, 2], [15, 1], [0, 11], [15, 11]]) s(p[0], p[1], 'T');
+    for (const p of [[4, 3], [9, 2], [11, 3]]) s(p[0], p[1], 'r');
+    s(5, 2, 'r'); s(6, 3, 'F'); s(7, 3, 'F'); s(8, 2, 'r');
+  });
+
+  let installed = false;
+  function install() {
+    if (installed) return; installed = true;
+    const R1 = ST.scenes.reg1 || (ST.wipScenes && ST.wipScenes.reg1);
+    if (R1 && R1.install) R1.install();                                        // 앞 장면들의 화자(p2_paper · p2_faria_mem 등)
+    if (ST.kit13 && ST.kit13.makeSprites) ST.kit13.makeSprites();              // 백작 걷는 그림(ch_p2_count)
+    if (ST.kit15 && ST.kit15.makeSprites) ST.kit15.makeSprites();              // 알리(ch_p2_ali) — kit15의 다른 맵 그림 이름은 이 장면이 쓰지 않음
+    if (ST.kit16 && ST.kit16.makeSprites) ST.kit16.makeSprites();              // 밤파 · 산적 · 양치기 · 헌병 · 일행 색, 마차(받아 온 그림)
+    const SPK = (MC.data && MC.data.speakers) || {}, add = {};
+    if (!SPK.p2v_vampa) add.p2v_vampa = { "name": "밤파", "portrait": null, "color": "#e8b8a0", "voice": "fernand" };
+    if (!SPK.p2v_ali) add.p2v_ali = { "name": "알리", "portrait": null, "color": "#e8e0cc", "voice": "think" };   // 말이 없다 — 상자 글은 몸짓을 적은 줄(대본)
+    if (!SPK.p2_paper) add.p2_paper = { "name": null, "portrait": null, "voice": "sys", "text": "#2b2218", "pal": "p2paper" };
+    if (!SPK.p2_faria_mem) add.p2_faria_mem = { "name": "파리아", "portrait": null, "color": "#e8d49a", "voice": "faria_far" };
+    if (Object.keys(add).length) MC.addSpeakers(add);
+    const O_ = (id, x, y, spr, o) => Object.assign({ "id": id, "type": "thing", "x": x, "y": y }, typeof spr === 'string' ? { "sprite": spr } : spr || {}, o || {});
+    const NPC = (id, x, y, dir, s, o) => Object.assign({ "id": id, "type": "npc", "x": x, "y": y, "dir": dir }, s, o || {});
+    const BAND = (id, x, y, n) => NPC(id, x, y, 'down', { "sprite": n % 2 ? 'ch_p2v_band1' : 'ch_p2v_band2' });
+    const SIT = (id, x, y, n) => NPC(id, x, y, 'up', { "sprite": (n % 2 ? 'ch_p2v_bandk1' : 'ch_p2v_bandk2') + '_kneel_0' });
+    const shift = def => { def.objects.forEach(o => { o.y += RY; }); for (const k in def.spawns) { const q = def.spawns[k]; def.spawns[k] = [q[0], q[1] + RY, q[2]]; } return def; };
+    const roadBase = { "tileset": "town", "ui": "act5", "save": false, "banner": false, "vignette": 0.16, "landZoom": 2, "tiles": ROAD };
+
+    MC.addMaps({
+      /* 캄파냐 길(34×13) — 박 1 · 2 */
+      "p2v_road": shift(Object.assign({}, roadBase, {
+        "spawns": { "default": [3, 8, "right"], "start": [3, 8, "right"] },
+        "objects": [
+          NPC('wagon1', 4, 7, 'right', WAGON, { "solid": false }), NPC('wagon2', 0, 7, 'right', WAGON, { "solid": false }),
+          NPC('ali', 2, 8, 'right', { "sprite": ALI }, { "cond": ALIQ }),
+          NPC('crew1', 0, 9, 'right', { "sprite": "ch_p2v_crew" }), NPC('crew2', 1, 9, 'right', { "sprite": "ch_p2v_crew" }),
+          NPC('boy', 8, 3, 'down', { "sprite": "ch_p2v_shep" }, { "event": C('boy') }),                 // [살핌(선택) ①: 양치기 소년](양 떼는 그림이 없어 소리로만)
+          O_('br', 29, 7, null, { "solid": false, "h": 2, "event": C('br') }),                          // [살핌(선택) ②: 길 앞의 나뭇가지] — 가지 그림이 없어 빈 칸(반짝임 자리만)
+          O_('tombT', 15, 4, null, { "solid": false, "event": C('tomb') }),                              // [살핌(선택) ③: 무덤 터의 덤불]
+          O_('glint', 15, 4, sp('ob_clue_glint'), { "solid": false, "z": 30 }),                          // 덤불 속 쇠의 번쩍임(1부 반짝 그림)
+          NPC('vampa', 21, 2, 'up', { "sprite": VAMPAK }, { "event": C('man') }),                       // [살핌(선택) ④: 언덕 위의 책 읽는 사내](앉은 뒷모습 — 1부 무릎 그림)
+          BAND('b1', 14, 3, 1), BAND('b2', 15, 3, 2), BAND('b3', 19, 3, 1), BAND('b4', 23, 3, 2), BAND('b5', 24, 4, 1), BAND('b6', 18, 2, 2)   // 산적 넷 · 총잡이 둘(숨음)
+        ]
+      })),
+      /* 같은 길, 싸움 뒤(이김) — 사로잡힌 산적들 */
+      "p2v_roadW": shift(Object.assign({}, roadBase, {
+        "spawns": { "default": [25, 9, "up"] },
+        "objects": [
+          NPC('wagon1', 28, 7, 'right', WAGON, { "solid": false }), NPC('wagon2', 23, 7, 'right', WAGON, { "solid": false }),
+          NPC('ali', 24, 9, 'up', { "sprite": ALI }, { "cond": ALIQ }),
+          NPC('crew1', 21, 9, 'up', { "sprite": "ch_p2v_crew" }), NPC('crew2', 27, 9, 'up', { "sprite": "ch_p2v_crew" }),
+          SIT('k1', 22, 5, 1), SIT('k2', 23, 5, 2), SIT('k3', 24, 4, 1), SIT('k4', 26, 4, 2), SIT('k5', 27, 5, 1),
+          NPC('vampa', 25, 5, 'down', { "sprite": VAMPA })
+        ]
+      })),
+      /* 같은 길, 넘어간 판 — 언덕 위 떡갈나무 아래 */
+      "p2v_roadL": shift(Object.assign({}, roadBase, {
+        "spawns": { "default": [21, 5, "up"] },
+        "objects": [
+          NPC('wagon1', 28, 7, 'right', WAGON, { "solid": false }), NPC('wagon2', 23, 7, 'right', WAGON, { "solid": false }),
+          NPC('vampa', 21, 2, 'up', { "sprite": VAMPA }),
+          BAND('b1', 19, 3, 1), BAND('b2', 23, 3, 2), BAND('b3', 24, 2, 1)
+        ]
+      })),
+      /* 무덤 터 곁 길가(16×12) — ② */
+      "p2v_tomb": shift({ "tileset": "town", "ui": "act5", "save": false, "banner": false, "vignette": 0.3, "landZoom": 2, "tiles": TOMB,
+        "spawns": { "default": [8, 4, "down"] },
+        "objects": [
+          NPC('wagon1', 12, 9, 'right', WAGON, { "solid": false }), NPC('wagon2', 2, 9, 'right', WAGON, { "solid": false }),
+          NPC('vampa', 8, 6, 'up', { "sprite": VAMPAK }, { "event": C('belt') }),                       // 무릎 꿇은 두목(뒷모습 — 백작 쪽을 봄)
+          SIT('k1', 4, 6, 1), SIT('k2', 5, 6, 2), SIT('k3', 4, 7, 2), SIT('k4', 5, 7, 1), SIT('k5', 6, 7, 2),   // 등을 맞대고 앉은 산적들
+          NPC('ali', 3, 5, 'right', { "sprite": ALI }, { "cond": ALIQ }),
+          NPC('crew1', 10, 7, 'left', { "sprite": "ch_p2v_crew" }), NPC('crew2', 2, 8, 'right', { "sprite": "ch_p2v_crew" }),
+          O_('knife', 10, 6, sp('ob_knife'), { "solid": false, "event": C('knife') }),                  // 풀밭에 떨어진 단검(1부 칼 그림)
+          O_('torch1', 10, 4, sp('ob_torch'), { "solid": false }), O_('torch2', 3, 4, sp('ob_torch'), { "solid": false }),   // 박 4부터 횃불 둘(1부 횃불 그림)
+          NPC('g1', 15, 9, 'left', { "sprite": "ch_p2v_gend" }), NPC('g2', 15, 10, 'left', { "sprite": "ch_p2v_gend" }),
+          NPC('g3', 15, 8, 'left', { "sprite": "ch_p2v_gend" }), NPC('g4', 14, 8, 'left', { "sprite": "ch_p2v_gend" })
+        ]
+      })
+    });
+
+    /* ---------- 살핌 넷의 몸(알리가 알린 것도 같은 몸) ---------- */
+    const BODY = {
+      boy: [                                                                    // → 피리를 멈춘다. 마차를 한 번 보고, 양 떼를 버려둔 채 언덕 너머로 뛰어간다. 〔소리: 양 방울이 흩어진다〕
+        SET('p2v.seen_boy'), GLOWOFF('boy'), LOOK('boy', true), FACE('player', 'up'),
+        W(500), FACE('boy', 'down'), W(700), JUMP('boy', 1, 160),
+        MOVE('boy', 'U U', 150, true), AIR({ "sheep": false }),
+        SFX("glass_clink", 0.05, 2.3), W(120), SFX("glass_clink", 0.04, 2.0), W(140), SFX("glass_clink", 0.05, 2.5), W(160), SFX("glass_clink", 0.03, 1.9), W(300),
+        SHOW('boy', false),
+        SAY("dantes", "양을 두고 뛰는 양치기는 없소."),
+        CLOSE, FACE('player', 'right')
+      ],
+      br: [                                                                     // → 떡갈나무 가지 셋이 길을 가로질러 누워 있다(가지 그림 없음 — 길 앞을 바라봄)
+        SET('p2v.seen_br'), GLOWOFF('br'), LOOK('br', true), FACE('player', 'right'),
+        SFX("_leaves", 0.08, 0.8), W(1200),
+        SAY("dantes", "바람에 부러진 가지가 아니오."),
+        CLOSE
+      ],
+      tomb: [                                                                   // → 덤불 속에서 한 번, 해를 받은 쇠가 번쩍인다. 〔소리: 아주 작게 쇠 부딪는 소리〕
+        SET('p2v.seen_tomb'), GLOWOFF('tombT'), LOOK('tomb', true), FACE('player', 'up'),
+        W(500), SHOW('glint', true), SFX("clank", 0.03, 1.8), W(600), SHOW('glint', false), W(400),
+        SAY("dantes", "총열이오.\n둘, 아니면 셋."),
+        CLOSE, FACE('player', 'right')
+      ],
+      man: [                                                                    // → 사내가 책을 덮어 허리띠에 끼운다. 일어선다. 붉은 조끼에 금단추가 해에 반짝인다.
+        SET('p2v.seen_man'), GLOWOFF('vampa'), LOOK('man', true), FACE('player', 'up'),
+        W(400), SFX("page", 0.1, 0.7), W(500), SFX("cloth_slip", 0.08, 1.2), W(300),
+        SPRITE('vampa', VAMPA), FACE('vampa', 'down'), JUMP('vampa', 1, 200), SFX("glass_clink", 0.03, 2.4), W(700),
+        SAY("dantes", "책을 덮었소.\n다 읽은 얼굴은 아니오."),
+        CLOSE, FACE('player', 'right')
+      ]
+    };
+    const ALIBODY = (id, dir) => [                                              // (알리가 일행에 있으면, 처음 지나쳐 버린 하나를 알리가 대신 알아챈다) — 몸짓 ③ 처음
+      SFX("arm_thud", 0.3, 1.2), JUMP('ali', 1, 140), FACE('player', 'left'),
+      SAY("p2v_ali", "손바닥으로\n마차 틀을 탁 친다."),
+      FACE('ali', dir), JUMP('ali', 1, 120), SFX("cloth_slip", 0.08, 1.5),
+      SAY("p2v_ali", "그 자리를\n손가락으로 가리킨다."),
+      CLOSE, ...BODY[id]
+    ];
+    const SPOT = id => [ when(ANY([ F('p2v.seen_' + id), F('p2v.gone_' + id), F('p2v.stop') ]), [ END ]), ...BODY[id] ];
+    const BANDS = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'];
+    const VAMPA_HILL = [                                                         // (맞닥뜨림 · 습격당함에서만 — 언덕 위에서)
+      SPRITE('vampa', VAMPA), FACE('vampa', 'down'), FACE('player', 'up'), W(300),
+      SAY("p2v_vampa", "마차 안의 나리!\n내리시오. 쏘지는 않겠소."),
+      SAY("p2v_vampa", "몸값만 넉넉하면\n저녁은 로마에서 드시오."),
+      SAY("dantes", "몸값은\n내지 않습니다."),
+      SAY("p2v_vampa", "……그럼 저녁이\n좀 늦겠소."),
+      CLOSE
+    ];
+    const FIGHT = [                                                              // 〔소리: boss_call(북 둘과 금관 한 음)〕〔음악: p2_battle_big〕 → 싸움 「두목 잡기」 대역
+      SFX("encounter_boss", 0.5, 1.0), { "op": "bgm", "id": "battle", "fade": 300 }, MUS('duck', [ -4, 900000 ]), SHAKE(0.2), W(900),
+      FADE(1, 700), AIR({ "kind": null }), W(200),
+      TIP("싸움은 연습판에서 건너뜁니다."),                                        // 연습판 알림(이야기 글 아님) — 싸움 안 한마디 일곱도 함께 건너뜀
+      MUS('stop', [ 600 ]), W(400)
+    ];
+    const WIN = [                                                                // 이기면 → 쓰러진 산적은 모두 사로잡힌다. 밤파도 사로잡힌다 → ②로
+      MAP('p2v_roadW', 'default'), HUDOFF, AS(CNT), ...DUSKL, FACE('player', 'up'), ZOOM(1, null, 0),
+      FADE(0, 700), AIR({ "kind": "road" }),
+      W(500), JUMP('vampa', 1, 200),
+      SAY("p2v_vampa", "쏘지 마라!\n다들 총 내려!"),                                // 【싸움 안 한마디】 밤파가 쓰러짐 — 대역 판에서는 싸움 뒤 맵에서 한 번
+      CLOSE, SFX("thud", 0.12, 0.8), SPRITE('vampa', VAMPAK), FACE('vampa', 'up'), W(900),
+      FADE(1, 900), AIR({ "kind": null }), W(300),
+      { "op": "p2done" }
+    ];
+    const LOSE = [                                                               // 넘어간 판(SCN-GN-05 — 밤파가 백작의 총 앞에 항복, 짐 4분의 1을 잃음) — ?debug=1&fight=lose 로만
+      MAP('p2v_roadL', 'default'), HUDOFF, AS(CNT), ...DUSKL, FACE('player', 'up'), ZOOM(1, null, 0),
+      FADE(0, 700), AIR({ "kind": "road" }),
+      MOVE('b1', 'U U U', 380, true), MOVE('b2', 'U U U', 380, true), MOVE('b3', 'U U', 380, true), SFX("chest", 0.08, 0.8), W(1400),   // > 산적들이 짐 상자 몇 개를 메고 언덕 너머로 사라진다(상자를 든 그림은 없음 — 걸음 · 소리만)
+      SHOW('b1', false), SHOW('b2', false), SHOW('b3', false), W(300),
+      SFX("cloth_slip", 0.06, 1.3), JUMP('vampa', 1, 120), W(400),              // > 밤파가 소총에 탄을 재다가 손을 멈춘다
+      SFX("bolt_slide", 0.12, 1.6),                                              // 〔소리: 권총 공이를 젖히는 소리(p2_watch의 철컥)〕
+      SAY("p2v_vampa", "……총이\n한 자루뿐이오?"),
+      SAY("dantes", "한 발이면 됩니다."),
+      CLOSE, W(1500),                                                            // 〔쉼 1.5초〕
+      SFX("thud", 0.1, 1.2), FACE('vampa', 'down'), JUMP('vampa', 1, 160), W(500),   // > 소총을 풀 위에 내려놓는다. 두 손을 펴 보인다(손 그림 없음 — 돌아섬 · 소리)
+      SAY("p2v_vampa", "짐은 이미\n내 사람들이 메고 갔소."),
+      SAY("dantes", "가져가라 하십시오.\n당신은 두고."),
+      TIP("짐 4분의 1을 잃었다. 밤파는 잡혔다."),                                  // [안내]
+      FADE(1, 900), AIR({ "kind": null }), W(300),
+      { "op": "p2done" }
+    ];
+
+    MC.addEvents({
+      /* ================================================================ ev_a2_vampa_1 — 로마 길 */
+      /* 들어오는 법: 지도에서 마차 표지가 로마 길 선에 오르면 p2_wheels(1부 돌길 발소리 낮게 + 삐걱) → 들판의 길로 열림 */
+      [C('a1')]: [
+        HUDOFF, LBOFF, AS(CNT),
+        FADE(1, 0), { "op": "p2black", "on": false },
+        ...NOONL, FACE('player', 'right'),
+        SHOW('glint', false), ...BANDS.map(b => SHOW(b, false)),
+        W(300), SFX("step_stone", 0.12, 0.6), W(260), SFX("creak", 0.06, 0.8), W(300), SFX("step_stone", 0.1, 0.62), W(300),
+        AIR({ "kind": "road", "sheep": true }), ...ROADM,                        // 〔p2_road −6dB + 환경(바람 · 풀벌레) · 양 방울〕
+        FADE(0, 900), GOLD2,
+        /* ── 박 1 — 들판 ── */
+        BEAT(1),
+        { "op": "p2whistle16", "kind": "flute", "gain": 0.04 },                // 양치기의 피리(1부 오르골 한 음을 높게 — 2부 소리가 없어서)
+        SET('p2v.ride'), GLOW('boy'), GLOW('br'), GLOW('tombT'), GLOW('vampa'),  // 살핌(선택) 넷 — 흐린 점
+        { "op": "p2ride16", "stopX": 27, "roadY": 8 + RY, "creep": 850, "stop": C('stop'), "ali": C('ali'),
+          "spots": [ { "id": "boy", "pass": 11, "obj": "boy" }, { "id": "tomb", "pass": 18, "obj": "tombT" }, { "id": "man", "pass": 23, "obj": "vampa" }, { "id": "br", "pass": 27, "obj": "br" } ] }
+      ],
+      [C('boy')]: SPOT('boy'),
+      [C('br')]: SPOT('br'),
+      [C('tomb')]: SPOT('tomb'),
+      [C('man')]: SPOT('man'),
+      [C('aliboy')]: ALIBODY('boy', 'up'),
+      [C('alibr')]: ALIBODY('br', 'right'),
+      [C('alitomb')]: ALIBODY('tomb', 'up'),
+      [C('aliman')]: ALIBODY('man', 'up'),
+      [C('stop')]: [
+        SET('p2v.stop'), GLOWOFF('boy'), GLOWOFF('br'), GLOWOFF('tombT'), GLOWOFF('vampa'),
+        /* ── 박 2 — 세운다 ── 〔음악: p2_road가 2초에 빠진다. 바람만〕 */
+        BEAT(2),
+        MUS('stop', [ 2000 ]), AIR({ "sheep": false }), FACE('player', 'right'),
+        { "op": "p2branch16" },
+        when(F('p2v.amb'), [                                                     // (알아챔 3~4 → 우리 매복: 숨은 채 시작)
+          SAY("dantes", "말을 세우시오.\n마차는 그대로 두고."),
+          SAY("dantes", "길가 도랑으로.\n소리 내지 마시오."),
+          CLOSE,
+          GOTO('ali', [25, 10 + RY], 'up', true), GOTO('crew1', [20, 10 + RY], 'up', true), GOTO('crew2', [17, 6 + RY], 'up', true),   // > 일행이 마차에서 내려 도랑과 무덤 터 그늘로 흩어진다
+          GOTO('player', [27, 10 + RY], 'up'), SFX("cloth_slip", 0.06, 0.9), W(900),
+          ...BANDS.map(b => SHOW(b, true)),                                       // > 언덕에서 산적들이 빈 마차 쪽으로 내려온다. 맨 뒤에 붉은 조끼
+          MOVE('b2', 'D', 420, true), MOVE('b3', 'D D D', 420, true), MOVE('b4', 'D D D', 420, true), MOVE('b5', 'D D', 420, true), MOVE('b6', 'D D D D', 420, true),
+          W(900), SPRITE('vampa', VAMPA), FACE('vampa', 'down'), MOVE('vampa', 'D D D', 480), W(500)
+        ], [
+          when(F('p2v.enc'), [                                                   // (알아챔 1~2 → 맞닥뜨림)
+            SAY("dantes", "말을 세우시오.\n……늦었소."),
+            CLOSE, SFX("_leaves", 0.12, 0.9),                                    // > 가지 앞에서 마차가 선다. 덤불과 언덕에서 산적들이 일어선다
+            ...BANDS.map(b => SHOW(b, true)), ...BANDS.map(b => JUMP(b, 1, 200)), W(700)
+          ], [                                                                   // (알아챔 0 → 습격당함: 적이 한 번 먼저)
+            SFX("thud", 0.2, 0.7), SHAKE(0.4), JUMP('wagon1', 2, 200), W(400),   // > 가지에 걸려 앞 마차가 덜컹 선다(말이 앞발을 드는 그림은 없음)
+            SFX("cannon_far", 0.4, 2.2), SHAKE(0.25), W(200), SFX("hit_weak", 0.2, 1.4), W(500),   // > 덤불에서 총소리 하나(p2_gun) — 마차 지붕 모서리가 튄다(소리 · 흔들림)
+            ...BANDS.map(b => SHOW(b, true)), W(500)
+          ]),
+          ...VAMPA_HILL
+        ]),
+        ...FIGHT,
+        when(F('p2v.lose'), LOSE, WIN)
+      ],
+
+      /* ================================================================ ev_a2_vampa_2 — 무릎 꿇은 두목 */
+      /* 들어오는 법: 싸움판 결과 화면 → 검정 0.5초 → 푸른 저녁 */
+      [C('b1')]: [
+        HUDOFF, LBOFF, AS(CNT),
+        FADE(1, 0), { "op": "p2black", "on": false },
+        ...BLUEL, FACE('player', 'down'), SHOW('torch1', false), SHOW('torch2', false),
+        ...['g1', 'g2', 'g3', 'g4'].map(g => SHOW(g, false)),
+        W(500), AIR({ "kind": "eve", "fire": false }),                           // 곡 없음. 바람
+        FADE(0, 900),
+        /* ── 박 1 — 무릎 ── */
+        BEAT(1),
+        ZOOM(2, [8, 5.5 + RY], 700), W(900),                                          // [컷: cm2_a2_vampa] 대역 — 맵에서 무릎 꿇은 두목 쪽으로 가까이(그림은 요청 목록 c5_05)
+        SFX("_laugh", 0.06, 1.15), JUMP('vampa', 1, 140), W(600),                // 〔얼굴: 밤파 laugh〕(초상 없음 — 웃음소리 · 작은 뜀)
+        SAY("p2v_vampa", "오늘은\n내가 잘못 골랐군."),
+        SAY("p2v_vampa", "마차 둘에 짐이 무겁길래\n비단 장수인 줄 알았소."),
+        SAY("dantes", "비단도 있습니다."),
+        SAY("p2v_vampa", "하! 그럼 아주 틀린 건\n아니었네."),
+        CLOSE, ZOOM(1, null, 500),
+        /* ── 박 2 — 허리띠의 책 ── */
+        BEAT(2),
+        SET('p2v.belt0'), GLOW('vampa'),                                          // [살핌: 밤파의 허리띠]
+        LATER(30000, C('belt'))
+      ],
+      [C('belt')]: [
+        when(ANY([ NF('p2v.belt0'), F('p2v.belt') ]), [ END ]),
+        SET('p2v.belt'), GLOWOFF('vampa'), WALK([8, 6 + RY]), LOOK('belt'),
+        FACE('player', 'down'), W(300), SFX("cloth_slip", 0.1, 1.1), JUMP('vampa', 1, 120), W(500),   // → 허리띠에 꽂힌 책 한 권. 백작이 뽑아 든다(책 · 손 그림 없음 — 소리 · 몸짓)
+        SET('p2v.book0'),
+        TAP('player'),                                                           // [조작: 책을 편다 — 접힌 쪽에서]
+        SFX("page", 0.16, 1.0), W(300), SFX("page", 0.1, 0.9), W(400),          // → 종이 넘기는 소리(1부 page)
+        PAPER("카이사르\n갈리아 전쟁기"),
+        CLOSE, W(1000),                                                           // 〔쉼 1초〕
+        SAY("dantes", "이 책은\n누구 것입니까."),
+        SAY("p2v_vampa", "내 거요.\n산적은 글을 모르는 줄 아시오?"),
+        SAY("dantes", "누구한테 배웠습니까."),
+        SAY("p2v_vampa", "팔레스트리나 신부님.\n길가에서 기도서로, 석 달."),
+        SAY("p2v_vampa", "쓰는 건 혼자 익혔소.\n못을 달궈서 석판에."),
+        CLOSE,
+        when(F('p2v.mem'), [                                                      // [되감기(조건 — 1부 기록 a4.lesson_lang): 1부 감방, 파리아의 목소리(events_s3t.js:480) — 화면은 지금 그대로, 목소리만]
+          SFX("rewind", 0.3, 0.9), W(300),
+          SAY("p2_faria_mem", "라틴어도 이젠 술술 읽는군.\n삼 년에 삼백 개 보람일세."),
+          CLOSE
+        ]),
+        W(600), SFX("page", 0.08, 0.7), W(700),                                   // 〔얼굴: 백작 — 그대로. 책을 덮는 손만 조금 느리다〕(손 없이 — 느린 종이 소리)
+        SAY("dantes", "……저도 신부님께\n배웠습니다."),
+        CLOSE, JUMP('vampa', 1, 100), W(1000),                                   // 〔얼굴: 밤파 — 웃음이 멎는다. 처음으로 백작의 얼굴을 똑바로 본다(1초)〕
+        SAY("p2v_vampa", "신부한테 배운 사람이\n총은 어디서 배웠소."),
+        SAY("dantes", "그건\n혼자 익혔습니다."),
+        CLOSE,
+        /* ── 박 3 — 칼자루 ── */
+        BEAT(3),
+        SET('p2v.knife0'), GLOW('knife'),                                         // [살핌: 풀밭에 떨어진 밤파의 단검]
+        LATER(30000, C('knife'))
+      ],
+      [C('knife')]: [
+        when(ANY([ NF('p2v.knife0'), F('p2v.knife') ]), [ END ]),
+        SET('p2v.knife'), GLOWOFF('knife'), WALK([10, 6 + RY]), LOOK('knife'),
+        SFX("pickup", 0.1, 0.9), SHOW('knife', false), W(500),                   // → 백작이 집어 든다(칼자루의 양 머리 · 덩굴은 그림이 없어 — 요청 목록 c5_07)
+        { "op": "p2drag16", "target": "player" },                                // [조작: 칼자루를 돌려 본다 — 끌기 한 번] → 횃불 빛이 새김 홈을 따라 흐른다(소리)
+        W(400), FACE('player', 'left'),
+        SAY("dantes", "이 자루는\n직접 깎았습니까."),
+        SAY("p2v_vampa", "양 칠 때\n시간이 남아돌았소."),
+        SAY("p2v_vampa", "주인댁 총 개머리도\n내가 다시 깎았지."),
+        CLOSE,
+        GOTO('player', [8, 5 + RY], 'down'), W(300),
+        /* ── 박 4 — 값 ── 횃불 둘 */
+        BEAT(4),
+        SHOW('torch1', true), SHOW('torch2', true), SFX("fire_burst", 0.08, 0.8), AIR({ "fire": true }), TORCHL, W(800),
+        SFX("cloth_slip", 0.1, 0.8), JUMP('k5', 1, 160),                          // 〔소리: 산적 하나가 몸을 뒤척인다〕
+        when(ALIQ, [ MOVE('ali', 'D', 360), FACE('ali', 'right') ]),             // 알리가 있으면 그쪽으로 한 걸음 옮겨 선다
+        W(400),
+        SAY("p2v_vampa", "로마 재판은 빠르오.\n나를 넘기면 사흘 안에 끝나지."),
+        SAY("dantes", "현상금이\n붙어 있다고 들었습니다."),
+        SAY("p2v_vampa", "내 목값은\n내가 제일 잘 아오."),
+        SAY("p2v_vampa", "그러니 묻겠소.\n원하는 게 뭐요?"),
+        CLOSE, W(1300), SFX("_crackle", 0.2, 1.3), SFX("fire_burst", 0.06, 1.6), W(700),   // 〔쉼 2초 — 백작이 책과 칼을 한 손에 든 채 선다. 횃불이 탁 튄다〕
+        { "op": "choice", "var": "rc_vampa", "opts": [                             // [고름: 「풀어 준다」 / 「관청에 넘긴다」] (기록 rc_vampa = freed / handed)
+          { "t": "풀어 준다", "do": [ SET('p2v.freed'), CALL(C('freed')) ] },
+          { "t": "관청에 넘긴다", "do": [ SET('p2v.handed'), CALL(C('handed')) ] }
+        ] }
+      ],
+      [C('freed')]: [                                                           // 〈가〉 풀어 준다
+        SAY("dantes", "가십시오.\n사람들도 데려가고."),
+        SAY("p2v_vampa", "……조건은?"),
+        SAY("dantes", "저와 제 벗들은\n건드리지 마십시오."),
+        SAY("p2v_vampa", "나리 벗이 누군지\n내가 어찌 아오."),
+        SAY("dantes", "알게 될 겁니다."),
+        SAY("p2v_vampa", "내 사람이 모르고 건드리면\n그놈은 내가 손보겠소."),
+        SAY("p2v_vampa", "그래도 탈이 나면\n직접 와서 따지시오. 어디든."),
+        CLOSE,
+        TAP('vampa'),                                                            // [조작: 책을 돌려준다] → 밤파가 받아 허리띠에 다시 꽂는다
+        SET('p2v.book2'), SFX("cloth_slip", 0.1, 1.2), JUMP('vampa', 1, 140), W(500),
+        SAY("p2v_vampa", "반밖에 못 읽었소."),
+        CLOSE,
+        TAP('vampa'),                                                            // [조작: 칼을 돌려준다] → 밤파가 손바닥으로 칼을 밀어낸다(손 없이 — 물러섬 몸짓)
+        SFX("cloth_slip", 0.08, 0.8), JUMP('vampa', 1, 100), W(200), JUMP('player', 1, 100), W(400),
+        SAY("p2v_vampa", "그건 가지고 계시오.\n내 사람들이 그 자루를 알아보오."),
+        SAY("dantes", "로마에 들면\n어디로 기별합니까."),
+        SAY("p2v_vampa", "스페인 광장 옆\n파스트리니네 여관."),
+        SAY("p2v_vampa", "그 영감은\n내 이야기를 다 아오."),
+        CLOSE,
+        SPRITE('vampa', VAMPA), FACE('vampa', 'up'), SFX("cloth_slip", 0.1, 1.0), W(200), SFX("cloth_slip", 0.08, 1.3), W(400),   // 〔몸짓: 밤파가 일어나 무릎의 흙을 턴다〕
+        { "op": "p2whistle16", "kind": "signal", "gain": 0.07, "wait": true },   // 휘파람 한 번
+        ...['k1', 'k2', 'k3', 'k4', 'k5'].map((k, i) => SPRITE(k, i % 2 ? 'ch_p2v_band2' : 'ch_p2v_band1')),   // 산적들이 하나씩 일어나 언덕 쪽으로 간다
+        MOVE('k1', 'L L L L L', 300, true), MOVE('k3', 'L L L L L', 300, true), W(380),   // 맵 왼쪽 언덕 쪽으로(줄지어 — 앞사람이 비킨 뒤)
+        MOVE('k2', 'L L L L L L', 300, true), MOVE('k4', 'L L L L L L', 300, true), W(380),
+        MOVE('k5', 'L L L L L L L', 300, true),
+        MOVE('vampa', 'R R U U U U', 360), FACE('vampa', 'down'), W(600),          // > 밤파가 언덕 위에서 한 번 돌아본다
+        JUMP('vampa', 1, 160), SFX("cloth_slip", 0.08, 1.6), W(700),             // 모자를 벗어 든다(모자 그림 없음 — 작은 뜀 · 옷 스침)
+        MOVE('vampa', 'U', 400), ...['k1', 'k2', 'k3', 'k4', 'k5', 'vampa'].map(k => SHOW(k, false)), W(400),   // 그리고 어둠 속으로
+        { "op": "bgm", "id": "marseille_evening", "fade": 1500 }, MUS('duck', [ -9, 900000 ]),   // 〔음악: p2_road −9dB〕
+        TIP("밤파의 칼을 얻었다(지닌 것). 밤파는 백작과 그 벗을 건드리지 않는다. 로마 길 습격이 줄어든다."),   // [안내]
+        MOVE('wagon1', 'R R R', 380, true), MOVE('wagon2', 'R R R', 380, true), SFX("step_stone", 0.1, 0.6), W(300), SFX("creak", 0.05, 0.8),   // 나가는 법: 마차가 다시 움직인다 → 지도
+        FADE(1, 1200), AIR({ "kind": null }), MUS('stop', [ 1200 ]), W(300),
+        { "op": "p2done" }
+      ],
+      [C('handed')]: [                                                          // 〈나〉 관청에 넘긴다
+        SAY("dantes", "길 끝 초소에\n헌병이 있습니다."),
+        SAY("p2v_vampa", "그렇군.\n장사꾼다운 셈이오."),
+        CLOSE,
+        when(ALIQ, [                                                              // 〔몸짓: 백작이 알리를 보고 길 끝을 턱으로 가리킨다. 알리가 어둠 속으로 뛴다〕
+          FACE('player', 'left'), W(400), FACE('player', 'right'), JUMP('player', 1, 100), W(300),
+          JUMP('ali', 1, 120), MOVE('ali', 'D D D D D R R R R R R R R R R R', 140), SHOW('ali', false)
+        ], [                                                                      // 〔몸짓: 데려간 사람 하나가 말을 풀어 길 끝으로 달린다〕(말 그림은 없음 — 뛰어감)
+          JUMP('crew1', 1, 120), MOVE('crew1', 'D D D D R R R R', 140), SHOW('crew1', false)
+        ]),
+        FACE('player', 'down'), SET('p2v.hand'),
+        { "op": "p2whistle16", "kind": "tune", "gain": 0.05 },                  // 밤파가 휘파람으로 노래 한 소절을 분다
+        TAP('player', 6000),                                                     // [조작: 기다린다 — 누르지 않아도 6초 뒤 넘어간다] → 횃불 타는 소리
+        SFX("step_street", 0.03, 0.55), W(500), SFX("step_street", 0.05, 0.55), W(450), SFX("step_street", 0.07, 0.56), W(400), SFX("step_street", 0.1, 0.55), W(350),   // 〔소리: 멀리서 말발굽, 가까워진다〕(1부 돌길 발소리를 낮게)
+        ...['g1', 'g2', 'g3', 'g4'].map(g => SHOW(g, true)),                       // > 헌병 넷이 온다(말 그림은 없음 — 걸어 들어옴)
+        MOVE('g4', 'L L L L L L', 220, true), W(250), MOVE('g3', 'L L L L L', 220, true), MOVE('g1', 'L L L L', 220, true), MOVE('g2', 'L L L L', 220, true),
+        SFX("step_street", 0.12, 0.56), W(350), SFX("step_street", 0.12, 0.55), W(900),
+        SPRITE('vampa', VAMPA), FACE('vampa', 'up'), JUMP('vampa', 1, 160), W(300),   // 밤파를 일으켜 세운다
+        ...['k1', 'k2', 'k3', 'k4', 'k5'].map((k, i) => SPRITE(k, i % 2 ? 'ch_p2v_band2' : 'ch_p2v_band1')),   // 산적들도 줄지어 선다
+        W(300),
+        SAY("p2v_vampa", "로마 감옥 담은\n생각보다 낮소."),
+        SAY("p2v_vampa", "다음에 길에서 보면\n그땐 내가 먼저 쏘겠소."),
+        CLOSE,
+        TAP('g3'),                                                               // [조작: 칼과 책을 헌병에게 넘긴다] → 헌병이 책을 펼쳐 보더니 고개를 갸웃하고 안장 가방에 넣는다
+        SET('p2v.give'), SFX("cloth_slip", 0.1, 1.2), JUMP('g3', 1, 120), W(300), SFX("page", 0.1, 1.0), W(600), JUMP('g3', 1, 100), W(300), SFX("cloth_slip", 0.08, 0.8), W(400),
+        MOVE('vampa', 'D D D', 300, true), ...['k1', 'k2', 'k3', 'k4', 'k5'].map(k => MOVE(k, 'D D D', 320, true)), W(900),
+        ...['g1', 'g2', 'g3', 'g4'].map(g => MOVE(g, 'R R R R R R R R', 220, true)),   // 〔소리: 말발굽이 멀어진다〕
+        ...['vampa', 'k1', 'k2', 'k3', 'k4', 'k5'].map(k => MOVE(k, 'R R R R R R R R R R', 260, true)),
+        SFX("step_street", 0.1, 0.55), W(450), SFX("step_street", 0.07, 0.55), W(500), SFX("step_street", 0.05, 0.55), W(550), SFX("step_street", 0.03, 0.55), W(600),
+        TIP("현상금을 받았다. 신용이 올랐다."),                                     // [안내]
+        FADE(1, 1200), AIR({ "kind": null }), W(300),
+        { "op": "p2done" }
+      ]
+    });
+  }
+
+  function stateBase(name, spr, flags, vars) {
+    const st = MC.game.newState();
+    st.name = '에드몽'; st.dispName = name; st.year = 1830; st.act = 5;
+    st.vars.growth = 6; st.vars.dantesLook = 'd5';
+    st.vars.introSeen = 'dantes,jacopo,captain,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand'; st.vars.roleSeen = 'jacopo,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand';
+    for (const f of flags || []) st.flags[f] = true;
+    Object.assign(st.vars, vars || {});
+    try { st.pspr = MC.data.sprites.spr[spr + '_down_0'] ? spr : MC.ch1.growth.sprite(6); } catch (_) {}
+    return st;
+  }
+  const K = () => ST.kit16 || { aliOn: () => true, fightLose: () => false, mem: () => true };
+  const startFlags = () => [].concat(K().aliOn() ? ['p2v.ali'] : [], K().fightLose() ? ['p2v.lose'] : [], K().mem() ? ['p2v.mem'] : []);
+
+  ST.add('vam1', {
+    title: 'ev_a2_vampa_1 로마 길 ① 매복', short: '로마 길',
+    map: 'p2v_road', at: 'start', start: C('a1'),
+    install, state: () => { install(); return stateBase('백작', CNT, startFlags()); },
+    optTotal: 4,
+    estimate: '약 2.0분', estimateAll: '2.0분(싸움 빼고 · 넘어간 판 +0.6분)'   // 대본 「상자 9 · 조작 5 · 약 2.0분(싸움 시간 빼고)」
+  });
+  ST.add('vam2', {
+    title: 'ev_a2_vampa_2 로마 길 ② 무릎 꿇은 두목', short: '무릎 꿇은 두목',
+    map: 'p2v_tomb', at: 'default', start: C('b1'),
+    install, state: () => { install(); return stateBase('백작', CNT, startFlags()); },
+    optTotal: 0,
+    estimate: '약 4.4분', estimateAll: '4.4분(〈나〉는 조금 짧음)'              // 대본 「상자 32(〈가〉, 〈나〉는 25) · 조작 9 · 약 4.4분」
+  });
+})(window.MC);
+
+</script>
 <script>/* ==== monte2/src/p2_story_guide.js ==== */
 // p2_story_guide.js (v1 12-09 라) — 이야기 장면 진행 안내: 지금 할 일 한 줄 · 꼭 볼 것의 금빛 표시 · 선택 살핌의 흐린 반짝임 · 기다리는 대목의 「다음」 단추 · 처음 한 번 설명 상자.
 // 모든 이야기 장면이 함께 쓴다. 장면마다 다른 것은 아래 SCENES 표(할 일 글 · 선택 살핌 목록)만 — 새 장면을 넣으면 표에 한 칸을 더한다.
@@ -112197,6 +112923,26 @@ window.P2_ART = {
       opt: id => ({ sail_a: 1 })[id],
       wait: {}
     },
+    // [12-15 자] 「로마 길」 둘(pro16). ①은 마차 길(저절로 나아감 — 끌면 조금 빨리) 위의 선택 살핌 넷(양치기 · 길 앞 가지 · 무덤 터 덤불 · 언덕 위 사내)
+    vam1: {
+      free() {
+        if (F('p2v.ride') && !F('p2v.stop')) return { t: '끌면 조금 빨리 간다' };
+        return null;
+      },
+      order: [],
+      opt: id => ({ boy: 1, br: 1, tombT: 1, vampa: 1 })[id],
+      wait: {}
+    },
+    vam2: {
+      free() {
+        if (F('p2v.belt0') && !F('p2v.belt')) return { t: '밤파의 허리띠를 본다' };
+        if (F('p2v.knife0') && !F('p2v.knife')) return { t: '풀밭의 단검을 본다' };
+        return null;
+      },
+      order: ['vampa', 'knife'],
+      opt: () => false,
+      wait: { player: () => (F('p2v.hand') ? '가만히 기다린다' : '눌러서 책을 편다'), vampa: () => (F('p2v.book2') ? '눌러서 칼을 돌려준다' : '눌러서 책을 돌려준다'), g3: '눌러서 칼과 책을 넘긴다' }
+    },
     ber2: {
       free() {
         if (F('p2o.down') && !F('p2o.judge')) return { t: '간수를 따라 내려간다', at: [3, 15] };
@@ -112294,7 +113040,9 @@ window.P2_ART = {
     p2credit14: () => '눌러서 신용장을 접는다',
     // [12-13 바] 「튀니스」의 조작 틀(kit15). 누름 없는 것(마차 안 · 옆얼굴 · 칼날 소리 · 컷 · 지도)은 글 없음
     p2ride15: c => (c.mode === 'look' ? '창밖으로 흰 담이 지나간다' : null),
-    p2case15: c => ({ latch: '눌러서 걸쇠를 푼다', blade: '눌러서 둘째 상자를 연다', push: '눌러서 두 상자를 민다' })[c.kind] || null
+    p2case15: c => ({ latch: '눌러서 걸쇠를 푼다', blade: '눌러서 둘째 상자를 연다', push: '눌러서 두 상자를 민다' })[c.kind] || null,
+    // [12-15 자] 「로마 길」(kit16) — 그림 없는 끌기 한 번
+    p2drag16: () => '끌어서 칼자루를 돌려 본다'
   };
   function K14() { return ST.kit14 || { tap: {}, scan: {} }; }
   function K15() { return ST.kit15 || { tap: {}, ride: {} }; }
@@ -112650,7 +113398,7 @@ window.P2_ART = {
     // [12-09 가] 주소 ?scene=amelie: 장사 화면 대신 그 이야기 장면부터(P2.story — p2_story.js). 끝나면 장사 화면으로. [12-09 나] barber · dawn · pro(셋을 이어서) · [12-10 다] diamonds · jacopo · yacht · a1(셋을 이어서) · [12-10 마] catalan · a1(일곱을 이어서) · [12-10 바] inn1~inn4 · inn(넷을 이어서)
     let scene = null; try { scene = new URLSearchParams(location.search).get('scene'); } catch (_) {}
     const root = () => { MC.scene.push(P2.root); try { MC.gfx.landCheck(); } catch (_) {} };
-    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali')) P2.story.open(scene, root); else root(); };
+    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali' || scene === 'vam')) P2.story.open(scene, root); else root(); };
     (P2.ui.fontsReady || Promise.resolve()).then(go, go);
   };
 })(window.MC);
