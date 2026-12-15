@@ -91848,7 +91848,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-16 라 (자코포 셋)';
+  P2.BUILD = '연습판 v1 · 12-16 마 (베르투치오 셋)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -95469,6 +95469,8 @@ window.P2_ART = {
   ST.orderJan = ['jan1', 'jan2', 'jan3', 'jan4'];
   //   [12-16 사] + jac1 · jac2 · jac3 · jac(「자코포」 개인 사건 셋을 이어서 — 갈래는 시험 주소 &pick=a|b 로 둘 다 같은 쪽)
   ST.orderJac = ['jac1', 'jac2', 'jac3'];
+  //   [12-16 아] + brt1 · brt2 · brt3 · brt(「베르투치오」 개인 사건 셋을 이어서 — 갈래는 시험 주소 &pick=a|b 로 둘 다 같은 쪽. ber1 · ber2(님 감옥)와 다름)
+  ST.orderBrt = ['brt1', 'brt2', 'brt3'];
   // [12-10 차] 고르는 화면 · 주소에서 sep3 · sep를 열면 ST.sepPick — 결말 첫 화면이 기본 결말 ㄱ + 은혜 둘(코클레스 · 페늘롱)을 보인다(kit11 endInfo · 주소 &end= &grace=가 먼저). 장면이 끝나면 내림
   ST.open = function (name, back) {
     ST.sepPick = name === 'sep' || name === 'sep3';
@@ -95486,6 +95488,7 @@ window.P2_ART = {
     if (name === 'hay') return ST.playSeq(ST.orderHay, { back });
     if (name === 'jan') return ST.playSeq(ST.orderJan.filter(id => ST.scenes[id]), { back });
     if (name === 'jac') return ST.playSeq(ST.orderJac.filter(id => ST.scenes[id]), { back });
+    if (name === 'brt') return ST.playSeq(ST.orderBrt.filter(id => ST.scenes[id]), { back });
     if (name === 'mor') return ST.playSeq(ST.orderMor, { back });
     if (name === 'pro') return ST.playSeq(ST.order, { back });
     if (name === 'a1') return ST.playSeq(ST.orderA1, { back });
@@ -95543,8 +95546,9 @@ window.P2_ART = {
     const list11 = [['vam1', '로마 길'], ['vam2', '무릎 꿇은 두목']].filter(it => ST.scenes[it[0]]);   // [12-15 자] 「로마 길」 둘(대본 장면 머리의 이름 ① 로마 길 · ② 무릎 꿇은 두목)
     const list12 = [['hay1', '엘 코비르의 방'], ['hay2', '안채의 문']].filter(it => ST.scenes[it[0]]);   // [12-15 차] 「콘스탄티노플」 둘(대본의 곳 이름 · 장면 머리의 이름 ① 엘 코비르의 방 · ② 안채의 문)
     const list14 = [['jac1', '운하의 거룻배'], ['jac2', '겨울 키'], ['jac3', '이끼 바위']].filter(it => ST.scenes[it[0]]);   // [12-16 사] 「자코포」 개인 사건 셋(대본 장면 이름)
+    const list15 = [['brt1', '님의 문과 담'], ['brt2', '론강의 등불'], ['brt3', '고향 젊은이']].filter(it => ST.scenes[it[0]]);   // [12-16 아] 「베르투치오」 개인 사건 셋(대본 장면 이름)
     const list13 = [['jan1', '호수와 성채'], ['jan2', '성벽 위'], ['jan3', '섬의 정자 터'], ['jan4', '수도원의 종이']].filter(it => ST.scenes[it[0]]);   // [12-15 카] 「자니나」(대본 장면 머리의 이름 ① 호수와 성채 · ② 성벽 위 · ③ 섬의 정자 터 · ④ 수도원의 종이 — 넣은 것만 보임)
-    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }, { title: '「로마 길」', all: 'vam', allT: '둘을 이어서 보기', list: list11 }, { title: '「콘스탄티노플」', all: 'hay', allT: '둘을 이어서 보기', list: list12 }, { title: '「자니나」', all: 'jan', allT: (['', '', '둘', '셋', '넷'][list13.length] || '') + '을 이어서 보기', list: list13 }, { title: '「자코포」', all: 'jac', allT: '셋을 이어서 보기', list: list14 }].filter(q => q.list.length);
+    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }, { title: '「로마 길」', all: 'vam', allT: '둘을 이어서 보기', list: list11 }, { title: '「콘스탄티노플」', all: 'hay', allT: '둘을 이어서 보기', list: list12 }, { title: '「자니나」', all: 'jan', allT: (['', '', '둘', '셋', '넷'][list13.length] || '') + '을 이어서 보기', list: list13 }, { title: '「자코포」', all: 'jac', allT: '셋을 이어서 보기', list: list14 }, { title: '「베르투치오」', all: 'brt', allT: '셋을 이어서 보기', list: list15 }].filter(q => q.list.length);
     const gap = 10, n = groups.reduce((s, q) => s + q.list.length + 1, 0), fixed = groups.length * (18 + 44 + 16) + 14 + 48 + 12;
     const bh = clamp(Math.floor((H - top - fixed - (n - 1) * gap - 6) / n), 50, 64), bb = Math.min(52, bh);
     const content = groups.reduce((s, q, i) => s + (i ? 8 : 18) + 44 + bh + 16 + q.list.length * (bh + gap), 0) + (14 - gap) + bb + 18;
@@ -95975,6 +95979,7 @@ window.P2_ART = {
     ali1: { dantes: 'pt2_edmond' }, ali2: { dantes: 'pt2_edmond' },   // [12-13 바] 튀니스 둘 — 백작(전용 초상이 아직 없어 pt2_edmond 임시)
     jan1: { dantes: 'pt2_edmond' }, jan2: { dantes: 'pt2_edmond' }, jan3: { dantes: 'pt2_edmond' }, jan4: { dantes: 'pt2_edmond' },   // [12-15 타] ③④ 더함(신부 · 둘째 노인도 이름표만) [12-15 카] 자니나 ①② — 백작(pt2_edmond 임시). 노인 · 보초는 초상 없이 이름표만 (③④도 여기에 더함)
     jac1: { dantes: 'pt2_edmond' }, jac2: { dantes: 'pt2_edmond' }, jac3: { dantes: 'pt2_edmond' },   // [12-16 사] 자코포 셋 — 백작(pt2_edmond 임시). 옛 동무 · 세관원은 이름표만
+    brt1: { dantes: 'pt2_edmond' }, brt2: { dantes: 'pt2_edmond' }, brt3: { dantes: 'pt2_edmond' },   // [12-16 아] 베르투치오 셋 — 백작(pt2_edmond 임시). 베르투치오 · 묘지기 · 사공 · 코르시카 사내는 이름표만
     hay1: { dantes: 'pt2_edmond' }, hay2: { dantes: 'pt2_edmond' },   // [12-15 차] 콘스탄티노플 둘 — 백작(pt2_edmond 임시). 엘 코비르 · 하이데는 초상 없이 이름표만
     vam1: { dantes: 'pt2_edmond' }, vam2: { dantes: 'pt2_edmond' }   // [12-15 자] 로마 길 둘 — 백작(전용 초상이 아직 없어 pt2_edmond 임시). 밤파는 초상 없이 이름표만
   };
@@ -115160,6 +115165,593 @@ window.P2_ART = {
 })(window.MC);
 
 </script>
+<script>/* ==== monte2/src/p2_story_kit20.js ==== */
+// p2_story_kit20.js (v1 12-16 아) — 「베르투치오」 개인 사건 셋(q_pc_bertuccio_brother 님의 문과 담 · q_pc_bertuccio_smuggle 론강의 등불 · q_pc_bertuccio_vendetta 고향 젊은이)의 걷는 그림 색 · 타일 색 · 틀(op).
+//   부르는 곳: p2_story_pro20.js. 이름 앞가지 p2bt · 깃발 p2bt. · 틀 이름 끝 20.
+//   [12-15 사용자 「그림은 되도록 코드로 그리지 않는다」] 이 파일은 그림을 그리지 않는다:
+//     · 사람 = 1부 걷는 그림의 색만 바꾼 사본(ST.recolor — 칸 그대로). 묘지기(1부 아버지 그림) · 사공(1부 절름발이 노인 그림) · 코르시카 사내(1부 선원 그림).
+//     · 님의 좁은 길 = 1부 마르세유 골목(alley) 칸 그대로, 1부 town 타일의 색표만 밝은 석회빛 쪽으로 섞은 사본(p2bt_lime). 담 밑은 님 감옥 장면의 석회빛 담 타일(kit12 p2o_yard) 그대로.
+//     · 등불 깜빡임 · 강 건너 대답 · 기름 등잔 빛은 빛(1부 light) 효과로.
+//   새 틀:
+//     p2air20 {kind:'city'|'road'|'river'|'tavern'|null} — 바탕 소리(님 거리: 먼 종 · 돌길 수레 / 길: 바람 · 잎 / 강가: 물결 · 갈대 바람 / 술집: 낮은 웅성 · 잔).
+//     p2pick20 {k, v} — 고름(〈가〉 a · 〈나〉 b)을 ST.kit20.pick[k]에 적는다(보상 셈이 없어 기록만). 시험 주소 &pick=a|b는 pro20이 시작 깃발로 받는다.
+//   시험 주소 &year=1831 등 — 고향 젊은이 〈나〉의 {햇수}(그 해 − 1815, 한글 수). 없으면 1830(「열다섯」).
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const S4 = () => MC.ch1 && MC.ch1.s4u;
+  const snd = (id, o, fb, fo) => { const s = S4(); if (s) return s.snd(id, o, fb, fo); try { MC.sfx.play(id, o); } catch (_) {} return null; };
+  const now = () => performance.now();
+  const q = (MC.cfg && MC.cfg.q) || {};
+  const K = ST.kit20 = { GRAVE: 'ch_p2bt_grave', FERRY: 'ch_p2bt_ferry', YOUTH: 'ch_p2bt_youth', q, air: { kind: null }, pick: {} };
+  K.pickQ = () => (q.pick === 'a' || q.pick === 'b' ? q.pick : null);        // 시험 주소 &pick=a|b — 고름을 건너뛰고 그 갈래로(brt2 · brt3 둘 다)
+  K.yearQ = () => { const y = parseInt(q.year, 10); return y >= 1830 && y <= 1837 ? y : 1830; };
+  // {햇수} = 그 해 − 1815를 한글 수로(12-09 정함 — 1831년 「열여섯」 · 1834년 「열아홉」 · 1837년 「스물두」)
+  K.years = y => ({ 15: '열다섯', 16: '열여섯', 17: '열일곱', 18: '열여덟', 19: '열아홉', 20: '스무', 21: '스물한', 22: '스물두' })[(y || K.yearQ()) - 1815] || '열다섯';
+
+  const hx = c => { const v = parseInt(String(c).slice(1), 16); return [v >> 16 & 255, v >> 8 & 255, v & 255]; };
+  const lerpC = (a, b, k) => { if (typeof a !== 'string' || a[0] !== '#' || a.length !== 7) return a; const A = hx(a), B = hx(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+
+  /* ================================================================ 사람 색 · 석회빛 골목 타일(1부 그림 칸 그대로 · 색만) */
+  function makeSprites() {
+    const D = MC.data && MC.data.sprites, TS = MC.data && MC.data.tilesets; if (!D || !D.spr || !ST.recolor) return;
+    const rc = (from, to, pal, over, skip) => { if (D.spr[to + '_down_0']) return; try { ST.recolor(from, to, pal, over, skip); } catch (e) { console.warn('[p2.kit20] recolor', to, e); } };
+    // 묘지기: 1부 아버지 그림 — 센 머리, 흙 묻은 밤색 조끼 · 거친 베 셔츠 · 짙은 바지
+    rc('ch_father', K.GRAVE, 'p2bt_grave', { h: '#9c968a', H: '#bcb6a8', d: '#6e6a62', s: '#c8946a', S: '#946446', w: '#b8a888', W: '#867a60', c: '#5a4430', C: '#3c2c1e', p: '#3e3830', P: '#2a2620', k: '#22180e' });
+    // 사공(옛 밀수 동무): 1부 절름발이 노인 그림(굽은 등 · 흰 수염) — 수염을 잿빛으로, 겉옷을 짙은 뱃사람 옷으로, 살은 볕에 그을게
+    rc('ch_faria2_limp', K.FERRY, 'p2bt_ferry', { s: '#b88058', S: '#865636', l: '#c89068', h: '#a8a294', H: '#c8c2b4', d: '#7a766c', g: '#b4ae9e', G: '#86806e', c: '#3a3a40', C: '#26262c', x: '#4a3a2a', y: '#5a4a34', Y: '#3a2e20', w: '#8a8270', p: '#3a3430', P: '#26221e', k: '#1e1812' });
+    // 코르시카 사내: 1부 선원 그림 — 검은 모자 · 짙은 밤색 웃옷 · 흰 셔츠 · 그을린 살(이름표 「코르시카 사내」)
+    rc('ch_sailor', K.YOUTH, 'p2bt_youth', { x: '#18161a', X: '#2e2a30', g: '#e4dccb', G: '#a8a090', s: '#c89060', S: '#94643e', b: '#5a3a24', B: '#3c2616', p: '#2e2a28', P: '#1e1a18', k: '#1a120c' });
+    if (TS && TS.town && !TS.p2bt_lime) {
+      // 1부 마을(town) 타일 칸 그대로 · 색표만 밝은 석회빛 쪽으로(집 벽 · 지붕 · 창 · 문은 더, 길 · 풀은 덜). 테두리(o) · 눈(e)은 그대로
+      const palOf = s => (typeof s.pal === 'string' ? D.pals[s.pal] : s.pal);
+      const mix = (pal, k) => { const o = {}; for (const c in pal) o[c] = (c === 'o' || c === 'e') ? pal[c] : lerpC(pal[c], '#efe8d6', k); return o; };
+      const copy = (src, k) => {
+        const nn = 'p2bt_' + src; if (D.spr[nn]) return nn;
+        const s = D.spr[src]; if (!s || !s.rows) return src;
+        const pn = 'p2bt_lime_' + src;
+        if (!D.pals[pn]) D.pals[pn] = mix(palOf(s) || {}, k);
+        D.spr[nn] = { pal: pn, rows: s.rows.slice() }; return nn;
+      };
+      const tiles = {}, src = TS.town.tiles, HOUSE = '#^WD';
+      for (const ch in src) {
+        const d = Object.assign({}, src[ch]), k = HOUSE.indexOf(ch) >= 0 ? 0.5 : 0.22, rn = n => copy(n, k);
+        if (d.spr) d.spr = Array.isArray(d.spr) ? d.spr.map(rn) : rn(d.spr);
+        if (d.var) d.var = d.var.map(rn); if (d.top) d.top = rn(d.top);
+        tiles[ch] = d;
+      }
+      TS.p2bt_lime = { tiles };
+      try { if (MC.gfx._invalidate) MC.gfx._invalidate(Object.keys(D.spr).filter(k => k.indexOf('p2bt_') === 0)); } catch (_) {}
+    }
+  }
+  K.makeSprites = makeSprites;
+
+  /* ================================================================ p2air20 — 바탕 소리 */
+  //   city = 님 거리(먼 종 · 돌길을 지나는 수레) · road = 해 질 녘 길(바람 · 잎) · river = 론강 기슭(물결 · 갈대 바람 — 개구리 소리는 1부에 없어 뺌) · tavern = 술집(먼 잔 소리 · 기름 등잔 타는 소리)
+  let airIv = 0, airT = {};
+  function airTick() {
+    if (!ST.active || !K.air.kind) return;
+    const t = now(), k = K.air.kind;
+    if (k === 'city') {
+      if (t >= airT.bell) { airT.bell = t + 9000 + Math.random() * 6000; snd('_bell_far', { gain: 0.08, pitch: 0.9 + Math.random() * 0.08 }, 'bell', { gain: 0.03, pitch: 0.7 }); }
+      if (t >= airT.cart) { airT.cart = t + 7000 + Math.random() * 6000; for (let i = 0; i < 4; i++) setTimeout(() => snd('step_street', { gain: 0.025, pitch: 0.55 + Math.random() * 0.05 }), i * 260); }
+    }
+    if ((k === 'road' || k === 'river') && t >= airT.wind) { airT.wind = t + 4200 + Math.random() * 3000; snd('wind_gust', { gain: k === 'river' ? 0.035 : 0.04, pitch: 0.8 + Math.random() * 0.15 }); }
+    if ((k === 'road' || k === 'river') && t >= airT.leaf) { airT.leaf = t + 2600 + Math.random() * 2600; snd('_leaves', { gain: 0.03, pitch: k === 'river' ? 1.2 : 1.0 }, 'cloth_slip', { gain: 0.015, pitch: 1.6 }); }
+    if (k === 'river' && t >= airT.lap) { airT.lap = t + 2200 + Math.random() * 2000; snd('_lap', { gain: 0.04, pitch: 0.8 + Math.random() * 0.1 }, 'wave', { gain: 0.015, pitch: 0.8 }); }
+    if (k === 'tavern') {
+      if (t >= airT.clink) { airT.clink = t + 5000 + Math.random() * 5000; snd('glass_clink', { gain: 0.02, pitch: 0.7 + Math.random() * 0.2 }); }
+      if (t >= airT.fire) { airT.fire = t + 1800 + Math.random() * 1600; snd('_crackle', { gain: 0.012, pitch: 1.3 }); }
+    }
+  }
+  function airOp(c) {
+    K.air.kind = c.kind || null;
+    const t = now(); airT = { bell: t + 1500, cart: t + 3500, wind: t + 800, leaf: t + 1500, lap: t + 600, clink: t + 2500, fire: t + 600 };
+    if (K.air.kind && !airIv) airIv = setInterval(airTick, 120);
+    if (!K.air.kind && airIv) { clearInterval(airIv); airIv = 0; }
+  }
+
+  /* ---------------------------------------------------------------- 정리 · op */
+  ST.kit20Off = () => { airOp({ kind: null }); };
+  { const po = ST.propsOff; ST.propsOff = () => { if (po) po(); ST.kit20Off(); }; }
+  const O = MC.events.ops;
+  O.p2air20 = c => airOp(c || {});
+  O.p2pick20 = c => { if (c && c.k) K.pick[c.k] = c.v || null; };
+  if (MC.events.instant && MC.events.instant.add) for (const k of ['p2air20', 'p2pick20']) MC.events.instant.add(k);
+})(window.MC);
+
+</script>
+<script>/* ==== monte2/src/p2_story_pro20.js ==== */
+// p2_story_pro20.js (v1 12-16 아) — 「베르투치오」 개인 사건 셋: q_pc_bertuccio_brother(님의 문과 담) · q_pc_bertuccio_smuggle(론강의 등불) · q_pc_bertuccio_vendetta(고향 젊은이)
+//   (대본 docs/part2_scenario/대본_세밀판_7_2막개인_12-09.md 283~468줄). 부르는 곳: p2_story.js(P2.story.play · playSeq · ?scene=brt1 · brt2 · brt3 · brt).
+//   님 감옥 장면(ber1 · ber2 — pro12)과 다른 장면이다. 베르투치오 걷는 그림 · 목소리 · 석회빛 담 타일은 pro12 · kit12 것을 그대로 다시 쓴다.
+//   새 틀(op)과 걷는 그림 색 · 석회빛 골목 타일은 p2_story_kit20.js. 끌기 한 번(돌에 새김 · 쪽지 서명)은 자니나 틀 p2drag18(kit18), 길게 누르기(마차 싣기)는 자코포 틀 p2hold19(kit19), 곡 한 마디는 님 감옥 틀 p2mus12(kit12) 그대로.
+// 대사는 대본 글자 그대로(「 / 」 자리 = 줄바꿈 \n). 대사 창이 한 줄 13자라 13자를 넘는 줄은 낱말을 그대로 두고 줄만 더 나눴다(석 줄까지 — 넉 줄이 되는 상자 하나는 대본의 「 / 」 자리에서 둘로).
+//   「>」 줄 · 〔 〕 지시 · 살핌 「→」 뒤 글 · 괄호 지시((코르시카 말) · (백작에게) 등)는 상자가 아니라 움직임 · 소리 · 빛으로. 대본의 [안내]는 안내 띠(p2tip — 문장마다 한 장).
+//   이름표: 백작 가면이 있는 판으로(「백작」, 베르투치오의 부름말 「각하」). 조건 표기는 화면에 내지 않는다. 장면 안에서는 시간이 흐르지 않는다. 보상은 깃발만.
+//   [12-15 사용자 「그림은 되도록 코드로 그리지 않는다」] 이 장면에는 코드로 그린 그림이 없다:
+//     · 맵 = 1부 마르세유 골목(alley) 칸 그대로 + 석회빛 색 사본 타일(kit20 p2bt_lime) · 님 감옥 쪽문 장면의 석회빛 담 타일(kit12 p2o_yard) · 1부 town 타일(보케르 길 — 퐁뒤가르 여관 장면의 큰길 칸 그대로 · 론강 기슭) · 1부 house 타일(술집 — 서막 리보르노 술집 칸 그대로)
+//     · 물건 = 1부 맵 물건 그림(납작한 돌 ob_stone_lid · 바닥 등불 ob_lamp_floor → 꺼진 등 ob_lamp_off · 나룻배 ob_rowboat · 둥근 탁자 · 기름 등잔 ob_lamp_fat · 잔 ob_wine)
+//     · 받아 온 그림 = 포장마차(travel_wagon — kit16이 맵 물건 칸으로 옮긴 p2v_wagon_still, 형태 그대로)
+//     · 사람 = 백작(kit13) · 베르투치오(pro12 — 1부 선원 그림 색) · 묘지기 · 사공 · 코르시카 사내(kit20 — 1부 그림 색만)
+//     · 없는 그림(묘지 담 한 화면 · 「B · 1815」 돌 · 론강 기슭 · 나룻배와 사공 · 천에 싼 총 · 손 인서트)은 그리지 않고 docs/part2_practice/제미나이_요청_앞장면컷_12-16.md 13절(c9_01~)에 적음
+//     · 「B · 1815」 글자는 글 창(초상 · 이름표 없는 창)에 글로만.
+//   [12-13 · 12-15 사용자] 손은 그리지 않는다 — 쇠고리를 쥠 · 돌을 쥔 손 · 손에 입 맞추려 함 · 성호는 걷는 그림의 몸짓(돌아섬 · 작은 뜀) · 소리로.
+//   이벤트 머리말 (p2bt) · 깃발 p2bt. — 앞 장면 머리말 · 깃발과 겹치지 않게(src 전체에서 찾아 없는 것)
+// 맵(모두 save:false):
+//   p2bt_street = 님 성 안 좁은 길(1부 alley 12×24 칸 그대로 · 석회빛 색). 형이 죽은 문 = 1부 골목의 문 칸(3,11), 쇠고리 = 문 옆 벽(4,11) 살핌 자리(그림 없음)
+//   p2bt_wall   = 성 밖 묘지의 담 밑(12×20, kit12 p2o_yard — 석회빛 담 · 풀). 납작한 돌(5,5)
+//   p2bt_road   = 보케르 길 · 닫힌 여관(1막 퐁뒤가르 여관 장면의 큰길 칸 그대로 14×27 — 여관 앞벽 · 문(7,2)). 마차 둘
+//   p2bt_bank   = 보케르와 아를 사이 론강 기슭(12×22, 1부 town — 풀 · 모래 · 물). 강 건너 대답 빛 자리(6,18)
+//   p2bt_tav    = 마르세유 옛 항구 뒤 뱃사람 술집 구석(1부 house 칸 — 서막 술집과 같은 8×7)
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const SPR = (MC.data && MC.data.sprites && MC.data.sprites.spr) || {};
+  const has = n => !!(SPR[n] || SPR[n + '_0'] || SPR[n + '_down_0']);
+  const one = n => (!SPR[n] && !SPR[n + '_down_0'] && SPR[n + '_0']) ? { "sprite": n, "anim": 400 } : { "sprite": n };
+  const sp = (n, fb) => (has(n) ? one(n) : fb && has(fb) ? one(fb) : {});
+
+  /* ---------- 명령 조각(앞 장면과 같은 꼴) ---------- */
+  const SAY = (who, t, face) => Object.assign({ "op": "say", "who": who, "t": t }, face ? { "face": face } : {});
+  const BER = t => SAY("p2_bert", t), CNTS = t => SAY("dantes", t), GRV = t => SAY("p2bt_grave", t), FRY = t => SAY("p2bt_ferry", t), YTH = t => SAY("p2bt_youth", t), GEUL = t => SAY("narr", t);
+  const W = ms => ({ "op": "wait", "ms": ms });
+  const F = f => ({ "flag": f }), NF = f => ({ "not": { "flag": f } }), ANY = a => ({ "any": a }), ALL = a => ({ "all": a });
+  const V = (k, v) => ({ "var": k, "eq": v });
+  const when = (c, t, e) => (e ? { "op": "if", "cond": c, "then": t, "else": e } : { "op": "if", "cond": c, "then": t });
+  const END = { "op": "end" };
+  const CLOSE = { "op": "fade", "to": 0, "ms": 0 };
+  const SET = f => ({ "op": "set", "flag": f });
+  const CALL = ev => ({ "op": "call", "ev": ev });
+  const GLOW = id => ({ "op": "glow", "id": id }), GLOWOFF = id => ({ "op": "glow", "id": id, "off": true });
+  const FACE = (id, dir) => ({ "op": "face", "id": id, "dir": dir });
+  const LOOK = (id, opt) => ({ "op": "p2look", "id": id, "opt": !!opt });
+  const SFX = (id, gain, pitch) => ({ "op": "sfx", "id": id, "gain": gain, "pitch": pitch });
+  const MOVE = (id, path, speed, async) => Object.assign({ "op": "move", "id": id, "path": path, "speed": speed || 300 }, async ? { "async": true } : {});
+  const GOTO = (id, at, face, async) => Object.assign({ "op": "p2goto", "id": id, "at": at }, face ? { "face": face } : {}, async ? { "async": true } : {});
+  const SHOW = (id, v) => ({ "op": "show", "id": id, "v": v !== false });
+  const PLACE = (id, x, y, d) => ({ "op": "place", "id": id, "at": [x, y, d] });
+  const BEAT = n => ({ "op": "p2beat", "n": n });
+  const FADE = (to, ms) => ({ "op": "fade", "to": to, "ms": ms });
+  const MAP = (id, at) => ({ "op": "map", "id": id, "at": at, "trans": "cut" });
+  const HUDOFF = { "op": "hud", "show": false }, LBOFF = { "op": "letterbox", "on": false, "ms": 0 };
+  const LATER = (ms, ev) => ({ "op": "p2later", "ms": ms, "do": [ { "ev": ev } ] });
+  const JUMP = (id, h, ms) => ({ "op": "jump", "id": id, "h": h, "ms": ms || 220 });
+  const ZOOM = (z, at, ms) => Object.assign({ "op": "cam", "zoom": z, "ms": ms != null ? ms : 500 }, at ? { "at": at } : {});
+  const TAP = (id, ms, vr) => Object.assign({ "op": "p2waittap", "id": id, "ms": ms || 30000 }, vr ? { "var": vr } : {});
+  const TIP = t => ({ "op": "p2tip", "t": t });
+  const AMB = (id, db, fade) => ({ "op": "p2act", "do": [ { "amb": { "id": id, "db": db || 0, "fade": fade != null ? fade : 1200, "restart": true } } ] });
+  const AMBOFF = ms => ({ "op": "amb", "id": null, "fade": ms || 800 });
+  const MUS = (fn, args) => ({ "op": "music", "fn": fn, "args": args });
+  const BGM = (id, fade) => ({ "op": "bgm", "id": id, "fade": fade != null ? fade : 1200 });
+  const TO = (grade, ms) => ({ "op": "p2act", "do": [ { "grade": grade, "ms": ms } ] });
+  const LIGHT = o => Object.assign({ "op": "light", "ms": 600 }, o);
+  const AIR = k => ({ "op": "p2air20", "kind": k });
+  const PICK = (k, v) => ({ "op": "p2pick20", "k": k, "v": v });
+  const C = id => '(p2bt)' + id;
+  const CNT = 'ch_p2_count', GRAVE = 'ch_p2bt_grave', FERRY = 'ch_p2bt_ferry', YOUTH = 'ch_p2bt_youth';
+  const AS = spr => ({ "op": "sprite", "id": "player", "sprite": spr });
+  const BERT = { "sprite": "ch_sailor", "pal": "p2o_bert" };                  // 님 감옥 장면의 베르투치오(1부 선원 그림 — 짧은 검은 머리 · 빛바랜 셔츠 · 볕에 탄 살)
+  const WAGON = { "sprite": "p2v_wagon_still" };                              // 받아 온 포장마차 그림(kit16)
+  const GUN = Object.assign(SFX("cannon_far", 0.14, 1.9), { "cap": "멀리서 · 총소리" });   // 대본 p2_gun(아주 멀리) — 2부 소리가 없어 1부 먼 대포를 높고 작게(님 감옥 · 루카와 같은 방식)
+  const OUT = [ FADE(1, 1200), AIR(null), AMBOFF(1000), BGM(null, 1000), W(300), { "op": "p2done" } ];
+  const START = (light) => [ HUDOFF, LBOFF, AS(CNT), FADE(1, 0), { "op": "p2black", "on": false }, ...light, ZOOM(1, null, 0) ];
+
+  /* ---------- 빛 ---------- */
+  const lightOf = (grade, vig, light, tone) => [ { "op": "p2act", "do": [ { "tone": tone || null } ] }, Object.assign({ "op": "grade", "ms": 0 }, grade), { "op": "vignette", "a": vig, "ms": 0 }, Object.assign({ "op": "light", "ms": 0 }, light) ];
+  const STREETL = lightOf({ "sat": 0.95, "tint": "#ffd49a", "ta": 0.16 }, 0.2, { "dark": 0 });                                 // ① 늦은 오후 — 좁은 길에 비스듬한 볕
+  const WALLL = lightOf({ "sat": 1.05, "tint": "#ff8a48", "ta": 0.34 }, 0.32, { "dark": 0.1 }, 'dusk');                               // ① 해 질 녘 — 해가 담 위에 걸림
+  const SUNSET = { "sat": 1.1, "tint": "#ff6a34", "ta": 0.34 };                                                               //   박 3 끝 — 지는 해
+  const ROADL = lightOf({ "sat": 0.95, "tint": "#e06a38", "ta": 0.3 }, 0.24, { "dark": 0.08 }, 'dusk');                      // ② 박 1 해 질 녘 — 여관 덧문에 붉은 볕
+  const BANKL = lightOf({ "sat": 0.55, "tint": "#34426e", "ta": 0.42 }, 0.42, { "dark": 0.86, "r": 34, "at": "lamp", "color": "#ffc070", "flicker": true, "post": false }, 'night');   // ② 박 2 달 없는 밤 — 등불 하나
+  const LAMPL = { "dark": 0.86, "r": 34, "at": "lamp", "color": "#ffc070", "flicker": true };
+  const TAVL = lightOf({ "sat": 0.85, "tint": "#ffb060", "ta": 0.18 }, 0.44, { "dark": 0.62, "r": 64, "at": "lamp", "color": "#ffc070", "flicker": true, "post": false });   // ③ 기름 등잔 하나 · 창밖은 캄캄
+
+  /* ---------- 맵 칸 ---------- */
+  //   담 밑(12×20): ^ # = 석회빛 담(kit12 p2o_yard) · " 풀(무릎까지) · , 흙길 · T 나무
+  const WALLT = [ "^^^^^^^^^^^^", "############", "############", "############", "\"\"\"\"\"\"\"\"\"\"\"\"", "\"\"\"\"\"\"\"\"\"\"\"\"", "\"\"\"\"\"\"\"\"\"\"\"\"",
+    "\"\"\"\",,,,\"\"\"\"", "\"\"\"\",,,,\"\"\"\"", "\"T\"\",,,,\"\"\"T", "\"\"\"\"\",,\"\"\"\"\"", "\"\"\"\"\",,\"\"T\"\"", "\"\"\"\"\"\",,\"\"\"\"", "\"T\"\"\"\",,\"\"\"\"",
+    "\"\"\"\"\"\"\",\"\"T\"", "\"\"\"\"\"\"\",,\"\"\"", "\"\"T\"\"\"\"\",\"\"\"", "\"\"\"\"\"\"\"\",\"\"\"", "\"\"\"\"\"T\"\"\",\"\"", "\"\"\"\"\"\"\"\"\"\"\"\"" ];
+  //   보케르 길(14×27) — 1막 퐁뒤가르 여관 장면의 큰길 칸 그대로(여관 앞벽 · 마당 · 낮은 담 · 흙길 · 운하 · 둑 건너 들판)
+  const ROADT = [ "TT^^^^^^^^^^TT", "TT^^^^^^^^^^TT", 'T"#W#W#D#W##"T', 'T",,,,,,,,,,"T', 'T",,,,,,,,,,"T', 'T",,,,,,,,,,"T', 'T"FFF,,,FFFF"T', ",,,,,,,,,,,,,,", ",,,,,,,,,,,,,,",
+    '"T""""T"""T"""', '""""""""""""""', '"""T""""""""T"', '""""""""""""""', "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", '""""""""""""""', '"T"""T""""T"""',
+    '""""""""""""""', '"""T"""""T""""', '""""""""""""""', 'T"""""T"""""""', '""""""""""T"""', '"""T""""""""""', '""""""""""""""', '"T"""""T"""""T', '""""""""""""""' ];
+  //   론강 기슭(12×22) — 위 갈대(풀) · 흙길(마차) · 모래 물가 · 아래 강물(건너편은 어둠)
+  const BANKT = [ "TT\"\"T\"\"\"T\"TT", "\"\"\"\"\"\"\"\"\"\"\"\"", "\"T\"\",,,,\"\"T\"", "\"\"\",,,,,,\"\"\"", "\"\"\"\",,,,\"\"\"\"", "\"\"\"\"\",,\"\"\"T", "\"T\"\"\"\",,\"\"\"\"", "\"\"\"\"\"\",,\"\"\"\"",
+    ",,,,,,,,,,,,", ",,,,,,,,,,,,", "~~~~~~~~~~~~", "~~~~~~~~~~~~", "~~~~~~~~~~~~", "~~~~~~~~~~~~", "~~~~~~~~~~~~", "~~~~~~~~~~~~", "~~~~~~~~~~~~", "~~~~~~~~~~~~", "~~~~~~~~~~~~", "~~~~~~~~~~~~", "~~~~~~~~~~~~", "~~~~~~~~~~~~" ];
+
+  let installed = false;
+  function install() {
+    if (installed) return; installed = true;
+    const R1 = ST.scenes.reg1 || (ST.wipScenes && ST.wipScenes.reg1);
+    if (R1 && R1.install) R1.install();                                        // 앞 장면들의 화자(narr 등)
+    const B1 = ST.scenes.ber1 || (ST.wipScenes && ST.wipScenes.ber1);
+    if (B1 && B1.install) B1.install();                                        // 님 감옥: 베르투치오 화자(p2_bert) · 걷는 그림 색(p2o_bert) · 석회빛 담 타일(p2o_yard)
+    if (ST.kit13 && ST.kit13.makeSprites) ST.kit13.makeSprites();              // 백작 걷는 그림(ch_p2_count)
+    if (ST.kit16 && ST.kit16.makeSprites) ST.kit16.makeSprites();              // 받아 온 포장마차 그림(p2v_wagon_still)
+    if (ST.kit20 && ST.kit20.makeSprites) ST.kit20.makeSprites();              // 묘지기 · 사공 · 코르시카 사내 색 · 석회빛 골목 타일
+    const SPK = (MC.data && MC.data.speakers) || {}, add = {};
+    if (!SPK.p2bt_grave) add.p2bt_grave = { "name": "묘지기", "portrait": null, "color": "#c8c0a8", "voice": "father" };          // 초상 없음
+    if (!SPK.p2bt_ferry) add.p2bt_ferry = { "name": "사공", "portrait": null, "color": "#b8c0b0", "voice": "sailor" };            // 옛 밀수 동무 — 초상 없음
+    if (!SPK.p2bt_youth) add.p2bt_youth = { "name": "코르시카 사내", "portrait": null, "color": "#d8c0a0", "voice": "sailor" };   // 초상 없음
+    if (!SPK.p2bt_stone) add.p2bt_stone = { "name": null, "portrait": null, "voice": "sys", "text": "#ece6d8" };                  // 돌에 새긴 글자(그림 없이 글로만)
+    if (Object.keys(add).length) MC.addSpeakers(add);
+    const O_ = (id, x, y, spr, o) => Object.assign({ "id": id, "type": "thing", "x": x, "y": y }, typeof spr === 'string' ? { "sprite": spr } : spr || {}, o || {});
+    const NPC = (id, x, y, dir, s, o) => Object.assign({ "id": id, "type": "npc", "x": x, "y": y, "dir": dir }, s, o || {});
+    const TRIG = (id, x, y, ev, cond, w) => Object.assign({ "id": id, "type": "trigger", "x": x, "y": y, "event": ev, "cond": cond }, w ? { "w": w } : {});
+    const M = MC.data.maps;
+    const alley = (M.alley && M.alley.tiles || []).slice();
+    const BASE = { "ui": "act5", "save": false, "banner": false, "landZoom": 2 };
+    const YRS = (ST.kit20 && ST.kit20.years) ? ST.kit20.years() : '열다섯';
+
+    MC.addMaps({
+      /* 님 성 안 좁은 길 — ① 박 1 */
+      "p2bt_street": Object.assign({}, BASE, { "tileset": "p2bt_lime", "vignette": 0.2, "tiles": alley,
+        "spawns": { "default": [5, 21, "up"], "start": [5, 21, "up"] },
+        "objects": [
+          O_('ring', 4, 11, null, { "solid": false, "event": C('ring') }),                            // [살핌: 쇠고리] 문 옆 돌기둥(그림 없음 — 벽 칸 위 살핌 자리)
+          NPC('bert', 5, 20, 'up', BERT, { "solid": false }),
+          TRIG('tdoor', 3, 13, C('door'), ALL([ F('p2bt.w0'), NF('p2bt.door') ]), 4)                  // [걷기: 님의 좁은 길] 끝 — 형이 죽은 문 앞
+        ]
+      }),
+      /* 성 밖 묘지의 담 밑 — ① 박 2 · 3 */
+      "p2bt_wall": Object.assign({}, BASE, { "tileset": "p2o_yard", "vignette": 0.3, "tiles": WALLT,
+        "spawns": { "default": [4, 8, "up"], "start": [4, 8, "up"] },
+        "objects": [
+          O_('foot', 3, 4, null, { "w": 5, "solid": false, "event": C('foot') }),                    // [살핌: 담 밑] 풀만(돌 하나 서 있지 않다)
+          O_('stone', 5, 5, sp('ob_stone_lid', 'ob_flagstone'), { "solid": false, "z": -1 }),         // 담 밑의 납작한 돌(1부 돌 뚜껑 그림)
+          NPC('bert', 6, 7, 'left', BERT, { "solid": false }),
+          NPC('grave', 9, 6, 'left', { "sprite": GRAVE }, { "solid": false })
+        ]
+      }),
+      /* 보케르 길 · 닫힌 여관 — ② 박 1 */
+      "p2bt_road": Object.assign({}, BASE, { "tileset": "town", "vignette": 0.2, "tiles": ROADT,
+        "spawns": { "default": [10, 8, "up"], "start": [10, 8, "up"] },
+        "objects": [
+          O_('inn', 6, 2, null, { "w": 3, "solid": false, "event": C('inn') }),                      // [살핌: 여관] 덧문 · 처마 밑 빈 제비집(그림 없음 — 1부 마을 집 벽 그대로)
+          NPC('wagon1', 4, 7, 'right', WAGON, { "solid": false }), NPC('wagon2', 0, 7, 'right', WAGON, { "solid": false }),
+          NPC('bert', 8, 8, 'right', BERT, { "solid": false })                                         // 고삐를 쥔 베르투치오
+        ]
+      }),
+      /* 론강 기슭 갈대밭 — ② 박 2 */
+      "p2bt_bank": Object.assign({}, BASE, { "tileset": "town", "vignette": 0.42, "tiles": BANKT,
+        "spawns": { "default": [9, 8, "left"], "start": [9, 8, "left"] },
+        "objects": [
+          NPC('wagon1', 5, 3, 'right', WAGON, { "solid": false }),
+          O_('lamp', 3, 9, sp('ob_lamp_floor', 'ob_lamp_fat'), { "solid": false }),                   // 베르투치오의 등불(1부 바닥 등불 — 끄면 꺼진 등)
+          NPC('bert', 3, 8, 'down', BERT, { "solid": false }),
+          O_('far', 6, 19, null, { "solid": false }),                                                  // 강 건너 대답 빛 자리
+          O_('boat', 5, 19, sp('ob_rowboat'), { "w": 2, "solid": false, "z": -1 }),                    // 납작한 나룻배(1부 나룻배 그림)
+          NPC('ferry', 5, 19, 'up', { "sprite": FERRY }, { "solid": false })           // 사공(배에 탄 채 오다가 물가에 내려선다)
+        ]
+      }),
+      /* 마르세유 뱃사람 술집 구석 — ③ (서막 리보르노 술집 칸 그대로) */
+      "p2bt_tav": Object.assign({}, BASE, { "tileset": "house", "edgeFill": false, "camAnchor": "center", "vignette": 0.4,
+        "tiles": [ "^^^^^^^^", "^#W##W#^", "^......^", "^......^", "^......^", "^......^", "^^^D^^^^" ],
+        "spawns": { "default": [2, 3, "right"], "start": [2, 3, "right"] },
+        "objects": [
+          O_('table', 3, 3, sp('ob_table_round'), { "w": 2 }),
+          O_('lamp', 1, 2, sp('ob_lamp_fat')),                                                          // 기름 등잔 하나
+          O_('cup', 3, 3, sp('ob_wine'), { "solid": false, "z": 30 }),                                  // 베르투치오의 잔
+          O_('bundle', 4, 3, null, { "solid": false, "z": 31 }),                                        // 탁자 위 천으로 싼 길쭉한 것(그림 없음 — 살핌 자리)
+          NPC('bert', 5, 3, 'left', BERT, { "event": C('bl') }),
+          NPC('youth', 4, 4, 'up', { "sprite": YOUTH })
+        ]
+      })
+    });
+
+    MC.addEvents({
+      /* ================================================================ q_pc_bertuccio_brother — 님의 문과 담 */
+      /* 들어오는 법: 곳 화면에서 「님」 갈피 → 이야기 예고(종 하나) → 좁은 길 */
+      [C('a1')]: [
+        ...START(STREETL), FACE('player', 'up'),
+        W(300), SFX("_bell_far", 0.3, 1.0), W(900),                               // 이야기 예고
+        BGM(null, 0), AMB("alley", -12, 1200), AIR('city'),                       // 곡 없음 · p2_city(먼 종 · 돌길 마차) — 2부 소리가 없어 1부 골목 바탕 + 먼 종 · 수레
+        FADE(0, 1200), W(300),
+        /* ── 박 1 — 문 ── 〈그 자리〉 */
+        BEAT(1),
+        MOVE('bert', 'U U U U U U U U L L', 560, true),                          // [걷기: 님의 좁은 길 — 베르투치오가 앞서 걷는다]
+        SET('p2bt.w0')
+      ],
+      [C('door')]: [                                                              // > 베르투치오가 낡은 문 앞에서 선다
+        when(F('p2bt.door'), [ END ]),
+        SET('p2bt.door'), GOTO('player', [ 4, 13 ], 'up'), FACE('bert', 'up'), W(700),
+        GLOW('ring'), LATER(30000, C('ring'))
+      ],
+      [C('ring')]: [                                                              // [살핌: 쇠고리] → 녹이 붉게 슬었다. 베르투치오가 그 고리를 쥔다(손 없이 — 돌아섬 · 쇠 소리)
+        when(ANY([ NF('p2bt.door'), F('p2bt.ring') ]), [ END ]),
+        SET('p2bt.ring'), GLOWOFF('ring'), LOOK('ring'), FACE('player', 'up'),
+        ZOOM(2, [ 4, 11.5 ], 800), W(700),
+        FACE('bert', 'right'), SFX("clank", 0.05, 0.6), W(300), SFX("clank", 0.03, 0.55), W(1100),
+        ZOOM(1, null, 600), W(200),
+        BER("형은 이 문을\n두드리다 죽었습니다."),
+        BER("코르시카 연대\n중위였습니다."),
+        BER("1815년,\n황제 편이었고요."),
+        CNTS("누가 그랬소?"),
+        BER("이 길 사람들은\n다 압니다.\n아무도 말을 안 하고요."),
+        CLOSE,
+        /* ── 박 2 — 담 밑 ── 〈이름 없는 자리〉 */
+        FADE(1, 1000), AIR(null), AMBOFF(900), W(300),
+        MAP('p2bt_wall', 'start'), ...WALLL, FACE('player', 'up'),
+        AMB("hush_day", -14, 1200), AIR('city'),
+        FADE(0, 1200), W(300),
+        BEAT(2),
+        FACE('grave', 'left'),
+        GRV("그해 여름 길에서\n죽은 이들은 저 담 밑에\n한데 묻었소."),
+        CLOSE,
+        SET('p2bt.g0'), GLOW('foot'), LATER(30000, C('foot'))
+      ],
+      [C('foot')]: [                                                              // [살핌: 담 밑] → 풀이 무릎까지 자랐다. 돌 하나 서 있지 않다
+        when(ANY([ NF('p2bt.g0'), F('p2bt.foot') ]), [ END ]),
+        SET('p2bt.foot'), GLOWOFF('foot'), LOOK('foot'), FACE('player', 'up'),
+        ZOOM(2, [ 5.5, 4.5 ], 800), SFX("_leaves", 0.05, 0.9), W(700), SFX("wind_gust", 0.04, 0.9), W(900),
+        ZOOM(1, null, 600),
+        // > 베르투치오가 무릎을 꿇는다. 칼을 꺼내 담 밑의 납작한 돌 하나를 집는다(꿇은 그림 없음 — 다가섬 · 옷 소리 · 돌 소리)
+        MOVE('bert', 'U L', 420), FACE('bert', 'up'), SFX("cloth_slip", 0.06, 0.8), W(300), JUMP('bert', 1, 160), W(300),
+        SFX("swing", 0.03, 1.6), W(400), SFX("stone_lift", 0.07, 1.2), W(500),
+        { "op": "p2drag18", "target": "stone", "n": 1, "dir": "right", "sfx": "knife_carve", "gain": 0.12, "last": [ [ "chisel_slip", 0.05, 1.4 ] ], "lastAt": 300, "t": "끌어서 돌에 새긴다" },   // [조작: 돌에 새긴다 — 끌기 한 번] → 칼끝이 돌을 긁는 소리
+        SET('p2bt.carved'),
+        Object.assign(SAY("p2bt_stone", "B · 1815"), { "auto": 2000, "speed": 4 }),   // 「B · 1815」. 획이 깊고 곧다(돌 그림 없음 — 글로만)
+        ZOOM(3, [ 5.5, 5.5 ], 700), SFX("chisel_slip", 0.04, 1.6), W(300), SFX("_leaves", 0.02, 1.4), W(900), ZOOM(1, null, 600),   // 〔손 인서트: 돌을 쥔 손 · 칼끝의 하얀 돌가루〕→ 돌 쪽 3배 당기기 + 가루 소리(손 없음)
+        FACE('bert', 'right'), FACE('player', 'left'),
+        BER("형 무덤 앞에서\n말하겠다고\n신부님께 그랬습니다."),
+        BER("무덤이 없으니\n이 돌 앞에서\n하겠습니다."),
+        /* ── 박 3 — 북쪽 ── 〈닫힌 입〉 */
+        BEAT(3),
+        BER("왕의 검사를\n찾아갔습니다."),
+        BER("황제 편 병사가\n앙갚음을 당했을\n뿐이라더군요."),
+        CLOSE,
+        SFX("creak", 0.04, 0.7), W(250), SFX("step_street", 0.03, 0.55), W(300), SFX("step_street", 0.025, 0.55), W(450),   // 〔쉼 1초 — 묘지 밖으로 수레 하나가 지나간다〕
+        BER("그 사람을\n북쪽까지 쫓았습니다."),
+        BER("……오퇴유."),
+        CLOSE,
+        FACE('bert', 'up'), { "op": "p2mus12", "id": "villefort_dark", "db": -15, "ms": 2600, "fade": 1200 }, W(1400),   // 〔얼굴: pale — 입을 다문다〕(초상 없음 — 돌아섬) 〔음악: villefort_dark 첫 마디 −15dB〕
+        FACE('bert', 'right'),
+        BER("아무것도 아닙니다.\n그 뒤는 신부님께도\n다 못 했습니다."),
+        CLOSE,
+        SET('p2bt.st0'), GLOW('stone'),
+        TAP('stone'),                                                             // [조작: 돌을 세운다] → 백작이 돌을 받아 담에 기대 세운다
+        GLOWOFF('stone'), SFX("stone_lift", 0.06, 1.0), W(200), PLACE('stone', 5, 4), SFX("flagstone", 0.08, 0.9), W(400),
+        TO(SUNSET, 1600), LIGHT({ "dark": 0.14, "r": 60, "at": "stone", "color": "#ff9a50", "flicker": false, "ms": 1600 }), W(1400),   // 「B · 1815」가 지는 해 쪽을 본다
+        SET('p2bt.stood'),
+        CNTS("이 돌은\n그대로 두겠소."),
+        CLOSE,
+        SET('p2bt.auteuil'),                                                      // 보상(깃발만): 약점 조각 「오퇴유의 비밀」(빌포르)
+        SFX("clue", 0.3, 1.0), W(300),
+        TIP("약점 조각 「오퇴유의 비밀」을 얻었다(빌포르)."), TIP("베르투치오가 끝내 말하지 않은 밤이 있다."),
+        W(600),                                                                   // 나가는 법: 담에 기대 세운 돌 → 곳 화면
+        ...OUT
+      ],
+
+      /* ================================================================ q_pc_bertuccio_smuggle — 론강의 등불 */
+      /* 들어오는 법: 지도에서 마차 표지가 L1 위를 갈 때 이야기 예고 → 길 */
+      [C('b1')]: [
+        ...START(ROADL), FACE('player', 'up'),
+        W(300), SFX("_bell_far", 0.3, 1.0), W(900),                               // 이야기 예고
+        BGM("marseille_evening", 0), MUS('duck', [ -6, 900000 ]),                // 〔음악: p2_road −6dB〕 — 2부 곡이 없어 1부 저녁 마르세유(로마 길 장면과 같음)
+        AIR('road'),
+        FADE(0, 1200), W(300),
+        /* ── 박 1 — 닫힌 여관 ── 〈보지 않는 눈〉 */
+        BEAT(1),
+        SFX("step_street", 0.05, 0.7), W(300), SFX("step_street", 0.04, 0.75), W(400),   // > 해 질 녘 보케르 길. 마차 둘
+        SET('p2bt.q0'), GLOW('inn'), LATER(30000, C('inn'))
+      ],
+      [C('inn')]: [                                                               // [살핌: 여관] → 덧문마다 못이 박혀 있다. 처마 밑 제비집이 비었다(그림 없음 — 가까이 · 바람)
+        when(ANY([ NF('p2bt.q0'), F('p2bt.inn') ]), [ END ]),
+        SET('p2bt.inn'), GLOWOFF('inn'), LOOK('inn'), FACE('player', 'up'),
+        ZOOM(2, [ 7.5, 2.5 ], 900), W(500), SFX("wind_gust", 0.05, 0.8), W(500), SFX("creak", 0.03, 1.2), W(1000),
+        ZOOM(1, null, 600), W(200),
+        SET('p2bt.o1w'), GLOW('bert'),
+        TAP('bert', 6000, 'p2bt_o1'),                                             // [살핌(선택): 베르투치오] — 누르지 않으면 넘어간다
+        SET('p2bt.o1d'), GLOWOFF('bert'),
+        when(V('p2bt_o1', 'look'), [                                              // → 여관 쪽으로 고개를 돌리지 않는다. 고삐만 고쳐 쥔다
+          LOOK('bert', true), FACE('player', 'left'), FACE('bert', 'down'), W(500), SFX("_rope", 0.05, 1.1), W(300), SFX("cloth_slip", 0.04, 1.3), W(900)
+        ]),
+        FACE('bert', 'right'), FACE('player', 'left'),
+        BER("각하.\n다음 초소를 안 거치는\n길이 있습니다."),
+        BER("옛 동무들이 다니던\n길입니다.\n강가로 내려가는."),
+        CNTS("그대도\n그 길로 다녔소?"),
+        BER("형이 죽고 나서는\n그 길로만 다녔습니다."),
+        CLOSE,
+        /* ── 박 2 — 등불 셋 ── 〈옛 신호〉 */
+        FADE(1, 1200), BGM(null, 1400), AIR(null), W(400),                        // 곡이 빠지고 강물 · 갈대 바람(개구리 소리는 1부에 없어 뺌)
+        MAP('p2bt_bank', 'start'), ...BANKL, FACE('player', 'left'),
+        AMB("night_sea", -16, 1400), AIR('river'),
+        FADE(0, 1400), W(500),
+        BEAT(2),
+        SET('p2bt.l0'), GLOW('lamp'),
+        TAP('lamp'),                                                              // [조작: 등불 덮개를 세 번 여닫는다] → 빛이 세 번 깜빡인다
+        SFX("hollow_knock", 0.05, 1.7), LIGHT({ "dark": 0.95, "r": 8, "at": "lamp", "ms": 90 }), W(260), SFX("hollow_knock", 0.04, 1.9), LIGHT(Object.assign({}, LAMPL, { "ms": 90 })), SET('p2bt.l1'),
+        TAP('lamp'),
+        SFX("hollow_knock", 0.05, 1.7), LIGHT({ "dark": 0.95, "r": 8, "at": "lamp", "ms": 90 }), W(260), SFX("hollow_knock", 0.04, 1.9), LIGHT(Object.assign({}, LAMPL, { "ms": 90 })), SET('p2bt.l2'),
+        TAP('lamp'),
+        SFX("hollow_knock", 0.05, 1.7), LIGHT({ "dark": 0.95, "r": 8, "at": "lamp", "ms": 90 }), W(260), SFX("hollow_knock", 0.04, 1.9), LIGHT(Object.assign({}, LAMPL, { "ms": 90 })),
+        GLOWOFF('lamp'), SET('p2bt.l3'),
+        FACE('player', 'down'), FACE('bert', 'down'), W(2000),                    // 〔쉼 2초〕
+        ZOOM(1, [ 6, 15 ], 900), W(500),                                          // 강 건너에서 작은 빛이 두 번
+        LIGHT({ "dark": 0.93, "r": 7, "at": "far", "color": "#ffc070", "ms": 120 }), W(380), LIGHT({ "dark": 0.95, "r": 2, "at": "far", "ms": 120 }), W(300),
+        LIGHT({ "dark": 0.93, "r": 7, "at": "far", "color": "#ffc070", "ms": 120 }), W(380), LIGHT({ "dark": 0.95, "r": 2, "at": "far", "ms": 120 }), W(500),
+        LIGHT(Object.assign({}, LAMPL, { "ms": 400 })), ZOOM(1, null, 700),
+        SFX("_oar", 0.05, 0.8), MOVE('boat', 'U U U U U U U U U', 640, true), MOVE('ferry', 'U U U U U U U U U', 640, true), W(1500),   // 〔소리: 장대가 물을 밀고 다가온다〕
+        SFX("_oar", 0.05, 0.85), W(1900), SFX("_oar", 0.06, 0.8), W(2200), SFX("hollow_knock", 0.05, 0.8), W(400),
+        MOVE('ferry', 'U L', 420), FACE('ferry', 'left'),                       // 사공이 물가에 내려선다
+        // > 납작한 나룻배. 늙은 사공이 등불을 들어 베르투치오의 얼굴을 비춘다
+        LIGHT({ "dark": 0.84, "r": 40, "at": "bert", "color": "#ffc070", "flicker": true, "ms": 600 }), W(700),
+        FRY("조반니?\n살아 있었나."),
+        BER("님에 갇혀 있었네.\n여관 일로."),
+        CLOSE,
+        FACE('ferry', 'right'), W(400),                                           // (백작을 턱으로 가리키며)
+        FRY("이 양반이\n짐 주인인가?"),
+        FACE('ferry', 'left'),
+        FRY("세관은 운하만 지키오.\n강은 아직 우리 거요."),
+        CLOSE,
+        FACE('player', 'left'), W(600),
+        when(F('p2bt.pa'), [ CALL(C('ra')) ], [ when(F('p2bt.pb'), [ CALL(C('rb')) ], [
+          { "op": "choice", "var": "p2bt_smuggle", "opts": [                        // [고름: 「이 길을 쓴다」 / 「큰길로 간다」]
+            { "t": "이 길을 쓴다", "do": [ CALL(C('ra')) ] },
+            { "t": "큰길로 간다", "do": [ CALL(C('rb')) ] }
+          ] }
+        ]) ])
+      ],
+      [C('ra')]: [                                                                // 〈가〉 이 길을 쓴다
+        PICK('smuggle', 'a'), FACE('player', 'left'),
+        CNTS("이 길로 가시오.\n삯은 그대가 정하시오."),
+        CLOSE,
+        { "op": "p2hold19", "target": "boat", "ms": 2400, "sfx": "creak", "end": [ "thud", 0.1, 0.7 ], "t": "누른 채 마차를 나룻배에 싣는다" },   // [조작: 마차를 나룻배에 싣는다 — 길게 누르기] → 널빤지가 삐걱이고
+        MOVE('ferry', 'R D', 360), SHOW('ferry', false), SFX("hollow_knock", 0.04, 0.9),   // 사공이 배에 오른다(물 칸에서는 사람 그림이 잠겨 보여 감춤)
+        MOVE('wagon1', 'D D D D D D', 480), SFX("thud", 0.08, 0.75), W(300),   // 바퀴가 배에 오른다(화면은 여기까지 — 대본 끝 2절)
+        SFX("_oar", 0.06, 0.8), W(400), MOVE('boat', 'D', 900, true), MOVE('wagon1', 'D', 900, true), W(1200),   // 사공의 장대가 강바닥을 민다
+        SET('p2bt.rhone_route'),                                                  // 보상(깃발만): 육로 세관 위험 내림
+        SFX("clue", 0.3, 1.0), W(300),
+        TIP("마차 무리가 론강 길을 알게 되었다."), TIP("프랑스 육로에서 세관에 걸릴 일이 줄어든다."),
+        W(300), MOVE('boat', 'D D D', 900, true), MOVE('wagon1', 'D D D', 900, true), SFX("_oar", 0.05, 0.85), W(1600),   // 나가는 법: 나룻배가 강 가운데로 나간다 → 지도
+        ...OUT
+      ],
+      [C('rb')]: [                                                                // 〈나〉 큰길로 간다
+        PICK('smuggle', 'b'), FACE('player', 'left'),
+        CNTS("큰길로\n가겠소."),
+        BER("예, 각하."),
+        CLOSE, FACE('player', 'down'),
+        FRY("부자 나리는\n세관도 손님\n대접하는구려."),
+        CLOSE,
+        SET('p2bt.off0'), GLOW('lamp'),
+        TAP('lamp'),                                                              // [조작: 등불을 끈다] → 베르투치오가 덮개를 닫는다
+        GLOWOFF('lamp'), SFX("hollow_knock", 0.06, 1.5), SFX("candle_out", 0.08, 0.9),
+        { "op": "sprite", "id": "lamp", "sprite": has('ob_lamp_off_0') ? 'ob_lamp_off_0' : 'ob_lamp_off' },
+        LIGHT({ "dark": 0.95, "r": 10, "at": "player", "flicker": false, "ms": 300 }), W(400),
+        MOVE('ferry', 'R D', 420), SHOW('ferry', false), SFX("hollow_knock", 0.04, 0.9),
+        SFX("_oar", 0.05, 0.8), MOVE('boat', 'D D D D D', 800, true), W(1800), SFX("_oar", 0.03, 0.85), W(1600),   // 나룻배가 어둠 속으로 물러간다
+        SET('p2bt.highroad'),                                                     // 보상: 바뀜 없음
+        ...OUT
+      ],
+
+      /* ================================================================ q_pc_bertuccio_vendetta — 고향 젊은이 */
+      /* 들어오는 법: 곳 화면에서 이야기 예고 → 술집 구석 */
+      [C('c1')]: [
+        ...START(TAVL), ZOOM(1, null, 0), FACE('player', 'right'),
+        W(300), SFX("_bell_far", 0.3, 1.0), W(900),                               // 이야기 예고
+        BGM(null, 0), AMB("feast_crowd", -22, 1200), AIR('tavern'),               // 곡 없음 · p2_city를 실내 웅성으로 — 1부 사람 웅성을 아주 낮게
+        FADE(0, 1200), W(300),
+        /* ── 박 1 — 젊은이 ── 〈남의 맹세〉 */
+        BEAT(1),
+        FACE('youth', 'left'), W(400),                                            // > 젊은 사내가 모자를 쥐고 서 있다
+        YTH("조반니 아저씨.\n로리아노 윗마을\n사람입니다."),
+        YTH("아버지가 지난봄에\n총에 맞았습니다."),
+        YTH("쏜 자는 사르데냐로\n건너갔답니다."),
+        CLOSE,
+        SET('p2bt.y0'), GLOW('bundle'), LATER(30000, C('bundle'))
+      ],
+      [C('bundle')]: [                                                            // [살핌: 천으로 싼 것] → 사내가 천을 젖힌다. 새 총. 개머리에 기름이 번들거린다(그림 없음 — 가까이 · 천 · 쇠 소리)
+        when(ANY([ NF('p2bt.y0'), F('p2bt.bundle') ]), [ END ]),
+        SET('p2bt.bundle'), GLOWOFF('bundle'), LOOK('bundle'),
+        FACE('youth', 'up'), ZOOM(3, [ 4.5, 3.5 ], 700), W(300),
+        SFX("cloth_slip", 0.07, 0.9), W(400), SFX("clank", 0.05, 1.3), W(1300),
+        ZOOM(1, null, 500), FACE('youth', 'left'),
+        SET('p2bt.o2w'), GLOW('youth'),
+        TAP('youth', 6000, 'p2bt_o2'),                                            // [살핌(선택): 사내의 손] — 누르지 않으면 넘어간다
+        SET('p2bt.o2d'), GLOWOFF('youth'),
+        when(V('p2bt_o2', 'look'), [                                              // → 손바닥이 매끈하다. 굳은살 하나 없다(손 그림 없음 — 가까이만)
+          LOOK('youth', true), ZOOM(4, [ 4.5, 4.6 ], 600), W(1500), ZOOM(1, null, 500)
+        ]),
+        YTH("배 한 자리면 돼요.\n아저씨 주인은\n배가 많다면서요."),
+        CLOSE,
+        /* ── 박 2 — 아저씨도 ── 〈거울〉 */
+        BEAT(2),
+        FACE('bert', 'left'),                                                     // (백작에게)
+        BER("제 고향 사람입니다.\n각하께서 정하십시오."),
+        CLOSE, FACE('youth', 'right'),
+        YTH("아저씨도 맹세했다면서요.\n왕의 검사한테."),
+        CLOSE,
+        FACE('bert', 'down'), W(1500),                                            // 〔얼굴: 베르투치오 pale〕(초상 없음 — 고개를 떨굼) 〔쉼 1.5초〕
+        SET('p2bt.b0'), GLOW('bert'), LATER(30000, C('bl'))
+      ],
+      [C('bl')]: [                                                                // [살핌: 베르투치오] → 잔을 든다. 마시지 않고 내려놓는다(잔 소리 둘)
+        when(ANY([ NF('p2bt.b0'), F('p2bt.bl') ]), [ END ]),
+        SET('p2bt.bl'), GLOWOFF('bert'), LOOK('bert'),
+        SFX("glass_clink", 0.04, 1.1), JUMP('bert', 1, 160), W(1400), SFX("glass_clink", 0.05, 0.85), W(800),
+        FACE('player', 'right'),
+        when(F('p2bt.pa'), [ CALL(C('va')) ], [ when(F('p2bt.pb'), [ CALL(C('vb')) ], [
+          { "op": "choice", "var": "p2bt_vendetta", "opts": [                       // [고름: 「배를 내준다」 / 「말린다」] (기록 rc_vendetta = helped / stopped)
+            { "t": "배를 내준다", "do": [ CALL(C('va')) ] },
+            { "t": "말린다", "do": [ CALL(C('vb')) ] }
+          ] }
+        ]) ])
+      ],
+      [C('va')]: [                                                                // 〈가〉 배를 내준다
+        PICK('vendetta', 'a'), SET('p2bt.vendetta_helped'),                       // 기록 rc_vendetta = helped(깃발만)
+        CNTS("사르데냐 가는 배가\n모레 떠나오."),
+        CLOSE, FACE('bert', 'down'),                                              // (사내에게)
+        BER("모레 새벽,\n고물 짐칸이다."),
+        CLOSE,
+        MOVE('youth', 'R', 320), FACE('youth', 'up'), W(300), FACE('bert', 'up'), SFX("cloth_slip", 0.05, 1.4), W(700),   // > 사내가 베르투치오의 손에 입을 맞추려 한다. 베르투치오가 손을 뺀다(손 없이 — 돌아섬)
+        MOVE('youth', 'L', 320), FACE('youth', 'up'), FACE('bert', 'left'), W(300),
+        { "op": "p2drag18", "target": "table", "n": 1, "dir": "right", "sfx": "quill", "gain": 0.1, "last": [ [ "paper_land", 0.05, 1.1 ] ], "lastAt": 300, "t": "끌어서 쪽지에 서명한다" },   // [조작: 선장에게 줄 쪽지에 서명한다 — 한 번 긋기] → 펜 소리
+        SET('p2bt.signed'),
+        SFX("cloth_slip", 0.05, 1.2), W(300), SFX("cloth_slip", 0.05, 0.9), W(500),   // 사내가 쪽지를 품에 넣고 총을 다시 천에 싼다
+        MOVE('youth', 'L D', 360), SHOW('youth', false), SFX("door_wood", 0.06, 1.0), W(400),
+        FADE(1, 900), W(500),
+        GUN, GEUL("석 달 뒤, 사르데냐에서\n총소리가 한 번 났다는\n말이 돌았다."),   // 〈가〉 끝의 소식 글 위로 먼 총소리 하나
+        CLOSE, FADE(0, 900), W(300),
+        SET('p2bt.n0'), GLOW('bert'),
+        TAP('bert'),                                                              // [살핌: 베르투치오] → 베르투치오가 성호를 한 번 긋는다(손 없이 — 고개 · 옷 소리)
+        GLOWOFF('bert'), LOOK('bert2'),
+        FACE('bert', 'down'), W(300), SFX("cloth_slip", 0.04, 1.3), W(250), SFX("cloth_slip", 0.04, 1.5), W(900), FACE('bert', 'left'), W(600),
+        ...OUT                                                                    // 나가는 법: 베르투치오의 몸짓 → 곳 화면
+      ],
+      [C('vb')]: [                                                                // 〈나〉 말린다
+        PICK('vendetta', 'b'), SET('p2bt.vendetta_stopped'),                      // 기록 rc_vendetta = stopped(깃발만)
+        FACE('player', 'right'),                                                  // (사내에게)
+        CNTS("제 배에는\n그 총을 싣지 않습니다."),
+        YTH("그럼 아저씨는요?\n아저씨는 맹세를\n버렸어요?"),
+        CLOSE, W(1500),                                                           // 〔쉼 1.5초〕
+        FACE('bert', 'down'),
+        BER("못 버렸다.\n" + YRS + " 해째\n지고 다닌다."),                         // {햇수} = 그 해 − 1815(한글 수 — 시험 주소 &year=, 없으면 1830 「열다섯」)
+        BER("그동안 형수 혼자\n집을 지켰다."),
+        CLOSE,
+        MOVE('youth', 'L D', 420), FACE('youth', 'up'), W(900), SHOW('youth', false), SFX("door_wood", 0.06, 1.0), W(500),   // > 사내가 총을 천째 끌어안고 나간다. 문 앞에서 한 번 돌아본다
+        SET('p2bt.n1'), GLOW('bert'),
+        TAP('bert'),                                                              // [살핌: 베르투치오] → 문 쪽을 오래 본다. 그리고 백작을 본다. 말은 없다
+        GLOWOFF('bert'), LOOK('bert2'),
+        FACE('bert', 'down'), W(2200), FACE('bert', 'left'), W(1600),
+        ...OUT
+      ]
+    });
+  }
+
+  function stateBase(name, spr, flags, year) {
+    const st = MC.game.newState();
+    st.name = '에드몽'; st.dispName = name; st.year = year || 1830; st.act = 5;
+    st.vars.growth = 6; st.vars.dantesLook = 'd5';
+    st.vars.introSeen = 'dantes,jacopo,captain,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand'; st.vars.roleSeen = 'jacopo,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand';
+    for (const f of flags || []) st.flags[f] = true;
+    try { st.pspr = MC.data.sprites.spr[spr + '_down_0'] ? spr : MC.ch1.growth.sprite(6); } catch (_) {}
+    return st;
+  }
+  const K = () => ST.kit20 || { pickQ: () => null, yearQ: () => 1830 };
+  const pickFlags = () => { const v = K().pickQ && K().pickQ(); return v === 'a' ? [ 'p2bt.pa' ] : v === 'b' ? [ 'p2bt.pb' ] : []; };   // 시험 주소 &pick=a|b — 고름을 건너뛰고 그 갈래로
+
+  ST.add('brt1', {
+    title: 'q_pc_bertuccio_brother 베르투치오 ① 님의 문과 담', short: '님의 문과 담',
+    map: 'p2bt_street', at: 'start', start: C('a1'),
+    install, state: () => { install(); return stateBase('백작', CNT, [], K().yearQ()); },
+    optTotal: 0,
+    estimate: '약 2.0분', estimateAll: '2.0분'                                  // 대본 「상자 13 · 조작 5 · 약 2.0분」
+  });
+  ST.add('brt2', {
+    title: 'q_pc_bertuccio_smuggle 베르투치오 ② 론강의 등불', short: '론강의 등불',
+    map: 'p2bt_road', at: 'start', start: C('b1'),
+    install, state: () => { install(); return stateBase('백작', CNT, pickFlags(), K().yearQ()); },
+    optTotal: 1,                                                               // 선택 살핌: 베르투치오(여관 쪽을 안 봄)
+    estimate: '약 1.6분', estimateAll: '1.6분'                                  // 대본 「상자 9(〈가〉, 〈나〉는 11) · 조작 4 · 약 1.5분(〈나〉 약 1.6분)」
+  });
+  ST.add('brt3', {
+    title: 'q_pc_bertuccio_vendetta 베르투치오 ③ 고향 젊은이', short: '고향 젊은이',
+    map: 'p2bt_tav', at: 'start', start: C('c1'),
+    install, state: () => { install(); return stateBase('백작', CNT, pickFlags(), K().yearQ()); },
+    optTotal: 1,                                                               // 선택 살핌: 사내의 손
+    estimate: '약 1.6분', estimateAll: '1.6분'                                  // 대본 「상자 10(〈나〉, 〈가〉는 9) · 조작 4(〈가〉 5) · 약 1.5분(〈가〉 약 1.6분)」
+  });
+})(window.MC);
+
+</script>
 <script>/* ==== monte2/src/p2_story_guide.js ==== */
 // p2_story_guide.js (v1 12-09 라) — 이야기 장면 진행 안내: 지금 할 일 한 줄 · 꼭 볼 것의 금빛 표시 · 선택 살핌의 흐린 반짝임 · 기다리는 대목의 「다음」 단추 · 처음 한 번 설명 상자.
 // 모든 이야기 장면이 함께 쓴다. 장면마다 다른 것은 아래 SCENES 표(할 일 글 · 선택 살핌 목록)만 — 새 장면을 넣으면 표에 한 칸을 더한다.
@@ -115698,6 +116290,30 @@ window.P2_ART = {
       opt: id => (id === 'sea' && F('p2jc.s0') && !F('p2jc.sd')) ? 1 : 0,
       wait: { seat: '눌러서 곁에 앉는다', sea: '바다를 본다 · 누르면 넘어간다' }
     },
+    // [12-16 아] 「베르투치오」(pro20). ① 좁은 길 걷기 → 쇠고리 → 담 밑 → 돌에 새김(끌기) → 돌을 세움
+    brt1: {
+      free() {
+        if (F('p2bt.w0') && !F('p2bt.door')) return { t: '베르투치오를 따라 문 앞으로 간다', at: [4, 13] };
+        return null;
+      },
+      order: ['ring', 'foot', 'stone'],
+      opt: () => false,
+      wait: { stone: '눌러서 돌을 세운다' }
+    },
+    // ② 닫힌 여관 → 베르투치오(선택 — 누르지 않으면 넘어감) → 등불 덮개 셋 → 고름 → 〈가〉 누른 채 싣기 / 〈나〉 등불을 끔
+    brt2: {
+      free() { return null; },
+      order: ['inn', 'lamp'],
+      opt: id => (id === 'bert' && F('p2bt.o1w') && !F('p2bt.o1d')) ? 1 : 0,
+      wait: { bert: '베르투치오를 본다 · 누르면 넘어간다', lamp: () => (F('p2bt.off0') ? '눌러서 등불을 끈다' : F('p2bt.l2') ? '눌러서 덮개를 한 번 더 여닫는다' : F('p2bt.l1') ? '눌러서 덮개를 다시 여닫는다' : '눌러서 등불 덮개를 여닫는다') }
+    },
+    // ③ 천으로 싼 것 → 사내의 손(선택) → 베르투치오 → 고름 → 〈가〉 서명(끌기) · 베르투치오 / 〈나〉 베르투치오
+    brt3: {
+      free() { return null; },
+      order: ['bundle', 'bert'],
+      opt: id => (id === 'youth' && F('p2bt.o2w') && !F('p2bt.o2d')) ? 1 : 0,
+      wait: { youth: '사내의 손을 본다 · 누르면 넘어간다', bert: '베르투치오를 본다' }
+    },
     ber2: {
       free() {
         if (F('p2o.down') && !F('p2o.judge')) return { t: '간수를 따라 내려간다', at: [3, 15] };
@@ -116162,7 +116778,7 @@ window.P2_ART = {
     // [12-09 가] 주소 ?scene=amelie: 장사 화면 대신 그 이야기 장면부터(P2.story — p2_story.js). 끝나면 장사 화면으로. [12-09 나] barber · dawn · pro(셋을 이어서) · [12-10 다] diamonds · jacopo · yacht · a1(셋을 이어서) · [12-10 마] catalan · a1(일곱을 이어서) · [12-10 바] inn1~inn4 · inn(넷을 이어서)
     let scene = null; try { scene = new URLSearchParams(location.search).get('scene'); } catch (_) {}
     const root = () => { MC.scene.push(P2.root); try { MC.gfx.landCheck(); } catch (_) {} };
-    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali' || scene === 'vam' || scene === 'hay' || scene === 'jan' || scene === 'jac')) P2.story.open(scene, root); else root(); };
+    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali' || scene === 'vam' || scene === 'hay' || scene === 'jan' || scene === 'jac' || scene === 'brt')) P2.story.open(scene, root); else root(); };
     (P2.ui.fontsReady || Promise.resolve()).then(go, go);
   };
 })(window.MC);
