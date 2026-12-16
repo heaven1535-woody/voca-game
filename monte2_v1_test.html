@@ -92011,7 +92011,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-16 처 (받은 그림 넣기 — 로마 컷 · 얼굴 셋)';
+  P2.BUILD = '연습판 v1 · 12-16 커 (로마: 지하 묘지 — 벗이 아닌 판)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -95649,7 +95649,8 @@ window.P2_ART = {
   //   [12-16 고] + cat1 · cat2(「로마 1838」 대본 ⑧ 지하 묘지 — 아피아 길 · 지하 묘지 〈가〉 벗인 판, pro28). 벗이 아닌 판(&vampa=handed|none)은 〈나〉가 아직 없어 cat1에서 끝남(ST.rmSeq)
   //   [12-16 노] + cmp1(「로마 1838」 대본 ⑧ 마지막 — 약속, pro29). 벗이 아닌 판은 〈나〉가 없어 지금처럼 cat1에서 끝남 — cmp1도 벗인 판에서만 이어짐(박 1은 〈나〉 이긴 · 진 판 글까지 들어 있음)
   ST.orderRm = ['frz', 'rmi1', 'rmi2', 'exe1', 'exe2', 'crn1', 'crn2', 'cat1', 'cat2', 'cmp1'];
-  ST.rmSeq = () => ST.orderRm.filter(id => ST.scenes[id] && !((id === 'cat2' || id === 'cmp1') && ST.kit25 && ST.kit25.vampa && ST.kit25.vampa() !== 'freed'));
+  //   [12-16 모] + cat2n(〈나〉 벗이 아닌 판, pro30). &vampa=handed|none이면 cat2 자리에 cat2n → cmp1까지 이어짐(진 판은 ST.kit30.paid → cmp1 깃발 p2cp.paid)
+  ST.rmSeq = () => { const nf = !!(ST.kit25 && ST.kit25.vampa && ST.kit25.vampa() !== 'freed'); return ST.orderRm.map(id => (nf && id === 'cat2') ? 'cat2n' : id).filter(id => ST.scenes[id]); };
   // [12-10 차] 고르는 화면 · 주소에서 sep3 · sep를 열면 ST.sepPick — 결말 첫 화면이 기본 결말 ㄱ + 은혜 둘(코클레스 · 페늘롱)을 보인다(kit11 endInfo · 주소 &end= &grace=가 먼저). 장면이 끝나면 내림
   ST.open = function (name, back) {
     ST.sepPick = name === 'sep' || name === 'sep3';
@@ -120915,7 +120916,7 @@ window.P2_ART = {
 //   [묘지] 뼈 · 주검은 대본이 적지 않아 두지 않았다 — 「벽마다 관을 넣던 구멍」만(1부 벽 구멍 타일 n).
 //   갈래(시험 주소 kit25 머리말 — &vampa=freed|handed|none · &paris5=0):
 //     catacomb_1 = 늘(세 갈래 모두). 박 2 페피노의 말 · 박 3 백작의 사람들(rc_paris5 — &paris5=0이면 모이지 않고 「소리 없이 따라오시오」도 없음) · 박 4 알리가 남는지가 갈래.
-//     catacomb_2 = 이번에는 〈가〉(벗인 판)만. 벗이 아닌 판(handed · none)은 〈나〉(싸움)가 아직 없어 이어 보기가 catacomb_1에서 끝난다(p2_story.js orderRm 거름 — 화면 글 없음).
+//     catacomb_2 = 여기는 〈가〉(벗인 판)만. 벗이 아닌 판(handed · none)은 〈나〉 = pro30 cat2n(12-16 모 — 이어 보기에서 cat2 자리에 들어감, p2_story.js ST.rmSeq).
 //     박 4 「손」은 세 갈래가 함께 쓰는 박이라 ST.kit28.handBeat(o)로 떼어 두었다 — 〈나〉를 넣는 담당은 이 조각을 같은 맵(p2ct_cata)에서 다시 부른다(머리말 아래 handBeat 주석).
 //   이벤트 머리말 (p2ct) · 깃발 p2ct. — 앞 장면 머리말 · 깃발과 겹치지 않게(src 전체에서 찾아 없는 것). 이벤트 이름 끝에 장면 번호(1 · 2).
 // 맵(모두 save:false):
@@ -121332,6 +121333,7 @@ window.P2_ART = {
     //   o.book    = 밤파의 책 대답 줄(〈가〉 「카이사르.\n두 번째 읽는 중이오.」 · 〈나〉 이김 「카이사르.\n오늘은 다 못 읽겠소.」) | null(진 판 — 책 두 상자 없음)
     //   o.cig     = true | false — 담배를 밤파의 횃불에 붙인다(진 판에는 대본이 적지 않음 — 다음 담당이 대본을 보고 정함)
     //   o.farewell = { at:[x,y] 계단 위 자리 } | null — 밤파가 입구까지 앞장서 모자를 벗고 「언제든 또 오시오」 · 곡 네 마디(〈가〉만)
+    //   o.watchCut = 받은 시계 컷 key(시계를 살폈을 때 한 화면 — 12-16 모 〈나〉 진 판)
     //   o.after   = 명령 배열 — 박 4 끝에 덧붙임(〈나〉 진 판의 「대신:」 줄들)
     //   깃발 p2ct.o3w · o3d · 값 p2ct_o3(알베르의 시계 살핌) — guide opt에 등록됨.
     const handBeat = o => {
@@ -121351,7 +121353,7 @@ window.P2_ART = {
       if (o.watch) ops.push(
         SET('p2ct.o3w'), GLOW('al'), TAP('al', 6000, 'p2ct_o3'), SET('p2ct.o3d'), GLOWOFF('al'),   // [살핌(선택): 알베르의 시계]
         when(V('p2ct_o3', 'look'), [
-          LOOK('watch2', true), ZOOM(3, null, 400), SFX("_tick", 0.08, 0.9), W(500), SFX("_tick", 0.08, 0.9), W(700), ZOOM(2.4, null, 400),   // → 한 시 반 / 여섯 시 십 분 전(시계 컷은 요청 c20_12)
+          LOOK('watch2', true), ZOOM(3, null, 400), SFX("_tick", 0.08, 0.9), W(500), SFX("_tick", 0.08, 0.9), W(700), ...(o.watchCut ? [ { "op": "p2artcut", "key": o.watchCut, "ms": 2400 } ] : []), ZOOM(2.4, null, 400),   // [12-16 모] o.watchCut = 받은 시계 컷(〈나〉 진 판 cut_a3_watch_650) → 한 시 반 / 여섯 시 십 분 전(시계 컷은 요청 c20_12)
           ...(o.watch === '반' ? [ AL("브라차노 공작 무도회에\n아직 늦지 않았네."), CLOSE ] : [])
         ]));
       if (o.cig) ops.push(                                                     // > 알베르가 밤파의 횃불에 담배를 붙인다
@@ -121454,7 +121456,7 @@ window.P2_ART = {
 //     · 맵 = 1부 indoor 타일 — 응접실은 pro26 p2ex_parlor와 같은 칸(아침상 대신 창가 책상), 복도는 pro25 p2rm_hall과 같은 칸(파스트리니 여관 이층 — 맞은편 문 = 백작의 문)
 //     · 물건 = 1부 맵 물건(책상 · 볕줄 · 내려가는 계단) · 받아 둔 벽시계(p2o_wclock). 명함 · 수첩 · 손 인서트 · 컷 cm2_a3_compact는 받은 그림이 없어 넘어감(요청 c21_*).
 //   갈래: 박 1만 지하 묘지 결과로 둘 — 벗인 판 · 이긴 판(기본) / 진 판(깃발 p2cp.paid — 〈나〉 진 판을 넣는 담당이 세운다, 시험 주소 &paid=1).
-//     이어 보기 「로마 1838」에서는 벗인 판에서만 cat2 뒤에 이어진다(ST.rmSeq — 벗이 아닌 판은 〈나〉가 없어 cat1에서 끝남).
+//     이어 보기 「로마 1838」에서는 cat2(벗인 판) · cat2n(〈나〉 벗이 아닌 판, pro30) 뒤에 이어진다(ST.rmSeq). 〈나〉 진 판은 ST.kit30.takePaid()로 p2cp.paid를 세움(12-16 모).
 //   이벤트 머리말 (p2cp) · 깃발 p2cp. — src 전체에서 찾아 없는 것. 이벤트 이름 끝에 장면 번호(1).
 // 맵(모두 save:false):
 //   p2cp_parlor = 백작의 응접실(1부 indoor 11×10): 높은 창 둘(2,1 · 8,1) · 창가 책상(7~8,2) · 들어오는 문(5,7) · 복도(5,8~9)
@@ -121685,7 +121687,7 @@ window.P2_ART = {
   const startFlags = () => {                                                   // 시험 주소 갈래(kit25 머리말 — &vampa=) · &paid=1 = 〈나〉 진 판(몸값을 냄)
     const K5 = ST.kit25 || null, f = [], q = (MC.cfg && MC.cfg.q) || {};
     if (K5 && K5.vampa) f.push('p2rm.v_' + K5.vampa());
-    if (q.paid === '1') f.push('p2cp.paid');
+    if (q.paid === '1' || (ST.kit30 && ST.kit30.takePaid && ST.kit30.takePaid())) f.push('p2cp.paid');   // [12-16 모] 〈나〉 진 판(pro30)이 넘긴 표
     return f;
   };
 
@@ -121695,6 +121697,304 @@ window.P2_ART = {
     install, state: () => { install(); return stateBase('백작', startFlags()); },
     optTotal: 0,
     estimate: '약 3.6분', estimateAll: '3.6분'                                  // 대본 「상자 28(진 판 — 벗인 · 이긴 판 27, 속 1 포함) · 조작 7 · 약 3.6분」 + 종이 창 2(수첩 · 명함)
+  });
+})(window.MC);
+
+</script>
+<script>/* ==== monte2/src/p2_story_pro30.js ==== */
+// p2_story_pro30.js (v1 12-16 모) — 「로마 1838」 지하 묘지 〈나〉: ev_a3_catacomb_2 〈나〉(벗이 아닌 판 — 옆길 · 싸움 「구출」 앞뒤 · 이김 / 짐)
+//   (대본 docs/part2_scenario/대본_세밀판_8_3막_12-09.md 872~973줄). 부르는 곳: p2_story.js(ST.rmSeq — &vampa=handed|none이면 cat1 → cat2n → cmp1 · ?scene=cat2n).
+//   앞 장면 pro28의 install(맵 p2ct_cata · 사람 그림 · 화자 · 박 4 「손」 조각 ST.kit28.handBeat)을 그대로 이어 쓴다. 새 틀(op)은 p2paid30 하나(아래).
+// 대사는 대본 글자 그대로(「 / 」 자리 = 줄바꿈 \n). 한 줄 13자를 넘으면 띄어쓰기에서 줄만 더 나눴다(백작 「오늘 밤 / 잡아 온 젊은이를 / 데리러 왔습니다.」 — 글자는 그대로).
+//   「>」 줄 · 〔 〕 지시 · 살핌 「→」 뒤 글은 상자가 아니라 걷는 그림 움직임 · 소리 · 빛으로. [안내]는 p2tip(대본의 괄호 속 설계 메모 「값은 ECO」 · 「03 BAT-MP-06 예외」는 화면에 내지 않음).
+//   【누가 걷나】 프란츠(걷기 · 살피는 손). 백작은 dantes 화자(이름표 「백작」). 백작을 조작하는 곳은 없다.
+//   [12-16 사용자 「절차 동작은 애니메이션 컷으로」] 진 판 [조작: 가죽 자루를 건넨다 — 탭]은 누르지 않고 흐른다(백작이 다가섬 · 금화 소리 · 밤파가 무게를 담 — 연속 그림 요청 c22_05).
+//     남긴 조작: [걷기] 옆길로 / [살핌] 밤파(이김) · 백작의 손 / [살핌(선택)] 알베르의 시계.
+//   [12-15 사용자 「그림은 되도록 코드로 그리지 않는다」] 코드로 그린 그림 없음:
+//     · 맵 = pro28 지하 묘지(1부 tunnel 타일)의 칸을 베껴 옆길 한 줄만 더함(p2cn_cata) · pro28 아피아 길(1부 town 타일)의 칸을 베낌(p2cn_dawn — 새벽 빛만)
+//     · 물건 = 1부 맵 물건(계단 · 기름 등잔) · 받아 둔 백작의 마차(p2o_coach) · (진 판 시계 컷은 받은 것이 없음 — cut_a3_watch_650은 코르소 저녁 바탕이라 새벽 아피아 길에 쓰지 않음, 요청 c22_07)
+//   싸움 「구출」 bf_catacomb: 싸움판 데이터가 없다(src 어디에도 bf_catacomb 없음 · 이야기 장면에서 싸움을 여는 op도 없음 — pro16도 대역).
+//     그래서 싸움 자리 = 화면 글 없이 짧은 암전 + 소리(휘파람 · 다섯 통로 발소리 · 큰 싸움 곡 대역 · 공이 · 쇠 · 둔한 소리). 결과는 시험 주소 &bf=win|lose(기본 win).
+//     싸움판을 만들 담당이 볼 연결 자리 = 아래 [C('fight')] (장면_옮기는법_12-09.md 「지하 묘지 〈나〉에서 더한 것」).
+//   [묘지] 폭력 · 피: 대본이 적은 만큼만 — 싸움은 소리만, 다친 사람은 「마차 안」(보이지 않음).
+//   이벤트 머리말 (p2cn) · 깃발 p2cn. — src 전체에서 찾아 없는 것.
+// 맵(모두 save:false):
+//   p2cn_cata = p2ct_cata 칸 + 옆길(계단 아래 왼벽의 낮은 구멍 5,4 → 3열을 따라 내려가 둥근 방 북서 3,17로)
+//   p2cn_dawn = p2ct_appia 칸 그대로(새벽 — 길가의 옛 무덤 8~9,4~5 앞)
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const SPR = (MC.data && MC.data.sprites && MC.data.sprites.spr) || {};
+  const has = n => !!(SPR[n] || SPR[n + '_0'] || SPR[n + '_down_0']);
+  const one = n => (!SPR[n] && !SPR[n + '_down_0'] && SPR[n + '_0']) ? { "sprite": n, "anim": 500 } : { "sprite": n };
+  const sp = (n, fb) => (has(n) ? one(n) : fb && has(fb) ? one(fb) : {});
+  const q = (MC.cfg && MC.cfg.q) || {};
+
+  /* ---------- 진 판 → 약속(cmp1)으로 넘기는 표(장면마다 상태가 따로라 장면 밖에 둔다) ---------- */
+  const K = ST.kit30 = { paid: false };
+  K.takePaid = () => { const v = K.paid; K.paid = false; return v; };     // pro29 cmp1 state()가 한 번 읽고 지움 → 깃발 p2cp.paid
+  MC.events.ops.p2paid30 = () => { K.paid = true; };
+  if (MC.events.instant && MC.events.instant.add) MC.events.instant.add('p2paid30');
+
+  /* ---------- 명령 조각(앞 장면과 같은 꼴) ---------- */
+  const SAY = (who, t, face) => Object.assign({ "op": "say", "who": who, "t": t }, face ? { "face": face } : {});
+  const AL = t => SAY("p2rm_al", t), CNT_ = t => SAY("dantes", t), PEP_ = t => SAY("p2vp_pep", t), VAM = (t, face) => SAY("p2v_vampa", t, face);
+  const W = ms => ({ "op": "wait", "ms": ms });
+  const F = f => ({ "flag": f }), NF = f => ({ "not": { "flag": f } }), ANY = a => ({ "any": a });
+  const when = (c, t, e) => (e ? { "op": "if", "cond": c, "then": t, "else": e } : { "op": "if", "cond": c, "then": t });
+  const END = { "op": "end" };
+  const CLOSE = { "op": "fade", "to": 0, "ms": 0 };
+  const SET = f => ({ "op": "set", "flag": f });
+  const GLOW = id => ({ "op": "glow", "id": id }), GLOWOFF = id => ({ "op": "glow", "id": id, "off": true });
+  const FACE = (id, dir) => ({ "op": "face", "id": id, "dir": dir });
+  const LOOK = (id, opt) => ({ "op": "p2look", "id": id, "opt": !!opt });
+  const SFX = (id, gain, pitch) => ({ "op": "sfx", "id": id, "gain": gain, "pitch": pitch });
+  const GOTO = (id, at, face, async) => Object.assign({ "op": "p2goto", "id": id, "at": at }, face ? { "face": face } : {}, async ? { "async": true } : {});
+  const PLACE = (id, x, y, dir) => ({ "op": "place", "id": id, "at": [ x, y, dir || 'down' ] });
+  const SHOW = (id, v) => ({ "op": "show", "id": id, "v": v !== false });
+  const BEAT = n => ({ "op": "p2beat", "n": n });
+  const FADE = (to, ms) => ({ "op": "fade", "to": to, "ms": ms });
+  const HUDOFF = { "op": "hud", "show": false }, LBOFF = { "op": "letterbox", "on": false, "ms": 0 };
+  const LATER = (ms, ev) => ({ "op": "p2later", "ms": ms, "do": [ { "ev": ev } ] });
+  const JUMP = (id, h, ms) => ({ "op": "jump", "id": id, "h": h, "ms": ms || 220 });
+  const ZOOM = (z, at, ms) => Object.assign({ "op": "cam", "zoom": z, "ms": ms != null ? ms : 500 }, at ? { "at": at } : {});
+  const TAP = (id, ms, vr) => Object.assign({ "op": "p2waittap", "id": id, "ms": ms || 30000 }, vr ? { "var": vr } : {});
+  const AMB = (id, db, fade) => ({ "op": "p2act", "do": [ { "amb": { "id": id, "db": db || 0, "fade": fade != null ? fade : 1200, "restart": true } } ] });
+  const AMBOFF = ms => ({ "op": "amb", "id": null, "fade": ms || 800 });
+  const BGM = (id, fade) => ({ "op": "bgm", "id": id, "fade": fade != null ? fade : 1200 });
+  const MUS = (fn, args) => ({ "op": "music", "fn": fn, "args": args });
+  const LIGHT = (o, ms) => Object.assign({ "op": "light", "ms": ms != null ? ms : 600 }, o);
+  const MAP = (id, at) => ({ "op": "map", "id": id, "at": at, "trans": "cut" });
+  const SPRITE = (id, spr) => ({ "op": "sprite", "id": id, "sprite": spr });
+  const WIND = on => (on ? { "op": "p2air16", "kind": "road", "sheep": false } : { "op": "p2air16", "kind": null });
+  const CATAIR = on => ({ "op": "p2air28", "kind": on ? 'cata' : null });
+  const WHISTLE = () => ({ "op": "p2whistle16", "kind": "signal", "gain": 0.07, "wait": true });   // 밤파의 휘파람(2막 코드 — kit16)
+  const TIP = t => ({ "op": "p2tip", "t": t });                                // [안내]
+  const STEPS = (n, id, gain, pitch, gap) => { const o = []; for (let i = 0; i < n; i++) o.push(SFX(id || "step_stone", gain || 0.04, (pitch || 0.9) + (i % 2) * 0.05), W(gap || 300)); return o; };
+  const C = id => '(p2cn)' + id;
+  const AIROFF = [ WIND(false), CATAIR(false), { "op": "p2air27", "kind": null }, { "op": "p2air26", "kind": null }, { "op": "p2air25", "kind": null } ];
+  const OUT = [ FADE(1, 1200), ...AIROFF, AMBOFF(1000), BGM(null, 1000), W(300), { "op": "p2done" } ];
+
+  const S = k => (ST.kit28 && ST.kit28[k]) || (ST.kit27 && ST.kit27[k]) || (ST.kit26 && ST.kit26[k]) || 'ch_sailor';
+  const CNT = 'ch_p2_count', ALIS = 'ch_p2_ali', PEPS = 'ch_p2vp_pep', VAMPA = 'ch_p2v_vampa', VAMPAK = 'ch_p2v_vampak_kneel_0', BAND1 = 'ch_p2v_band1', BAND2 = 'ch_p2v_band2';
+  const SMG1 = 'ch_p2rm_smg1', SMG2 = 'ch_p2rm_smg2';
+  const AS = spr => ({ "op": "sprite", "id": "player", "sprite": spr });
+  const START = (light, z) => [ HUDOFF, LBOFF, FADE(1, 0), { "op": "p2black", "on": false }, ...light, ZOOM(z || 2, null, 0) ];
+  const HANDED = F('p2rm.v_handed'), P5 = F('p2rm.p5'), LOST = F('p2cn.lose');
+  const MEN = [ 'm1', 'm2', 'm3', 'm4' ], BANDS = [ 'b1', 'b2', 'b3', 'b4', 'b5' ];
+
+  /* ---------- 빛 ---------- */
+  const lightOf = (grade, vig, light, tone) => [ { "op": "p2act", "do": [ { "tone": tone || null } ] }, Object.assign({ "op": "grade", "ms": 0 }, grade), { "op": "vignette", "a": vig, "ms": 0 }, Object.assign({ "op": "light", "ms": 0 }, light) ];
+  const CATAL = lightOf({ "sat": 0.66, "tint": "#ff9a50", "ta": 0.16 }, 0.52, { "dark": 0.82, "r": 62, "at": "cnt", "color": "#ffb060", "flicker": true, "post": false, "extra": null }, 'dusk');   // 지하 묘지 — 백작의 횃불(〈가〉와 같음)
+  const LAMPL = lightOf({ "sat": 0.6, "tint": "#ff9a50", "ta": 0.18 }, 0.56, { "dark": 0.86, "r": 44, "at": "lamp", "color": "#ffb060", "flicker": true, "post": false, "extra": [ { "at": [ 5, 19.5 ], "r": 30 }, { "at": [ 2.5, 20 ], "r": 22 }, { "at": [ 7, 23 ], "r": 26 } ] }, 'dusk');   // 싸움 뒤 — 등불 하나만 남았다
+  const DAWNL = lightOf({ "sat": 0.5, "tint": "#5a6494", "ta": 0.32 }, 0.36, { "dark": 0.3, "r": 90, "at": "player", "color": "#e0dcf0", "flicker": false, "extra": [ { "at": [ 14, 7 ], "r": 40 } ] }, 'dusk');   // 새벽 다섯 시 반 — 하늘 한쪽이 엷다(빛만)
+
+  let installed = false;
+  function install() {
+    if (installed) return; installed = true;
+    const C2 = ST.scenes.cat2 || (ST.wipScenes && ST.wipScenes.cat2);
+    if (C2 && C2.install) C2.install();                                        // pro28: 맵 p2ct_cata · p2ct_appia · 사람 그림 · 화자 · ST.kit28.handBeat
+    const MP = (MC.data && MC.data.maps) || {};
+    const tiles = id => ((MP[id] && MP[id].tiles) || []).slice();
+    const put = (g, x, y, c) => { if (g[y] && x >= 0 && x < g[y].length) g[y] = g[y].slice(0, x) + c + g[y].slice(x + 1); };
+    const CATA = tiles('p2ct_cata');                                           // 옆길: 계단 아래 왼벽의 낮은 구멍(5,4) → 4,4 · 3,4 → 3열 5~16줄 → 둥근 방 북서 어귀(3,17)
+    if (CATA.length) { put(CATA, 5, 4, '.'); put(CATA, 4, 4, '.'); for (let y = 4; y < 18; y++) put(CATA, 3, y, '.'); }
+    const APPIA = tiles('p2ct_appia');
+    const O_ = (id, x, y, spr, o) => Object.assign({ "id": id, "type": "thing", "x": x, "y": y }, typeof spr === 'string' ? { "sprite": spr } : spr || {}, o || {});
+    const NPC = (id, x, y, dir, s, o) => Object.assign({ "id": id, "type": "npc", "x": x, "y": y, "dir": dir }, s, o || {});
+    const BASE = { "ui": "act5", "save": false, "banner": false, "landZoom": 2 };
+    const NS = { "solid": false };
+    MC.addMaps({
+      /* 성 세바스티아노 지하 묘지 — 〈나〉(〈가〉 맵 칸 + 옆길) */
+      "p2cn_cata": Object.assign({}, BASE, { "tileset": "tunnel", "vignette": 0.52, "tiles": CATA,
+        "spawns": { "default": [ 7, 4, "down" ] },
+        "objects": [
+          O_('stairs', 7, 3, sp('ob_stairs_rev', 'ob_stairs_down'), NS),
+          O_('w0', 3, 15, null, { "solid": false, "event": C('w0b') }),                                   // [걷기: 좁은 옆길로] — 갈 자리
+          NPC('cnt', 7, 5, 'down', { "sprite": CNT }, NS),                                                // 백작(횃불 — 빛이 따라감)
+          NPC('pep', 6, 4, 'left', { "sprite": PEPS }, NS),
+          NPC('ali', 8, 4, 'down', { "sprite": ALIS }, NS),
+          NPC('m1', 6, 3, 'down', { "sprite": SMG1 }, NS), NPC('m2', 8, 3, 'down', { "sprite": SMG2 }, NS),   // 백작의 사람들(rc_paris5 — &paris5=0이면 감춤)
+          NPC('m3', 4, 21, 'right', { "sprite": SMG2 }, NS), NPC('m4', 3, 22, 'right', { "sprite": SMG1 }, NS),
+          O_('lamp', 7, 20, sp('ob_lamp_fat'), NS),                                                       // 제단 위 등불 하나
+          NPC('vampa', 7, 21, 'up', { "sprite": VAMPAK }, NS),                                            // 책 읽는 사내(앉은 그림)
+          NPC('b1', 1, 21, 'right', { "sprite": BAND2 }, NS), NPC('b2', 13, 21, 'left', { "sprite": BAND1 }, NS),   // 다섯 통로의 산적(처음엔 감춤)
+          NPC('b3', 4, 26, 'up', { "sprite": BAND2 }, NS), NPC('b4', 10, 26, 'up', { "sprite": BAND1 }, NS), NPC('b5', 7, 16, 'down', { "sprite": BAND2 }, NS),
+          NPC('al', 2, 20, 'right', { "sprite": S('ALH') }, NS)                                           // 알베르(싸움 뒤 — 벽에 기대앉은 채. 앉은 그림이 없어 선 그림, 처음엔 감춤)
+        ]
+      }),
+      /* 아피아 길 새벽 — 진 판 */
+      "p2cn_dawn": Object.assign({}, BASE, { "tileset": "town", "vignette": 0.36, "tiles": APPIA,
+        "spawns": { "default": [ 12, 8, "left" ] },
+        "objects": [
+          NPC('coach', 14, 7, 'left', sp('p2o_coach'), NS),                                               // 백작의 마차(다친 사람들은 마차 안)
+          NPC('ali', 13, 6, 'left', { "sprite": ALIS }, NS),                                              // 마부석의 알리
+          NPC('cnt', 12, 7, 'left', { "sprite": CNT }, NS),
+          NPC('vampa', 9, 5, 'down', { "sprite": VAMPA }, NS),                                            // 무덤 그늘(처음엔 감춤)
+          NPC('al', 9, 5, 'down', { "sprite": S('ALZ') }, NS)                                             // 외투를 걸친 알베르(산적 외투 빛 — 처음엔 감춤)
+        ]
+      })
+    });
+
+    /* ---------------- 박 4 — 손: pro28 조각 ---------------- */
+    const HB = (ST.kit28 && ST.kit28.handBeat) || (() => []);
+
+    MC.addEvents({
+      /* 들어오는 법: 계단을 내려가는 발소리 → 횃불 하나(〈가〉와 같음) */
+      [C('a2')]: [
+        ...START(CATAL), AS(S('FRP')), PLACE('player', 7, 4, 'down'), PLACE('cnt', 7, 5, 'down'), PLACE('pep', 6, 4, 'left'), PLACE('ali', 8, 4, 'down'),
+        ...BANDS.map(b => SHOW(b, false)), SHOW('al', false), SHOW('m3', false), SHOW('m4', false),
+        when(P5, [], [ SHOW('m1', false), SHOW('m2', false) ]),
+        AMB("tunnel", -4, 800), ZOOM(2, [ 7, 5 ], 0),
+        ...STEPS(5, "step_stone", 0.045, 0.8, 340), SFX("_crackle", 0.05, 1.0), CATAIR(true), FADE(0, 1200),
+        /* ── 박 1 — 옆길 ── 〈빚을 갚는 길〉 > 계단 아래. 페피노가 큰 굴을 버리고 벽의 낮은 구멍으로 몸을 숙인다 */
+        BEAT(1),
+        GOTO('pep', [ 4, 4 ], 'left'), JUMP('pep', 1, 140), SFX("cloth_slip", 0.04, 1.1), FACE('pep', 'right'), W(300),
+        PEP_("보초는 큰길에만\n서 있어요.\n이리로요."),
+        CLOSE,
+        // [걷기: 프란츠 — 허리를 굽히고 좁은 옆길로. 뒤로 알리와 백작의 사람들] — 페피노 · 백작(횃불)이 세 칸 앞에서 기다린다
+        SET('p2cn.w0'), GLOW('w0'), LIGHT({ "extra": [ { "at": [ 3, 13 ], "r": 24 } ] }, 500), GOTO('pep', [ 3, 8 ], 'down', true), GOTO('cnt', [ 3, 7 ], 'down', true), LATER(30000, C('w0b'))
+      ],
+      [C('w0b')]: [
+        when(ANY([ NF('p2cn.w0'), F('p2cn.w0d') ]), [ END ]),
+        SET('p2cn.w0d'), GLOWOFF('w0'),
+        GOTO('pep', [ 3, 19 ], 'right', true), GOTO('cnt', [ 4, 18 ], 'right', true), GOTO('player', [ 4, 19 ], 'right'), W(100),
+        PLACE('ali', 3, 18, 'right'), when(P5, [ PLACE('m1', 3, 20, 'right'), PLACE('m2', 4, 20, 'right'), SHOW('m3', true), SHOW('m4', true) ]),
+        SFX("step_stone", 0.035, 0.85), W(250), SFX("step_stone", 0.035, 0.9),
+        /* ── 박 2 — 책 읽는 사람 ── 〈겨눔〉 > 둥근 방. 등불 아래 붉은 조끼의 사내가 책을 읽는다 */
+        BEAT(2),
+        LIGHT({ "extra": [ { "at": [ 7, 20.5 ], "r": 40 } ] }, 600), ZOOM(2, [ 5.5, 20 ], 700), W(900),
+        // > 옆길에서 나온 사람들을 보고 책을 덮는다. 손이 곁의 총으로 간다
+        SFX("page", 0.07, 0.7), W(200), SPRITE('vampa', VAMPA), FACE('vampa', 'left'), JUMP('vampa', 2, 200), SFX("clank", 0.05, 1.3), W(500),
+        when(HANDED, [
+          // 〈넘긴 판〉 〔얼굴: 밤파 — 웃음이 먼저 굳는다〕
+          VAM("……또 당신이군."),
+          VAM("로마 감옥 담은\n생각보다 낮았소."),
+          CNT_("오늘 밤\n잡아 온 젊은이를\n데리러 왔습니다."),
+          VAM("길에서 보면\n내가 먼저 쏜다고 했지."),
+          VAM("여기도\n길이오.")
+        ], [
+          // 〈못 만난 판〉
+          VAM("페피노?\n손님을 모셔 왔냐."),
+          PEP_("목숨 빚이에요, 두목."),
+          VAM("……누구시오."),
+          CNT_("오늘 밤\n잡아 온 젊은이를\n데리러 왔습니다."),
+          VAM("몸값은?"),
+          CNT_("내지 않습니다."),
+          VAM("그럼\n데려가 보시오.")
+        ]),
+        CLOSE,
+        // 〔소리: 밤파의 휘파람. 다섯 통로에서 발소리〕〔음악: tunnel 위로 p2_battle_big〕
+        WHISTLE(),
+        ...BANDS.map(b => SHOW(b, true)), LIGHT({ "extra": [ { "at": [ 7, 20.5 ], "r": 40 }, { "at": [ 1, 21 ], "r": 18 }, { "at": [ 13, 21 ], "r": 18 } ] }, 300),
+        SFX("_far_steps", 0.08, 1.0), ...STEPS(4, "step_tunnel", 0.06, 0.9, 200),
+        GOTO('b1', [ 2, 21 ], 'right', true), GOTO('b2', [ 12, 21 ], 'left', true), GOTO('b3', [ 4, 25 ], 'up', true), GOTO('b4', [ 10, 25 ], 'up', true), GOTO('b5', [ 7, 17 ], 'down', true),
+        SFX("bolt_slide", 0.1, 1.5), W(300), SFX("bolt_slide", 0.08, 1.7),
+        BGM("battle", 300), MUS('duck', [ -4, 900000 ]), W(900),
+        { "op": "call", "ev": C('fight') }
+      ],
+
+      /* ================================================================ 싸움 「구출」 bf_catacomb — 자리만(싸움판 데이터가 아직 없음)
+         싸움판을 만드는 담당: 이 이벤트를 싸움판 열기로 바꾸고, 끝나면 이기면 깃발을 그대로(p2cn.lose 없음) · 지면 SET('p2cn.lose') 뒤 C('after')를 부른다.
+         지금은 화면 글 없이 암전 + 소리(약 3초) — 결과는 시험 주소 &bf=win|lose(state가 p2cn.lose를 넣음). 싸움 안 한마디 일곱은 싸움판 몫(대본 표 그대로). */
+      [C('fight')]: [
+        FADE(1, 700), W(300),
+        SFX("bolt_slide", 0.1, 1.4), W(500), SFX("clank", 0.08, 1.0), W(400), ...STEPS(3, "step_tunnel", 0.07, 1.0, 160), SFX("thud", 0.1, 0.9), W(600), SFX("clank", 0.06, 1.3), W(500),
+        MUS('stop', [ 800 ]), W(600),
+        { "op": "call", "ev": C('after') }
+      ],
+      [C('after')]: [ when(LOST, [ { "op": "call", "ev": C('lose') } ], [ { "op": "call", "ev": C('win') } ]) ],
+
+      /* ── 박 3 〈이김〉 — 약속 ── 〈다시 맺는 약속〉 > 등불 하나만 남았다. 밤파가 제단 돌을 등지고 섰다. 산적들은 통로 어귀에 주저앉았다 */
+      [C('win')]: [
+        BEAT(3),
+        ...LAMPL, SPRITE('vampa', VAMPA), PLACE('vampa', 7, 23, 'up'),
+        PLACE('cnt', 6, 19, 'down'), PLACE('player', 4, 19, 'down'), PLACE('pep', 3, 19, 'right'), PLACE('ali', 8, 19, 'down'),
+        when(P5, [ PLACE('m1', 3, 20, 'right'), PLACE('m2', 4, 20, 'right'), PLACE('m3', 9, 18, 'down'), PLACE('m4', 10, 19, 'left') ]),
+        PLACE('b1', 1, 21, 'right'), PLACE('b2', 13, 21, 'left'), PLACE('b3', 4, 26, 'up'), PLACE('b4', 10, 26, 'up'), PLACE('b5', 7, 16, 'down'),
+        SHOW('al', true), PLACE('al', 2, 20, 'right'),
+        ZOOM(2, [ 5.5, 21 ], 0), CATAIR(true), FADE(0, 1000), W(600),
+        VAM("……쏘지 마라.\n다들 총 내려."),
+        CLOSE,
+        ...STEPS(3, "clank", 0.03, 1.1, 260),                                    // (산적들이 총을 내린다 — 소리만)
+        GLOW('vampa'), TAP('vampa'), GLOWOFF('vampa'), LOOK('vampa'),             // [살핌: 밤파] → 총을 제단 돌 위에 내려놓는다. 두 손을 펴 보인다
+        FACE('vampa', 'up'), JUMP('vampa', 1, 140), SFX("clank", 0.07, 0.8), W(500), FACE('vampa', 'left'), JUMP('vampa', 1, 160), SFX("cloth_slip", 0.04, 1.0), W(700),
+        CNT_("제 벗은\n건드리지 마십시오."),
+        CNT_("그러면 저도\n당신을 쫓지 않겠습니다."),
+        VAM("나리 벗이 누군지\n내가 어찌 아오."),
+        CNT_("몬테크리스토 백작의 벗.\n그렇게만 아십시오."),
+        CLOSE,
+        W(1000),                                                                 // 〔쉼 1초〕
+        VAM("……몬테크리스토.\n기억해 두겠소."),
+        AL("이걸로\n카니발은 끝인가요?"),                                         // (벽에 기대앉은 채)
+        CLOSE,
+        TIP("밤파는 이제 백작과 그 벗을 건드리지 않는다."),                       // [안내]
+        SET('p2cn.pact'),                                                        // 새 기록 vampaPact(3부로 — 연습판은 장면 안에서만)
+        // → 박 4(〈가〉의 「손」). 밤파의 마지막 두 상자는 「카이사르. / 오늘은 다 못 읽겠소.」 · 「언제든 또 오시오」는 없다
+        ...HB({ at: { al: [ 5, 19 ], cig: [ 7, 22 ], cigDir: 'down', vDir: 'up' }, watch: '반', book: "카이사르.\n오늘은 다 못 읽겠소.", cig: true, farewell: null }),
+        // (밤파는 배웅하지 않고 등불 곁에 남는다) — 일행이 옆길로 물러나고 밤파만 등불 앞
+        GOTO('cnt', [ 3, 18 ], 'up', true), GOTO('al', [ 3, 19 ], 'up', true), GOTO('player', [ 4, 19 ], 'up', true), FACE('vampa', 'up'), W(1600),
+        ZOOM(2.4, [ 7, 21.5 ], 900), W(1500),
+        ...OUT                                                                   // 나가는 법 → 검정 → ev_a3_compact(pro29 cmp1)
+      ],
+
+      /* ── 박 3 〈짐〉 — 새벽의 몸값 ── > 새벽 다섯 시 반. 아피아 길, 길가의 옛 무덤 앞. 하늘 한쪽이 엷다. 다친 사람들은 마차 안 */
+      [C('lose')]: [
+        BEAT(3),
+        AMBOFF(600), CATAIR(false), W(800),
+        MAP('p2cn_dawn', 'default'), HUDOFF, AS(S('FRP')), ...DAWNL, PLACE('player', 12, 8, 'left'), SHOW('vampa', false), SHOW('al', false), ZOOM(2, [ 11.5, 6.5 ], 0),
+        WIND(true), FADE(0, 1400), W(900),                                       // 〔새벽 바람, 곡 없음〕
+        // > 무덤 그늘에서 밤파가 나온다. 뒤에 외투를 걸친 알베르
+        SHOW('vampa', true), PLACE('vampa', 9, 5, 'down'), GOTO('vampa', [ 10, 6 ], 'right'), W(200),
+        SHOW('al', true), PLACE('al', 9, 5, 'down'), GOTO('al', [ 9, 6 ], 'right'), W(500),
+        VAM("일곱 시까지\n기다릴 생각이었소."),
+        CLOSE,
+        // [조작: 가죽 자루를 건넨다] — 절차 동작이라 누르지 않고 흐른다 → 금화 소리. 밤파가 세지 않고 손으로 무게만 단다(연속 그림 요청 c22_05)
+        GOTO('cnt', [ 11, 6 ], 'left'), W(200), JUMP('cnt', 1, 140), SFX("cloth_slip", 0.04, 1.0), W(200),
+        SFX("coin_plink", 0.07, 0.9), W(120), SFX("coin_plink", 0.06, 1.05), W(120), SFX("coin_plink", 0.05, 0.95), W(500),
+        JUMP('vampa', 1, 180), W(300), JUMP('vampa', 1, 180), SFX("coin_plink", 0.04, 0.85), W(500),
+        VAM("세지는 않겠소.\n나리 셈은 맞을 테니."),
+        AL("제 값이\n얼마였어요?"),
+        CNT_("묻지 마십시오."),
+        VAM("다음에 나리 마차를 보면\n길을 비켜 드리겠소."),
+        CLOSE,
+        TIP("몸값을 냈다. 쓰러진 사람은 다쳤다."),                                // [안내](값은 ECO — 화면에 숫자를 내지 않음)
+        SET('p2cn.paid'), { "op": "p2paid30" },                                  // → cmp1 박 1 진 판(깃발 p2cp.paid)
+        GOTO('cnt', [ 12, 7 ], 'left'),
+        // → 박 4(〈가〉의 「손」). 책 두 상자 · 「언제든 또 오시오」 · 한 시 반은 없다. 대신 [살핌(선택): 알베르의 시계] → 여섯 시 십 분 전
+        ...HB({ at: { al: [ 11, 7 ] }, watch: '새벽', book: null, cig: false, farewell: null }),
+        ...OUT                                                                   // → 검정 → ev_a3_compact(pro29 cmp1)
+      ]
+    });
+  }
+
+  function stateBase(name, flags, pspr) {
+    const st = MC.game.newState();
+    st.name = '에드몽'; st.dispName = name; st.year = 1838; st.act = 5;
+    st.vars.growth = 6; st.vars.dantesLook = 'd5';
+    st.vars.introSeen = 'dantes,jacopo,captain,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand'; st.vars.roleSeen = 'jacopo,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand';
+    for (const f of flags || []) st.flags[f] = true;
+    try { st.pspr = MC.data.sprites.spr[pspr + '_down_0'] ? pspr : 'ch_guest_b'; } catch (_) {}
+    return st;
+  }
+  const startFlags = () => {                                                   // 시험 주소: &vampa=handed|none(freed로 열면 none으로 봄) · &paris5=0 · &bf=win|lose(기본 win)
+    const K5 = ST.kit25 || null, f = [];
+    let v = K5 && K5.vampa ? K5.vampa() : 'none'; if (v !== 'handed') v = 'none';
+    f.push('p2rm.v_' + v);
+    if (q.paris5 !== '0') f.push('p2rm.p5');
+    if (q.bf === 'lose') f.push('p2cn.lose');
+    K.paid = false;
+    return f;
+  };
+
+  // 초상(p2_story_art.js SWAP) — 백작 · 밤파 · 프란츠 · 알베르(cat2와 같음)
+  if (ST.art && ST.art.SWAP) ST.art.SWAP.cat2n = { dantes: 'pt2_edmond', p2v_vampa: 'pt2_vampa', p2rm_fr: 'pt2_franz', p2rm_al: 'pt2_albert', p2vp_pas: 'pt2_pastrini' };
+
+  ST.add('cat2n', {
+    title: 'ev_a3_catacomb_2 〈나〉 지하 묘지(벗이 아닌 판)', short: '지하 묘지 〈나〉',
+    map: 'p2cn_cata', at: 'default', start: C('a2'),
+    install, state: () => { install(); return stateBase('백작', startFlags(), (ST.kit27 && ST.kit27.FRP) || 'ch_guest_b'); },
+    optTotal: 1,                                                               // 선택 살핌: 알베르의 시계
+    estimate: '약 2.4분', estimateAll: '2.4분(싸움 빼고)'                       // 대본 「이김: 상자 19(넘긴 판 17) · 조작 4 · 약 2.4분 + 싸움 / 짐: 상자 17 · 조작 5 · 약 2.3분」
   });
 })(window.MC);
 
@@ -122410,6 +122710,13 @@ window.P2_ART = {
       order: ['w1', 'w2'],
       opt: id => (id === 'al' && F('p2ct.o3w') && !F('p2ct.o3d')) ? 1 : 0,
       wait: { cnt: () => (F('p2ct.w2d') ? '백작의 손을 본다' : '단검을 본다'), vampa: '책을 본다', al: '알베르의 시계를 본다 · 누르면 넘어간다' }
+    },
+    // [12-16 모] 지하 묘지 〈나〉(pro30 — 벗이 아닌 판): 옆길로 걷기 → (싸움) → 밤파(이김) → 백작의 손 → 알베르의 시계(선택)
+    cat2n: {
+      free() { return null; },
+      order: ['w0'],
+      opt: id => (id === 'al' && F('p2ct.o3w') && !F('p2ct.o3d')) ? 1 : 0,
+      wait: { vampa: '밤파를 본다', cnt: '백작의 손을 본다', al: '알베르의 시계를 본다 · 누르면 넘어간다' }
     },
     // [12-16 노] 「로마 1838」 약속(pro29): 백작의 얼굴 → 백작의 시계 → 수첩 → 복도로 걷기 → 문틈의 명함
     cmp1: {
