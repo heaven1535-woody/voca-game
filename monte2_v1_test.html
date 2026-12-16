@@ -91907,7 +91907,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-16 거 (상륙 애니메이션 컷)';
+  P2.BUILD = '연습판 v1 · 12-16 너 (본거지 섬 작별 둘)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -95536,6 +95536,8 @@ window.P2_ART = {
   ST.orderVap = ['vap1', 'vap2', 'vap3'];
   //   [12-16 거] + hap1 · hap2 · hap3 · hap(「하이데 개인」 사건 셋을 이어서 — 매인 배의 흰 자갈 살핌은 기본 있음 · &pick=b = 야니나 ④ 〈가〉를 안 한 판. hay1 · hay2(콘스탄티노플)와 다름)
   ST.orderHap = ['hap1', 'hap2', 'hap3'];
+  //   [12-16 어] + fw1 · fw2 · fw(「작별」 본거지 섬 둘을 이어서 — 갈래는 시험 주소 &pick=사람들 · &jac=0|c · &left=0 · &why=a|b|0 · &hay=0 · &ali=late, kit24 머리말)
+  ST.orderFw = ['fw1', 'fw2'];
   // [12-10 차] 고르는 화면 · 주소에서 sep3 · sep를 열면 ST.sepPick — 결말 첫 화면이 기본 결말 ㄱ + 은혜 둘(코클레스 · 페늘롱)을 보인다(kit11 endInfo · 주소 &end= &grace=가 먼저). 장면이 끝나면 내림
   ST.open = function (name, back) {
     ST.sepPick = name === 'sep' || name === 'sep3';
@@ -95557,6 +95559,7 @@ window.P2_ART = {
     if (name === 'alp') return ST.playSeq(ST.orderAlp.filter(id => ST.scenes[id]), { back });
     if (name === 'vap') return ST.playSeq(ST.orderVap.filter(id => ST.scenes[id]), { back });
     if (name === 'hap') return ST.playSeq(ST.orderHap.filter(id => ST.scenes[id]), { back });
+    if (name === 'fw') return ST.playSeq(ST.orderFw.filter(id => ST.scenes[id]), { back });
     if (name === 'mor') return ST.playSeq(ST.orderMor, { back });
     if (name === 'pro') return ST.playSeq(ST.order, { back });
     if (name === 'a1') return ST.playSeq(ST.orderA1, { back });
@@ -95618,8 +95621,9 @@ window.P2_ART = {
     const list16 = [['alp1', '짐칸과 흰 도시'], ['alp2', '훈련장의 염소'], ['alp3', '천에 감싼 노']].filter(it => ST.scenes[it[0]]);   // [12-16 파] 「알리」 개인 사건 셋(대본 장면 이름)
     const list17 = [['vap1', '휜 귀고리'], ['vap2', '양치기의 기별'], ['vap3', '여관의 쪽지']].filter(it => ST.scenes[it[0]]);   // [12-16 하] 「밤파」 개인 사건 셋(대본 장면 이름)
     const list18 = [['hap1', '모래 위의 호수'], ['hap2', '석판'], ['hap3', '매인 배']].filter(it => ST.scenes[it[0]]);   // [12-16 거] 「하이데 개인」 사건 셋(대본 장면 이름)
+    const list19 = [['fw1', '다섯'], ['fw2', '새벽 부두']].filter(it => ST.scenes[it[0]]);   // [12-16 어] 「작별」 본거지 섬 둘(대본 장면 머리의 이름 ① 다섯 · ② 새벽 부두)
     const list13 = [['jan1', '호수와 성채'], ['jan2', '성벽 위'], ['jan3', '섬의 정자 터'], ['jan4', '수도원의 종이']].filter(it => ST.scenes[it[0]]);   // [12-15 카] 「자니나」(대본 장면 머리의 이름 ① 호수와 성채 · ② 성벽 위 · ③ 섬의 정자 터 · ④ 수도원의 종이 — 넣은 것만 보임)
-    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }, { title: '「로마 길」', all: 'vam', allT: '둘을 이어서 보기', list: list11 }, { title: '「콘스탄티노플」', all: 'hay', allT: '둘을 이어서 보기', list: list12 }, { title: '「자니나」', all: 'jan', allT: (['', '', '둘', '셋', '넷'][list13.length] || '') + '을 이어서 보기', list: list13 }, { title: '「자코포」', all: 'jac', allT: '셋을 이어서 보기', list: list14 }, { title: '「베르투치오」', all: 'brt', allT: '셋을 이어서 보기', list: list15 }, { title: '「알리」', all: 'alp', allT: '셋을 이어서 보기', list: list16 }, { title: '「밤파」', all: 'vap', allT: '셋을 이어서 보기', list: list17 }, { title: '「하이데 개인」', all: 'hap', allT: '셋을 이어서 보기', list: list18 }].filter(q => q.list.length);
+    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }, { title: '「로마 길」', all: 'vam', allT: '둘을 이어서 보기', list: list11 }, { title: '「콘스탄티노플」', all: 'hay', allT: '둘을 이어서 보기', list: list12 }, { title: '「자니나」', all: 'jan', allT: (['', '', '둘', '셋', '넷'][list13.length] || '') + '을 이어서 보기', list: list13 }, { title: '「자코포」', all: 'jac', allT: '셋을 이어서 보기', list: list14 }, { title: '「베르투치오」', all: 'brt', allT: '셋을 이어서 보기', list: list15 }, { title: '「알리」', all: 'alp', allT: '셋을 이어서 보기', list: list16 }, { title: '「밤파」', all: 'vap', allT: '셋을 이어서 보기', list: list17 }, { title: '「하이데 개인」', all: 'hap', allT: '셋을 이어서 보기', list: list18 }, { title: '「작별」', all: 'fw', allT: '둘을 이어서 보기', list: list19 }].filter(q => q.list.length);
     const gap = 10, n = groups.reduce((s, q) => s + q.list.length + 1, 0), fixed = groups.length * (18 + 44 + 16) + 14 + 48 + 12;
     const bh = clamp(Math.floor((H - top - fixed - (n - 1) * gap - 6) / n), 50, 64), bb = Math.min(52, bh);
     const content = groups.reduce((s, q, i) => s + (i ? 8 : 18) + 44 + bh + 16 + q.list.length * (bh + gap), 0) + (14 - gap) + bb + 18;
@@ -96133,6 +96137,7 @@ window.P2_ART = {
     vap1: { dantes: 'pt2_edmond' }, vap2: { dantes: 'pt2_edmond' }, vap3: { dantes: 'pt2_edmond' },   // [12-16 하] 밤파 셋 — 백작(pt2_edmond 임시). 밤파 · 테레사 · 페피노 · 파스트리니는 이름표만
     hap1: { dantes: 'pt2_edmond' }, hap2: { dantes: 'pt2_edmond' }, hap3: { dantes: 'pt2_edmond' },   // [12-16 거] 하이데 개인 셋 — 백작(pt2_edmond 임시). 하이데는 pro23 화자 p2hp_hay의 초상 pt2_haydee(성인 판)
     hay1: { dantes: 'pt2_edmond' }, hay2: { dantes: 'pt2_edmond' },   // [12-15 차] 콘스탄티노플 둘 — 백작(pt2_edmond 임시). 엘 코비르 · 하이데는 초상 없이 이름표만
+    fw1: { dantes: 'pt2_edmond' }, fw2: { dantes: 'pt2_edmond' },   // [12-16 어] 본거지 섬 작별 둘 — 백작 · 신드바드 이름표 모두 dantes(pt2_edmond 임시). 남는 사람들 · 하이데(p2hp_hay)는 그대로
     vam1: { dantes: 'pt2_edmond' }, vam2: { dantes: 'pt2_edmond' }   // [12-15 자] 로마 길 둘 — 백작(전용 초상이 아직 없어 pt2_edmond 임시). 밤파는 초상 없이 이름표만
   };
   // [12-13 나] 에드몽 시간 흐름: 2월 리보르노 면도 → 6월까지 수염 없음(신드바드 · 부조니 · 윌모어) → 9월 5일 짧은 검은 수염(sep1~3 pt2_edmond, 위)
@@ -118003,6 +118008,766 @@ window.P2_ART = {
 })(window.MC);
 
 </script>
+<script>/* ==== monte2/src/p2_story_kit24.js ==== */
+// p2_story_kit24.js (v1 12-16 어) — 「작별」 본거지 섬 두 장면(ev_a2_farewell_1 다섯 · ev_a2_farewell_2 새벽 부두)의 틀(op) · 본보기 명단.
+//   부르는 곳: p2_story_pro24.js. 이름 앞가지 p2fw · 깃발 p2fw. · 틀 이름 끝 24.
+//   [12-15 사용자 「그림은 되도록 코드로 그리지 않는다」] 이 파일은 그림을 그리지 않는다:
+//     · 사람 = 1부 걷는 그림(선원 · 손님 · 소년 · 간수)의 색만 바꾼 것(부분 팔레트 — 칸 그대로). 고름 칸 안의 얼굴도 그 걷는 그림 한 칸을 그대로 얹는다.
+//     · 배 = 2부 바다 지도의 타르탄 그림(art/travel_tartane_0~2 — 받아 둔 그림, 칸 그대로 1:1) · 문장 = 새 이름 장면에서 받은 문장(art/obj_a2_seal_*_s — 칸 그대로).
+//     · 고름 칸 · 확인 상자 = 1부 UI 창(g.frame) · 글자 · 강조 테두리(화면 틀).
+//   [12-16 사용자] 절차 동작(장부를 덮는다 · 편지를 봉한다 · 해도를 건넨다 · 고개를 숙인다 · 손을 든다)에는 누르는 조작이 없다 — pro24가 걷는 그림 움직임 + 소리로 흘린다.
+//     조작은 판단이 쓰이는 곳에만: 살핌 · 「다섯을 고른다」(이 파일 p2five24) · 걷기 · 손을 잡고 있을 동안(자코포 틀 p2hold19).
+//   본보기 명단(연습판은 이야기만 도는 판이라 놀이 상태가 없다): 대본 「일반 사람 한마디」 표의 사연 넷 · 성격 다섯(다친 사람 하나) + 자리로 보낸 사람 둘.
+//     이름은 놀이의 이름 묶음(P2.NAMES)에서 — 조반니(베르투치오) · 루이지(밤파)는 뺌. 대사는 표의 줄 그대로(13자가 넘는 줄은 낱말을 그대로 두고 줄만 나눔).
+//   시험 주소(갈래 — 앞 장면들의 &pick 방식):
+//     &pick=pas,mat,…  고름 칸에서 손을 놓았을 때 저절로 고르는 사람(쉼표로 · 다섯까지 — 적으면 「못 채움」 줄) · fw2만 열 때 고른 사람
+//     &jac=0 자코포가 죽은 판(이름 판 살핌이 뜸 · 해도를 이름 판 곁에 건다) · &jac=c 잡힌 판(+ 「꺼낼 돈」 한 상자)
+//     &left=0 남는 사람이 없는 판(거느린 사람 다섯 이하 — 넷 + 보낸 사람 하나) · &why=a|b|0 자코포 이끼 바위 「답한다」 · 「침묵」 · 안 한 판
+//     &hay=0 하이데를 못 만난 판 · &ali=late 알리가 기한을 넘겨 저절로 든 판
+//   새 틀:
+//     p2air24 {kind:'cave'|'dock'|null} — 바탕 소리(동굴 큰 방: 횃불 · 물방울 · 입구 쪽 겨울바람 / 새벽 부두: 바람 · 파도 · 밧줄 삐걱 · 먼 갈매기)
+//     p2slots24 {map:'cave'|'dock'} — 명단 사람을 맵의 자리(c1~ · d1~ · e1~)에 앉힌다(걷는 그림 · 색 · 화자). 빈 자리는 숨김.
+//     p2five24 {} — 「파리로 데려갈 다섯」 고름 칸(06 UIX-YR-02): 누르면 그 사람이 한 걸음 앞으로 + 「고를 때」 한마디, 다시 누르면 제자리(말 없음).
+//       보낸 사람은 흐리게 — 누르면 「(곳)에 있다」 작은 글만. [정한다] → 확인 상자 「이 사람들로 정합니까? …」[정한다][다시 본다].
+//       손을 놓으면: 10초 → 칸이 숨 쉬듯 밝아짐(힌트), 25초 → 명단 차례대로 하나씩 저절로 고름 → 확인 상자, 확인 상자에서 12초 → 저절로 정함.
+//     p2few24 {} — 다섯을 못 채웠으면 백작 「셋이면 / 셋으로 가겠습니다.」(숫자는 고른 수)
+//     p2stay24 {slot} — 남는 사람 한마디(「남을 때」). slot 없으면 남는 사람 가운데 충성이 가장 높은 사람. 이미 말한 사람은 말 대신 짐을 들어 보임(작은 뜀).
+//     p2lead24 {} — 자코포가 없는 판: 남는 사람 가운데 레벨이 가장 높은 사람 「다 실었습니다, / 백작님.」
+//     p2board24 {} — 남는 사람들이 배에 오른다(거룻배 쪽으로 걸어가 사라짐). p2ships24 {sail, go} — 배마다 돛이 펴짐 · 배들이 멀어짐.
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const S4 = () => MC.ch1 && MC.ch1.s4u;
+  const snd = (id, o, fb, fo) => { const s = S4(); if (s) return s.snd(id, o, fb, fo); try { MC.sfx.play(id, o); } catch (_) {} return null; };
+  const G = () => MC.gfx;
+  const now = () => performance.now();
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const actor = id => (MC.field && MC.field.actor && MC.field.actor(id)) || null;
+  const q = (MC.cfg && MC.cfg.q) || {};
+  const K = ST.kit24 = { q, air: { kind: null }, picked: null, said: {}, five: { phase: null, n: 0 }, slot: {} };
+
+  /* ================================================================ 본보기 명단 */
+  // tag = 고름 칸의 작은 글(다섯 자 안). pick · stay = 대본 표의 「고를 때」 · 「남을 때」 줄 그대로. loyal · lv = 놀이 수치 대신(남는 한마디 · 「다 실었습니다」를 누가 하는지만 가름)
+  const PEOPLE = [
+    { k: 'pas', name: '파스칼', spr: 'ch_sailor', pal: 'p2fw_pas', voice: 'sailor', tag: '님 감옥', loyal: 0.9, lv: 3,
+      pick: "부조니 신부님 은혜를\n파리에서도 갚겠습니다.", stay: "부조니 신부님을 뵈면\n안부 전해 주십시오." },
+    { k: 'gas', name: '가스파르', spr: 'ch_jailer', pal: 'p2fw_gas', voice: 'jailer', tag: '전직 간수', loyal: 0.6, lv: 4, nod: 1,
+      pick: "파리에선 34번 얘기를\n안 하겠습니다.", stay: "34번 얘기는\n이제 그만하겠습니다." },
+    { k: 'luk', name: '뤼카', spr: 'ch_guest_b', pal: 'p2fw_luk', voice: 'guest', tag: '카탈루냐', loyal: 0.58, lv: 3,
+      pick: "파리에 어릴 적\n알던 얼굴이 있습니다.", stay: "마르세유 쪽 소식은\n제가 듣겠습니다." },
+    { k: 'mat', name: '마테오', spr: 'ch_boy', pal: 'p2fw_mat', voice: 'boy', tag: '부두 소년', loyal: 0.7, lv: 2,
+      pick: "글 가르쳐 주신 값,\n파리에서 갚겠습니다.", stay: "서고 책은\n제가 다 읽어 두겠습니다." },
+    { k: 'nic', name: '니콜로', spr: 'ch_guest_b', pal: 'p2fw_nic', voice: 'guest', tag: '셈이 빠름', loyal: 0.6, lv: 5,
+      pick: "파리 물가부터\n알아 두겠습니다.", stay: "장부는 달마다\n맞춰 보내겠습니다." },
+    { k: 'ant', name: '안토니오', spr: 'ch_sailor', pal: 'p2fw_ant', voice: 'sailor', tag: '힘이 장사', loyal: 0.65, lv: 6,
+      pick: "짐은 제게\n다 맡기십시오.", stay: "창고 문은\n제가 지키겠습니다." },
+    { k: 'sal', name: '살바토레', spr: 'ch_sailor', pal: 'p2fw_sal', voice: 'sailor', tag: '술을 즐김', loyal: 0.5, lv: 4,
+      pick: "파리 포도주 맛을\n봐야겠네요.", stay: "여기 술이 낫다던데요.\n괜찮아요." },
+    { k: 'hug', name: '위그', spr: 'ch_guest_b', pal: 'p2fw_hug', voice: 'guest', tag: '의심 많음', loyal: 0.4, lv: 3, stare: 1,
+      pick: "왜 저입니까?", stay: "왜 제가\n남습니까?" },
+    { k: 'tom', name: '토마', spr: 'ch_sailor', pal: 'p2fw_tom', voice: 'sailor', tag: '다리 다침', loyal: 0.5, lv: 5, hurt: 1,
+      pick: "다리는 파리 가는 길에\n다 나을 거예요.", stay: "남으라고요?\n……알았어요." },
+    { k: 'bap', name: '바티스트', spr: 'ch_guest_b', pal: 'p2fw_bap', voice: 'guest', away: '마르세유', letter: '마르세유 관청' },
+    { k: 'dom', name: '도메니코', spr: 'ch_sailor', pal: 'p2fw_dom', voice: 'sailor', away: '제노바', letter: '제노바 은행' }
+  ];
+  const LEFT0 = ['pas', 'gas', 'luk', 'mat', 'bap'];                           // &left=0 — 거느린 사람 다섯(넷 + 보낸 사람 하나)
+  const DEF5 = ['pas', 'mat', 'ant', 'nic', 'gas'];                            // 손을 놓았을 때 저절로 고르는 차례(충성 높은 차례 — 놀이에서는 플레이어가 고름)
+  K.roster = () => (q.left === '0' ? PEOPLE.filter(p => LEFT0.indexOf(p.k) >= 0) : PEOPLE.slice());
+  K.here = () => K.roster().filter(p => !p.away);
+  K.away = () => K.roster().filter(p => p.away);
+  K.person = k => PEOPLE.find(p => p.k === k) || null;
+  K.autoList = () => {
+    const here = K.here().map(p => p.k);
+    const fromQ = String(q.pick || '').split(',').map(s => s.trim()).filter(k => here.indexOf(k) >= 0);
+    if (fromQ.length) return fromQ.slice(0, 5);
+    if (q.left === '0') return here.slice(0, 5);
+    return DEF5.filter(k => here.indexOf(k) >= 0).slice(0, 5);
+  };
+  K.pickedNow = () => (K.picked ? K.picked.slice() : K.autoList());           // fw2만 열면 &pick(없으면 기본 다섯)
+  K.remain = () => { const P = K.pickedNow(); return K.here().filter(p => P.indexOf(p.k) < 0); };
+  K.jac = () => (q.jac === '0' ? 'dead' : q.jac === 'c' ? 'caught' : 'here');
+  K.why = () => (q.why === 'b' ? 'b' : q.why === '0' ? null : 'a');
+
+  /* ---------------------------------------------------------------- 색 · 화자 · 받아 둔 그림 → 맵 칸 */
+  let setupDone = false;
+  K.setup = function () {
+    const D = MC.data && MC.data.sprites; if (!D || !D.pals) return;
+    if (!setupDone) {
+      setupDone = true;
+      const P = D.pals;
+      // 1부 선원(ch_sailor: x 머리 · g 웃옷 · b 바지 · s 살) — 님 감옥 사람은 짧게 민 머리 · 빛바랜 웃옷
+      P.p2fw_pas = { x: '#1e1a18', X: '#34302a', g: '#b0a890', G: '#807860', b: '#5a5040', B: '#3a3428', s: '#c89870', S: '#94684a' };
+      P.p2fw_ant = { x: '#3a2a1e', X: '#5a4430', g: '#c8b89a', G: '#9a8a6e', b: '#4a3a2a', B: '#2e2418', s: '#b8804e', S: '#8a5a34' };
+      P.p2fw_sal = { x: '#6a3020', X: '#8a4a30', g: '#d8d0bc', G: '#a89c88', b: '#6a2a22', B: '#4a1a16', s: '#e0a878', S: '#a8704e' };
+      P.p2fw_tom = { x: '#2a2a2a', X: '#464646', g: '#8aa0b8', G: '#5a7088', b: '#3a3a40', B: '#26262c', s: '#d0a078', S: '#9a6c4c' };
+      P.p2fw_dom = { x: '#4a3a2a', X: '#6a5440', g: '#b8c8a0', G: '#889870', b: '#3a4a3a', B: '#263226' };
+      // 1부 손님 b(ch_guest_b: x 겉옷 · h 머리 · v 조끼 · p 바지)
+      P.p2fw_luk = { x: '#5a3020', X: '#7a4a30', h: '#1a1410', d: '#100c08', v: '#8a2a22', V: '#5a1a16', p: '#4a4038', P: '#2e2822' };
+      P.p2fw_nic = { x: '#3a3a46', X: '#5a5a6a', h: '#4a3020', d: '#2e1c12', v: '#6a5a3a', V: '#4a3e28' };
+      P.p2fw_hug = { x: '#2a3a2a', X: '#4a5a46', h: '#6a5a40', d: '#4a3e2a', v: '#5a5a3a', V: '#3a3a26' };
+      P.p2fw_bap = { x: '#30304a', X: '#4a4a6a', h: '#2a1e14', v: '#5a4a6a', V: '#3a2e4a' };
+      // 1부 간수(ch_jailer: v 조끼) — 전직 간수: 관복 조끼 대신 바랜 갈색
+      P.p2fw_gas = { v: '#6a5a44', V: '#4a3e2e', x: '#7a6a5a' };
+      // 1부 소년(ch_boy: c 웃옷 · h 머리)
+      P.p2fw_mat = { h: '#4a3020', H: '#6a4830', d: '#2e1c12', c: '#c8b888', C: '#988858' };
+      const SPK = (MC.data && MC.data.speakers) || {}, add = {};
+      for (const p of PEOPLE) if (!SPK['p2fw_' + p.k]) add['p2fw_' + p.k] = { "name": p.name, "portrait": null, "color": "#e0d4b8", "voice": p.voice };
+      if (Object.keys(add).length) MC.addSpeakers(add);
+    }
+    artSprites();
+    if (ST.art && ST.art.on) ST.art.img(K.armsArt());                      // 문장 그림을 미리 풀어 둠
+  };
+  const CHR = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&*+-/:;<=>?@^_~|';
+  let artAsked = false;
+  K.artOn = () => !!(ST.art && ST.art.on);
+  const SEALS = { 1: 'obj_a2_seal_isle', 2: 'obj_a2_seal_anchor', 3: 'obj_a2_seal_blank' };
+  K.armsArt = () => SEALS[(ST.kit13 && ST.kit13.arms) || 1] || SEALS[1];
+  function artSprites() {                                                      // 받아 둔 그림을 칸 그대로(1:1) 맵 물건 그림으로 — kit18 objSprites와 같은 길
+    const D = MC.data && MC.data.sprites; if (artAsked || !D || !K.artOn()) return; artAsked = true;
+    const L = [['travel_tartane_0', 'p2fw_ship_0', 72, 67], ['travel_tartane_1', 'p2fw_ship_1', 72, 68], ['travel_tartane_2', 'p2fw_ship_2', 72, 69]];
+    L.forEach(([art, name, w0, h0]) => {
+      const blank = []; for (let y = 0; y < h0; y++) blank.push('.'.repeat(w0));
+      if (!D.spr[name]) D.spr[name] = { pal: {}, rows: blank };
+      const im = new Image();
+      im.onload = () => {
+        try {
+          const w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, c = document.createElement('canvas'); c.width = w; c.height = h;
+          const x = c.getContext('2d'); x.drawImage(im, 0, 0); const src = x.getImageData(0, 0, w, h).data, map = new Map(), pal = {}, rows = [];
+          for (let y = 0; y < h; y++) { let r = ''; for (let xx = 0; xx < w; xx++) { const o = (y * w + xx) * 4; if (src[o + 3] < 128) { r += '.'; continue; }
+            const hex = '#' + [src[o], src[o + 1], src[o + 2]].map(v => v.toString(16).padStart(2, '0')).join(''); let ch = map.get(hex); if (!ch) { ch = CHR[map.size % CHR.length]; map.set(hex, ch); pal[ch] = hex; } r += ch; } rows.push(r); }
+          D.pals['p2fw_pal_' + name] = pal; D.spr[name] = { pal: 'p2fw_pal_' + name, rows };
+          try { if (MC.gfx._invalidate) MC.gfx._invalidate([name]); } catch (_) {}
+        } catch (e) { MC.core.error(e, 'p2.kit24.art'); }
+      };
+      im.src = (window.P2_ART && window.P2_ART[art]) || '../monte2_v1/art/' + art + '.png';
+    });
+  }
+
+  /* ================================================================ p2air24 — 바탕 소리 */
+  let airIv = 0, airT = {};
+  function airTick() {
+    if (!ST.active || !K.air.kind) return;
+    const t = now(), k = K.air.kind;
+    if (k === 'cave') {
+      if (t >= airT.fire) { airT.fire = t + 800 + Math.random() * 1100; snd('_crackle', { gain: 0.022, pitch: 0.85 + Math.random() * 0.2 }, 'candle_out', { gain: 0.01, pitch: 1.4 }); }   // 횃불 여럿
+      if (t >= airT.drip) { airT.drip = t + 4500 + Math.random() * 5000; snd('_drip_echo', { gain: 0.03, pitch: 0.9 + Math.random() * 0.2 }, 'drip', { gain: 0.02, pitch: 1.0 }); }
+      if (t >= airT.wind) { airT.wind = t + 7000 + Math.random() * 6000; snd('wind_gust', { gain: 0.035, pitch: 0.7 }); }   // 입구 쪽 겨울바람(멀리)
+      if (t >= airT.sea) { airT.sea = t + 6000 + Math.random() * 4000; snd('_wash', { gain: 0.015, pitch: 0.7 }, 'wave', { gain: 0.01, pitch: 0.6 }); }   // 먼 파도
+    }
+    if (k === 'dock') {
+      if (t >= airT.lap) { airT.lap = t + 1500 + Math.random() * 1200; snd('_wash', { gain: 0.05 + Math.random() * 0.02, pitch: 0.7 + Math.random() * 0.1 }, 'wave', { gain: 0.04, pitch: 0.75 }); }   // 겨울 바다 — 파도
+      if (t >= airT.wind) { airT.wind = t + 3500 + Math.random() * 3500; snd('wind_gust', { gain: 0.06 + Math.random() * 0.03, pitch: 0.8 + Math.random() * 0.15 }); }   // 센 바람
+      if (t >= airT.rope) { airT.rope = t + 5000 + Math.random() * 5000; snd('_creak', { gain: 0.025, pitch: 0.9 }, 'creak', { gain: 0.02, pitch: 0.9 }); }   // 밧줄 · 배 삐걱
+      if (t >= airT.gull) { airT.gull = t + 11000 + Math.random() * 9000; snd('_gull_far', { gain: 0.015, pitch: 0.95 }, 'gull', { gain: 0.01, pitch: 1.1 }); }
+    }
+  }
+  function airOp(c) {
+    if (c.kind !== undefined) K.air.kind = c.kind || null;
+    const t = now(); airT = { fire: t + 300, drip: t + 1500, wind: t + 2500, sea: t + 4000, lap: t + 200, rope: t + 3000, gull: t + 6000 };
+    if (K.air.kind && !airIv) airIv = setInterval(airTick, 100);
+    if (!K.air.kind && airIv) { clearInterval(airIv); airIv = 0; }
+  }
+
+  /* ================================================================ p2slots24 — 명단 사람을 맵 자리에 */
+  function seat(slot, p) {
+    const a = actor(slot); if (!a) return;
+    if (!p) { MC.events.ops.show({ id: slot, v: false }); K.slot[slot] = null; return; }
+    try { MC.events.ops.sprite({ id: slot, sprite: p.spr }); } catch (_) {}
+    if (a.def) a.def.pal = p.pal;
+    K.slot[slot] = p.k;
+    MC.events.ops.show({ id: slot, v: true });
+  }
+  function slotsOp(c) {
+    K.setup();
+    if (c.map === "cave") {
+      K.said = {}; K.picked = null; K.lead = null;
+      const here = K.here(), hurt = here.find(p => p.hurt) || null, rest = here.filter(p => p !== hurt);
+      for (let i = 1; i <= 8; i++) seat('c' + i, rest[i - 1] || null);
+      seat('c9', hurt);                                                         // 다친 사람은 벽에 기대(앉은 그림이 없어 선 그림)
+    } else {
+      const R = K.remain().slice().sort((a, b) => (b.loyal || 0) - (a.loyal || 0));
+      for (let i = 1; i <= 4; i++) seat('d' + i, R[i - 1] || null);
+      for (let i = 1; i <= 5; i++) seat('e' + i, R[i + 3] || null);             // 넷보다 많으면 다섯째 자리에 「그 밖의 사람들」
+      const more = R.length > 4;
+      MC.events.ops.show({ id: 'dx', v: more });
+      const P = K.pickedNow();                                                  // 고른 사람들 — 부두 끝에 한 줄
+      for (let i = 1; i <= 5; i++) seat('f' + i, K.person(P[i - 1]) || null);
+      MC.events.ops.set({ flag: 'p2fw.left', v: R.length > 0 });
+      MC.events.ops.set({ flag: 'p2fw.letters', v: K.away().length > 0 });
+      if (c.gone) { for (const s of ["d1", "d2", "d3", "d4", "e1", "e2", "e3", "e4", "e5", "dx"]) MC.events.ops.show({ id: s, v: false }); }   // (자코포가 없는 판) 이름 판에서 돌아온 뒤 — 남는 사람들은 이미 배에
+    }
+  }
+  const slotOf = k => { for (const s in K.slot) if (K.slot[s] === k) return s; return null; };
+  K.slotOf = slotOf;
+
+  /* ================================================================ 말 하나(대사 창 — 이벤트 밖에서 부를 때) */
+  async function line(who, t) {
+    try { await MC.dialogue.say({ who, t }); } catch (e) { MC.core.error(e, 'p2.kit24.say'); }
+    try { if (MC.dialogue.close) await MC.dialogue.close(); } catch (_) {}
+  }
+
+  /* ================================================================ p2five24 — 파리로 데려갈 다섯(고름 칸) */
+  async function walkTo(s, x, y) {                                            // 한 칸 걷기(1.5초 안에 못 가면 그 자리로 옮김 — 고름 칸이 멈추지 않게)
+    const a = actor(s); if (!a) return; if (a.x === x && a.y === y) { MC.field.face(s, 'up'); return; }
+    const d = y < a.y ? 'U' : y > a.y ? 'D' : x < a.x ? 'L' : 'R';
+    await Promise.race([MC.field.moveActor(s, d, 300), sleep(1500)]);
+    if (a.x !== x || a.y !== y) MC.events.ops.place({ id: s, at: [x, y, 'up'] });
+    MC.field.face(s, 'up');
+  }
+  const NUMW = ['', '하나', '둘', '셋', '넷', '다섯'];
+  const NUMR = ['', '하나로', '둘로', '셋으로', '넷으로', '다섯으로'];
+  function fiveOp() {
+    const s4 = S4(), g = G(); if (!s4) return Promise.resolve({ ok: false });
+    K.setup();
+    const L = K.roster(), F5 = K.five = { phase: 'pick', n: 0, sel: [], busy: false, note: null, t0: now(), last: now(), auto: false, log: [], cells: [], btn: null, yes: null, no: null };
+    const home = {};                                                           // 제자리(앞으로 나온 사람을 되돌릴 때)
+    for (const p of L) { const s = slotOf(p.k), a = s && actor(s); if (a) home[p.k] = [a.x, a.y]; }
+    const box = () => { const sb = (g.safe && g.safe.top) || 0, W = g.W; const cw = Math.floor((W - 16) / 2), ch = 26, rows = Math.ceil(L.length / 2); return { x: 6, y: 6 + sb, cw, ch, rows, hh: 18, w: W - 12, h: 18 + rows * ch + 38 }; };   // [손질] 두 칸씩(한 칸: 왼쪽 얼굴 · 오른쪽 이름과 짧은 글) — 세 칸은 360 폭에서 글이 잘렸다(잘림 0)
+    async function toggle(p, how) {
+      if (F5.busy || F5.phase !== 'pick') return;
+      F5.last = now();
+      if (p.away) { F5.note = { k: p.k, t: now() }; snd('ui_ng', { gain: 0.25 }, 'cancel', { gain: 0.2 }); return; }
+      const s = slotOf(p.k), on = F5.sel.indexOf(p.k) >= 0;
+      if (!on && F5.sel.length >= 5) { snd('ui_ng', { gain: 0.25 }, 'cancel', { gain: 0.2 }); F5.note = { k: '_full', t: now() }; return; }
+      F5.busy = true;
+      try {
+        if (!on) {
+          F5.sel.push(p.k); F5.n = F5.sel.length; F5.log.push(['+', p.k, how || 'tap']);
+          snd('ui_ok', { gain: 0.3 }, 'confirm', { gain: 0.25 });
+          if (s && home[p.k]) { snd('step_stone', { gain: 0.05, pitch: 0.9 }); await walkTo(s, home[p.k][0], home[p.k][1] - 1); }
+          await line('p2fw_' + p.k, p.pick);                                   // 「고를 때」 한마디(상자 하나)
+          if (p.stare) { MC.field.face('player', 'down'); await sleep(1400); } // 〔몸짓: 백작이 그 사람을 오래 본다〕 — 대답 없음
+          if (p.nod) { MC.events.ops.jump({ id: 'player', h: 1, ms: 160 }); await sleep(500); }   // 백작은 대답 없이 고개만 끄덕인다
+        } else {
+          F5.sel = F5.sel.filter(k => k !== p.k); F5.n = F5.sel.length; F5.log.push(['-', p.k, how || 'tap']);
+          snd('ui_cancel', { gain: 0.25 }, 'cancel', { gain: 0.2 });
+          if (s && home[p.k]) { snd('step_stone', { gain: 0.04, pitch: 0.85 }); await walkTo(s, home[p.k][0], home[p.k][1]); }   // 제자리로(말 없음)
+        }
+      } catch (e) { MC.core.error(e, 'p2.five24'); }
+      F5.busy = false; F5.last = now();
+    }
+    K.five.tap = i => toggle(L[i], 'test');                                    // 검사용
+    K.five.tapKey = k => { const p = L.find(x => x.k === k); return p ? toggle(p, 'test') : null; };
+    const hit = (r, x, y) => r && x >= r[0] && x < r[0] + r[2] && y >= r[1] && y < r[1] + r[3];
+    return s4.mount({ name: 'p2_five24', opaque: false, IN: 0, OUT: 0,
+      init() { snd('page', { gain: 0.25, pitch: 0.9 }); },
+      exit() { K.picked = F5.sel.slice(); F5.phase = null; },
+      update(sc) {
+        const idle = now() - F5.last;
+        if (F5.busy) return;
+        if (F5.phase === 'pick') {
+          if (idle > 25000 && !F5.auto) { F5.auto = true; F5.log.push(['auto']); }
+          if (F5.auto) {                                                        // 손을 놓으면 명단 차례대로 하나씩 저절로
+            const want = K.autoList().filter(k => F5.sel.indexOf(k) < 0);
+            if (F5.sel.length < 5 && want.length) { const p = L.find(x => x.k === want[0]); if (p) toggle(p, 'auto'); return; }
+            F5.phase = 'confirm'; F5.last = now(); snd('page', { gain: 0.2 }); return;
+          }
+        } else if (F5.phase === 'confirm' && idle > 12000) { F5.log.push(['auto-yes']); snd('ui_ok', { gain: 0.3 }); sc.end({ ok: true, picked: F5.sel.slice() }); }
+      },
+      input(sc, ev) {
+        if (ev.type !== 'tap' || F5.busy) return;
+        F5.last = now();
+        if (F5.phase === 'confirm') {
+          if (hit(F5.yes, ev.x, ev.y)) { snd('ui_ok', { gain: 0.32 }, 'confirm', { gain: 0.3 }); F5.log.push(['yes']); sc.end({ ok: true, picked: F5.sel.slice() }); }
+          else if (hit(F5.no, ev.x, ev.y)) { snd('ui_cancel', { gain: 0.25 }); F5.phase = 'pick'; F5.auto = false; F5.log.push(['no']); }
+          return;
+        }
+        if (hit(F5.btn, ev.x, ev.y)) { if (F5.sel.length) { F5.phase = 'confirm'; snd('page', { gain: 0.22 }); } else { snd('ui_ng', { gain: 0.2 }); F5.note = { k: '_none', t: now() }; } return; }
+        for (let i = 0; i < F5.cells.length; i++) if (hit(F5.cells[i], ev.x, ev.y)) { toggle(L[i], 'tap'); return; }
+      },
+      render(sc) {
+        const B = box(), x = g.ctx, T = now(), idle = T - F5.last, hint = F5.phase === 'pick' && !F5.busy && idle > 10000;
+        const dim = MC.dialogue && MC.dialogue.active;                          // 대사 창이 떠 있는 동안 칸은 조금 흐리게(대사가 먼저 읽히게)
+        x.save(); if (dim) x.globalAlpha = 0.7;
+        g.frame(B.x, B.y, B.w, B.h, {});
+        MC.text.draw('파리로 데려갈 사람', B.x + 8, B.y + 5, { color: '#f6e2a8' });
+        MC.text.draw(F5.sel.length + ' / 5', B.x + B.w - 8, B.y + 5, { color: F5.sel.length === 5 ? '#f6e2a8' : '#d8d0bc', align: 'right' });
+        F5.cells = []; F5.fit = [];
+        L.forEach((p, i) => {
+          const cx = B.x + 2 + (i % 2) * B.cw, cy = B.y + B.hh + Math.floor(i / 2) * B.ch, w = B.cw - 2, h = B.ch - 2, on = F5.sel.indexOf(p.k) >= 0;
+          F5.cells.push([cx, cy, w, h]);
+          g.rect(cx, cy, w, h, on ? '#3a2e18' : '#12141c');
+          if (on) g.rectO(cx, cy, w, h, '#f0c860'); else g.rectO(cx, cy, w, h, '#3a3e4c');
+          if (hint && !p.away && !on) { const k = 0.5 + 0.5 * Math.sin(T * 0.006 + i); x.save(); x.globalAlpha = (dim ? 0.7 : 1) * (0.25 + 0.35 * k); g.rectO(cx + 1, cy + 1, w - 2, h - 2, '#fff0c8'); x.restore(); }
+          x.save(); x.beginPath(); x.rect(cx, cy, w, h); x.clip(); if (p.away) x.globalAlpha = (dim ? 0.7 : 1) * 0.38;
+          const tx = cx + 19;                                                   // 얼굴 16 + 틈 3
+          try { g.sprite(p.spr + '_down_0', cx + 1, cy + 4, { pal: p.pal }); } catch (_) {}
+          F5.fit[i] = [p.k, tx - cx + Math.max(MC.text.width(p.name, 'small'), MC.text.width(p.away ? p.away : p.tag, 'small')), w];   // 검사용: [사람, 글 끝까지 쓴 폭, 칸 폭]
+          MC.text.draw(p.name, tx, cy, { font: 'small', color: on ? '#f6e2a8' : '#e8e2d0' });
+          MC.text.draw(p.away ? p.away : p.tag, tx, cy + 12, { font: 'small', color: p.hurt ? '#e0a08a' : '#9a968a' });   // 자리에 없는 사람은 있는 곳 이름만(누르면 「(곳)에 있다」)
+          x.restore();
+          if (F5.note && F5.note.k === p.k && T - F5.note.t < 1800) MC.text.draw(p.away + '에 있다', B.x + (B.w >> 1), B.y + B.hh + B.rows * B.ch + 1, { font: 'small', color: '#f3e6c0', align: 'center' });   // 「(곳)에 있다」 작은 글만
+        });
+        if (!(F5.note && T - F5.note.t < 1800)) MC.text.draw(F5.sel.length ? '다시 누르면 물린다' : '데려갈 사람을 누른다', B.x + (B.w >> 1), B.y + B.hh + B.rows * B.ch + 1, { font: 'small', color: '#8a8678', align: 'center' });   // [손질] 아래 무대 글 대신 칸 아래 줄에 할 일
+        const by = B.y + B.hh + B.rows * B.ch + 14, bw = 84, bx = B.x + ((B.w - bw) >> 1);
+        F5.btn = [bx, by, bw, 22];
+        g.rect(bx, by, bw, 22, F5.sel.length ? '#4a3a1c' : '#1e2028'); g.rectO(bx, by, bw, 22, F5.sel.length ? '#f0c860' : '#4a4e5c');
+        MC.text.draw('정한다', bx + (bw >> 1), by + 4, { color: F5.sel.length ? '#f6e2a8' : '#7a7670', align: 'center' });
+        if (F5.note && (F5.note.k === '_full' || F5.note.k === '_none') && T - F5.note.t < 1600) MC.text.draw(F5.note.k === '_full' ? '다섯까지' : '먼저 한 사람을 고른다', B.x + (B.w >> 1), by - 15, { font: 'small', color: '#e0a08a', align: 'center' });
+        x.restore();
+        if (F5.phase === 'confirm') {                                           // 확인 상자(06 UIX-YR-02)
+          const L2 = ['이 사람들로 정합니까?', '정하면 이 장면에서는', '바꿀 수 없습니다.'], cw = g.W - 36, chh = 16 * L2.length + 46, X = 18, Y = Math.round(g.H * 0.36 - chh / 2);
+          x.save(); x.globalAlpha = 0.55; g.rect(0, 0, g.W, g.H, '#05060c'); x.restore();
+          g.frame(X, Y, cw, chh, {});
+          L2.forEach((s, i) => MC.text.draw(s, g.W >> 1, Y + 9 + i * 16, { color: i ? '#d8d0bc' : '#f6e2a8', align: 'center' }));
+          const yb = Y + chh - 30, w2 = 70;
+          F5.yes = [X + 12, yb, w2, 22]; F5.no = [X + cw - 12 - w2, yb, w2, 22];
+          g.rect(F5.yes[0], yb, w2, 22, '#4a3a1c'); g.rectO(F5.yes[0], yb, w2, 22, '#f0c860'); MC.text.draw('정한다', F5.yes[0] + (w2 >> 1), yb + 4, { color: '#f6e2a8', align: 'center' });
+          g.rect(F5.no[0], yb, w2, 22, '#1e2028'); g.rectO(F5.no[0], yb, w2, 22, '#8a8e9c'); MC.text.draw('다시 본다', F5.no[0] + (w2 >> 1), yb + 4, { color: '#e8e2d0', align: 'center' });
+        }
+      }
+    }).then(r => {
+      K.picked = (r && r.picked) || F5.sel.slice();
+      try { MC.state.vars.rc_paris5 = K.picked.join(','); } catch (_) {}      // 세우는 기록 rc_paris5(연습판 — 장면 변수만)
+      return r;
+    });
+  }
+  async function fewOp() {                                                     // 다섯을 못 채웠으면 한 상자(숫자는 고른 수)
+    const n = (K.picked || []).length;
+    if (n >= 5 || n < 1) return;
+    await MC.dialogue.say({ who: 'dantes', t: NUMW[n] + '이면\n' + NUMR[n] + ' 가겠습니다.' });
+  }
+  K.numLine = n => NUMW[n] + '이면\n' + NUMR[n] + ' 가겠습니다.';
+  async function lineupOp() {                                                  // 고른 사람들이 횃불 가까이 한 줄로 선다
+    const P = K.picked || [], spots = [[1, 5], [2, 5], [4, 5], [6, 5], [8, 5]], jobs = [];
+    P.forEach((k, i) => { const s = slotOf(k); if (s && spots[i]) jobs.push(MC.events.ops.p2goto({ id: s, at: spots[i], face: 'up' })); });
+    if (jobs.length) { snd('_far_steps', { gain: 0.05, pitch: 0.9 }, 'step_stone', { gain: 0.04 }); await Promise.all(jobs); }
+  }
+
+  /* ================================================================ p2stay24 — 남는 사람 한마디 */
+  async function stayOp(c) {
+    const R = K.remain();
+    let p = null;
+    if (c && c.slot) p = K.person(K.slot[c.slot]);
+    else p = R.slice().sort((a, b) => (b.loyal || 0) - (a.loyal || 0))[0] || null;   // 남는 사람 가운데 충성이 가장 높은 한 사람
+    if (!p) return;
+    const s = (c && c.slot) || slotOf(p.k);
+    if (s) { try { MC.field.face(s, 'up'); } catch (_) {} }
+    if (K.said[p.k]) {                                                          // ①에서 이미 말한 사람은 말 대신 짐을 들어 보인다
+      if (s) { MC.events.ops.jump({ id: s, h: 3, ms: 220 }); snd('cloth_slip', { gain: 0.05, pitch: 0.9 }); await sleep(700); }
+      return;
+    }
+    K.said[p.k] = 1;
+    if (s && c && c.slot) { MC.events.ops.jump({ id: s, h: 1, ms: 160 }); snd('drop', { gain: 0.08, pitch: 0.8 }, 'thud', { gain: 0.06, pitch: 0.8 }); await sleep(450); }   // 짐을 내려놓고 돌아본다
+    await line('p2fw_' + p.k, p.stay);
+    if (p.stare) { MC.field.face('player', 'down'); await sleep(1400); }      // 「의심이 많다」— 백작은 대답하지 않는다. 오래 본다
+  }
+  async function crowdOp() {                                                   // 「그 밖의 사람들」— 여럿이 한꺼번에 모자를 든다
+    snd('cloth_slip', { gain: 0.06, pitch: 1.0 });
+    for (let i = 1; i <= 5; i++) if (K.slot['e' + i]) { MC.events.ops.jump({ id: 'e' + i, h: 3, ms: 220 }); await sleep(90); }
+    await sleep(700);
+  }
+  async function leadOp() {                                                    // 자코포가 없는 판 — 남는 사람 가운데 레벨이 가장 높은 사람
+    const p = K.remain().slice().sort((a, b) => (b.lv || 0) - (a.lv || 0))[0];
+    if (!p) return;
+    const s = slotOf(p.k); if (s) { await MC.events.ops.p2goto({ id: s, at: [7, 22], face: 'left' }); }
+    K.lead = p.k;
+    await MC.dialogue.say({ who: 'p2fw_' + p.k, t: "다 실었습니다,\n백작님." });
+  }
+  async function boardOp(c) {                                                  // 남는 사람들이 배에 오른다(거룻배 쪽으로 걸어가 사라짐)
+    const ids = []; for (const s in K.slot) if (K.slot[s] && /^[de]\d$/.test(s) && !(c && c.keep && K.slot[s] === K.lead)) ids.push(s);
+    const jobs = ids.map((s, i) => sleep(i * 220).then(() => MC.events.ops.p2goto({ id: s, at: [6 + (i % 2), 24], face: 'down' })).then(() => MC.events.ops.show({ id: s, v: false })));
+    snd('_far_steps', { gain: 0.05, pitch: 0.95 }, 'step_stone', { gain: 0.04 });
+    await Promise.all(jobs);
+  }
+  async function shipsOp(c) {
+    c = c || {};
+    if (c.sail) { for (let i = 0; i < 3; i++) { snd('_sail', { gain: 0.12 - i * 0.025, pitch: 0.9 + i * 0.05 }, 'cloth_slip', { gain: 0.08, pitch: 0.6 }); await sleep(650); } }   // 〔소리: p2_sail — 배마다 돛이 펴진다〕
+    if (c.go) {
+      const L = (c.ids || ["s1", "s2"]).filter(id => { const a = actor(id); return a && a.present !== false && a.visible !== false; });
+      L.forEach((id, i) => { const a = actor(id); if (!a) return; MC.field.moveActor(id, 'D D D D D D D D', c.speed || 900 + i * 120).catch(() => {}); });
+      await sleep(c.ms || 4000);
+    }
+  }
+  async function lettersOp() {                                                 // 자리로 보낸 사람마다 편지 한 통을 봉한다(셋까지 하나씩, 넷째부터 한꺼번에) — 누르지 않는다
+    const A = K.away(); if (!A.length) return;
+    for (let i = 0; i < Math.min(3, A.length); i++) {
+      snd('candle_pinch', { gain: 0.04, pitch: 0.8 }); await sleep(320);
+      snd('seal', { gain: 0.2, pitch: 0.7 }); await sleep(260); snd('page', { gain: 0.08, pitch: 1.2 }); await sleep(520);   // 밀랍(p2_send — 1부 seal 낮게) · 겉봉
+    }
+    if (A.length > 3) { snd('seal', { gain: 0.2, pitch: 0.65 }); await sleep(120); snd('seal', { gain: 0.16, pitch: 0.7 }); await sleep(600); }
+  }
+
+  /* ================================================================ p2arms24 — 문 위의 문장(새 이름 장면에서 받아 둔 문장 그림 obj_a2_seal_* — 칸 그대로 정수 배율, 1.8초) */
+  function armsOp() {
+    const s4 = S4(), g = G(), A = ST.art, n = K.armsArt();
+    if (!s4 || !A || !A.on || !A.img(n)) return sleep(1200);
+    return s4.mount({ name: 'p2_arms24', opaque: false, IN: 0, OUT: 0,
+      init() { snd('_crackle', { gain: 0.03, pitch: 0.9 }); },
+      update(sc) { if (sc.t >= 2000) sc.end({ ok: true }); },
+      input(sc, ev) { if (ev.type === 'tap' && sc.t > 700) sc.end({ ok: true }); },
+      render(sc) {
+        const im = A.img(n); if (!im || !im.width) return;
+        const k = Math.min(1, sc.t / 300, (2000 - sc.t) / 300), x = g.ctx, s = Math.max(1, Math.floor((g.W - 60) / im.width)), w = im.width * s, h = im.height * s;
+        x.save(); x.globalAlpha = 0.6 * Math.max(0, k); g.rect(0, 0, g.W, g.H, '#05060c'); x.globalAlpha = Math.max(0, k); x.imageSmoothingEnabled = false;
+        x.drawImage(im, (g.W - w) >> 1, Math.round(g.H * 0.4 - h / 2), w, h); x.restore();
+      }
+    });
+  }
+  /* ---------------------------------------------------------------- 정리 · op */
+  ST.kit24Off = () => { airOp({ kind: null }); K.five.phase = null; };
+  { const po = ST.propsOff; ST.propsOff = () => { if (po) po(); ST.kit24Off(); }; }
+  const O = MC.events.ops;
+  O.p2air24 = c => airOp(c || {});
+  O.p2slots24 = c => slotsOp(c || {});
+  O.p2five24 = () => fiveOp();
+  O.p2few24 = () => fewOp();
+  O.p2lineup24 = () => lineupOp();
+  O.p2stay24 = c => stayOp(c || {});
+  O.p2crowd24 = () => crowdOp();
+  O.p2lead24 = () => leadOp();
+  O.p2board24 = c => boardOp(c || {});
+  O.p2ships24 = c => shipsOp(c || {});
+  O.p2letters24 = () => lettersOp();
+  O.p2arms24 = () => armsOp();
+  if (MC.events.instant && MC.events.instant.add) for (const k of ['p2air24', 'p2slots24']) MC.events.instant.add(k);
+})(window.MC);
+
+</script>
+<script>/* ==== monte2/src/p2_story_pro24.js ==== */
+// p2_story_pro24.js (v1 12-16 어) — 「작별」 본거지 섬 두 장면: ev_a2_farewell_1(다섯) · ev_a2_farewell_2(새벽 부두)
+//   (대본 docs/part2_scenario/대본_세밀판_5_2막가_12-08.md 680~879줄). 부르는 곳: p2_story.js(P2.story.play · playSeq · ?scene=fw1 · fw2 · fw).
+//   새 틀(op) · 본보기 명단 · 시험 주소 갈래는 p2_story_kit24.js. 손을 잡고 있기는 자코포 틀 p2hold19(kit19), 제목 카드는 p2card10(kit10) 그대로.
+// 대사는 대본 글자 그대로(「 / 」 자리 = 줄바꿈 \n). 대사 창이 한 줄 13자라 13자를 넘는 줄은 낱말을 그대로 두고 줄만 더 나눴다(석 줄까지).
+//   「>」 줄 · 〔 〕 지시 · 살핌 「→」 뒤 글은 상자가 아니라 걷는 그림 움직임 · 소리 · 빛으로. 조건 표기 · T 표기는 화면에 내지 않는다.
+//   이름표: 「백작」(②에서 자코포와 단둘이 남을 때 「신드바드」로 한 번 뒤집혔다가 돌아옴 — 1부 이름표 움직임 op name 그대로).
+//   [12-16 사용자 「절차 동작은 애니메이션 컷으로」] 장부를 덮는다 · 편지를 봉한다 · 해도를 건넨다 · 고개를 숙인다 · 손을 든다 · (자코포가 없는 판) 해도를 건다는 누르지 않고 흐른다.
+//     받은 연속 그림이 아직 없어 걷는 그림 움직임 + 가까이 당기기 + 소리로 — 요청은 docs/part2_practice/제미나이_요청_앞장면컷_12-16.md 21절(c16_01~).
+//     남긴 조작: [살핌(선택)] 이름 판 · 문 위 문장 / [고름] 다섯(kit24 p2five24 — 판단) / [걷기] 동굴 입구 → 부두 / [살핌] 남는 사람(하나는 꼭 · 나머지는 골라서) / 손을 잡고 있기(떼는 때를 플레이어가 정함).
+//   [12-15 사용자 「그림은 되도록 코드로 그리지 않는다」] 이 장면에는 코드로 그린 그림이 없다:
+//     · 맵 = 1부 땅굴 타일(본거지 동굴 큰 방 — 하이데 개인 ①의 큰 방과 같은 결로 넓힘) · 서막 섬 칸(본거지 바위 만 — 자코포 ③ · 하이데 ③과 같은 칸)
+//     · 물건 = 1부 맵 물건 그림(횃불 · 기름 등잔 · 작은 탁자 · 책(장부 대역) · 판자(이름 판 대역) · 검은 자루(짐) · 밧줄 · 거룻배) · 받아 둔 문장 · 바다 지도 타르탄(kit24)
+//     · 사람 = 백작(kit13) · 자코포(1부) · 알리(kit15) · 베르투치오(1부 선원 색 — 님 감옥 장면) · 하이데(kit17 성인 판) · 명단 사람(1부 걷는 그림 색만 — kit24)
+//   이벤트 머리말 (p2fw) · 깃발 p2fw. — 앞 장면 머리말 · 깃발과 겹치지 않게(src 전체에서 찾아 없는 것). 이벤트 이름 끝에 장면 번호(한 addEvents 안에서 겹치면 덮어씀).
+// 맵(모두 save:false):
+//   p2fw_cave = 본거지 동굴 큰 방(1부 땅굴 타일 11×16): 장부 탁자(5,3) · 백작(5,4) · 무리(7 · 9줄) · 입구 굴(10~14줄)
+//   p2fw_dock = 본거지 바위 만(서막 섬 칸 12×36 그대로): 동굴 입구(6,6) → 부두(6,21) · 거룻배(5,25) · 바다의 배 둘
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const SPR = (MC.data && MC.data.sprites && MC.data.sprites.spr) || {};
+  const has = n => !!(SPR[n] || SPR[n + '_0'] || SPR[n + '_down_0']);
+  const one = n => (!SPR[n] && !SPR[n + '_down_0'] && SPR[n + '_0']) ? { "sprite": n, "anim": 500 } : { "sprite": n };
+  const sp = (n, fb) => (has(n) ? one(n) : fb && has(fb) ? one(fb) : {});
+
+  /* ---------- 명령 조각(앞 장면과 같은 꼴) ---------- */
+  const SAY = (who, t, face) => Object.assign({ "op": "say", "who": who, "t": t }, face ? { "face": face } : {});
+  const CNTS = t => SAY("dantes", t), JAC = t => SAY("jacopo", t), BRT = t => SAY("p2_bert", t), HAY = t => SAY("p2hp_hay", t);
+  const W = ms => ({ "op": "wait", "ms": ms });
+  const F = f => ({ "flag": f }), NF = f => ({ "not": { "flag": f } }), ANY = a => ({ "any": a }), ALL = a => ({ "all": a });
+  const V = (k, v) => ({ "var": k, "eq": v });
+  const when = (c, t, e) => (e ? { "op": "if", "cond": c, "then": t, "else": e } : { "op": "if", "cond": c, "then": t });
+  const END = { "op": "end" };
+  const CLOSE = { "op": "fade", "to": 0, "ms": 0 };
+  const SET = f => ({ "op": "set", "flag": f });
+  const CALL = ev => ({ "op": "call", "ev": ev });
+  const GLOW = id => ({ "op": "glow", "id": id }), GLOWOFF = id => ({ "op": "glow", "id": id, "off": true });
+  const FACE = (id, dir) => ({ "op": "face", "id": id, "dir": dir });
+  const LOOK = (id, opt) => ({ "op": "p2look", "id": id, "opt": !!opt });
+  const SFX = (id, gain, pitch) => ({ "op": "sfx", "id": id, "gain": gain, "pitch": pitch });
+  const GOTO = (id, at, face, async) => Object.assign({ "op": "p2goto", "id": id, "at": at }, face ? { "face": face } : {}, async ? { "async": true } : {});
+  const PLACE = (id, x, y, dir) => ({ "op": "place", "id": id, "at": [ x, y, dir || 'down' ] });
+  const SHOW = (id, v) => ({ "op": "show", "id": id, "v": v !== false });
+  const BEAT = n => ({ "op": "p2beat", "n": n });
+  const FADE = (to, ms) => ({ "op": "fade", "to": to, "ms": ms });
+  const HUDOFF = { "op": "hud", "show": false }, LBOFF = { "op": "letterbox", "on": false, "ms": 0 };
+  const LATER = (ms, ev) => ({ "op": "p2later", "ms": ms, "do": [ { "ev": ev } ] });
+  const JUMP = (id, h, ms) => ({ "op": "jump", "id": id, "h": h, "ms": ms || 220 });
+  const ZOOM = (z, at, ms) => Object.assign({ "op": "cam", "zoom": z, "ms": ms != null ? ms : 500 }, at ? { "at": at } : {});
+  const TAP = (id, ms, vr) => Object.assign({ "op": "p2waittap", "id": id, "ms": ms || 30000 }, vr ? { "var": vr } : {});
+  const AMBOFF = ms => ({ "op": "amb", "id": null, "fade": ms || 800 });
+  const MUS = (fn, args) => ({ "op": "music", "fn": fn, "args": args });
+  const BGM = (id, fade) => ({ "op": "bgm", "id": id, "fade": fade != null ? fade : 1200 });
+  const LIGHT = (o, ms) => Object.assign({ "op": "light", "ms": ms != null ? ms : 600 }, o);
+  const AIR = k => ({ "op": "p2air24", "kind": k });
+  const NAME = v => ({ "op": "name", "v": v, "anim": true });
+  const C = id => '(p2fw)' + id;
+  const CNT = 'ch_p2_count', HAYS = 'ch_p2h_haydee', ALIS = 'ch_p2_ali';
+  const JACS = sp('ch_jacopo', 'ch_sailor');
+  const BERT = { "sprite": "ch_sailor", "pal": "p2o_bert" };                  // 님 감옥 장면의 베르투치오(1부 선원 그림 색)
+  const AS = spr => ({ "op": "sprite", "id": "player", "sprite": spr });
+  const CAVEM = [ BGM("isle_motif", 1500), MUS('duck', [ -10, 900000 ]) ];   // 〔p2_cave 모든 층〕— 2부 곡이 없어 1부 섬 동기(하이데 개인 ①과 같은 대역)
+  const OUT = [ FADE(1, 1200), AIR(null), AMBOFF(1000), BGM(null, 1000), W(300), { "op": "p2done" } ];
+  const OUT1 = [ FADE(1, 400), AIR(null), BGM(null, 600), W(300), { "op": "p2done" } ];   // ①: 검은 막 0.4초 → ②
+  const START = (light) => [ HUDOFF, LBOFF, AS(CNT), FADE(1, 0), { "op": "p2black", "on": false }, ...light, ZOOM(2, null, 0) ];
+  const STEPS = (n, gain, pitch, gap, id) => { const o = []; for (let i = 0; i < n; i++) o.push(SFX(id || "step_stone", gain || 0.05, (pitch || 0.9) + (i % 2) * 0.05), W(gap || 300)); return o; };
+
+  /* ---------- 빛 ---------- */
+  const lightOf = (grade, vig, light, tone) => [ { "op": "p2act", "do": [ { "tone": tone || null } ] }, Object.assign({ "op": "grade", "ms": 0 }, grade), { "op": "vignette", "a": vig, "ms": 0 }, Object.assign({ "op": "light", "ms": 0 }, light) ];
+  const CAVEL = lightOf({ "sat": 0.72, "tint": "#ff9a50", "ta": 0.16 }, 0.5, { "dark": 0.55, "r": 96, "at": "table", "color": "#ffb060", "flicker": true, "post": false }, 'dusk');   // ① 횃불 여럿 · 지은 방의 등
+  const CAVEOUT = { "dark": 0.68, "r": 80, "at": "table", "color": "#ffa850", "flicker": true, "post": false };                                                                         // 입구 쪽 횃불 하나가 꺼짐
+  const BOARDL = { "dark": 0.6, "r": 44, "at": "board", "color": "#ffb868", "flicker": true, "post": false };                                                                         // (자코포가 없는 판) 이름 판 곁 횃불
+  const DAWN = lightOf({ "sat": 0.55, "tint": "#8a96b0", "ta": 0.34 }, 0.3, { "dark": 0.18 }, 'dusk');                                                                                   // ② 겨울 새벽 — 잿빛 바다
+  const SUNG = { "sat": 0.95, "tint": "#ffb070", "ta": 0.2 };                                                                                                                             // 해가 뜬다
+
+  /* ---------- 맵 칸 ---------- */
+  const CAVE = [ "^^^^^^^^^^^", "^^^^^^^^^^^", "^#########^", "^.,...,..,^", "^....,....^", "^.,.....,.^", "^...,..,..^", "^.,....,..^", "^....,..,.^", "^.,.,.....^",
+    "^^^^.,^^^^^", "^^^^,.^^^^^", "^^^^.,^^^^^", "^^^^,.^^^^^", "^^^^.,^^^^^", "^^^^^^^^^^^" ];   // 본거지 동굴 큰 방(1부 땅굴 타일 — 하이데 개인 ①의 큰 방 칸을 넓힘) · 아래는 입구로 가는 굴
+
+  let installed = false;
+  function install() {
+    if (installed) return; installed = true;
+    const H1 = ST.scenes.hap1 || (ST.wipScenes && ST.wipScenes.hap1);
+    if (H1 && H1.install) H1.install();                                        // 하이데 화자(p2hp_hay · 성인 초상) · 서막 섬 만(p2jc_isle) · 백작 · 하이데 걷는 그림
+    const B1 = ST.scenes.ber1 || (ST.wipScenes && ST.wipScenes.ber1);
+    if (B1 && B1.install) B1.install();                                        // 베르투치오 화자(p2_bert) · 걷는 그림 색(p2o_bert)
+    if (ST.kit15 && ST.kit15.makeSprites) ST.kit15.makeSprites();              // 알리 걷는 그림(ch_p2_ali — 튀니스 장면 그대로)
+    if (ST.kit13 && ST.kit13.makeSprites) ST.kit13.makeSprites();
+    const K = ST.kit24; if (K && K.setup) K.setup();                           // 명단 사람 색 · 화자 · 받아 둔 그림(배 · 문장) → 맵 칸
+    const ART = !!(K && K.artOn && K.artOn());
+    const O_ = (id, x, y, spr, o) => Object.assign({ "id": id, "type": "thing", "x": x, "y": y }, typeof spr === 'string' ? { "sprite": spr } : spr || {}, o || {});
+    const NPC = (id, x, y, dir, s, o) => Object.assign({ "id": id, "type": "npc", "x": x, "y": y, "dir": dir }, s, o || {});
+    const BASE = { "ui": "act5", "save": false, "banner": false, "landZoom": 2 };
+    const isle = (MC.data.maps.p2jc_isle && MC.data.maps.p2jc_isle.tiles) || (MC.data.maps.p2_isle2 && MC.data.maps.p2_isle2.tiles) || [];
+    const IN = F('p2fw.inroom'), SLOT = { "sprite": "ch_sailor" };
+
+    MC.addMaps({
+      /* 본거지 동굴 큰 방 — ① (②의 「자코포가 없는 판」에서 이름 판 곁으로 잠깐) */
+      "p2fw_cave": Object.assign({}, BASE, { "tileset": "tunnel", "edgeFill": false, "camAnchor": "center", "vignette": 0.5, "tiles": CAVE,
+        "spawns": { "default": [5, 4, "up"], "board": [3, 4, "left"] },
+        "objects": [
+          O_('table', 5, 3, sp('ob_table_small')),                                                         // 결산 장부를 펼친 탁자
+          O_('ledger', 5, 3, sp('ob_books'), { "solid": false, "z": 2 }),                                  // 장부(1부 책 더미 그림 — 대역)
+          O_('torch', 1, 3, sp('ob_torch')), O_('torch2', 9, 3, sp('ob_torch')), O_('torch3', 1, 6, sp('ob_torch')), O_('torch4', 9, 6, sp('ob_torch')),   // 횃불 여럿
+          O_('torch_e', 5, 10, sp('ob_torch'), { "solid": false }),                                       // 입구 쪽 횃불(바람에 꺼짐)
+          O_('lamp_lib', 3, 3, sp('ob_lamp_fat')), O_('lamp_par', 7, 3, sp('ob_lamp_fat')),               // 지은 방(서고 · 응접실)의 문마다 등 하나
+          O_('board', 2, 3, sp('ob_board'), { "event": C('board1') }),                                    // 서고 벽의 나무판(이름 판 — 1부 판자 그림 대역)
+          O_('arms', 7, 2, null, { "solid": false, "event": C('arms1') }),                                  // 응접실 문 위(문장 그림은 살필 때 받아 둔 그림으로 — kit24 p2arms24)
+          NPC('jacopo', 5, 6, 'up', JACS, { "cond": ALL([ IN, F('p2fw.jac') ]) }),                       // 자코포가 맨 앞
+          NPC('ali', 3, 6, 'up', { "sprite": ALIS }, { "cond": IN }),
+          NPC('bert', 7, 6, 'up', BERT, { "cond": IN }),
+          NPC('haydee', 8, 4, 'left', { "sprite": HAYS }, { "cond": ALL([ IN, F('p2fw.hay') ]) }),
+          NPC('c1', 1, 8, 'up', SLOT, { "cond": IN }), NPC('c2', 2, 8, 'up', SLOT, { "cond": IN }), NPC('c3', 4, 8, 'up', SLOT, { "cond": IN }),   // [손질] 고름 칸 아래에 보이게 8 · 9줄에 앉히고, 한 칸 앞(7 · 8줄)이 비도록
+          NPC('c4', 6, 8, 'up', SLOT, { "cond": IN }), NPC('c5', 8, 8, 'up', SLOT, { "cond": IN }), NPC('c6', 9, 8, 'up', SLOT, { "cond": IN }),
+          NPC('c7', 3, 9, 'up', SLOT, { "cond": IN }), NPC('c8', 7, 9, 'up', SLOT, { "cond": IN }),
+          NPC('c9', 5, 9, 'up', SLOT, { "cond": IN })                                                   // 다친 사람(앉은 그림이 없어 선 그림)
+        ]
+      }),
+      /* 본거지 바위 만 — ② (서막 섬 칸 그대로) */
+      "p2fw_dock": Object.assign({}, BASE, { "tileset": "town", "vignette": 0.3, "tiles": isle.slice(),
+        "spawns": { "default": [6, 6, "down"], "back": [6, 21, "down"] },
+        "objects": [
+          O_('end', 6, 21, null, { "solid": false, "event": C('walk2') }),                                  // [걷기: 동굴 입구 → 부두] — 갈 자리(반짝임만)
+          O_('sack1', 3, 21, sp('ob_black_sack')), O_('sack2', 4, 21, sp('ob_black_sack')), O_('rope', 8, 21, sp('ob_rope'), { "solid": false }),   // 짐(1부 검은 자루 · 밧줄 그림)
+          NPC('boat2', 5, 25, 'down', sp('ob_rowboat'), { "w": 2, "solid": false }),                     // 자코포의 거룻배(1부 거룻배 그림)
+          ...(ART ? [ NPC('s1', 0, 30, 'down', sp('p2fw_ship'), { "solid": false }), NPC('s2', 8, 31, 'down', sp('p2fw_ship'), { "solid": false }) ] : []),   // 가진 배들(바다 지도 타르탄 그림 — 받아 둔 그림)
+          NPC('jacopo', 6, 23, 'up', JACS, { "cond": F('p2fw.jac') }),
+          NPC('ali', 2, 19, 'down', { "sprite": ALIS }),                                                  // 알리는 멀찍이 바위 곁
+          NPC('bert', 5, 21, 'down', BERT),                                                               // 베르투치오 — 짐 더미 곁
+          NPC('haydee', 6, 5, 'down', { "sprite": HAYS }, { "cond": ALL([ F('p2fw.hay'), F('p2fw.hayon') ]) }),   // 동굴 입구의 그림자(숄 두른 그림은 없음 — 선 그림)
+          NPC('d1', 4, 22, 'down', SLOT, { "event": C('lk1') }), NPC('d2', 3, 23, 'down', SLOT, { "event": C('lk2') }),
+          NPC('d3', 8, 22, 'down', SLOT, { "event": C('lk3') }), NPC('d4', 9, 23, 'down', SLOT, { "event": C('lk4') }),
+          NPC('e1', 2, 22, 'down', SLOT), NPC('e2', 10, 22, 'down', SLOT), NPC('e3', 10, 23, 'down', SLOT), NPC('e4', 1, 23, 'down', SLOT), NPC('e5', 11, 22, 'down', SLOT),
+          O_('dx', 10, 22, null, { "solid": false, "event": C('lkx') }),                                   // 「그 밖의 사람들」 자리
+          NPC('f1', 7, 24, 'down', SLOT), NPC('f2', 8, 24, 'down', SLOT), NPC('f3', 9, 24, 'down', SLOT), NPC('f4', 10, 24, 'down', SLOT), NPC('f5', 11, 24, 'down', SLOT)   // 고른 사람들 — 부두 끝에 한 줄
+        ]
+      })
+    });
+
+    MC.addEvents({
+      /* ================================================================ ev_a2_farewell_1 — 본거지 섬 ① 다섯 */
+      /* 들어오는 법: 결산 장부의 도장 뒤 — 장면이 열린다(연습판은 장부 화면이 없어 탁자 위 장부에서) */
+      [C('a1')]: [
+        ...START(CAVEL), FACE('player', 'up'),
+        { "op": "p2slots24", "map": "cave" },
+        when(F('p2fw.alilate'), [ PLACE('ali', 5, 9, 'up') ]),                    // (알리가 기한을 넘겨 저절로 든 판) 사람들 맨 뒤
+        ...CAVEM, AIR('cave'),
+        ZOOM(3, [ 5.5, 3.6 ], 0), FADE(0, 1000), W(300),
+        /* ── 박 1 — 장부를 덮는다 ── 〈아홉 해〉 절차 동작 — 누르지 않고 흐른다(표지 · 도장 아홉 그림은 요청 c16_01) */
+        BEAT(1), W(600),
+        SFX("page", 0.16, 0.8), W(260), SFX("page", 0.12, 0.7), W(240), SFX("thud", 0.18, 0.6), W(1200),   // 두꺼운 표지가 닫힌다(p2_ledger_page — 1부 종이 · 쿵)
+        ZOOM(1.5, [ 5.5, 6 ], 3000), W(3200),                                        // 〔카메라: 장부에서 들어 올려 동굴 큰 방으로 — 횃불, 지은 방들의 문(3초)〕
+        when(F('p2fw.lost'), [                                                    // [살핌(선택): 서고 벽의 나무판] (죽은 사람이 있으면)
+          SET('p2fw.o1w'), GLOW('board'), TAP('board', 6000, 'p2fw_o1'), SET('p2fw.o1d'), GLOWOFF('board'),
+          when(V('p2fw_o1', 'look'), [                                            // → 칼로 새긴 이름들. 손가락이 이름 하나하나를 지난다(글 없음 — 가까이 · 긁는 소리)
+            LOOK('board', true), ZOOM(3, [ 2.5, 3 ], 700), W(400), SFX("knife_carve", 0.025, 1.3), W(500), SFX("scratch", 0.025, 1.6), W(450), SFX("scratch", 0.02, 1.7), W(450), SFX("scratch", 0.018, 1.8), W(1100), ZOOM(1.5, [ 5.5, 6 ], 600)
+          ])
+        ]),
+        SET('p2fw.o2w'), GLOW('arms'), TAP('arms', 6000, 'p2fw_o2'), SET('p2fw.o2d'), GLOWOFF('arms'),   // [살핌(선택): 응접실 문] (지었으면)
+        when(V('p2fw_o2', 'look'), [ LOOK('arms', true), ZOOM(2.5, [ 7.5, 3 ], 600), { "op": "p2arms24" }, ZOOM(1.5, [ 5.5, 6 ], 600) ]),   // → 문 위에 문장(a2_arms — 받아 둔 그림)
+        /* ── 박 2 — 모임 ── 〈말을 꺼낸다〉 > 횃불 아래 사람들이 모여 있다. 다친 사람은 벽에 기대앉았다. 자코포가 맨 앞, 팔짱을 끼고 섰다 */
+        BEAT(2), GOTO('player', [ 5, 4 ], 'down'), W(500),
+        CNTS("봄이 오기 전에\n저는 이 섬을 떠납니다."),
+        CNTS("로마를 거쳐\n파리로 갑니다."),
+        CLOSE, SFX("_drip_echo", 0.06, 0.9), W(1100),                             // 〔소리: 웅성임 없음. 물방울 하나〕
+        CNTS("알리. 베르투치오."),
+        CLOSE,
+        when(F('p2fw.alilate'),
+          [ FACE('ali', 'up'), W(200), JUMP('ali', 1, 160), W(700) ],             // > 알리는 사람들 맨 뒤에 서 있다가, 이름을 듣고 고개만 든다
+          [ GOTO('ali', [ 3, 5 ], 'up'), W(250), JUMP('ali', 1, 200), SFX("cloth_slip", 0.04, 1.1), W(700) ]),   // > 알리가 한 걸음 나와 오른손 바닥을 가슴에 댄다(몸짓 그림 없음 — 한 걸음 · 작은 뜀)
+        GOTO('bert', [ 7, 5 ], 'up'), W(200),
+        BRT("짐은 제가 꾸리겠습니다,\n각하."),
+        BRT("파리에서 집 볼 사람도\n필요하실 겁니다."),
+        when(F('p2fw.hay'), [
+          CLOSE, FACE('player', 'right'), W(300),
+          CNTS("하이데."),
+          HAY("모래가 바람을 따르듯\n따라가겠어요, 주인님."),
+          CLOSE, FACE('player', 'down'), W(300)
+        ]),
+        CNTS("그리고 다섯 분.\n지금 정하겠습니다."),
+        CLOSE,
+        /* ── 박 3 — 다섯 ── 〈고르는 손〉 [조작: 다섯을 고른다 — 고름 칸] */
+        BEAT(3), ZOOM(2, [ 5.5, 3 ], 600), W(300),
+        { "op": "p2five24" },
+        CLOSE, W(300),
+        { "op": "p2lineup24" }, W(300),                                           // → 고른 사람들이 횃불 가까이 한 줄로 선다
+        { "op": "p2few24" }, CLOSE,                                               // (다섯을 못 채웠으면) 백작: 셋이면 / 셋으로 가겠습니다.
+        /* ── 박 4 — 남는 분들 ── 〈맡긴다〉 */
+        BEAT(4),
+        ZOOM(2.5, [ 5.5, 7.8 ], 900), W(2000), ZOOM(1.5, [ 5.5, 6 ], 700),          // 〔카메라: 고른 사람들의 어깨 너머 — 고르지 않은 사람들의 얼굴. 횃불이 그쪽까지 덜 닿는다(2초)〕
+        CNTS("남는 분들께는\n배와 섬과 장사를\n맡깁니다."),
+        when(F('p2fw.jac'), [ CNTS("급료는 지금대로입니다.\n배는 자코포가 이끕니다.") ]),   // (자코포가 없는 판은 이 상자를 뺌 — 보고에 올림)
+        CNTS("하나만 청합니다.\n이 섬 일은\n섬에 두십시오."),
+        CLOSE, { "op": "p2stay24" }, CLOSE,                                       // (남는 사람 가운데 충성이 가장 높은 한 사람 — 「남을 때」 한마디)
+        FACE('player', 'down'), W(400), SFX("cloth_slip", 0.04, 0.7), JUMP('player', 1, 300), W(900),   // [고개를 숙인다] — 절차 동작: 흐름(숙이는 그림 없음 — 요청 c16_02)
+        when(F('p2fw.jac'), [ JUMP('jacopo', 1, 180), SFX("cloth_slip", 0.03, 1.2), W(700) ]),   // 자코포가 팔짱을 푼다
+        SFX("wind_gust", 0.09, 0.7), W(350), SFX("candle_out", 0.14, 0.8), SHOW('torch_e', false), LIGHT(CAVEOUT, 500), W(500),   // > 입구 쪽 횃불 하나가 바람에 꺼진다
+        GOTO('c7', [ 4, 10 ], 'down', true), GOTO('c8', [ 5, 11 ], 'down', true), SFX("_far_steps", 0.04, 0.9), W(800),   // 사람들이 흩어지기 시작한다 · 〔쉼 0.8초〕
+        ...OUT1                                                                   // → 검은 막 0.4초 → ②
+      ],
+      [C('board1')]: [ END ],                                                     // 살핌은 p2waittap이 받는다(걸어서 누를 때 빈 이벤트)
+      [C('arms1')]: [ END ],
+
+      /* ================================================================ ev_a2_farewell_2 — 본거지 섬 ② 새벽 부두 */
+      /* 들어오는 법: 검은 막이 걷히면 동굴 입구에서 바다를 내다보는 등 */
+      [C('b1')]: [
+        ...START(DAWN), FACE('player', 'down'),
+        { "op": "p2slots24", "map": "dock" },
+        BGM("isle_motif", 1500), MUS('duck', [ -16, 900000 ]),                   // 〔p2_cave가 낮게 이어진다〕
+        ZOOM(2, [ 6, 10 ], 0), FADE(0, 1400), W(1200),
+        /* ── 박 1 — 짐 ── 〈남는 사람들〉 */
+        BEAT(1),
+        SET('p2fw.w0'), GLOW('end'), LATER(30000, C('walk2'))
+      ],
+      [C('walk2')]: [                                                            // [걷기: 동굴 입구 → 부두] — 부두로 나서면 곡이 빠지고 바람 · 파도
+        when(ANY([ NF('p2fw.w0'), F('p2fw.walk') ]), [ END ]),
+        SET('p2fw.walk'), GLOWOFF('end'),
+        BGM(null, 2500), AIR('dock'),
+        GOTO('player', [ 6, 21 ], 'down', true), ...STEPS(14, 0.04, 0.9, 380), W(300),
+        GOTO('player', [ 6, 21 ], 'down'), W(300),
+        when(F('p2fw.left'),
+          [ SET('p2fw.l0'), GLOW('d1'), LATER(30000, C('lk1')) ],                 // [살핌: 남는 사람 — 하나는 눌러야 간다]
+          [ CALL(C('let2')) ])                                                    // (남는 사람이 없는 판 — 살핌이 뜨지 않는다)
+      ],
+      [C('lk1')]: [
+        when(ANY([ NF('p2fw.l0'), F('p2fw.l1') ]), [ END ]),
+        SET('p2fw.l1'), GLOWOFF('d1'),
+        { "op": "p2stay24", "slot": "d1" }, CLOSE,                               // → 짐을 내려놓고 돌아보며 「남을 때」 한마디(①에서 이미 말한 사람은 짐을 들어 보인다)
+        GLOW('d2'), GLOW('d3'), GLOW('d4'), GLOW('dx'),                           // 나머지는 골라서(흐린 반짝임 · 「다음」)
+        LATER(12000, C('let2'))
+      ],
+      [C('lk2')]: [ when(ANY([ NF('p2fw.l1'), F('p2fw.ldone'), F('p2fw.k2') ]), [ END ]), SET('p2fw.k2'), GLOWOFF('d2'), { "op": "p2stay24", "slot": "d2" }, CLOSE ],
+      [C('lk3')]: [ when(ANY([ NF('p2fw.l1'), F('p2fw.ldone'), F('p2fw.k3') ]), [ END ]), SET('p2fw.k3'), GLOWOFF('d3'), { "op": "p2stay24", "slot": "d3" }, CLOSE ],
+      [C('lk4')]: [ when(ANY([ NF('p2fw.l1'), F('p2fw.ldone'), F('p2fw.k4') ]), [ END ]), SET('p2fw.k4'), GLOWOFF('d4'), { "op": "p2stay24", "slot": "d4" }, CLOSE ],
+      [C('lkx')]: [ when(ANY([ NF('p2fw.l1'), F('p2fw.ldone'), F('p2fw.kx') ]), [ END ]), SET('p2fw.kx'), GLOWOFF('dx'), { "op": "p2crowd24" } ],   // 「그 밖의 사람들」— 여럿이 한꺼번에 모자를 든다
+      [C('let2')]: [
+        when(F('p2fw.ldone'), [ END ]),
+        SET('p2fw.ldone'), GLOWOFF('d2'), GLOWOFF('d3'), GLOWOFF('d4'), GLOWOFF('dx'),
+        FACE('player', 'down'), W(300),
+        when(F('p2fw.letters'), [                                                 // [편지를 봉한다 — 자리로 보낸 사람마다] 절차 동작: 흐름(요청 c16_03)
+          ZOOM(2.5, [ 6, 21 ], 600), { "op": "p2letters24" }, ZOOM(2, null, 500),
+          when(F('p2fw.jac'), [ GOTO('jacopo', [ 6, 22 ], 'up'), W(200), JUMP('jacopo', 1, 160), SFX("page", 0.08, 1.1), W(300), GOTO('jacopo', [ 6, 24 ], 'down'), SFX("drop", 0.06, 1.0), W(300), GOTO('jacopo', [ 6, 23 ], 'up') ]),   // → 봉한 편지 묶음이 자코포의 배에 실린다
+          CNTS("이 편지들은\n곳마다 내려 주시오."),
+          when(F('p2fw.jac'), [ JAC("예, 나리.") ]),
+          CLOSE
+        ]),
+        /* ── 박 2 — 자코포 ── 〈처음부터 있던 사람〉 > 사람들이 다 배에 오른다. 부두에 둘만 남는다. 알리는 멀찍이 바위 위에 섰다 */
+        BEAT(2),
+        when(F('p2fw.jac'), [ { "op": "p2board24" } ], [ { "op": "p2lead24" }, CLOSE ]),
+        GOTO('bert', [ 4, 20 ], 'down', true), W(600),
+        when(F('p2fw.jac'), [ CALL(C('jac2')) ], [ CALL(C('nojac2')) ])
+      ],
+      [C('jac2')]: [
+        GOTO('player', [ 6, 22 ], 'down'), FACE('jacopo', 'up'), W(400),
+        JAC("다 실었어요,\n나리."),
+        CLOSE, NAME('신드바드'),                                                  // 〔이름표: 「백작」이 「신드바드」로 한 번 뒤집힌다〕
+        CNTS("수고했소."),
+        when(NF('p2fw.left'), [ JAC("배는 혼자 몰아도 돼요.\n작으니까.") ]),       // (남는 사람이 없는 판 — 배는 자코포 혼자)
+        JAC("파리엔 바다가\n없다던데요."),
+        CNTS("강은 있소."),
+        JAC("강이요. 하."),
+        CLOSE,
+        ZOOM(3, [ 6, 22.6 ], 600), W(300), SFX("paper_crumple", 0.05, 0.7), W(400), JUMP('jacopo', 1, 180), SFX("page", 0.12, 0.8), W(500), SFX("paper_reveal", 0.08, 1.0), W(1300), ZOOM(2, null, 500),   // [해도를 건넨다] 절차 동작: 흐름 — 둘둘 만 해도 · 반쯤 펴 봄(요청 c16_04)
+        JAC("이건 나리 거잖아요."),
+        CNTS("바늘이 비껴 서는 만큼은\n셈에서 빼시오."),
+        JAC("안 잊었어요.\n머리 아팠던 거."),
+        when(F('p2fw.whyA'), [ JAC("그때 해 준 대답,\n아직 다\n못 알아들었어요.") ]),
+        when(F('p2fw.whyB'), [ JAC("그때 대답 안 한 거,\n파리 가서 생각해 봐요.") ]),
+        JAC("이번엔\n내가 떠나는 거네요."),
+        CLOSE, SFX("_wash", 0.09, 0.7), W(750), SFX("_wash", 0.08, 0.75), W(750),   // 〔쉼 1.5초〕 파도 두 번
+        CNTS("……바다에선\n이 이름으로 부르시오."),
+        JAC("예, 나리."),
+        CLOSE,
+        { "op": "p2hold19", "target": "jacopo", "ms": 2600, "sfx": "_wash", "t": "누른 채 자코포의 손을 잡는다" },   // [조작: 자코포가 내민 손을 잡는다 — 누르고 있기] → 거친 손 · 파도가 두 번
+        JUMP('jacopo', 5, 260), SFX("thud", 0.1, 0.9), PLACE('jacopo', 6, 25, 'up'), W(300),   // 떼면 자코포가 거룻배로 뛰어내린다
+        NAME('백작'), W(300),                                                    // 〔이름표: 「신드바드」가 「백작」으로 돌아온다〕
+        CALL(C('sail2'))
+      ],
+      [C('nojac2')]: [                                                           // 갈래 — 자코포가 없는 판(죽었거나 잡힘)
+        when(F('p2fw.jcaught'), [ CNTS("자코포를 꺼낼 돈은\n남겨 두었소."), CLOSE ]),
+        { "op": "p2board24" }, W(300),
+        // [해도를 서고 벽의 이름 판 곁에 건다] 절차 동작: 흐름 → 연필 자국이 횃불에 보인다(가까이 — 해도 그림은 요청 c16_05)
+        FADE(1, 500), { "op": "map", "id": "p2fw_cave", "at": "board", "trans": "cut" }, AIR('cave'), LIGHT(BOARDL, 0), ZOOM(3, [ 2.5, 3.4 ], 0), FADE(0, 600), W(300),
+        SFX("page", 0.1, 0.8), W(300), SFX("pin", 0.12, 0.8), W(250), SFX("peg_drop", 0.06, 0.9), W(1700),
+        FADE(1, 500), { "op": "map", "id": "p2fw_dock", "at": "back", "trans": "cut" }, ...DAWN.slice(1), { "op": "p2slots24", "map": "dock", "gone": true }, AIR('dock'), ZOOM(2, null, 0), FADE(0, 600), W(300),
+        CALL(C('sail2'))
+      ],
+      [C('sail2')]: [
+        /* ── 박 3 — 돛 ── 〈보내는 사람〉 */
+        BEAT(3),
+        SET('p2fw.hayon'), when(F('p2fw.hay'), [ SHOW('haydee', true) ]),
+        GOTO('player', [ 3, 20 ], 'down', true), GOTO('ali', [ 3, 19 ], 'down'), W(400), GOTO('player', [ 3, 20 ], 'down'), FACE('ali', 'down'),
+        ZOOM(1.5, [ 5.5, 22 ], 1200), W(4000),                                     // 〔카메라: 바위 위 백작의 등 — 한 걸음 뒤에 알리. 짐 더미 곁에 베르투치오. 동굴 입구에 숄을 두른 그림자. 고른 사람들은 부두 끝에 한 줄. 멀리 배들(4초)〕
+        { "op": "p2ships24", "sail": true },                                     // 〔소리: p2_sail — 배마다 돛이 펴진다〕
+        BGM("isle_motif", 1500), MUS('duck', [ -6, 900000 ]),                    // 〔음악: p2_theme 들어옴〕— 2부 곡이 없어 1부 섬 동기
+        when(F('p2fw.jac'), [ W(600), JUMP('jacopo', 2, 260), SFX("cloth_slip", 0.04, 1.0), W(900) ]),   // > 맨 뒤 배 고물에서 자코포가 모자를 한 번 든다
+        FACE('player', 'down'), SFX("cloth_slip", 0.035, 0.8), W(1600),          // [손을 든다] 절차 동작: 흐름 — 반쯤 들고 그대로 멈춘다(든 손 그림 없음 — 요청 c16_06)
+        { "op": "parallel", "do": [                                               // > 배들이 수평선에 닿는다. 해가 뜬다. 바위 위의 그림자들이 길어진다
+          [ { "op": "p2ships24", "go": true, "ms": 4600, "ids": [ "s1", "s2", "boat2", "jacopo" ] } ],
+          [ W(1200), Object.assign({ "op": "grade", "ms": 3200 }, SUNG), { "op": "vignette", "a": 0.18, "ms": 3200 }, LIGHT({ "dark": 0 }, 3200) ]
+        ] },
+        W(1200),
+        { "op": "p2card10", "lines": [ "로마 카니발", "1838년 초" ], "ms": 4200 },   // [다음 막 제목 카드] — 화면 글에 「막」을 쓰지 않아 이름 · 때만
+        ...OUT
+      ]
+    });
+  }
+
+  function stateBase(name, spr, flags) {
+    const st = MC.game.newState();
+    st.name = '에드몽'; st.dispName = name; st.year = 1837; st.act = 5;
+    st.vars.growth = 6; st.vars.dantesLook = 'd5';
+    st.vars.introSeen = 'dantes,jacopo,captain,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand'; st.vars.roleSeen = 'jacopo,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand';
+    for (const f of flags || []) st.flags[f] = true;
+    try { st.pspr = MC.data.sprites.spr[spr + '_down_0'] ? spr : MC.ch1.growth.sprite(6); } catch (_) {}
+    return st;
+  }
+  const KK = () => ST.kit24 || { jac: () => 'here', why: () => 'a', q: {} };
+  const startFlags = room => {                                                 // 시험 주소 갈래(kit24 머리말) → 시작 깃발
+    const K = KK(), q = K.q || {}, f = [ 'p2fw.parlor' ];
+    if (room) f.push('p2fw.inroom');
+    const j = K.jac(); if (j === 'here') f.push('p2fw.jac'); if (j === 'caught') f.push('p2fw.jcaught'); if (j === 'dead') f.push('p2fw.lost');
+    if (q.hay !== '0') f.push('p2fw.hay');
+    if (q.ali === 'late') f.push('p2fw.alilate');
+    const w = K.why(); if (w === 'a') f.push('p2fw.whyA'); if (w === 'b') f.push('p2fw.whyB');
+    return f;
+  };
+
+  ST.add('fw1', {
+    title: 'ev_a2_farewell_1 본거지 섬 ① 다섯', short: '다섯',
+    map: 'p2fw_cave', at: 'default', start: C('a1'),
+    install, state: () => { install(); return stateBase('백작', CNT, startFlags(true)); },
+    optTotal: 2,                                                               // 선택 살핌: 이름 판(죽은 사람이 있으면) · 문 위 문장
+    estimate: '약 3.2분', estimateAll: '3.2분'                                  // 대본 「상자 18 · 조작 9 · 약 3.2분」
+  });
+  ST.add('fw2', {
+    title: 'ev_a2_farewell_2 본거지 섬 ② 새벽 부두', short: '새벽 부두',
+    map: 'p2fw_dock', at: 'default', start: C('b1'),
+    install, state: () => { install(); return stateBase('백작', CNT, startFlags(false)); },
+    optTotal: 4,                                                               // 선택 살핌: 남는 사람 셋 · 그 밖의 사람들
+    estimate: '약 2.6분', estimateAll: '2.6분'                                  // 대본 「상자 15 · 조작 6 · 약 2.6분」
+  });
+})(window.MC);
+
+</script>
 <script>/* ==== monte2/src/p2_story_guide.js ==== */
 // p2_story_guide.js (v1 12-09 라) — 이야기 장면 진행 안내: 지금 할 일 한 줄 · 꼭 볼 것의 금빛 표시 · 선택 살핌의 흐린 반짝임 · 기다리는 대목의 「다음」 단추 · 처음 한 번 설명 상자.
 // 모든 이야기 장면이 함께 쓴다. 장면마다 다른 것은 아래 SCENES 표(할 일 글 · 선택 살핌 목록)만 — 새 장면을 넣으면 표에 한 칸을 더한다.
@@ -118628,6 +119393,23 @@ window.P2_ART = {
       opt: id => ((id === 'player' && F('p2hp.wt0') && !F('p2hp.wt1')) || (id === 'haydee' && F('p2hp.o2w') && !F('p2hp.o2d'))) ? 1 : 0,
       wait: { haydee: () => (F('p2hp.o2w') ? '하이데의 손을 본다 · 누르면 넘어간다' : '하이데를 본다'), player: '기다린다 · 누르면 넘어간다' }
     },
+    // [12-16 어] 「작별」(pro24). ① 이름 판 · 문 위 문장(선택) → 다섯을 고른다(고름 칸 — 틀이 글을 띄움)
+    fw1: {
+      free() { return null; },
+      order: [],
+      opt: id => ((id === 'board' && F('p2fw.o1w') && !F('p2fw.o1d')) || (id === 'arms' && F('p2fw.o2w') && !F('p2fw.o2d'))) ? 1 : 0,
+      wait: { board: '나무판을 본다 · 누르면 넘어간다', arms: '문 위의 문장을 본다 · 누르면 넘어간다' }
+    },
+    // ② 부두로 걷기 → 남는 사람 하나(꼭) → 나머지 · 그 밖의 사람들(선택 · 「다음」) → 손을 잡고 있기(누른 채)
+    fw2: {
+      free() {
+        if (F('p2fw.l1') && !F('p2fw.ldone')) return { t: '남는 사람들을 본다', next: true };
+        return null;
+      },
+      order: ['end', 'd1'],
+      opt: id => (F('p2fw.l1') && !F('p2fw.ldone') && ({ d2: 1, d3: 1, d4: 1, dx: 1 })[id]) ? 1 : 0,
+      wait: {}
+    },
     ber2: {
       free() {
         if (F('p2o.down') && !F('p2o.judge')) return { t: '간수를 따라 내려간다', at: [3, 15] };
@@ -118735,7 +119517,9 @@ window.P2_ART = {
     // [12-15 타] 「자니나」 ③④(kit18) — 끌기 n번(노 · 장부 · 십자): 글은 이벤트가 준 t
     p2drag18: c => c.t || '끌어서 움직인다',
     // [12-16 사] 「자코포」(kit19) — 누른 채 걷기(브릭 고물) · 누른 채 그물 잡아 주기: 글은 이벤트가 준 t
-    p2hold19: c => c.t || '누른 채 있는다'
+    p2hold19: c => c.t || '누른 채 있는다',
+    // [12-16 어] 「작별」(kit24) — 파리로 데려갈 다섯(고름 칸 · 확인 상자)
+    p2five24: () => null,   // [12-16 어 손질] 고름 칸이 스스로 알린다(머리 · 칸 아래 줄) — 아래 무대 글을 비워 앞으로 나오는 사람이 보이게
   };
   function K14() { return ST.kit14 || { tap: {}, scan: {} }; }
   function K15() { return ST.kit15 || { tap: {}, ride: {} }; }
@@ -118783,7 +119567,8 @@ window.P2_ART = {
     p2case15: c => (c.kind === 'latch' ? [K15().tap.owner === c ? (K15().tap.k || 0) : 0, 2] : null),   // [12-13 바] 걸쇠 둘
     p2tap11: c => (c.kind === 'fold' ? [K11().tap.owner === c ? (K11().tap.k || 0) : 0, 4] : c.kind === 'call' ? [K11().tap.owner === c ? (K11().tap.k || 0) : 0, 3] : null),   // [12-10 자] 네 번 접기 · 세 번 부르기
     p2drag18: c => ((c.n || 1) > 1 ? [(ST.kit18 && ST.kit18.drag && ST.kit18.drag.owner === c) ? (ST.kit18.drag.k || 0) : 0, c.n] : null),   // [12-15 타] 노 넷 · 장부 셋
-    p2hold19: c => (c.path ? [(ST.kit19 && ST.kit19.hold && ST.kit19.hold.owner === c) ? (ST.kit19.hold.i || 0) : 0, String(c.path).trim().split(/\s+/).length] : null)   // [12-16 사] 걸음 수
+    p2hold19: c => (c.path ? [(ST.kit19 && ST.kit19.hold && ST.kit19.hold.owner === c) ? (ST.kit19.hold.i || 0) : 0, String(c.path).trim().split(/\s+/).length] : null),   // [12-16 사] 걸음 수
+    p2five24: () => [(ST.kit24 && ST.kit24.five && ST.kit24.five.n) || 0, 5]   // [12-16 어] 고른 수
   };
   const O = MC.events.ops;
   for (const k of Object.keys(STAGE_TXT)) {
@@ -119093,7 +119878,7 @@ window.P2_ART = {
     // [12-09 가] 주소 ?scene=amelie: 장사 화면 대신 그 이야기 장면부터(P2.story — p2_story.js). 끝나면 장사 화면으로. [12-09 나] barber · dawn · pro(셋을 이어서) · [12-10 다] diamonds · jacopo · yacht · a1(셋을 이어서) · [12-10 마] catalan · a1(일곱을 이어서) · [12-10 바] inn1~inn4 · inn(넷을 이어서)
     let scene = null; try { scene = new URLSearchParams(location.search).get('scene'); } catch (_) {}
     const root = () => { MC.scene.push(P2.root); try { MC.gfx.landCheck(); } catch (_) {} };
-    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali' || scene === 'vam' || scene === 'hay' || scene === 'jan' || scene === 'jac' || scene === 'brt' || scene === 'alp' || scene === 'vap' || scene === 'hap')) P2.story.open(scene, root); else root(); };
+    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali' || scene === 'vam' || scene === 'hay' || scene === 'jan' || scene === 'jac' || scene === 'brt' || scene === 'alp' || scene === 'vap' || scene === 'hap' || scene === 'fw')) P2.story.open(scene, root); else root(); };
     (P2.ui.fontsReady || Promise.resolve()).then(go, go);
   };
 })(window.MC);
