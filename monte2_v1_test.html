@@ -92136,7 +92136,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-17 거 (이야기 이어 하기)';
+  P2.BUILD = '연습판 v1 · 12-17 너 (큰 의뢰: 콜레라)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -95776,6 +95776,8 @@ window.P2_ART = {
   ST.orderBqg = ['bqg1', 'bqg2', 'bqg3'];
   //   [12-17 너] + bql1 · bql2a · bql2b · bql3 · bql2 · bql(「큰 의뢰 — 리옹」 셋을 이어서 — pro43. 둘째 자리 bql2는 ①에서 고른 편으로 bql2a(직공 편) / bql2b(상인 편)를 연다. 갈래는 시험 주소 &ly=w|m · &ly3=a|b(kit43 머리말))
   ST.orderBql = ['bql1', 'bql2', 'bql3'];
+  //   [12-17 머] + bqc1 · bqc2 · bqc3 · bqc(「큰 의뢰 — 콜레라」 셋을 이어서 — pro44, 부조니. 갈래는 시험 주소 &rl=a|b|0 · &rl2=a|b(kit44 머리말). ③은 ① · ② 다 〈나〉인 판에만 — 이어 볼 때 앞에서 〈가〉면 bqc3는 안내 한 장)
+  ST.orderBqc = ['bqc1', 'bqc2', 'bqc3'];
   //   [12-16 러] + frz · rmi1 · rmi2 · rm(「로마 1838」 대본 ⑧ 앞 장면 셋을 이어서 — 갈래는 시험 주소 &rooms= · &jac=0 · &lost=0 · &lasso=0 · &paris5=0 · &vampa=freed|handed|none · &pep=0 · &arms=1|2|3, kit25 머리말)
   //   [12-16 머] + exe1 · exe2(「로마 1838」 대본 ⑧ 가운데 둘 — 응접실 · 포폴로 광장, pro26)
   //   [12-16 허] + crn1 · crn2(「로마 1838」 대본 ⑧ 카니발 둘 — 코르소 · 촛불 놀이, pro27)
@@ -95819,6 +95821,7 @@ window.P2_ART = {
     if (name === 'bqa') return ST.playSeq(ST.orderBqa.filter(id => ST.scenes[id]), { back });
     if (name === 'bqg') return ST.playSeq(ST.orderBqg.filter(id => ST.scenes[id]), { back });
     if (name === 'bql') return ST.playSeq(ST.orderBql.filter(id => ST.scenes[id]), { back });
+    if (name === 'bqc') return ST.playSeq(ST.orderBqc.filter(id => ST.scenes[id]), { back });
     if (name === 'rm') return ST.playSeq(ST.rmSeq(), { back });
     if (name === 'pa') return ST.playSeq(ST.paSeq(), { back });
     if (name === 'mor') return ST.playSeq(ST.orderMor, { back });
@@ -95887,10 +95890,11 @@ window.P2_ART = {
     const list22 = [['bqa1', '기운 돛'], ['bqa2', '부두의 보퉁이'], ['bqa3', '곶 뒤의 만']].filter(it => ST.scenes[it[0]]);   // [12-17 하] 「큰 의뢰 — 에게해」 셋(대본 단계 이름)
     const list23 = [['bqg1', '보급관의 줄'], ['bqg2', '푸른 등'], ['bqg3', '붉은 끈']].filter(it => ST.scenes[it[0]]);   // [12-17 거] 「큰 의뢰 — 알제」 셋(대본 단계 이름)
     const list24 = [['bql1', '빈 밀가루 자루'], ['bql2a', '다리의 보초 — 직공 편'], ['bql2b', '다리의 보초 — 상인 편'], ['bql3', '닫힌 덧창']].filter(it => ST.scenes[it[0]]);   // [12-17 너] 「큰 의뢰 — 리옹」(대본 단계 이름 — ②는 편에 따라 둘)
+    const list25 = [['bqc1', '장뇌 상자'], ['bqc2', '어귀의 거룻배'], ['bqc3', '왕진 가방']].filter(it => ST.scenes[it[0]]);   // [12-17 머] 「큰 의뢰 — 콜레라」 셋(대본 단계 이름)
     const list20 = [['frz', '섬의 저녁'], ['rmi1', '마차 없는 아침'], ['rmi2', '콜로세움 달밤'], ['exe1', '백작의 응접실'], ['exe2', '포폴로 광장'], ['crn1', '코르소'], ['crn2', '촛불 놀이'], ['cat1', '아피아 길'], ['cat2', '지하 묘지'], ['cmp1', '약속']].filter(it => ST.scenes[it[0]]);   // [12-16 고] + 지하 묘지 둘(cat2는 〈가〉 벗인 판만)   // [12-16 러] 「로마 1838」 대본 ⑧ 앞 장면 셋(대본 장면 머리의 이름)
     const list21 = [['bkf1', '별채의 열 시 반'], ['bkf2', '초상과 문설주'], ['bkf3', '규방'], ['aut1', '퐁텐 길 28번지'], ['aut2', '붉은 방과 플라타너스'], ['aut3', '벤치'], ['crd1', '쇼세 당탱 길'], ['crd2', '흰 응접실'], ['hrs1', '오퇴유 대문 앞'], ['hrs2', '샹젤리제 서재'], ['mrl1', '메슬레 길 7번지'], ['mrl2', '유리 덮개'], ['opr1', '오페라'], ['tlg1', '몽레리의 정원'], ['tlg2', '아버지와 아들'], ['inq1', '페루 길의 등'], ['inq2', '퐁텐생조르주 길'], ['din1', '오퇴유의 식탁'], ['din2', '붉은 방'], ['din3', '플라타너스 밑'], ['brs1', '먹지 않는 손님'], ['brs2', '빵과 소금']].filter(it => ST.scenes[it[0]]);   // [12-16 보] 「파리 1838」 아침 식사 셋(대본 장면 머리의 이름)
     const list13 = [['jan1', '호수와 성채'], ['jan2', '성벽 위'], ['jan3', '섬의 정자 터'], ['jan4', '수도원의 종이']].filter(it => ST.scenes[it[0]]);   // [12-15 카] 「자니나」(대본 장면 머리의 이름 ① 호수와 성채 · ② 성벽 위 · ③ 섬의 정자 터 · ④ 수도원의 종이 — 넣은 것만 보임)
-    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }, { title: '「로마 길」', all: 'vam', allT: '둘을 이어서 보기', list: list11 }, { title: '「콘스탄티노플」', all: 'hay', allT: '둘을 이어서 보기', list: list12 }, { title: '「자니나」', all: 'jan', allT: (['', '', '둘', '셋', '넷'][list13.length] || '') + '을 이어서 보기', list: list13 }, { title: '「자코포」', all: 'jac', allT: '셋을 이어서 보기', list: list14 }, { title: '「베르투치오」', all: 'brt', allT: '셋을 이어서 보기', list: list15 }, { title: '「알리」', all: 'alp', allT: '셋을 이어서 보기', list: list16 }, { title: '「밤파」', all: 'vap', allT: '셋을 이어서 보기', list: list17 }, { title: '「하이데 개인」', all: 'hap', allT: '셋을 이어서 보기', list: list18 }, { title: '「작별」', all: 'fw', allT: '둘을 이어서 보기', list: list19 }, { title: '「큰 의뢰 — 에게해」', all: 'bqa', allT: '셋을 이어서 보기', list: list22 }, { title: '「큰 의뢰 — 알제」', all: 'bqg', allT: '셋을 이어서 보기', list: list23 }, { title: '「큰 의뢰 — 리옹」', all: 'bql', allT: '셋을 이어서 보기', list: list24 }, { title: '「로마 1838」', all: 'rm', allT: (['', '', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'][list20.length] || '') + '을 이어서 보기', list: list20 }, { title: '「파리 1838」', all: 'pa', allT: (['', '', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열하나', '열둘', '열셋', '열넷', '열다섯', '열여섯', '열일곱', '열여덟', '열아홉', '스물', '스물하나', '스물둘'][list21.length] || '') + '을 이어서 보기', list: list21 }].filter(q => q.list.length);
+    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }, { title: '「로마 길」', all: 'vam', allT: '둘을 이어서 보기', list: list11 }, { title: '「콘스탄티노플」', all: 'hay', allT: '둘을 이어서 보기', list: list12 }, { title: '「자니나」', all: 'jan', allT: (['', '', '둘', '셋', '넷'][list13.length] || '') + '을 이어서 보기', list: list13 }, { title: '「자코포」', all: 'jac', allT: '셋을 이어서 보기', list: list14 }, { title: '「베르투치오」', all: 'brt', allT: '셋을 이어서 보기', list: list15 }, { title: '「알리」', all: 'alp', allT: '셋을 이어서 보기', list: list16 }, { title: '「밤파」', all: 'vap', allT: '셋을 이어서 보기', list: list17 }, { title: '「하이데 개인」', all: 'hap', allT: '셋을 이어서 보기', list: list18 }, { title: '「작별」', all: 'fw', allT: '둘을 이어서 보기', list: list19 }, { title: '「큰 의뢰 — 에게해」', all: 'bqa', allT: '셋을 이어서 보기', list: list22 }, { title: '「큰 의뢰 — 알제」', all: 'bqg', allT: '셋을 이어서 보기', list: list23 }, { title: '「큰 의뢰 — 리옹」', all: 'bql', allT: '셋을 이어서 보기', list: list24 }, { title: '「큰 의뢰 — 콜레라」', all: 'bqc', allT: '셋을 이어서 보기', list: list25 }, { title: '「로마 1838」', all: 'rm', allT: (['', '', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'][list20.length] || '') + '을 이어서 보기', list: list20 }, { title: '「파리 1838」', all: 'pa', allT: (['', '', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열하나', '열둘', '열셋', '열넷', '열다섯', '열여섯', '열일곱', '열여덟', '열아홉', '스물', '스물하나', '스물둘'][list21.length] || '') + '을 이어서 보기', list: list21 }].filter(q => q.list.length);
     if (ST.playAskView && ST.playAskView(W, H, btn, T, top)) { PK.max = 0; return; }   // [12-17 러] 「처음부터 하기」 되묻는 창(게임 안 창 — 그동안 목록은 그리지 않는다)
     const PH = ST.playBlock ? ST.playBlock.h : 0;                                // [12-17 러] 맨 위 「처음부터 하기」 · 「이어 하기」 칸 높이
     const gap = 10, n = groups.reduce((s, q) => s + q.list.length + 1, 0), fixed = groups.length * (18 + 44 + 16) + 14 + 48 + 12;
@@ -96520,6 +96524,8 @@ window.P2_ART = {
   Object.assign(SWAP, { bqg1: { dantes: 'pt2_wilmore' }, bqg2: { dantes: 'pt2_wilmore' }, bqg3: { dantes: 'pt2_edmond' } });
   // [12-17 너] 큰 의뢰 — 리옹 셋 — 모두 윌모어(1830 검은 머리 판 pt2_wilmore · 이름표 「윌모어」). 비단 상인 · 직공 여자 · 목수 · 마부 · 보초 · 하인은 이름표만(요청 41절)
   for (const id of ['bql1', 'bql2', 'bql2a', 'bql2b', 'bql3']) SWAP[id] = { dantes: 'pt2_wilmore' };
+  // [12-17 머] 큰 의뢰 — 콜레라 셋 — 모두 부조니(2부 부조니 얼굴 pt2_busoni · 이름표 「부조니」). 도매상 · 수녀 · 의대생 / 젊은 의사(에티엔) · 약재상은 이름표만(요청 43절)
+  for (const id of ['bqc1', 'bqc2', 'bqc3']) SWAP[id] = { dantes: 'pt2_busoni' };
   // [12-17 더] 받은 얼굴 둘 — 카발칸티 소령(만찬 셋 — 이름표만이던 것) · 니콜라오스(에게해 ② ③). 당글라르 부인 창백은 대사 face "pale"(din2 박 2 두 줄)
   for (const id of ['din1', 'din2', 'din3']) SWAP[id].p2tg_maj = 'pt2_major';
   for (const id of ['bqa2', 'bqa3']) SWAP[id].p2bq_nik = 'pt2_nikolaos';
@@ -129895,6 +129901,575 @@ window.P2_ART = {
 })(window.MC);
 
 </script>
+<script>/* ==== monte2/src/p2_story_kit44.js ==== */
+// p2_story_kit44.js (v1 12-17 머) — 2막 「큰 의뢰 — 콜레라」 셋(q_big_cholera_1 장뇌 상자 · _2 어귀의 거룻배 · _3 왕진 가방)의 갈래 값 · 사람 색 · 화자 · 마당 소리.
+//   부르는 곳: p2_story_pro44.js. 이름 앞가지 p2bc · 깃발 p2bc. — 고름 기록은 에게해 kit41의 p2pick41을 그대로 쓴다({k:'rl'} · {k:'rl2'}). 새 틀은 마당 소리 op 하나(p2air44).
+//   [12-15 사용자 「그림은 되도록 코드로 그리지 않는다」] 이 파일은 그림을 그리지 않는다:
+//     · 사람 = 1부 걷는 그림 칸 그대로 · 색만(ST.recolor). 도매상 = 1부 하객(사내 — 갈색 높은 모자 · 겨자빛 외투) · 시료원 수녀 = 1부 하객(여자 — 흰 머릿수건 · 검은 수도복 · 흰 앞치마)
+//       · 에티엔(의대생 → 젊은 의사) = 1부 하객(사내 — 짙은 머리 · 검은 옷 · 흰 셔츠) · 약재상 = 1부 하객(사내 — 검은 모자 · 붉은 비단 조끼)
+//       · 줄 선 사람들(말 없음) = 에게해 kit41 · 리옹 kit43 사람 색 그대로(노파 · 피란민 셋 · 직공 여자 · 견습 아이).
+//     · 부조니(ch_p2_busoni — pro8, inn1 install)는 앞 장면 것 그대로. 검은 완장(대본 ②부터)은 그림이 없어 지문 글로만(요청 43절).
+//   시험 주소(갈래 — 모두 새 값):
+//     &rl=a|b|0   bqc1 고름(a = 〈가〉 도매상에게 판다 · b = 〈나〉 시료원에 싸게 푼다). 없으면 화면에서 고른다.
+//                 bqc2 · bqc3도 이 값으로 ①을 읽는다(0 = ①을 치르지 않은 판 — bqc2만). 없으면 이어 볼 때는 bqc1에서 고른 것, 따로 열면 b.
+//     &rl2=a|b    bqc2 고름(a = 〈가〉 약재상의 배에 · b = 〈나〉 의사의 배에). 없으면 화면에서 고른다. bqc3도 이 값을 읽는다.
+//   기록(대본): rc_relief — ① · ② 〈가〉 폭리 +1 / 〈나〉 구호 +1(깃발 p2bc.profit1 · p2bc.relief1 · p2bc.profit2 · p2bc.relief2). 연습판은 깃발과 이 값만 — 보상 셈 없음.
+//   ③은 ① · ② 다 〈나〉인 판에만 열린다(대본). 이어 볼 때(?scene=bqc) 앞에서 〈가〉를 골랐으면 bqc3는 안내 한 장만 띄우고 넘어간다(K.no3). 한 줄 차례(p2_story_play.js)는 그 판에서 bqc3 자리를 건너뛴다.
+//   p2air44 {kind:'yard'|null} — 시료원 마당: 먼 발소리(step_street 작게) · 우물 도르래(creak 높게 + rope_wrap 작게).
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const S4 = () => MC.ch1 && MC.ch1.s4u;
+  const snd = (id, o, fb, fo) => { const s = S4(); if (s) return s.snd(id, o, fb, fo); try { MC.sfx.play(id, o); } catch (_) {} return null; };
+  const now = () => performance.now();
+  const q = (MC.cfg && MC.cfg.q) || {};
+  const K = ST.kit44 = {
+    q, air: { kind: null }, chain1: false, chain2: false, rl: 'b', no3: false,
+    WHL: 'ch_p2bc_whl', NUN: 'ch_p2bc_nun', ETI: 'ch_p2bc_eti', APO: 'ch_p2bc_apo'
+  };
+
+  /* ---------- 갈래 ---------- */
+  K.rlQ = () => (q.rl === 'a' || q.rl === 'b' || q.rl === '0' ? q.rl : null);
+  K.rl2Q = () => (q.rl2 === 'a' || q.rl2 === 'b' ? q.rl2 : null);
+  const pick = () => (ST.kit41 && ST.kit41.pick) || {};
+  K.pick = pick;
+  // bqc1 state() — 다음 장면이 bqc2일 때만 고름을 넘긴다
+  K.start1 = () => { const p = pick(); p.rl = null; K.chain1 = ST.seqNext === 'bqc2'; };
+  // bqc2 state() — ①의 결과(주소 → 이어 본 bqc1 → 기본 b)
+  K.start2 = () => {
+    const v = K.rlQ(), p = pick();
+    K.rl = v || (K.chain1 && (p.rl === 'a' || p.rl === 'b') ? p.rl : 'b');
+    K.chain1 = false; p.rl2 = null; K.chain2 = ST.seqNext === 'bqc3';
+    return K.rl;
+  };
+  // bqc3 state() — ③이 열리는 판인지(① · ② 다 b). 따로 열면 늘 열림
+  K.start3 = () => {
+    const p = pick(), a = K.rlQ(), b = K.rl2Q();
+    let r1 = a, r2 = b;
+    if (K.chain2) { if (!r1) r1 = K.rl; if (!r2) r2 = p.rl2 === 'a' || p.rl2 === 'b' ? p.rl2 : null; }
+    K.chain2 = false;
+    K.no3 = !!((r1 && r1 !== 'b') || (r2 && r2 !== 'b'));
+    return K.no3;
+  };
+  K.RC = { a: 'profit', b: 'relief' };
+
+  /* ---------- 사람 색(1부 그림 칸 그대로 · 색만) ---------- */
+  K.makeSprites = function () {
+    if (ST.kit43 && ST.kit43.makeSprites) ST.kit43.makeSprites();             // 리옹 사람 색 + 에게해 kit41 사람 색(노파 · 피란민 · 아이) · 배 그림(p2fw_ship_*)
+    const D = MC.data && MC.data.sprites; if (!D || !D.spr || !ST.recolor) return;
+    const rc = (from, to, pal, over, skip) => { if (D.spr[to + '_down_0']) return; try { ST.recolor(from, to, pal, over, skip); } catch (e) { console.warn('[p2.kit44] recolor', to, e); } };
+    // 도매상: 1부 하객(사내) — 갈색 높은 모자 · 희끗한 구레나룻 · 겨자빛 외투 · 회색 바지
+    rc('ch_guest_b', K.WHL, 'p2bc_whl', { x: '#3a2a1c', X: '#5a4430', h: '#5a5048', d: '#3a322c', m: '#5a5048', v: '#8a6a2e', V: '#5e4820', w: '#e4dcc8', W: '#aca490', p: '#4a4844', P: '#2e2c2a' });
+    // 시료원 수녀: 1부 하객(여자) — 흰 머릿수건(머리 자리) · 검은 수도복 · 흰 앞치마 · 검은 치마
+    rc('ch_guest_a', K.NUN, 'p2bc_nun', { h: '#e8e4dc', f: '#24242c', F: '#16161c', w: '#e8e4dc', W: '#b0aca4', y: '#24242c', Y: '#16161c' });
+    // 에티엔: 1부 하객(사내) — 짙은 갈색 머리 · 검은 모자 · 검은 옷 · 흰 셔츠 · 검은 바지(대본 「검은 옷, 소매를 걷었다」 — 걷은 소매 · 완장은 그림 없음)
+    rc('ch_guest_b', K.ETI, 'p2bc_eti', { x: '#16141a', X: '#2a2830', h: '#2e2018', d: '#1c140e', m: '#2e2018', v: '#1e1c22', V: '#121016', w: '#ece8dc', W: '#b4b0a4', p: '#1e1c22', P: '#121016' });
+    // 약재상: 1부 하객(사내) — 검은 모자 · 붉은 비단 조끼(대본 「비단 조끼를 입은 약재상」) · 크림빛 셔츠 · 짙은 바지
+    rc('ch_guest_b', K.APO, 'p2bc_apo', { x: '#141218', X: '#2c2a32', h: '#3a2a1e', d: '#24180e', m: '#3a2a1e', v: '#9a2a40', V: '#6a1a2c', w: '#ece2c8', W: '#b8ac90', p: '#2a2622', P: '#1a1816' });
+  };
+
+  /* ---------- 화자 ---------- */
+  K.speakers = function () {
+    const SPK = (MC.data && MC.data.speakers) || {}, add = {};
+    const put = (k, v) => { if (!SPK[k]) add[k] = Object.assign({ "portrait": null }, v); };
+    put('p2bc_whl', { "name": "도매상", "color": "#e0d0a0", "voice": "guest" });
+    put('p2bc_nun', { "name": "시료원 수녀", "color": "#d8dce8", "voice": "p2_wife" });
+    // 에티엔 — 이름은 ③ 「에티엔입니다」에서야 나온다(대본 「이름은 아직 대지 않는다」) — 이름표는 ① 「의대생」 · ② ③ 「젊은 의사」
+    put('p2bc_stu', { "name": "의대생", "color": "#c8d4e0", "voice": "fernand" });
+    put('p2bc_doc', { "name": "젊은 의사", "color": "#c8d4e0", "voice": "fernand" });
+    put('p2bc_apo', { "name": "약재상", "color": "#e8b8c0", "voice": "danglars" });
+    // 의뢰 글(게시 글) — 누런 종이 창 + 이름표(이름표 글자색 = 종이 글자색 #2b2218). 360 종이 창은 12자쯤까지 — 긴 이름표는 도시 머리를 뗌
+    put('p2bc_req1', { "name": "리옹 · 시료원", "voice": "sys", "text": "#2b2218", "color": "#2b2218", "pal": "p2paper" });
+    put('p2bc_req2', { "name": "시료원 젊은 의사", "voice": "sys", "text": "#2b2218", "color": "#2b2218", "pal": "p2paper" });       // 대본 「마르세유 · 시료원 젊은 의사」(15자) — 「마르세유 · 」 뗌
+    put('p2bc_req3', { "name": "젊은 의사 에티엔", "voice": "sys", "text": "#2b2218", "color": "#2b2218", "pal": "p2paper" });       // 대본 「마르세유 · 젊은 의사 에티엔」(16자) — 「마르세유 · 」 뗌
+    if (Object.keys(add).length) MC.addSpeakers(add);
+  };
+
+  /* ---------- p2air44 — 시료원 마당(먼 발소리 · 우물 도르래) ---------- */
+  let airIv = 0, airT = {};
+  function airTick() {
+    if (!ST.active || !K.air.kind) return;
+    const t = now();
+    if (t >= airT.step) { airT.step = t + 900 + Math.random() * 1400; snd('step_street', { gain: 0.012 + Math.random() * 0.008, pitch: 0.95 + Math.random() * 0.2 }); }
+    if (t >= airT.well) { airT.well = t + 6500 + Math.random() * 5000; snd('creak', { gain: 0.02, pitch: 1.5 + Math.random() * 0.15 }); setTimeout(() => { if (K.air.kind) snd('rope_wrap', { gain: 0.012, pitch: 1.2 }); }, 420); }
+  }
+  function airOp(c) {
+    if (c.kind !== undefined) K.air.kind = c.kind || null;
+    const t = now(); airT = { step: t + 500, well: t + 2500 };
+    if (K.air.kind && !airIv) airIv = setInterval(airTick, 100);
+    if (!K.air.kind && airIv) { clearInterval(airIv); airIv = 0; }
+  }
+
+  /* ---------------------------------------------------------------- 정리 · op */
+  ST.kit44Off = () => { airOp({ kind: null }); };
+  { const po = ST.propsOff; ST.propsOff = () => { if (po) po(); ST.kit44Off(); }; }
+  const O = MC.events.ops;
+  O.p2air44 = c => airOp(c || {});
+  if (MC.events.instant && MC.events.instant.add) MC.events.instant.add('p2air44');
+})(window.MC);
+
+</script>
+<script>/* ==== monte2/src/p2_story_pro44.js ==== */
+// p2_story_pro44.js (v1 12-17 머) — 2막 「큰 의뢰 — 콜레라」 셋: q_big_cholera_1 장뇌 상자 · _2 어귀의 거룻배 · _3 왕진 가방
+//   (대본 docs/part2_scenario/대본_세밀판_11_큰의뢰_소식_12-09.md 724~890줄). 부르는 곳: p2_story.js(P2.story.play · playSeq · ?scene=bqc1 · bqc2 · bqc3 · bqc).
+//   갈래 값 · 사람 색 · 화자 · 마당 소리(p2air44)는 p2_story_kit44.js. 바탕 소리(p2air41) · 고름 기록(p2pick41)은 에게해 kit41 틀 그대로.
+// 대사는 대본 글자 그대로. 대본은 한 줄 20자 · 두 줄 기준이라 한 줄 13자 · 석 줄로 줄바꿈만 다시 잡았다(낱말은 그대로). 석 줄에 안 드는 상자는 없다.
+//   의뢰 글(대본 「의뢰 글」)은 장면 머리에 누런 종이 창 — 셋 · 셋 · 셋. 이름표가 360 종이 창에 안 드는 ② ③은 도시 머리(「마르세유 · 」)를 뗐다(kit44). 「놓쳤을 때」 소식 줄은 넣지 않았다.
+//   지문 글(narr): 살핌 결과(우물가의 젊은이 · 어귀 · 부두 · 가방) + 흐름으로 바꾼 조작의 결과(① 〈가〉 「무겁다.」 · 〈나〉 분필 십자 · ② 〈나〉 한 뼘 가라앉는 거룻배)
+//     + 그림 없이는 안 보이는 지문(① 입을 가린 천 · ② 어귀를 막은 배 · 뱃머리를 돌리는 배 · 검은 완장). 에티엔의 이름이 나오는 지문(바구니를 내려놓고 상자를 나름 · 손잡이를 먼저 잡음)은 글 없이 움직임으로만.
+//   말 표시(lang): 콜레라 사슬은 대본이 단 표시가 없다 — 없음.
+//   【누가 걷나】 셋 모두 부조니(2부 부조니 걷는 그림 ch_p2_busoni — pro8 · 초상 pt2_busoni, 이름표 「부조니」).
+//   에티엔 이름표: ① 「의대생」 · ② ③ 「젊은 의사」(대본 「이름은 아직 대지 않는다(③의 「에티엔입니다」를 남김)」).
+//   [12-16 사용자 「절차 동작은 애니메이션 컷으로」 · 메인이 정한 조작]
+//     · 누름 없이 흐름(소리 + 빛 + 지문 글): ① 돈주머니 받기(〈가〉) · 상자 내리기(〈나〉) / ② 상자를 거룻배로(〈가〉 · 〈나〉 — 대본 「끌기 한 번」) / ③ 가방을 받으려 함(에티엔이 손잡이를 먼저 잡음)
+//     · 남긴 조작: 살핌(① 우물가의 젊은이 / ② 어귀 / ③ 부두 · 가방) · 고름(① 둘 · ② 둘). 대본에 걷기는 없다.
+//   [12-15 사용자 「그림은 되도록 코드로 그리지 않는다」] 코드로 그린 그림 없음:
+//     · 맵 = 1부 town 타일로 짠 「시료원 마당」(14×22 — 돌 대문 = 문 칸 + 양쪽 기둥 칸) · 「항구 어귀」(14×22 — 먼 부두 집 · 바위 둘 사이 좁은 물길 · 바다)
+//       · 2부 마르세유 부두(pro11 p2_sep_port 칸 24×33 — 알제 ①과 같은 칸)
+//     · 마차 = 받아 둔 삯마차(p2o_coach — kit9) · 요새 = 받아 둔 생장 탑(p2o_tower — 둘을 양쪽에) · 어귀를 막은 작은 배 = 받아 둔 부두 보트(p2o_qboat) · 상점 간판 = 받아 둔 간판(p2o_sign)
+//       · 부조니의 배 = 받아 둔 바다 지도 타르탄(kit24 p2fw_ship_*) · 거룻배 = 1부 나룻배(ob_rowboat) · 뱃머리를 돌리는 배 = 1부 먼 타르탄(ob_tartane_far) · 연기 = 1부 이프 성 연기(ob_if_smoke)
+//     · 물건 = 1부 맵 물건(장뇌 상자 = 상자 ob_chest · 식초 병 바구니 = 약병 ob_phial · 우물 = 물통 ob_bucket(우물 그림 없음) · 생선 바구니 = 생선 좌판 ob_fishstall · 밧줄 = ob_rope · 부두 등 = ob_quay_lamp)
+//       · 왕진 가방 = 그림 없이 비워 둠(살핌 자리만 — 가방 그림은 요청 43절)
+//     · 없는 그림(시료원 마당 · 우물 · 입을 가린 천 · 에티엔 얼굴 · 검은 완장 · 항구 어귀 · 거룻배 둘 · 약재상 · 왕진 가방 · 가방 안쪽 글씨)은 비워 두고
+//       docs/part2_practice/제미나이_요청_앞장면컷_12-16.md 43절에 적음.
+//     · 병든 사람은 화면에 나오지 않는다(대본 「사슬의 결」) — 누운 그림 · 천 · 앓는 모습 없음.
+//   곡 · 소리 대역: ① 곡 없음 — 마당 발소리 · 우물 도르래(p2air44) · 말굽 = step_street 낮게 / ② 곡 없음 — 물소리(p2air41 cove · sea_calm) · 먼 종 하나(_bell_far)
+//     / ③ p2_port(마르세유) = 1부 marseille −6dB · 갈매기 · 물결(p2air41 port) · 생선 장수 목소리 = feast_crowd 작게
+//     · 돈주머니 = coin_plink · 상자 = drag · thud · 분필 = scratch · 노 = _oar · 상자를 줄로 넘김 = rope_wrap · thud · splash 작게 · 가방 = cloth_slip · 대문 = door_wood · gate_close
+//   이벤트 머리말 (p2bc) · 깃발 p2bc. — src 전체에서 찾아 없는 것. 이벤트 이름은 장면마다 머리글자(a · b · c)를 붙였다.
+// 맵(모두 save:false):
+//   p2bc_yard  = 리옹 시료원 마당(town 14×22): 돌 대문(문 6,2 · 기둥 5,2 · 7,2) · 수녀(6,3) · 줄(5,3 · 4,3 · 4,4 · 4,5 · 4,6) · 도매상(5,5) · 우물(8,3) · 에티엔(8,4) · 부조니(7,6) · 마차(4,8 — 4~6열) · 내린 상자(8,7 · 7,8 자리)
+//   p2bc_mouth = 마르세유 항구 어귀(town 14×22): 먼 부두 집(1줄) · 바위(4~7줄) 사이 물길(5~8열) · 요새 탑(4,7 · 9,7) · 막은 배(5,7 · 7,7) · 부조니의 배(6,12) · 부조니(7,11 — 뱃전) · 거룻배 둘(4,13 · 7,13)
+//   p2bc_dock  = 마르세유 부두(p2_sep_port 칸 24×33): 부두 등(18,13) · 에티엔(17,13) · 가방(17,14) · 부조니(15,13) · 생선 좌판(14,10) · 간판(14,9) · 밧줄 감는 소년(18,10) · 거룻배(15,17 · 19,18)
+//   [카메라] ZOOM 1은 at을 보지 않고 주인공을 따라간다. 셋 모두 ZOOM 2(가로 5.6칸 안에 사람을 모음). 살핌으로 다가갈 때만 ZOOM 3.
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const SPR = (MC.data && MC.data.sprites && MC.data.sprites.spr) || {};
+  const has = n => !!(SPR[n] || SPR[n + '_0'] || SPR[n + '_down_0']);
+  const one = n => (!SPR[n] && !SPR[n + '_down_0'] && SPR[n + '_0']) ? { "sprite": n, "anim": 500 } : { "sprite": n };
+  const sp = (n, fb) => (has(n) ? one(n) : fb && has(fb) ? one(fb) : {});
+  const KK = () => ST.kit44 || { rlQ: () => null, rl2Q: () => null, start1() {}, start2: () => 'b', start3: () => false, RC: {} };
+  const K41 = () => ST.kit41 || {};
+
+  /* ---------- 명령 조각(리옹 pro43과 같은 꼴) ---------- */
+  const SAY = (who, t, o) => Object.assign({ "op": "say", "who": who, "t": t }, o || {});
+  const BUS = t => SAY("dantes", t), WHL = t => SAY("p2bc_whl", t), NUN = t => SAY("p2bc_nun", t), STU = t => SAY("p2bc_stu", t), DOC = t => SAY("p2bc_doc", t), APO = t => SAY("p2bc_apo", t);
+  const GEUL = t => SAY("narr", t);
+  const REQ1 = t => SAY("p2bc_req1", t), REQ2 = t => SAY("p2bc_req2", t), REQ3 = t => SAY("p2bc_req3", t);
+  const W = ms => ({ "op": "wait", "ms": ms });
+  const F = f => ({ "flag": f });
+  const when = (c, t, e) => (e ? { "op": "if", "cond": c, "then": t, "else": e } : { "op": "if", "cond": c, "then": t });
+  const CLOSE = { "op": "fade", "to": 0, "ms": 0 };
+  const SET = f => ({ "op": "set", "flag": f });
+  const GLOW = id => ({ "op": "glow", "id": id }), GLOWOFF = id => ({ "op": "glow", "id": id, "off": true });
+  const FACE = (id, dir) => ({ "op": "face", "id": id, "dir": dir });
+  const LOOK = (id, opt) => ({ "op": "p2look", "id": id, "opt": !!opt });
+  const SFX = (id, gain, pitch) => ({ "op": "sfx", "id": id, "gain": gain, "pitch": pitch });
+  const GOTO = (id, at, face, async, speed) => Object.assign({ "op": "p2goto", "id": id, "at": at }, face ? { "face": face } : {}, async ? { "async": true } : {}, speed ? { "speed": speed } : {});
+  const SHOW = (id, v) => ({ "op": "show", "id": id, "v": v !== false });
+  const PLACE = (id, x, y, d) => ({ "op": "place", "id": id, "at": [ x, y, d || 'down' ] });
+  const BEAT = n => ({ "op": "p2beat", "n": n });
+  const FADE = (to, ms) => ({ "op": "fade", "to": to, "ms": ms });
+  const HUDOFF = { "op": "hud", "show": false }, LBOFF = { "op": "letterbox", "on": false, "ms": 0 };
+  const JUMP = (id, h, ms) => ({ "op": "jump", "id": id, "h": h, "ms": ms || 220 });
+  const ZOOM = (z, at, ms) => Object.assign({ "op": "cam", "zoom": z, "ms": ms != null ? ms : 500 }, at ? { "at": at } : {});
+  const TAP = (id, ms) => ({ "op": "p2waittap", "id": id, "ms": ms || 30000 });
+  const TIP = t => ({ "op": "p2tip", "t": t });
+  const CALL = ev => ({ "op": "call", "ev": ev });
+  const AMB = (id, db, fade) => ({ "op": "p2act", "do": [ { "amb": { "id": id, "db": db || 0, "fade": fade != null ? fade : 1200, "restart": true } } ] });
+  const AMBOFF = ms => ({ "op": "amb", "id": null, "fade": ms || 800 });
+  const MUS = (fn, args) => ({ "op": "music", "fn": fn, "args": args });
+  const BGM = (id, fade) => ({ "op": "bgm", "id": id, "fade": fade != null ? fade : 1200 });
+  const AIR = kind => ({ "op": "p2air41", "kind": kind });
+  const YARD = kind => ({ "op": "p2air44", "kind": kind });
+  const PICK = (k, v) => ({ "op": "p2pick41", "k": k, "v": v });
+  const C = id => '(p2bc)' + id;
+  const BUSS = 'ch_p2_busoni';
+  const AS = spr => ({ "op": "sprite", "id": "player", "sprite": spr });
+  const PORTM = db => [ BGM("marseille", 1500), MUS('duck', [ db, 900000 ]) ];   // 〔p2_port(마르세유) −N dB〕 — 2부 곡이 없어 1부 항구 곡(에게해 · 알제 · 리옹과 같음)
+  const OUT = [ FADE(1, 1100), AIR(null), YARD(null), AMBOFF(900), BGM(null, 900), W(300), { "op": "p2done" } ];
+  const START = (light, spr) => [ HUDOFF, LBOFF, AS(spr), FADE(1, 0), { "op": "p2black", "on": false }, ...light, ZOOM(1, null, 0) ];
+  const HOOF = (n, gap) => { const o = []; for (let i = 0; i < n; i++) o.push(SFX("step_street", 0.045, 0.55 + (i % 2) * 0.07), W(gap || 260)); return o; };   // 말굽(돌길 걸음 소리를 낮게)
+  const OARS = (n, gap, g) => { const o = []; for (let i = 0; i < n; i++) o.push(SFX("_oar", g || 0.045, 0.9 + (i % 2) * 0.05), W(gap || 600)); return o; };
+
+  /* ---------- 빛 ---------- */
+  const lightOf = (grade, vig, light, tone) => [ { "op": "p2act", "do": [ { "tone": tone || null } ] }, Object.assign({ "op": "grade", "ms": 0 }, grade), { "op": "vignette", "a": vig, "ms": 0 }, Object.assign({ "op": "light", "ms": 0 }, light) ];
+  const OVERL = lightOf({ "sat": 0.78, "tint": "#d8d8d2", "ta": 0.18 }, 0.16, { "dark": 0 });                             // 봄 오후 · 흐림(①)
+  const GREYL = lightOf({ "sat": 0.7, "tint": "#c4ccd6", "ta": 0.2 }, 0.18, { "dark": 0.04 });                            // 흐린 아침 · 바다(②)
+  const CLEARL = lightOf({ "sat": 1.0, "tint": "#fff0d8", "ta": 0.1 }, 0.1, { "dark": 0 });                                // 맑은 아침(③)
+
+  /* ---------- 맵 칸 ---------- */
+  // 시료원 마당: 위 지붕 둘 · 시료원 앞벽(돌 대문 = 문 칸 D 6,2 · 양쪽 기둥 P) · 마당(3~19줄, 양옆 낮은 담 F) · 아래 지붕
+  const YARDT = [ "^^^^^^^^^^^^^^", "^^^^^^^^^^^^^^", "#W#W#PDP#W#W#W" ].concat(new Array(17).fill("F............F"), [ "^^^^^^^^^^^^^^", "^^^^^^^^^^^^^^" ]);
+  // 항구 어귀: 먼 부두 집(0~1줄) · 부두 끝(2줄) · 안쪽 물(3줄) · 바위 둘 사이 좁은 물길(4~7줄, 5~8열) · 바깥 바다
+  const MOUTHT = [ "^^^^^^^^^^^^^^", "#W#W#W##W#W#W#", "______________", "~~~~~~~~~~~~~~", "rrrr~~~~~~rrrr", "rrrrr~~~~rrrrr", "rrrrr~~~~rrrrr", "rrrrr~~~~rrrrr" ].concat(new Array(14).fill("~~~~~~~~~~~~~~"));
+
+  let installed = false;
+  function install() {
+    if (installed) return; installed = true;
+    const I8 = ST.scenes.inn1 || (ST.wipScenes && ST.wipScenes.inn1);
+    if (I8 && I8.install) I8.install();                                        // 부조니 걷는 그림(ch_p2_busoni) · 앞 장면들의 화자
+    const S1 = ST.scenes.sep1 || (ST.wipScenes && ST.wipScenes.sep1);
+    if (S1 && S1.install) S1.install();                                        // 2부 마르세유 부두 맵(p2_sep_port) · 받은 그림(생장 탑 · 초소)
+    if (ST.kit9 && ST.kit9.propSprites) ST.kit9.propSprites();                 // 받은 물건 그림(삯마차 p2o_coach · 탑 p2o_tower · 부두 보트 p2o_qboat · 간판 p2o_sign)
+    const K = KK(); if (K.makeSprites) K.makeSprites(); if (K.speakers) K.speakers();
+    const K1 = K41(), K3 = ST.kit43 || {};
+    const O_ = (id, x, y, spr, o) => Object.assign({ "id": id, "type": "thing", "x": x, "y": y }, typeof spr === 'string' ? { "sprite": spr } : spr || {}, o || {});
+    const NPC = (id, x, y, dir, s, o) => Object.assign({ "id": id, "type": "npc", "x": x, "y": y, "dir": dir }, s, o || {});
+    const M = MC.data.maps;
+    const BASE = { "ui": "act5", "save": false, "banner": false, "landZoom": 2 };
+    const NS = { "solid": false };
+    const COACH = (id, x, y) => O_(id, x, y, 'p2o_coach', { "w": 3, "solid": false });   // 받아 둔 삯마차 그림(kit9 — 칸 그대로)
+    const SHIP = n => sp('p2fw_ship_' + n, 'ob_tartane_far');
+    const MART = ((M.p2_sep_port && M.p2_sep_port.tiles) || (M.port && M.port.tiles) || []).slice();
+    const keep = (id, ids) => ((M[id] && M[id].objects) || []).filter(o => ids.indexOf(o.id) >= 0).map(o => { const c = Object.assign({}, o); delete c.event; delete c.cond; return c; });
+    const P = {
+      whl: sp(K.WHL, 'ch_guest_b'), nun: sp(K.NUN, 'ch_guest_a'), eti: sp(K.ETI, 'ch_guest_b'), apo: sp(K.APO, 'ch_guest_b'),
+      oldw: sp(K1.OLDW || 'ch_guest_a', 'ch_guest_a'), r1: sp(K1.R1 || 'ch_guest_a', 'ch_guest_a'), r2: sp(K1.R2 || 'ch_guest_b', 'ch_guest_b'), r3: sp(K1.R3 || 'ch_sailor', 'ch_sailor'),
+      wv: sp(K3.WV || 'ch_guest_a', 'ch_guest_a'), kid: sp(K1.KID || 'ch_boy', 'ch_boy'), ka: sp(K3.KA || 'ch_boy', 'ch_boy')
+    };
+
+    MC.addMaps({
+      /* 리옹 시료원 마당 — ① 박 1 · 박 2(봄 오후 · 흐림) */
+      "p2bc_yard": Object.assign({}, BASE, { "tileset": "town", "vignette": 0.14, "tiles": YARDT,
+        "spawns": { "default": [ 7, 6, "up" ] },
+        "objects": [
+          NPC('nun', 6, 3, 'down', P.nun, NS),                                                            // 시료원 수녀(대문 앞)
+          NPC('q1', 5, 3, 'right', P.r1, NS), NPC('q2', 4, 3, 'right', P.oldw, NS), NPC('q3', 4, 4, 'up', P.r2, NS), NPC('q4', 4, 5, 'up', P.wv, NS), NPC('q5', 4, 6, 'up', P.kid, NS),   // 줄 선 사람들(말 없음)
+          O_('well', 8, 3, sp('ob_bucket'), NS),                                                          // 우물(1부 물통 대역 — 우물 그림은 요청 43절)
+          NPC('eti', 8, 4, 'left', P.eti, NS),                                                            // 의대생 에티엔
+          O_('bsk', 8, 4, sp('ob_phial'), { "solid": false, "z": 40 }),                                   // 식초 병 바구니(1부 약병 대역 — 들고 있음)
+          NPC('whl', 5, 5, 'right', P.whl, NS),                                                           // 도매상
+          COACH('coach', 4, 8),                                                                           // 부조니의 마차(받은 삯마차)
+          O_('cr1', 8, 7, sp('ob_chest'), NS), O_('cr2', 7, 8, sp('ob_chest'), NS), O_('cr3', 8, 8, sp('ob_chest'), NS)   // 내린 장뇌 상자(1부 상자 — 〈나〉에서 보임)
+        ]
+      }),
+      /* 마르세유 항구 어귀 — ② 박 1(흐린 아침 · 바깥 정박지) */
+      "p2bc_mouth": Object.assign({}, BASE, { "tileset": "town", "vignette": 0.14, "tiles": MOUTHT,
+        "ambient": [ { "kind": "glint", "every": 1700, "n": [ 1, 2 ] } ],
+        "spawns": { "default": [ 7, 11, "up" ] },
+        "objects": [
+          O_('sm1', 3, 0, sp('ob_if_smoke'), NS), O_('sm2', 8, 0, sp('ob_if_smoke'), NS), O_('sm3', 11, 0, sp('ob_if_smoke'), NS),   // 부두 쪽 연기 몇 줄(1부 연기)
+          O_('twl', 4, 7, sp('p2o_tower'), { "w": 2, "solid": false }), O_('twr', 9, 7, sp('p2o_tower'), { "w": 2, "solid": false }),   // 요새 두 채(받은 생장 탑 그림을 양쪽에 — 요새 그림은 요청 43절)
+          O_('gb1', 5, 7, sp('p2o_qboat', 'ob_rowboat'), { "w": 2, "solid": false }), O_('gb2', 7, 7, sp('p2o_qboat', 'ob_rowboat'), { "w": 2, "solid": false }),   // 어귀를 가로막은 작은 배 둘
+          O_('mouth', 6, 7, null, NS),                                                                    // 어귀(살핌 자리 — 물길 가운데)
+          O_('tsh', 8, 10, sp('ob_tartane_far'), NS),                                                      // 뱃머리를 돌리는 배(1부 먼 타르탄)
+          O_('myship', 6, 12, SHIP(1), { "solid": false, "z": -1 }),                                       // 부조니의 배(받아 둔 타르탄)
+          O_('ck1', 5, 11, sp('ob_chest'), NS), O_('ck2', 6, 11, sp('ob_chest'), NS),                      // 갑판의 장뇌 · 식초(1부 상자)
+          O_('eb', 4, 13, sp('ob_rowboat'), { "w": 2, "solid": false, "z": -1 }), NPC('eti', 4, 13, 'up', P.eti, NS), O_('ec', 5, 13, sp('ob_chest'), NS),   // 의사의 거룻배(1부 나룻배)
+          O_('ab', 7, 13, sp('ob_rowboat'), { "w": 2, "solid": false, "z": -1 }), NPC('apo', 8, 13, 'up', P.apo, NS), O_('ac', 7, 13, sp('ob_chest'), NS)    // 약재상의 거룻배
+        ]
+      }),
+      /* 마르세유 부두 — ③ 박 1(맑은 아침) */
+      "p2bc_dock": Object.assign({}, BASE, { "tileset": "town", "vignette": 0.06, "tiles": MART,
+        "ambient": [ { "kind": "glint", "every": 1500, "n": [ 2, 3 ] }, { "kind": "gull", "every": 11000, "first": 3000 } ],
+        "spawns": { "default": [ 15, 13, "right" ] },
+        "objects": [
+          ...keep('p2_sep_port', [ 'board', 'fish', 'lighthouse', 'lamp_a', 'tower', 'post' ]),
+          O_('lampb', 18, 13, sp('ob_quay_lamp')),                                                        // 기둥(부두 등)
+          NPC('eti', 17, 13, 'left', P.eti, NS),                                                          // 젊은 의사
+          O_('bag', 17, 14, null, NS),                                                                    // 낡은 가방(살핌 자리만 — 가방 그림이 없어 비워 둠: 작은 자루 p2k_sack은 코드 그림, 1부 검은 자루는 이프 성 자루라 안 씀 · 요청 43절 c44_09)
+          O_('fish2', 14, 10, sp('ob_fishstall'), { "w": 2, "solid": false }),                            // 생선 바구니(1부 생선 좌판)
+          O_('sign', 14, 9, sp('p2o_sign', 'ob_board'), NS),                                              // 다시 걸린 상점 간판(받은 간판 그림)
+          NPC('boy', 18, 10, 'left', P.ka, NS), O_('rope', 17, 10, sp('ob_rope'), NS),                    // 밧줄 감는 소년
+          NPC('pa1', 13, 12, 'up', P.r2, NS),                                                             // 지나는 사람(말 없음)
+          O_('rb1', 15, 17, sp('ob_rowboat'), { "w": 2, "solid": false, "z": -1 }), O_('rb2', 19, 18, sp('ob_rowboat'), { "w": 2, "solid": false, "z": -1 }),   // 다시 오가는 거룻배
+          O_('myship', 16, 22, SHIP(0), { "solid": false, "z": -1 })                                       // 부조니의 배
+        ]
+      })
+    });
+
+    MC.addEvents({
+      /* ================================================================ q_big_cholera_1 — 장뇌 상자 (부조니) */
+      [C('a1')]: [
+        ...START(OVERL, BUSS), FACE('player', 'up'),
+        SHOW('cr1', false), SHOW('cr2', false), SHOW('cr3', false),
+        ZOOM(2, [ 6.3, 4.2 ], 0),
+        YARD('yard'),                                                            // 곡 없음 — 마당 발소리 · 우물 도르래
+        ...HOOF(3, 300), SFX("creak", 0.04, 0.8),                                // > 마차가 마당에 선다
+        FADE(0, 1000), W(400),
+        // 의뢰 글(종이 창 — 이름표 「리옹 · 시료원」)
+        SFX("page", 0.12, 1.0), W(200),
+        REQ1("리옹 시료원이 파리에서\n내려올 병에 대비해\n장뇌와 식초를 모읍니다."),
+        REQ1("마르세유에서 실어 두 철\n안에 시료원 마당까지\n가져다주실 분을"),
+        REQ1("찾습니다. 늦으면 값이\n더 오른 뒤에 다른 길로\n구합니다."),
+        CLOSE,
+        /* ── 박 1 — 대문 앞 ── 〈두 값〉 */
+        BEAT(1),
+        W(400),
+        GEUL("대문 앞에 사람들이\n줄을 섰다. 다들 입을\n천으로 가렸다."),
+        CLOSE,
+        FACE('whl', 'right'), FACE('player', 'left'), W(200),
+        WHL("신부님 마차요?\n장뇌를 상자째 사겠소."),
+        WHL("파리에선 지금\n이게 세 배 값이오."),
+        FACE('player', 'up'), FACE('nun', 'down'),
+        NUN("저희는 지난달 값밖에\n드릴 수 없습니다."),
+        CLOSE,
+        SET('p2bc.e0'), GLOW('eti'),
+        TAP('eti'),                                                               // [살핌: 우물가의 젊은이]
+        GLOWOFF('eti'), LOOK('eti'), FACE('player', 'right'),
+        ZOOM(3, [ 7.2, 4.6 ], 600), W(900),
+        GEUL("검은 옷,\n소매를 걷었다. 식초\n병 바구니를 들었다."),
+        GEUL("외투 주머니에 검은 테\n두른 편지 한 귀퉁이가\n나와 있다."),
+        CLOSE, ZOOM(2, [ 6.3, 4.2 ], 500), W(200),
+        FACE('eti', 'left'),
+        STU("신부님.\n그 상자, 어느 문으로\n갑니까."),
+        BUS("그대는\n이 집 사람이오?"),
+        STU("의학을 배웁니다.\n학교는 몽펠리에,\n집은 파리입니다."),
+        CLOSE, W(300),
+        when(F('p2bc.c1a'), [ CALL(C('ag')) ], [ when(F('p2bc.c1b'), [ CALL(C('an')) ], [
+          { "op": "choice", "var": "p2bc_rl", "opts": [                            // [고름: 「도매상에게 판다」 / 「시료원에 싸게 푼다」]
+            { "t": "도매상에게 판다", "do": [ CALL(C('ag')) ] },
+            { "t": "시료원에 싸게 푼다", "do": [ CALL(C('an')) ] }
+          ] }
+        ]) ])
+      ],
+      [C('ag')]: [                                                                // 〈가〉 도매상에게 판다
+        PICK('rl', 'a'), SET('p2bc.profit1'),
+        FACE('player', 'left'),
+        BUS("값을 치르는 쪽으로\n가겠소."),
+        CLOSE,
+        // [조작: 도매상의 돈주머니를 받는다] → 흐름: 돈주머니가 넘어온다
+        JUMP('whl', 1, 140), W(200),
+        SFX("coin_plink", 0.05, 0.9), W(90), SFX("coin_plink", 0.045, 1.1), W(80), SFX("coin_plink", 0.05, 0.85), W(200), SFX("thud", 0.04, 1.3), W(400),
+        GEUL("무겁다."),
+        CLOSE,
+        FACE('player', 'right'), FACE('eti', 'left'),
+        STU("파리에선 그 상자가\n없어서 못 씁니다."),
+        CLOSE,
+        // > 에티엔이 바구니를 든 채 돌아선다. 수녀가 대문을 닫는다
+        FACE('eti', 'up'), W(400), GOTO('eti', [ 8, 3 ], 'up'), SHOW('bsk', false), GOTO('eti', [ 7, 3 ], 'up'), SFX("door_wood", 0.05, 1.05), SHOW('eti', false), W(500),
+        FACE('nun', 'up'), W(400), SHOW('nun', false), SFX("gate_close", 0.06, 1.0), W(800),
+        SFX("clue", 0.25, 0.8), W(300),
+        TIP("큰돈을 받았다."),
+        W(300), CALL(C('a9'))
+      ],
+      [C('an')]: [                                                                // 〈나〉 시료원에 싸게 푼다
+        PICK('rl', 'b'), SET('p2bc.relief1'),
+        FACE('player', 'up'),
+        BUS("지난달 값으로\n두고 가겠소."),
+        CLOSE,
+        // [조작: 상자를 내린다] → 흐름: 상자가 하나씩 내려지고, 수녀가 상자마다 분필로 십자를 긋는다
+        FACE('player', 'down'),
+        SFX("drag", 0.05, 0.9), W(300), SHOW('cr1', true), SFX("thud", 0.05, 0.8), W(380),
+        SFX("drag", 0.05, 0.95), W(300), SHOW('cr2', true), SFX("thud", 0.05, 0.85), W(380),
+        SFX("drag", 0.05, 0.9), W(300), SHOW('cr3', true), SFX("thud", 0.05, 0.8), W(500),
+        GOTO('nun', [ 7, 7 ], 'right'),
+        SFX("scratch", 0.04, 1.3), W(260), SFX("scratch", 0.04, 1.5), W(500), FACE('nun', 'down'), SFX("scratch", 0.04, 1.35), W(260), SFX("scratch", 0.04, 1.55), W(400),
+        GEUL("수녀가 상자마다\n분필로 십자를 긋는다."),
+        CLOSE,
+        // > 에티엔이 말없이 바구니를 내려놓고 상자 하나를 안으로 나른다(움직임만)
+        PLACE('bsk', 9, 4), SFX("thud", 0.03, 1.5), W(300),
+        GOTO('eti', [ 8, 6 ], 'down'), SFX("drag", 0.04, 1.1), SHOW('cr1', false), W(300),
+        GOTO('eti', [ 7, 3 ], 'up'), SFX("door_wood", 0.05, 1.05), SHOW('eti', false), W(500),
+        GOTO('nun', [ 6, 3 ], 'down', true),
+        FACE('player', 'left'), FACE('whl', 'right'),
+        WHL("……신부님 셈은\n하늘에서 하시는구려."),
+        CLOSE, W(300),
+        /* ── 박 2 — 편지 ── 〈아직 뜯지 않은〉 (〈나〉만) — 대문 곁 */
+        BEAT(2),
+        SFX("door_wood", 0.05, 1.0), PLACE('eti', 7, 3, 'down'), SHOW('eti', true), W(300), GOTO('eti', [ 7, 4 ], 'down'), W(300),
+        FACE('player', 'up'),
+        SFX("cloth_slip", 0.03, 1.2), W(300), SFX("page", 0.04, 1.3), W(400),       // > 주머니의 편지를 꺼냈다가
+        STU("파리 집에서\n온 편지입니다."),
+        STU("아직\n못 뜯었습니다."),
+        CLOSE,
+        SFX("page", 0.03, 1.1), W(200), SFX("cloth_slip", 0.03, 1.0), W(500),      // > 도로 넣는다
+        JUMP('player', 1, 180), W(800),                                           // 〔쉼 2초 — 부조니가 고개를 한 번 끄덕이고 마차에 오른다〕
+        GOTO('player', [ 6, 6 ], 'left'), SFX("creak", 0.04, 0.85), W(600),
+        SFX("clue", 0.3, 1.0), W(300),
+        TIP("시료원이 부조니 신부의 이름을 기억한다."),
+        W(300), CALL(C('a9'))
+      ],
+      [C('a9')]: [ SET('p2bc.chol1'), ...OUT ],
+
+      /* ================================================================ q_big_cholera_2 — 어귀의 거룻배 (부조니) */
+      [C('b1')]: [
+        ...START(GREYL, BUSS), FACE('player', 'up'),
+        SHOW('eb', false), SHOW('eti', false), SHOW('ec', false), SHOW('ab', false), SHOW('apo', false), SHOW('ac', false),
+        ZOOM(2, [ 6, 10.5 ], 0),
+        AIR('cove'), AMB("sea_calm", -20, 1000),                                 // 곡 없음 — 물소리
+        FADE(0, 1000), W(300), SFX("_bell_far", 0.06, 0.9), W(500),            // 먼 종 하나
+        // 의뢰 글(종이 창 — 이름표 「시료원 젊은 의사」)
+        SFX("page", 0.12, 1.0), W(200),
+        REQ2("마르세유 항구가 검역으로\n닫혀 약재가 들어오지\n못합니다. 올여름이"),
+        REQ2("가기 전에 장뇌와 식초를\n항구 어귀까지 실어\n오시면 거룻배로"),
+        REQ2("받겠습니다. 부조니\n신부님을 찾습니다."),
+        CLOSE,
+        /* ── 박 1 — 닫힌 어귀 ── 〈들어갈 수 없는 항구〉 */
+        BEAT(1),
+        W(400),
+        GEUL("어귀를 작은 배 둘이\n가로막았다."),
+        GEUL("들어오려던 배 하나가\n뱃머리를 돌린다."),
+        CLOSE,
+        SET('p2bc.m0'), GLOW('mouth'),
+        ZOOM(2, [ 6, 8.2 ], 600), W(300),
+        TAP('mouth'),                                                             // [살핌: 어귀]
+        GLOWOFF('mouth'), LOOK('mouth'), FACE('player', 'up'), W(600),
+        GEUL("요새 두 채 사이\n좁은 물길."),
+        GEUL("부두 쪽은 조용하다.\n연기 몇 줄."),
+        CLOSE, SHOW('tsh', false), ZOOM(2, [ 6, 10.5 ], 600), W(300),
+        // > 거룻배 하나가 노를 저어 다가온다
+        ...OARS(2, 650), SHOW('eb', true), SHOW('eti', true), FACE('eti', 'up'), ...OARS(2, 500), SFX("wave", 0.03, 1.1), W(400),
+        FACE('player', 'down'),
+        GEUL("검은 옷의 젊은 사내.\n소매에 검은 완장."),
+        CLOSE,
+        when(F('p2bc.r1b'), [
+          DOC("신부님.\n리옹 시료원 앞에서\n뵈었습니다.")
+        ], [ when(F('p2bc.r1a'), [
+          DOC("리옹에서 상자를\n파신 신부님 아니십니까.")
+        ], [
+          // (①을 치르지 않은 판 — 에티엔을 여기서 처음 만난다) > 사내가 노를 놓고 모자를 벗는다
+          SFX("_oar", 0.03, 1.2), W(300), JUMP('eti', 1, 160), W(400),
+          DOC("부조니 신부님이십니까.\n의뢰를 낸 의사입니다."),
+          DOC("신부님 배가 약재를\n싣고 다닌다 들었습니다."),
+          BUS("의사치고는 젊구려.\n어디서 배웠소?"),
+          DOC("몽펠리에에서\n배웠습니다.")
+        ]) ]),
+        DOC("항구에는 못 드십니다.\n약재는 이 배로\n받겠습니다."),
+        CLOSE,
+        // > 반대쪽 뱃전에 다른 거룻배가 붙는다. 비단 조끼를 입은 약재상
+        ...OARS(2, 500, 0.04), SHOW('ab', true), SHOW('apo', true), FACE('apo', 'up'), SFX("thud", 0.03, 0.7), W(500),
+        FACE('player', 'right'),
+        APO("그 상자,\n항구 안 값으로\n내가 받겠소."),
+        APO("뒷골목엔 지금\n장뇌가 금값이오."),
+        CLOSE, W(300),
+        when(F('p2bc.c2a'), [ CALL(C('ba')) ], [ when(F('p2bc.c2b'), [ CALL(C('bb')) ], [
+          { "op": "choice", "var": "p2bc_rl2", "opts": [                           // [고름: 「약재상의 배에」 / 「의사의 배에」]
+            { "t": "약재상의 배에", "do": [ CALL(C('ba')) ] },
+            { "t": "의사의 배에", "do": [ CALL(C('bb')) ] }
+          ] }
+        ]) ])
+      ],
+      [C('ba')]: [                                                                // 〈가〉 약재상의 배에
+        PICK('rl2', 'a'), SET('p2bc.profit2'),
+        // [조작: 상자를 약재상 배로] → 흐름: 상자가 줄에 매달려 건너간다
+        FACE('player', 'right'),
+        SFX("rope_wrap", 0.05, 0.9), W(400), SHOW('ck1', false), SHOW('ck2', false), SFX("rope_wrap", 0.04, 1.1), W(500), SHOW('ac', true), SFX("thud", 0.05, 0.8), W(500),
+        // 〔쉼 2초 — 에티엔이 노를 쥔 채 상자가 건너가는 것을 본다. 말없이 노를 저어 멀어진다〕
+        FACE('eti', 'right'), W(2000),
+        FACE('eti', 'down'), ...OARS(2, 600, 0.04), FADE(1, 500), SHOW('eb', false), SHOW('eti', false), FADE(0, 500), SFX("_oar", 0.025, 0.9), W(600),
+        FACE('player', 'down'),
+        SFX("clue", 0.25, 0.8), W(300),
+        TIP("큰돈을 받았다."),
+        W(300), CALL(C('b9'))
+      ],
+      [C('bb')]: [                                                                // 〈나〉 의사의 배에
+        PICK('rl2', 'b'), SET('p2bc.relief2'),
+        // [조작: 상자를 의사의 배로] → 흐름: 상자가 내려가고 거룻배가 상자 무게에 가라앉는다
+        FACE('player', 'left'),
+        SFX("rope_wrap", 0.05, 0.9), W(400), SHOW('ck1', false), SHOW('ck2', false), SFX("rope_wrap", 0.04, 1.1), W(500), SHOW('ec', true), SFX("thud", 0.06, 0.7), SFX("splash", 0.03, 0.8), W(500),
+        GEUL("거룻배가 상자 무게에\n한 뼘 가라앉는다."),
+        CLOSE,
+        FACE('eti', 'up'), FACE('player', 'down'),
+        DOC("장뇌 마흔,\n식초 스무 통.\n장부에 적겠습니다."),
+        BUS("그대 집 식구는\n다 별일 없소?"),
+        when(F('p2bc.r1b'), [
+          DOC("리옹에서 뵌 그해 봄,\n파리 집은 비었습니다."),
+          DOC("편지는\n그 여름에 뜯었습니다."),
+          DOC("검역이 풀리면\n부두에서 기다리겠습니다.")
+        ], [ when(F('p2bc.r1a'), [
+          DOC("리옹 시료원에 가던\n그해 봄,\n파리 집은 비었습니다."),
+          DOC("편지는\n그 여름에 뜯었습니다.")
+        ], [
+          DOC("파리에 병이\n돌던 해 봄,\n집은 비었습니다."),
+          DOC("편지는 리옹에서 받고\n그 여름에 뜯었습니다.")
+        ]) ]),
+        CLOSE,
+        when(F('p2bc.r1b'), [ SFX("clue", 0.3, 1.0), W(300), TIP("검역이 풀린 철에 마르세유 부두에서 이 일이 이어진다.") ]),
+        W(300), CALL(C('b9'))
+      ],
+      [C('b9')]: [ SET('p2bc.chol2'), ...OUT ],
+
+      /* ================================================================ q_big_cholera_3 — 왕진 가방 (부조니) */
+      [C('c1')]: [ when(F('p2bc.no3'), [ CALL(C('c0')) ], [ CALL(C('c2')) ]) ],
+      [C('c0')]: [                                                                // 앞 두 단계에서 〈가〉를 고른 판(이어 보기) — 대본대로 ③은 열리지 않는다
+        ...START(CLEARL, BUSS), FACE('player', 'right'), ZOOM(2, [ 16, 11 ], 0), FADE(0, 800), W(300),
+        TIP("앞 두 단계를 다 구호로 마친 판에만 이 단계가 열린다."),
+        W(300), ...OUT
+      ],
+      [C('c2')]: [
+        ...START(CLEARL, BUSS), FACE('player', 'right'),
+        ZOOM(2, [ 16, 11 ], 0),
+        ...PORTM(-6), AIR('port'), AMB("feast_crowd", -26, 1000),               // 〔p2_port(마르세유) −6dB〕 · 생선 장수 목소리(먼 웅성임 대역)
+        FADE(0, 1000), W(400),
+        // 의뢰 글(종이 창 — 이름표 「젊은 의사 에티엔」)
+        SFX("page", 0.12, 1.0), W(200),
+        REQ3("시료원 일을 마친 젊은\n의사가 부조니 신부님의\n배에 자리가 있는지"),
+        REQ3("묻습니다. 세 철 안에\n마르세유 부두로 와\n주십시오. 그 뒤에는"),
+        REQ3("혼자 남쪽 배를 탄다고\n합니다."),
+        CLOSE,
+        /* ── 박 1 — 다시 열린 부두 ── 〈집이 된 가방〉 */
+        BEAT(1),
+        ...OARS(2, 600, 0.03), W(300),                                           // > 거룻배들이 다시 오간다
+        SET('p2bc.d0'), GLOW('fish2'),
+        TAP('fish2'),                                                             // [살핌: 부두]
+        GLOWOFF('fish2'), LOOK('fish2'), FACE('player', 'up'),
+        SFX("rope_wrap", 0.025, 1.2), W(700),
+        GEUL("생선 바구니,\n밧줄 감는 소년,\n다시 걸린 상점 간판."),
+        CLOSE, W(200),
+        FACE('player', 'right'), FACE('eti', 'left'),
+        DOC("시료원 일은\n끝났습니다."),
+        DOC("병은 바닷길을 따라\n남쪽으로 간다고들\n합니다."),
+        DOC("신부님 배에\n의사 하나 자리\n있습니까."),
+        BUS("그대 집은\n이제 어디요?"),
+        DOC("이 가방입니다."),
+        CLOSE,
+        SET('p2bc.g0'), GLOW('bag'),
+        TAP('bag'),                                                               // [살핌: 가방]
+        GLOWOFF('bag'), LOOK('bag'), FACE('player', 'right'),
+        ZOOM(3, [ 16.2, 12.6 ], 600), W(900),
+        GEUL("손잡이를 두 번\n새로 감았다."),
+        GEUL("안쪽 가죽에 잉크로\n「파리 1832」\n「마르세유」."),
+        CLOSE, ZOOM(2, [ 16, 11 ], 500), W(200),
+        // [조작: 가방을 받아 배에 올리려 한다] → 흐름: 부조니가 한 걸음 다가가자 에티엔이 손잡이를 먼저 잡는다(움직임만)
+        GOTO('player', [ 16, 13 ], 'right'), W(200), JUMP('eti', 1, 140), SFX("cloth_slip", 0.05, 1.0), SHOW('bag', false), W(600),
+        DOC("그건\n제가 들겠습니다."),
+        BUS("이름을\n아직 못 들었소."),
+        DOC("에티엔입니다."),
+        CLOSE,
+        SET('p2bc.etienne'), SET('p2bc.chol3'),
+        SFX("clue", 0.3, 1.0), W(300),
+        TIP("의사 에티엔이 무리에 들었다."), TIP("명품 「의사의 왕진 가방」을 얻었다."),
+        W(400),
+        ...OUT
+      ]
+    });
+  }
+
+  function stateBase(flags, year) {
+    const st = MC.game.newState();
+    st.name = '에드몽'; st.dispName = '부조니'; st.year = year || 1832; st.act = 5;
+    st.vars.growth = 6; st.vars.dantesLook = 'd5';
+    st.vars.introSeen = 'dantes,jacopo,captain,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand'; st.vars.roleSeen = 'jacopo,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand';
+    for (const f of flags || []) st.flags[f] = true;
+    try { st.pspr = MC.data.sprites.spr[BUSS + '_down_0'] ? BUSS : MC.ch1.growth.sprite(6); } catch (_) {}
+    return st;
+  }
+
+  ST.add('bqc1', {
+    title: 'q_big_cholera_1 큰 의뢰 콜레라 ① 장뇌 상자', short: '장뇌 상자',
+    map: 'p2bc_yard', at: 'default', start: C('a1'),
+    install, state: () => { install(); const K = KK(); K.start1(); const v = K.rlQ(); return stateBase(v === 'a' || v === 'b' ? [ 'p2bc.c1' + v ] : [], 1832); },   // &rl=a|b — 고름을 건너뛰고 그 쪽으로
+    optTotal: 0,
+    estimate: '약 1.4분', estimateAll: '1.4분'                                  // 대본 「상자 10(〈나〉, 〈가〉는 8) · 조작 3 · 약 1.4분」
+  });
+  ST.add('bqc2', {
+    title: 'q_big_cholera_2 큰 의뢰 콜레라 ② 어귀의 거룻배', short: '어귀의 거룻배',
+    map: 'p2bc_mouth', at: 'default', start: C('b1'),
+    install, state: () => { install(); const K = KK(), r = K.start2(), f = [ 'p2bc.r1' + (r === '0' ? '0' : r) ]; const v = K.rl2Q(); if (v) f.push('p2bc.c2' + v); return stateBase(f, 1835); },   // &rl=a|b|0 · &rl2=a|b
+    optTotal: 0,
+    estimate: '약 1.3분', estimateAll: '1.3분'                                  // 대본 「상자 9 · 조작 3 · 약 1.3분」(①을 치르지 않은 판은 약 1.5분)
+  });
+  ST.add('bqc3', {
+    title: 'q_big_cholera_3 큰 의뢰 콜레라 ③ 왕진 가방', short: '왕진 가방',
+    map: 'p2bc_dock', at: 'default', start: C('c1'),
+    install, state: () => { install(); const no3 = KK().start3(); return stateBase(no3 ? [ 'p2bc.no3' ] : [], 1835); },
+    optTotal: 0,
+    estimate: '약 1.3분', estimateAll: '1.3분'                                  // 대본 「상자 8 · 조작 3 · 약 1.3분」
+  });
+})(window.MC);
+
+</script>
 <script>/* ==== monte2/src/p2_story_guide.js ==== */
 // p2_story_guide.js (v1 12-09 라) — 이야기 장면 진행 안내: 지금 할 일 한 줄 · 꼭 볼 것의 금빛 표시 · 선택 살핌의 흐린 반짝임 · 기다리는 대목의 「다음」 단추 · 처음 한 번 설명 상자.
 // 모든 이야기 장면이 함께 쓴다. 장면마다 다른 것은 아래 SCENES 표(할 일 글 · 선택 살핌 목록)만 — 새 장면을 넣으면 표에 한 칸을 더한다.
@@ -130739,6 +131314,25 @@ window.P2_ART = {
       opt: () => 0,
       wait: { hole: '거리를 본다', coach: '마차를 본다' }
     },
+    // [12-17 머] 「큰 의뢰 — 콜레라」(pro44). ① 우물가의 젊은이 → 고름 · ② 어귀 → 고름 · ③ 부두 → 가방. 대본에 걷기 없음
+    bqc1: {
+      free() { return null; },
+      order: [],
+      opt: () => 0,
+      wait: { eti: '우물가의 젊은이를 본다' }
+    },
+    bqc2: {
+      free() { return null; },
+      order: [],
+      opt: () => 0,
+      wait: { mouth: '어귀를 본다' }
+    },
+    bqc3: {
+      free() { return null; },
+      order: [],
+      opt: () => 0,
+      wait: { fish2: '부두를 본다', bag: '가방을 본다' }
+    },
     // [12-17 카] 만찬 ③: 플라타너스 밑으로 걷기 → 흙 → 빌포르 → 안드레아(선택) → ◇5 빌포르의 손 → 두 사람
     din3: {
       free() { return null; },
@@ -131340,6 +131934,11 @@ window.P2_ART = {
     { k: 'vam', ids: ST.orderVam, p: '로마 길' },
     { k: 'vap', ids: ST.orderVap, p: '로마 길', when: c => c.vampa !== 'handed' },   // 대본 ⑦ 「밤파가 벗이 된 뒤(rc_vampa = freed)」 — 관청에 넘긴 판은 건너뜀
     { k: 'bql', ids: ST.orderBql, y: '1831년 가을', p: '리옹' },
+    // [12-17 머] 큰 의뢰 — 콜레라(pro44): ① 1832 봄 리옹 · ② 1835 봄 마르세유 · ③ 1835 가을 마르세유(대본 각 단계 「때:」 「곳:」). 곳 · 해가 바뀌어 단계마다 카드.
+    //   ③은 ① · ② 다 〈나〉(구호)인 판에만(대본) — 〈가〉를 고른 판은 건너뜀
+    { k: 'bqc1', ids: ['bqc1'], y: '1832년 봄', p: '리옹' },
+    { k: 'bqc2', ids: ['bqc2'], y: '1835년 봄', p: '마르세유' },
+    { k: 'bqc3', ids: ['bqc3'], y: '1835년 가을', p: '마르세유', when: c => c.rl !== 'a' && c.rl2 !== 'a' },
     { k: 'hay', ids: ST.orderHay, p: '콘스탄티노플' },
     { k: 'hap1', ids: ['hap1'], p: '본거지 동굴' },
     { k: 'jan', ids: ST.orderJan, p: '야니나' },
@@ -131385,6 +131984,8 @@ window.P2_ART = {
     if (id === 'opr1') { if (c.words) over.words = '1'; if (c.free) over.free = '1'; } // kit36 — 하이데 「석판」 · 「매인 배」를 한 판
     if (id === 'bqa3' && c.rf) over.nik = c.rf === 'b' ? '1' : '0';                   // kit41 K.nik — 에게해 ② 「그냥 태운다」면 ③에 니콜라오스
     if (/^bql(2|2a|2b|3)$/.test(id) && c.ly) over.ly = c.ly;                          // kit43 K.side — 리옹 ①의 편(w 직공 / m 상인)
+    if ((id === 'bqc2' || id === 'bqc3') && c.rl) over.rl = c.rl;                  // kit44 K.start2 · start3 — 콜레라 ①의 고름(a 도매상 / b 시료원)
+    if (id === 'bqc3' && c.rl2) over.rl2 = c.rl2;                                   // kit44 K.start3 — 콜레라 ②의 고름(a 약재상 / b 의사)
     for (const k of Object.keys(over)) { const had = Object.prototype.hasOwnProperty.call(q, k), v0 = q[k]; q[k] = over[k]; undo.push(() => { if (had) q[k] = v0; else delete q[k]; }); }
     const keep = (o, k, v) => { if (!o) return; const v0 = o[k]; o[k] = v; undo.push(() => { o[k] = v0; }); };
     if (c.arms && id !== 'tit1' && ST.kit13) ST.kit13.arms = c.arms;               // 새 이름 ①의 문장 — tit2 · 로마 · 파리의 명함 · 마차 문(kit25 K.arms가 ST.kit13.arms를 읽음)
@@ -131396,6 +131997,8 @@ window.P2_ART = {
     if (/^mrl[12]$/.test(id) && c.grace) keep(ST, 'sepGrace', c.grace.slice());      // 모렐 집 — 결말에서 보인 은혜 줄(m1 · m2)
     if (id === 'bqa2') pick41().rf = null;                                            // 지난 판의 기록이 남아 있지 않게
     if (id === 'bql1') pick41().ly = null;
+    if (id === 'bqc1') pick41().rl = null;
+    if (id === 'bqc2') pick41().rl2 = null;
     if (id === 'jac3' && ST.kit19 && ST.kit19.pick) ST.kit19.pick.why = null;
     return () => { for (let i = undo.length - 1; i >= 0; i--) { try { undo[i](); } catch (_) {} } };
   }
@@ -131411,6 +132014,8 @@ window.P2_ART = {
     if (id === 'hap3') c.free = 1;
     if (id === 'bqa2') { const v = pick41().rf; if (v === 'a' || v === 'b' || v === 'c') c.rf = v; }
     if (id === 'bql1') { const v = pick41().ly; if (v === 'w' || v === 'm') c.ly = v; }
+    if (id === 'bqc1') { const v = pick41().rl; if (v === 'a' || v === 'b') c.rl = v; }
+    if (id === 'bqc2') { const v = pick41().rl2; if (v === 'a' || v === 'b') c.rl2 = v; }
     if (id === 'cat2n' && ST.kit30) c.paid = !!ST.kit30.paid;
     if (id === 'sep1' || id === 'sep2') c.sepKeep = Object.assign({}, ST.sepKeep || {});
     if (/^inn[1-4]$/.test(id)) c.innWater = ST.innWater || 0;
@@ -131562,7 +132167,7 @@ window.P2_ART = {
     const root = () => { MC.scene.push(P2.root); try { MC.gfx.landCheck(); } catch (_) {} };
     // [12-17 러] 주소 ?play=1: 이야기 이어 하기(진행이 있으면 그 자리부터, 없으면 처음부터) · ?play=new: 처음부터(p2_story_play.js). 끝나거나 나가면 장면 목록으로
     let play = null; try { play = new URLSearchParams(location.search).get('play'); } catch (_) {}
-    const go = () => { if (go.done) return; go.done = true; if (play && P2.story && P2.story.playStart) { P2.view.scr = 'scenes'; P2.story.playStart(play === 'new' ? 'new' : 'cont', root); return; } if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali' || scene === 'vam' || scene === 'hay' || scene === 'jan' || scene === 'jac' || scene === 'brt' || scene === 'alp' || scene === 'vap' || scene === 'hap' || scene === 'fw' || scene === 'bqa' || scene === 'bqg' || scene === 'bql' || scene === 'rm' || scene === 'pa')) P2.story.open(scene, root); else root(); };
+    const go = () => { if (go.done) return; go.done = true; if (play && P2.story && P2.story.playStart) { P2.view.scr = 'scenes'; P2.story.playStart(play === 'new' ? 'new' : 'cont', root); return; } if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali' || scene === 'vam' || scene === 'hay' || scene === 'jan' || scene === 'jac' || scene === 'brt' || scene === 'alp' || scene === 'vap' || scene === 'hap' || scene === 'fw' || scene === 'bqa' || scene === 'bqg' || scene === 'bql' || scene === 'bqc' || scene === 'rm' || scene === 'pa')) P2.story.open(scene, root); else root(); };
     (P2.ui.fontsReady || Promise.resolve()).then(go, go);
   };
 })(window.MC);
