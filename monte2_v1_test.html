@@ -92111,7 +92111,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-17 카 (큰 의뢰: 에게해 셋)';
+  P2.BUILD = '연습판 v1 · 12-17 타 (큰 의뢰: 알제 셋)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -95745,6 +95745,8 @@ window.P2_ART = {
   ST.orderFw = ['fw1', 'fw2'];
   //   [12-17 하] + bqa1 · bqa2 · bqa3 · bqa(?scene=bqa2처럼 하나씩, ?scene=bqa는 「큰 의뢰 — 에게해」 셋을 이어서 — pro41. 갈래는 시험 주소 &rf=a|b|c · &cap=a|b · &nik=0|1(kit41 머리말). bqa2의 고름은 이어 볼 때 bqa3로 넘어간다)
   ST.orderBqa = ['bqa1', 'bqa2', 'bqa3'];
+  //   [12-17 거] + bqg1 · bqg2 · bqg3 · bqg(?scene=bqg3처럼 하나씩, 묶음 이름 bqg는 「큰 의뢰 — 알제」 셋을 이어서 — pro42. 갈래는 시험 주소 &alg=a|b · &ali=0|1 · &risk=lose(kit42 머리말))
+  ST.orderBqg = ['bqg1', 'bqg2', 'bqg3'];
   //   [12-16 러] + frz · rmi1 · rmi2 · rm(「로마 1838」 대본 ⑧ 앞 장면 셋을 이어서 — 갈래는 시험 주소 &rooms= · &jac=0 · &lost=0 · &lasso=0 · &paris5=0 · &vampa=freed|handed|none · &pep=0 · &arms=1|2|3, kit25 머리말)
   //   [12-16 머] + exe1 · exe2(「로마 1838」 대본 ⑧ 가운데 둘 — 응접실 · 포폴로 광장, pro26)
   //   [12-16 허] + crn1 · crn2(「로마 1838」 대본 ⑧ 카니발 둘 — 코르소 · 촛불 놀이, pro27)
@@ -95786,6 +95788,7 @@ window.P2_ART = {
     if (name === 'hap') return ST.playSeq(ST.orderHap.filter(id => ST.scenes[id]), { back });
     if (name === 'fw') return ST.playSeq(ST.orderFw.filter(id => ST.scenes[id]), { back });
     if (name === 'bqa') return ST.playSeq(ST.orderBqa.filter(id => ST.scenes[id]), { back });
+    if (name === 'bqg') return ST.playSeq(ST.orderBqg.filter(id => ST.scenes[id]), { back });
     if (name === 'rm') return ST.playSeq(ST.rmSeq(), { back });
     if (name === 'pa') return ST.playSeq(ST.paSeq(), { back });
     if (name === 'mor') return ST.playSeq(ST.orderMor, { back });
@@ -95851,10 +95854,11 @@ window.P2_ART = {
     const list18 = [['hap1', '모래 위의 호수'], ['hap2', '석판'], ['hap3', '매인 배']].filter(it => ST.scenes[it[0]]);   // [12-16 거] 「하이데 개인」 사건 셋(대본 장면 이름)
     const list19 = [['fw1', '다섯'], ['fw2', '새벽 부두']].filter(it => ST.scenes[it[0]]);   // [12-16 어] 「작별」 본거지 섬 둘(대본 장면 머리의 이름 ① 다섯 · ② 새벽 부두)
     const list22 = [['bqa1', '기운 돛'], ['bqa2', '부두의 보퉁이'], ['bqa3', '곶 뒤의 만']].filter(it => ST.scenes[it[0]]);   // [12-17 하] 「큰 의뢰 — 에게해」 셋(대본 단계 이름)
+    const list23 = [['bqg1', '보급관의 줄'], ['bqg2', '푸른 등'], ['bqg3', '붉은 끈']].filter(it => ST.scenes[it[0]]);   // [12-17 거] 「큰 의뢰 — 알제」 셋(대본 단계 이름)
     const list20 = [['frz', '섬의 저녁'], ['rmi1', '마차 없는 아침'], ['rmi2', '콜로세움 달밤'], ['exe1', '백작의 응접실'], ['exe2', '포폴로 광장'], ['crn1', '코르소'], ['crn2', '촛불 놀이'], ['cat1', '아피아 길'], ['cat2', '지하 묘지'], ['cmp1', '약속']].filter(it => ST.scenes[it[0]]);   // [12-16 고] + 지하 묘지 둘(cat2는 〈가〉 벗인 판만)   // [12-16 러] 「로마 1838」 대본 ⑧ 앞 장면 셋(대본 장면 머리의 이름)
     const list21 = [['bkf1', '별채의 열 시 반'], ['bkf2', '초상과 문설주'], ['bkf3', '규방'], ['aut1', '퐁텐 길 28번지'], ['aut2', '붉은 방과 플라타너스'], ['aut3', '벤치'], ['crd1', '쇼세 당탱 길'], ['crd2', '흰 응접실'], ['hrs1', '오퇴유 대문 앞'], ['hrs2', '샹젤리제 서재'], ['mrl1', '메슬레 길 7번지'], ['mrl2', '유리 덮개'], ['opr1', '오페라'], ['tlg1', '몽레리의 정원'], ['tlg2', '아버지와 아들'], ['inq1', '페루 길의 등'], ['inq2', '퐁텐생조르주 길'], ['din1', '오퇴유의 식탁'], ['din2', '붉은 방'], ['din3', '플라타너스 밑'], ['brs1', '먹지 않는 손님'], ['brs2', '빵과 소금']].filter(it => ST.scenes[it[0]]);   // [12-16 보] 「파리 1838」 아침 식사 셋(대본 장면 머리의 이름)
     const list13 = [['jan1', '호수와 성채'], ['jan2', '성벽 위'], ['jan3', '섬의 정자 터'], ['jan4', '수도원의 종이']].filter(it => ST.scenes[it[0]]);   // [12-15 카] 「자니나」(대본 장면 머리의 이름 ① 호수와 성채 · ② 성벽 위 · ③ 섬의 정자 터 · ④ 수도원의 종이 — 넣은 것만 보임)
-    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }, { title: '「로마 길」', all: 'vam', allT: '둘을 이어서 보기', list: list11 }, { title: '「콘스탄티노플」', all: 'hay', allT: '둘을 이어서 보기', list: list12 }, { title: '「자니나」', all: 'jan', allT: (['', '', '둘', '셋', '넷'][list13.length] || '') + '을 이어서 보기', list: list13 }, { title: '「자코포」', all: 'jac', allT: '셋을 이어서 보기', list: list14 }, { title: '「베르투치오」', all: 'brt', allT: '셋을 이어서 보기', list: list15 }, { title: '「알리」', all: 'alp', allT: '셋을 이어서 보기', list: list16 }, { title: '「밤파」', all: 'vap', allT: '셋을 이어서 보기', list: list17 }, { title: '「하이데 개인」', all: 'hap', allT: '셋을 이어서 보기', list: list18 }, { title: '「작별」', all: 'fw', allT: '둘을 이어서 보기', list: list19 }, { title: '「큰 의뢰 — 에게해」', all: 'bqa', allT: '셋을 이어서 보기', list: list22 }, { title: '「로마 1838」', all: 'rm', allT: (['', '', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'][list20.length] || '') + '을 이어서 보기', list: list20 }, { title: '「파리 1838」', all: 'pa', allT: (['', '', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열하나', '열둘', '열셋', '열넷', '열다섯', '열여섯', '열일곱', '열여덟', '열아홉', '스물', '스물하나', '스물둘'][list21.length] || '') + '을 이어서 보기', list: list21 }].filter(q => q.list.length);
+    const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }, { title: '「로마 길」', all: 'vam', allT: '둘을 이어서 보기', list: list11 }, { title: '「콘스탄티노플」', all: 'hay', allT: '둘을 이어서 보기', list: list12 }, { title: '「자니나」', all: 'jan', allT: (['', '', '둘', '셋', '넷'][list13.length] || '') + '을 이어서 보기', list: list13 }, { title: '「자코포」', all: 'jac', allT: '셋을 이어서 보기', list: list14 }, { title: '「베르투치오」', all: 'brt', allT: '셋을 이어서 보기', list: list15 }, { title: '「알리」', all: 'alp', allT: '셋을 이어서 보기', list: list16 }, { title: '「밤파」', all: 'vap', allT: '셋을 이어서 보기', list: list17 }, { title: '「하이데 개인」', all: 'hap', allT: '셋을 이어서 보기', list: list18 }, { title: '「작별」', all: 'fw', allT: '둘을 이어서 보기', list: list19 }, { title: '「큰 의뢰 — 에게해」', all: 'bqa', allT: '셋을 이어서 보기', list: list22 }, { title: '「큰 의뢰 — 알제」', all: 'bqg', allT: '셋을 이어서 보기', list: list23 }, { title: '「로마 1838」', all: 'rm', allT: (['', '', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'][list20.length] || '') + '을 이어서 보기', list: list20 }, { title: '「파리 1838」', all: 'pa', allT: (['', '', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열하나', '열둘', '열셋', '열넷', '열다섯', '열여섯', '열일곱', '열여덟', '열아홉', '스물', '스물하나', '스물둘'][list21.length] || '') + '을 이어서 보기', list: list21 }].filter(q => q.list.length);
     const gap = 10, n = groups.reduce((s, q) => s + q.list.length + 1, 0), fixed = groups.length * (18 + 44 + 16) + 14 + 48 + 12;
     const bh = clamp(Math.floor((H - top - fixed - (n - 1) * gap - 6) / n), 50, 64), bb = Math.min(52, bh);
     const content = groups.reduce((s, q, i) => s + (i ? 8 : 18) + 44 + bh + 16 + q.list.length * (bh + gap), 0) + (14 - gap) + bb + 18;
@@ -96466,6 +96470,8 @@ window.P2_ART = {
   for (const id of ['brs1', 'brs2']) Object.assign(SWAP[id] = SWAP[id] || {}, { dantes: 'pt2_edmond', p2pb_mer: 'pt2_mercedes', p2pb_fer: 'pt2_fernand', p2rm_al: 'pt2_albert' });
   // [12-17 하] 큰 의뢰 — 에게해 셋 — ① 윌모어(1830 검은 머리 판 pt2_wilmore · 이름표 「윌모어」) · ② ③ 신드바드(2막 개인 사건과 같은 얼굴 pt2_edmond · 이름표 「신드바드」). 대위 · 선장 · 상인 · 노인 · 니콜라오스 · 두목은 이름표만(요청 39절)
   Object.assign(SWAP, { bqa1: { dantes: 'pt2_wilmore' }, bqa2: { dantes: 'pt2_edmond' }, bqa3: { dantes: 'pt2_edmond' } });
+  // [12-17 거] 큰 의뢰 — 알제 셋 — ① ② 윌모어(1830 검은 머리 판 pt2_wilmore · 이름표 「윌모어」) · ③ 신드바드(pt2_edmond · 이름표 「신드바드」). 보급관 · 망대의 선원 · 하미드 · 노인 · 어부는 이름표만(요청 40절)
+  Object.assign(SWAP, { bqg1: { dantes: 'pt2_wilmore' }, bqg2: { dantes: 'pt2_wilmore' }, bqg3: { dantes: 'pt2_edmond' } });
   A.SWAP = SWAP;
   const basePlay = ST.play;
   let CUR = null;   // 지금 돌고 있는 장면의 되돌릴 목록(화자 → 원래 초상). 장면 한가운데 바꾸기(p2pt)도 여기에 적어 장면이 끝나면(중간에 나가도) 함께 돌린다
@@ -128290,6 +128296,761 @@ window.P2_ART = {
 })(window.MC);
 
 </script>
+<script>/* ==== monte2/src/p2_story_kit42.js ==== */
+// p2_story_kit42.js (v1 12-17 거) — 2막 「큰 의뢰 — 알제」 셋(q_big_algiers_1 보급관의 줄 · _2 푸른 등 · _3 붉은 끈)의 갈래 값 · 사람 색 · 화자.
+//   부르는 곳: p2_story_pro42.js. 이름 앞가지 p2bg · 깃발 p2bg. — 바탕 소리(p2air41) · 고름 기록(p2pick41)은 에게해 kit41의 틀을 그대로 쓴다(새 틀 없음).
+//   [12-15 사용자 「그림은 되도록 코드로 그리지 않는다」] 이 파일은 그림을 그리지 않는다:
+//     · 사람 = 1부 걷는 그림 칸 그대로 · 색만(ST.recolor). 해군 보급관 = 1부 보초(짙은 감청 웃옷 · 붉은 허리띠 · 흰 바지) · 하미드 = 1부 하객(사내 — 흰 머릿천 · 짙은 쪽빛 조끼)
+//       · 베일 쓴 여자 둘 = 1부 하객(여자 — 흰 베일 · 짙은 베일) · 어부 = 1부 선원(붉은 모자 · 바랜 흙빛 겉옷)
+//     · 노인 · 아이 · 상인 · 줄 선 사람들은 kit41 것(ch_p2bq_old · _kid · _mer · _r2 · _r3) · 알리는 kit15(ch_p2_ali) · 윌모어(ch_p2_wilmore — pro9) · 신드바드(ch_p2_count — kit13) · 배(kit24 p2fw_ship_*)는 앞 장면 것 그대로.
+//   시험 주소(갈래 — 모두 새 값):
+//     &alg=a|b    bqg3 박 2 고름(〈가〉 짐을 싸게 사들인다 · 〈나〉 그냥 태운다). 없으면 화면에서 고른다.
+//     &ali=0|1    bqg3 박 4(바깥 바다 — 알리가 백작 일행에 있을 때만). 기본 1(있음) · 0이면 박 4 없이 박 3의 안내로 끝(kit16~22의 &ali=0과 같은 뜻).
+//     &risk=lose  bqg2 박 1 끝 위험 판정에 진 판(대본 「위험 판정에 졌으면 위 상자 대신」 — 박 2 윌모어 상자가 바뀜 · 궤짝이 셋만 쌓임). 없으면 이긴 판.
+//   기록(대본): rc_algiers = bought | helped(K.pick.alg — p2pick41 {k:'alg'}). 연습판은 깃발과 이 값만 — 보상 셈 없음.
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const q = (MC.cfg && MC.cfg.q) || {};
+  const K = ST.kit42 = {
+    q,
+    QM: 'ch_p2bg_qm', HAM: 'ch_p2bg_ham', WA: 'ch_p2bg_wa', WB: 'ch_p2bg_wb', FISH: 'ch_p2bg_fish'
+  };
+
+  /* ---------- 갈래 ---------- */
+  K.algQ = () => (q.alg === 'a' || q.alg === 'b' ? q.alg : null);
+  K.aliOn = () => q.ali !== '0';
+  K.lose = () => q.risk === 'lose';
+  K.RC = { a: 'bought', b: 'helped' };
+
+  /* ---------- 사람 색(1부 그림 칸 그대로 · 색만) ---------- */
+  K.makeSprites = function () {
+    if (ST.kit41 && ST.kit41.makeSprites) ST.kit41.makeSprites();             // 백작(= 신드바드) · 배 그림 · 노인 · 아이 · 상인 · 줄 선 사람들
+    if (ST.kit15 && ST.kit15.makeSprites) ST.kit15.makeSprites();             // 알리 걷는 그림(ch_p2_ali) · 흰 회벽 타일(p2u_town — 1부 town 칸 그대로 색만)
+    const D = MC.data && MC.data.sprites; if (!D || !D.spr || !ST.recolor) return;
+    const rc = (from, to, pal, over, skip) => { if (D.spr[to + '_down_0']) return; try { ST.recolor(from, to, pal, over, skip); } catch (e) { console.warn('[p2.kit42] recolor', to, e); } };
+    // 해군 보급관(프랑스): 1부 보초 — 검은 모자 · 짙은 감청 웃옷 · 붉은 허리띠 · 흰 바지
+    rc('ch_guard', K.QM, 'p2bg_qm', { x: '#16161c', X: '#30303a', y: '#d8b848', r: '#a82a24', R: '#6e1a16', h: '#4a3424', d: '#2a1c14', c: '#22305e', C: '#141e40', p: '#e8e4d8', P: '#b4b0a4' });
+    // 하미드(알제의 서기): 1부 하객(사내) — 흰 머릿천(모자 자리) · 검은 머리 · 볕에 그은 살 · 짙은 쪽빛 조끼 · 흰 셔츠 · 짙은 바지
+    rc('ch_guest_b', K.HAM, 'p2bg_ham', { x: '#ece6d8', X: '#c4bcaa', h: '#141010', d: '#0a0808', m: '#2a1c14', s: '#c08a5e', S: '#8e6040', w: '#ece6d8', W: '#b8b0a0', v: '#24345a', V: '#161f3a', p: '#3a3430', P: '#26221e' });
+    // 베일 쓴 여자 둘: 1부 하객(여자) — 머릿수건 자리를 베일로(흰 베일 · 짙은 쪽빛 베일) · 볕에 그은 살 · 짙은 옷
+    rc('ch_guest_a', K.WA, 'p2bg_wa', { h: '#e8e2d4', f: '#ece6d8', F: '#bab2a0', s: '#c89a70', S: '#94683e', c: '#c89a70', w: '#d8d0bc', W: '#a8a08c', y: '#5a4a3e', Y: '#3a2e26' });
+    rc('ch_guest_a', K.WB, 'p2bg_wb', { h: '#2a2a3a', f: '#2e3450', F: '#1c2034', s: '#c08e64', S: '#8e6040', c: '#c08e64', w: '#8a7c68', W: '#5e5446', y: '#3a3a4a', Y: '#24242e' });
+    // 어부(튀니스): 1부 선원 — 붉은 모자 · 볕에 그은 살 · 바랜 흙빛 겉옷
+    rc('ch_sailor', K.FISH, 'p2bg_fish', { x: '#9a2a22', X: '#6a1a14', s: '#a87048', S: '#7a4e30', b: '#a8946c', B: '#7a6a4c', g: '#d8ccb0', G: '#a89c80', p: '#5a4a38', P: '#3e3226' });
+  };
+
+  /* ---------- 화자 ---------- */
+  K.speakers = function () {
+    if (ST.kit41 && ST.kit41.speakers) ST.kit41.speakers();                   // 노인(p2bq_old)은 에게해 것 그대로
+    const SPK = (MC.data && MC.data.speakers) || {}, add = {};
+    const put = (k, v) => { if (!SPK[k]) add[k] = Object.assign({ "portrait": null }, v); };
+    put('p2bg_qm', { "name": "해군 보급관", "color": "#c8d0e8", "voice": "guard" });
+    put('p2bg_look', { "name": "망대의 선원", "color": "#c8d8e8", "voice": "sailor" });
+    put('p2bg_ham', { "name": "하미드", "color": "#e8dcc0", "voice": "fernand" });
+    put('p2bg_fish', { "name": "어부", "color": "#d8c8a8", "voice": "sailor" });
+    // 의뢰 글(게시 글) — 누런 종이 창 + 이름표(누가 낸 의뢰인지). 에게해 p2bq_req1 · 2와 같은 꼴
+    put('p2bg_req1', { "name": "마르세유 · 해군 보급관", "voice": "sys", "text": "#2b2218", "pal": "p2paper" });
+    put('p2bg_req2', { "name": "알제 앞바다 · 해군 보급관", "voice": "sys", "text": "#2b2218", "pal": "p2paper" });
+    put('p2bg_req3', { "name": "알제 · 상인 집안의 서기", "voice": "sys", "text": "#2b2218", "pal": "p2paper" });
+    if (Object.keys(add).length) MC.addSpeakers(add);
+  };
+})(window.MC);
+
+</script>
+<script>/* ==== monte2/src/p2_story_pro42.js ==== */
+// p2_story_pro42.js (v1 12-17 거) — 2막 「큰 의뢰 — 알제」 셋: q_big_algiers_1 보급관의 줄 · _2 푸른 등 · _3 붉은 끈
+//   (대본 docs/part2_scenario/대본_세밀판_11_큰의뢰_소식_12-09.md 299~516줄). 부르는 곳: p2_story.js(P2.story.play · playSeq · ?scene=bqg1 · bqg2 · bqg3 · bqg).
+//   갈래 값 · 사람 색 · 화자는 p2_story_kit42.js. 바탕 소리(p2air41) · 고름 기록(p2pick41)은 에게해 kit41 틀 그대로.
+// 대사는 대본 글자 그대로. 대본은 한 줄 20자 · 두 줄 기준이라 한 줄 13자 · 석 줄로 줄바꿈만 다시 잡았다(낱말은 그대로). 석 줄에 안 드는 상자는 없다.
+//   의뢰 글(대본 「의뢰 글」)은 장면 머리에 누런 종이 창(이름표 = 의뢰한 사람 · 곳) — 13자 · 석 줄 창 넷 · 넷 · 셋. 「놓쳤을 때」 소식 줄은 넣지 않았다.
+//   지문 글(narr): 그림이 없는 「→」 결과 가운데 뒤 대사가 기대는 것만(회색 돛 · 푸른 등 · 빠져나가는 배 · 노새와 문고리 · 궤짝 속 · 붉은 끈 다발 · 도로 꺼낸 등잔 · 알리의 흰 천과 손)
+//     + 흐름으로 바꾼 조작의 결과(견본 자루 · 도장 · 장부의 금 · 등불 · 키 · 궤짝 · 돈주머니 · 작은 궤 · 줄사다리). 그래서 상자 수가 대본 셈보다 많다(에게해와 같은 꼴).
+//   말 표시(lang): 대본이 표시를 단 줄만 — 하미드 첫 줄(프랑스 말) · 노인 첫 줄(아랍 말) · 어부(아랍 말) · 박 4 〈나〉 하미드(아랍 말).
+//   【누가 걷나】 bqg1 · bqg2 = 윌모어(1830 — pro9 ch_p2_wilmore · 초상 pt2_wilmore), bqg3 = 신드바드(2막 개인 사건의 백작 걷는 그림 ch_p2_count · 초상 pt2_edmond, 이름표 「신드바드」).
+//   [12-16 사용자 「절차 동작은 애니메이션 컷으로」 · 메인이 정한 조작]
+//     · 누름 없이 흐름(소리 + 빛 + 지문 글): 견본 자루 열기 · 약정 서명 · 짐 넘기기(둘) · 등불 끄기 · 키 · 돈주머니 · 궤짝 싣기 · 줄사다리
+//     · 남긴 조작: 살핌(bqg1 줄 · 바다 쪽 / bqg2 앞쪽 어둠 · 흰 도시의 항구 / bqg3 흰 담 아래 · 궤짝 · 작은 궤) · 걷기(bqg1 줄 앞으로 세 걸음 · bqg3 하미드를 따라 골목으로) · 고름(bqg3 둘)
+//   [12-15 사용자 「그림은 되도록 코드로 그리지 않는다」] 코드로 그린 그림 없음:
+//     · 맵 = 2부 마르세유 부두(pro11 p2_sep_port 칸 — 1부 port 칸 + 돌계단 자리, 생장 탑 · 초소 = 받은 그림) · 1부 타르탄 갑판 칸(에게해 · 알리 장면 DECK + 1부 선체 그림)
+//       · 1부 town 타일로 짠 「해안 천막」 물가(14×20) · 튀니스 장면의 흰 회벽 타일(kit15 p2u_town — 1부 town 칸 그대로 색만)로 짠 알제 부두(14×16) · 흰 골목(10×14)
+//     · 배 = 받아 둔 바다 지도 타르탄(kit24 p2fw_ship_0~2 — 칸 그대로) · 1부 먼 타르탄(ob_tartane_far) · 1부 나룻배(ob_rowboat)
+//     · 물건 = 1부 맵 물건(책상 ob_desk · 원고 ob_manuscript(장부 대역) · 검은 자루 ob_black_sack(밀 자루) · 물통 ob_bucket(포도주 통 대역) · 꺼진 등 ob_lamp_off · 등잔 ob_lamp_fat
+//       · 상자 ob_chest(궤짝 · 작은 궤) · 줄사다리 ob_ladder_rope) · 받아 온 그림 띠 하나(cut_a2_tunis_far — 박 4 「멀리 튀니스 항구 어귀」, kit21 p2band21 형태 그대로)
+//     · 없는 그림(해군 천막 · 해군 짐배 · 회색 돛의 함대 · 푸른 등 · 해안 천막 · 알제 부두 · 흰 골목 · 노새 · 세관 지붕의 새 깃발 · 하미드 얼굴 · 미술품 셋 · 고깃배 등)은 비워 두고
+//       docs/part2_practice/제미나이_요청_앞장면컷_12-16.md 40절에 적음.
+//   곡 · 소리 대역: p2_port = 1부 marseille(−6 · −9dB — 에게해와 같음) · 줄 선 사람들의 웅성임 = feast_crowd 작게 · 밤바다 = night_sea + p2air41 night · 물가 = sea_calm + cove
+//     · 견본 자루 = cloth_slip · pour 작게 높게 · 서명 = pen · 도장 = thud · 장부의 금 = pen · 등불 끄기 = candle_pinch · 노 = _oar · 키 = tiller · _creak · 궤짝 = drag · thud
+//     · 돈주머니 = coin_plink · 끈 = rope_wrap · 줄사다리 = _rope · rope_wrap · 흰 천 = cloth_slip
+//   이벤트 머리말 (p2bg) · 깃발 p2bg. — src 전체에서 찾아 없는 것.
+// 맵(모두 save:false):
+//   p2bg_mar   = 마르세유 부두(p2_sep_port 칸 24×33 — 땅 5~14줄 · 물가 15줄): 천막 자리 = 책상(12,7) · 장부 · 보급관(12,6) / 줄(12,8~10) · 걷기 자리 w1~w3(12,10 → 12,8) / 박 2: 짐배(12,19) · 밀 자루(10~14,14) · 먼 돛 셋(10~14,20 — 짐배가 떠난 뒤 보임)
+//   p2bg_sea   = 밤바다의 윌모어 배(타르탄 갑판 14×24): 윌모어(6,8) · 등불 셋(이물 7,5 · 돛대 6,11 · 고물 7,16) · 망대의 선원(6,6) · 지나가는 불빛 둘(g1 · g2 — 그림 없는 빛) · 앞서 가는 수송선(7,1)
+//   p2bg_shore = 알제 바닷가(town 14×20): 위 풀 언덕 · 모래(3~10줄) · 아래 물(11줄부터) · 보급관(6,8) · 궤짝 넷(8~9,8~9) · 동쪽으로 빠져나가는 작은 배 셋(1~3,13~16)
+//   p2bg_alq   = 알제 부두(흰 타일 14×22): 세관(문 4,5) · 골목 어귀(11~12, 0~5 — 걷기 자리 w1 11,6) · 길(6~12줄) · 잔교(7~8열) · 신드바드의 배(10,18)
+//   p2bg_lane  = 흰 골목(흰 타일 10×14): 대문(5,2) · 노인(5,3) · 베일 쓴 여자 둘 · 아이 · 궤짝(6~7,4~5) · 흰 담 아래(3,3 — 살핌 자리)
+//   p2bg_deck  = 신드바드의 배 갑판(타르탄 갑판): 고물의 하미드(8,16) · 작은 궤(7,16) · 식구들 · 이물의 알리(6,6) / 박 4: 줄사다리(4,12) · 고깃배(왼쪽 물에서 내려옴)
+//   [카메라] ZOOM 1은 at을 보지 않고 주인공을 따라간다(field zoomTo — 1배는 초점 없음). 다가가 보이는 자리는 ZOOM 2 · 3에만 at을 준다.
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const SPR = (MC.data && MC.data.sprites && MC.data.sprites.spr) || {};
+  const has = n => !!(SPR[n] || SPR[n + '_0'] || SPR[n + '_down_0']);
+  const one = n => (!SPR[n] && !SPR[n + '_down_0'] && SPR[n + '_0']) ? { "sprite": n, "anim": 500 } : { "sprite": n };
+  const sp = (n, fb) => (has(n) ? one(n) : fb && has(fb) ? one(fb) : {});
+  const KK = () => ST.kit42 || { algQ: () => null, aliOn: () => true, lose: () => false, RC: {} };
+  const K41 = () => ST.kit41 || {};
+
+  /* ---------- 명령 조각(에게해 pro41과 같은 꼴) ---------- */
+  const SAY = (who, t, o) => Object.assign({ "op": "say", "who": who, "t": t }, o || {});
+  const FR = { "lang": "프랑스 말" }, AR = { "lang": "아랍 말" };
+  const WIL = t => SAY("dantes", t), SIN = t => SAY("dantes", t), QM = t => SAY("p2bg_qm", t), LOOKOUT = t => SAY("p2bg_look", t);
+  const HAM = (t, o) => SAY("p2bg_ham", t, o), OLD = (t, o) => SAY("p2bq_old", t, o), FISH = (t, o) => SAY("p2bg_fish", t, o);
+  const GEUL = t => SAY("narr", t);
+  const REQ1 = t => SAY("p2bg_req1", t), REQ2 = t => SAY("p2bg_req2", t), REQ3 = t => SAY("p2bg_req3", t);
+  const W = ms => ({ "op": "wait", "ms": ms });
+  const F = f => ({ "flag": f }), NF = f => ({ "not": { "flag": f } }), ANY = a => ({ "any": a });
+  const when = (c, t, e) => (e ? { "op": "if", "cond": c, "then": t, "else": e } : { "op": "if", "cond": c, "then": t });
+  const END = { "op": "end" };
+  const CLOSE = { "op": "fade", "to": 0, "ms": 0 };
+  const SET = f => ({ "op": "set", "flag": f });
+  const GLOW = id => ({ "op": "glow", "id": id }), GLOWOFF = id => ({ "op": "glow", "id": id, "off": true });
+  const FACE = (id, dir) => ({ "op": "face", "id": id, "dir": dir });
+  const LOOK = (id, opt) => ({ "op": "p2look", "id": id, "opt": !!opt });
+  const SFX = (id, gain, pitch) => ({ "op": "sfx", "id": id, "gain": gain, "pitch": pitch });
+  const MOVE = (id, path, speed, async) => Object.assign({ "op": "move", "id": id, "path": path, "speed": speed || 300 }, async ? { "async": true } : {});
+  const GOTO = (id, at, face, async, speed) => Object.assign({ "op": "p2goto", "id": id, "at": at }, face ? { "face": face } : {}, async ? { "async": true } : {}, speed ? { "speed": speed } : {});
+  const SHOW = (id, v) => ({ "op": "show", "id": id, "v": v !== false });
+  const PLACE = (id, x, y, d) => ({ "op": "place", "id": id, "at": [ x, y, d || 'down' ] });
+  const SPRITE = (id, s) => ({ "op": "sprite", "id": id, "sprite": s });
+  const BEAT = n => ({ "op": "p2beat", "n": n });
+  const FADE = (to, ms) => ({ "op": "fade", "to": to, "ms": ms });
+  const MAP = (id, at) => ({ "op": "map", "id": id, "at": at, "trans": "cut" });
+  const HUDOFF = { "op": "hud", "show": false }, LBOFF = { "op": "letterbox", "on": false, "ms": 0 };
+  const LATER = (ms, ev) => ({ "op": "p2later", "ms": ms, "do": [ { "ev": ev } ] });
+  const JUMP = (id, h, ms) => ({ "op": "jump", "id": id, "h": h, "ms": ms || 220 });
+  const ZOOM = (z, at, ms) => Object.assign({ "op": "cam", "zoom": z, "ms": ms != null ? ms : 500 }, at ? { "at": at } : {});
+  const TAP = (id, ms) => ({ "op": "p2waittap", "id": id, "ms": ms || 30000 });
+  const TIP = t => ({ "op": "p2tip", "t": t });
+  const CALL = ev => ({ "op": "call", "ev": ev });
+  const AMB = (id, db, fade) => ({ "op": "p2act", "do": [ { "amb": { "id": id, "db": db || 0, "fade": fade != null ? fade : 1200, "restart": true } } ] });
+  const AMBOFF = ms => ({ "op": "amb", "id": null, "fade": ms || 800 });
+  const MUS = (fn, args) => ({ "op": "music", "fn": fn, "args": args });
+  const BGM = (id, fade) => ({ "op": "bgm", "id": id, "fade": fade != null ? fade : 1200 });
+  const TO = (grade, ms) => ({ "op": "p2act", "do": [ { "grade": grade, "ms": ms } ] });
+  const LIGHT = (o, ms) => Object.assign({ "op": "light", "ms": ms != null ? ms : 500 }, o);
+  const AIR = kind => ({ "op": "p2air41", "kind": kind });
+  const PICK = (k, v) => ({ "op": "p2pick41", "k": k, "v": v });
+  const BAND = key => ({ "op": "p2band21", "key": key }), BANDOFF = { "op": "p2band21", "off": true };
+  const C = id => '(p2bg)' + id;
+  const CNT = 'ch_p2_count', WILS = 'ch_p2_wilmore';
+  const AS = spr => ({ "op": "sprite", "id": "player", "sprite": spr });
+  const PORTM = db => [ BGM("marseille", 1500), MUS('duck', [ db, 900000 ]) ];   // 〔p2_port −N dB〕 — 2부 곡이 없어 1부 항구 곡(에게해와 같음)
+  const OUT = [ FADE(1, 1100), BANDOFF, AIR(null), AMBOFF(900), BGM(null, 900), W(300), { "op": "p2done" } ];
+  const START = (light, spr) => [ HUDOFF, LBOFF, AS(spr), FADE(1, 0), { "op": "p2black", "on": false }, ...light, ZOOM(1, null, 0) ];
+  const STEPS = (n, gain, pitch, gap, id) => { const o = []; for (let i = 0; i < n; i++) o.push(SFX(id || "step_wood", gain || 0.03, (pitch || 1.0) + (i % 2) * 0.08), W(gap || 200)); return o; };
+  const STAMP = who => [ SFX("pen", 0.05, 1.1), W(260), SFX("pen", 0.04, 1.25), W(300), JUMP(who, 1, 140), SFX("thud", 0.06, 1.3), W(400) ];   // 장부에 적고 도장(손 없이 — 펜 소리 · 작은 뜀 · 쿵)
+
+  /* ---------- 빛 ---------- */
+  const lightOf = (grade, vig, light, tone) => [ { "op": "p2act", "do": [ { "tone": tone || null } ] }, Object.assign({ "op": "grade", "ms": 0 }, grade), { "op": "vignette", "a": vig, "ms": 0 }, Object.assign({ "op": "light", "ms": 0 }, light) ];
+  const MORNL = lightOf({ "sat": 0.95, "tint": "#eef0f4", "ta": 0.12 }, 0.12, { "dark": 0 });                            // 봄 오전 볕 · 엷은 안개
+  const HAZEG = { "sat": 0.8, "tint": "#d0d4dc", "ta": 0.2 };                                                            // 오후 · 바다에 엷은 안개
+  const HAZEL = lightOf(HAZEG, 0.14, { "dark": 0 });
+  const LAMPS = [ { "at": [ 7, 5 ], "r": 18 }, { "at": [ 6, 11 ], "r": 18 }, { "at": [ 7, 16 ], "r": 18 } ];          // 이물 · 돛대 · 고물
+  // 밤(달 없음) — [12-17 에게해 메인 고침과 같은 선] ta 0.3 이하 · vig 0.32 이하 · dark 0.46 이하 · 사람 곁 빛 r 52 이상
+  const NIGHTL = lightOf({ "sat": 0.5, "tint": "#1c2848", "ta": 0.3 }, 0.32, { "dark": 0.4, "r": 56, "at": "player", "color": "#ffd8a0", "flicker": true, "post": false, "extra": LAMPS }, 'night');
+  const lampsLeft = n => LIGHT({ "dark": 0.4 + (3 - n) * 0.02, "r": 56 - (3 - n), "at": "player", "color": n ? "#ffd8a0" : "#c8d0e8", "flicker": n > 0, "post": false, "extra": n ? LAMPS.slice(0, n) : null }, 300);
+  const DARKL = extra => LIGHT({ "dark": 0.46, "r": 53, "at": "player", "color": "#c8d0e8", "flicker": false, "post": false, "extra": extra || null }, 400);
+  const DAWNL = lightOf({ "sat": 0.5, "tint": "#a8a8b4", "ta": 0.3 }, 0.3, { "dark": 0.16 });                           // 잿빛 새벽
+  const SUMMERL = lightOf({ "sat": 1.0, "tint": "#fff0d0", "ta": 0.12 }, 0.12, { "dark": 0 });                           // 여름 아침
+  const ALGL = lightOf({ "sat": 1.0, "tint": "#ffe4b8", "ta": 0.16 }, 0.16, { "dark": 0 });                              // 늦은 오후 · 흰 벽
+  const DUSKG = { "sat": 0.9, "tint": "#ff7a40", "ta": 0.22 };
+  const DUSKL = lightOf(DUSKG, 0.3, { "dark": 0.22, "r": 70, "at": "player", "color": "#ffd0a0", "flicker": false, "post": false }, 'dusk');   // 저녁놀
+  const LATEG = { "sat": 0.75, "tint": "#c05a48", "ta": 0.26 };                                                          // 도시가 수평선에 묻힌다
+
+  /* ---------- 맵 칸 ---------- */
+  const DECK = [   // 1부 tartane 칸(에게해 · 알리 · 튀니스 장면과 같은 칸) — 위가 이물, 아래가 고물
+    "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~",
+    "~~~~~~..~~~~~~", "~~~~~~..~~~~~~", "~~~~~~.~~~~~~~", "~~~~~..~~~~~~~", "~~~~~.~~~~~~~~",
+    "~~~~~.~~..~~~~", "~~~~~..M..~~~~", "~~~~~.....~~~~", "~~~~~...R.~~~~", "~~~~~...R.~~~~",
+    "~~~~~~...~~~~~", "~~~~~~...~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~"
+  ];
+  const grid = (w, h, fill, fn) => { const g = []; for (let y = 0; y < h; y++) g.push(new Array(w).fill(fill)); fn((x, y, c) => { if (g[y] && x >= 0 && x < w) g[y][x] = c; }); return g.map(r => r.join('')); };
+  // 알제 바닷가(1부 town 타일): 위 풀 언덕(0~2줄) · 모래(3~10줄) · 아래 물(11줄부터) · 양쪽 바위 · 언덕 위에 쌓인 짐(B · C 칸)
+  const SHORE = grid(14, 20, '"', s => {
+    s(2, 0, 'T'); s(11, 1, 'T'); s(12, 0, 'T');
+    for (let y = 3; y <= 10; y++) for (let x = 0; x < 14; x++) s(x, y, ',');
+    s(2, 4, 'C'); s(3, 4, 'C'); s(2, 5, 'B'); s(11, 4, 'C'); s(12, 4, 'B');
+    for (let y = 11; y < 20; y++) for (let x = 0; x < 14; x++) s(x, y, '~');
+    for (let y = 12; y < 20; y++) { s(13, y, 'r'); } for (let y = 16; y < 20; y++) s(12, y, 'r');
+  });
+  // 알제 부두(흰 타일): 지붕 두 줄 · 벽(세관 문 4,2) · 골목 어귀(11~12열) · 길(3~9줄) · 물가(10줄) · 잔교(7~8열) · 물
+  const ALQ = [
+    "^^^^^^^^^^^..^", "^^^^^^^^^^^..^", "^^^^^^^^^^^..^", "^^^^^^^^^^^..^", "^^^^^^^^^^^..^", "#W##D##W#W#..#",
+    "..............", "..............", "..............", "..............", "..............", "..............", "..............",
+    "__o____==__o__", "~~~~~~~==~~~~~", "~~~~~~~==~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~"
+  ];
+  // 흰 골목(흰 타일): 양쪽 지붕 · 위 벽에 대문(5,2) · 길(2~7열)
+  const LANE = [ "^^^^^^^^^^", "^^^^^^^^^^", "^^#W#D##^^" ].concat(new Array(11).fill("^^......^^"));
+
+  let installed = false;
+  function install() {
+    if (installed) return; installed = true;
+    const S1 = ST.scenes.sep1 || (ST.wipScenes && ST.wipScenes.sep1);
+    if (S1 && S1.install) S1.install();                                        // 2부 마르세유 부두 맵(p2_sep_port) · 받은 그림(생장 탑 · 초소) · 앞 장면들의 화자
+    const R1 = ST.scenes.reg1 || (ST.wipScenes && ST.wipScenes.reg1);
+    if (R1 && R1.install) R1.install();                                        // 윌모어 걷는 그림(ch_p2_wilmore)
+    if (ST.kit21 && ST.kit21.hook) { try { ST.kit21.hook(); } catch (_) {} }
+    const K = KK(); if (K.makeSprites) K.makeSprites(); if (K.speakers) K.speakers();
+    const K1 = K41();
+    const O_ = (id, x, y, spr, o) => Object.assign({ "id": id, "type": "thing", "x": x, "y": y }, typeof spr === 'string' ? { "sprite": spr } : spr || {}, o || {});
+    const NPC = (id, x, y, dir, s, o) => Object.assign({ "id": id, "type": "npc", "x": x, "y": y, "dir": dir }, s, o || {});
+    const HULL = () => Object.assign({ "id": "hull", "type": "thing", "x": 4, "y": 19, "w": 8, "solid": false, "z": -1 }, has('ob_tartane_c5') ? { "sprite": "ob_tartane_c5" } : sp('ob_tartane_hull'));
+    const SHIP = n => sp('p2fw_ship_' + n, 'ob_tartane_far');
+    const M = MC.data.maps;
+    const MART = ((M.p2_sep_port && M.p2_sep_port.tiles) || (M.port && M.port.tiles) || []).slice();
+    const keep = (id, ids) => ((M[id] && M[id].objects) || []).filter(o => ids.indexOf(o.id) >= 0).map(o => { const c = Object.assign({}, o); delete c.event; delete c.cond; return c; });
+    const BASE = { "ui": "act5", "save": false, "banner": false, "landZoom": 2 };
+    const NS = { "solid": false };
+    const WT = has('ch_p2_ali') ? 'ch_p2_ali' : 'ch_dantes';
+    const P = {
+      qm: sp(K.QM, 'ch_guard'), ham: sp(K.HAM, 'ch_guest_b'), wa: sp(K.WA, 'ch_guest_a'), wb: sp(K.WB, 'ch_guest_a'), fish: sp(K.FISH, 'ch_sailor'),
+      old: sp(K1.OLD || 'ch_father', 'ch_father'), kid: sp(K1.KID || 'ch_boy', 'ch_boy'), mer: sp(K1.MER || 'ch_guest_b', 'ch_guest_b'),
+      r2: sp(K1.R2 || 'ch_guest_b', 'ch_guest_b'), r3: sp(K1.R3 || 'ch_sailor', 'ch_sailor'), sail: sp('ch_sailor'), ali: { "sprite": WT },
+      port1: Object.assign(sp('ch_sailor'), { "pal": "p2u_port1" }), port2: Object.assign(sp('ch_sailor'), { "pal": "p2u_port2" })
+    };
+
+    MC.addMaps({
+      /* 마르세유 부두 — ① 박 1(오전 · 천막 앞 줄) · 박 2(며칠 뒤 오후 · 짐배 곁) */
+      "p2bg_mar": Object.assign({}, BASE, { "tileset": "town", "vignette": 0.06, "tiles": MART,
+        "ambient": [ { "kind": "glint", "every": 1500, "n": [ 2, 3 ] }, { "kind": "gull", "every": 12000, "first": 4000 } ],
+        "spawns": { "default": [ 12, 14, "up" ], "barge": [ 10, 15, "down" ] },
+        "objects": [
+          ...keep('p2_sep_port', [ 'board', 'fish', 'lighthouse', 'lamp_a', 'tower', 'post' ]),
+          O_('lamp_b', 16, 14, sp('ob_quay_lamp')),
+          O_('desk', 12, 7, sp('ob_desk', 'ob_table_small')),                                          // 해군 천막 안 탁자(1부 책상 — 천막 그림은 요청 40절)
+          O_('ledger', 12, 7, sp('ob_manuscript'), { "solid": false, "z": 40 }),                         // 장부(1부 원고 그림 대역)
+          NPC('qm', 12, 6, 'down', P.qm, NS),                                                             // 해군 보급관
+          NPC('mate', 14, 6, 'left', P.sail, NS),                                                         // 해군 수병(말 없음 — 1부 선원)
+          NPC('m1', 12, 8, 'up', P.r2, NS),                                                               // 맨 앞 — 고개를 저으며 돌아 나온다
+          NPC('m2', 12, 9, 'up', P.mer, NS), O_('sack', 11, 9, sp('ob_black_sack'), NS),                // 밀 자루 견본을 안은 상인(1부 검은 자루 대역)
+          NPC('m3', 12, 10, 'up', P.r3, NS), O_('cask', 13, 10, sp('ob_bucket'), NS),                     // 포도주 통을 굴려 온 상인(1부 물통 대역)
+          O_('w1', 12, 10, null, { "solid": false, "event": C('aw1') }),                                  // 걷기 자리 셋(한 사람씩 당겨짐)
+          O_('w2', 12, 9, null, { "solid": false, "event": C('aw2') }),
+          O_('w3', 12, 8, null, { "solid": false, "event": C('aw3') }),
+          O_('mysack', 13, 11, sp('ob_black_sack'), NS),                                                  // 윌모어 상회의 견본 자루
+          // 박 2 — 짐배 곁
+          O_('barge', 12, 19, SHIP(1), { "solid": false, "z": -1 }),                                      // 해군 짐배(받아 둔 타르탄 그림 — 짐배 그림은 요청 40절)
+          O_('c1', 10, 14, sp('ob_black_sack'), NS), O_('c2', 11, 14, sp('ob_black_sack'), NS), O_('c3', 12, 14, sp('ob_black_sack'), NS), O_('c4', 13, 14, sp('ob_black_sack'), NS),
+          O_('c5', 14, 14, sp('ob_bucket'), NS),
+          O_('fl1', 10, 20, sp('ob_tartane_far'), NS), O_('fl2', 12, 20, sp('ob_tartane_far'), NS), O_('fl3', 14, 20, sp('ob_tartane_far'), NS)   // 수평선의 회색 돛(1부 먼 타르탄)
+        ]
+      }),
+      /* 밤바다 — ② 박 1(윌모어의 배 갑판, 짐을 가득 실음) */
+      "p2bg_sea": Object.assign({}, BASE, { "tileset": "deck", "tiles": DECK,
+        "spawns": { "default": [ 6, 8, "up" ] },
+        "objects": [
+          HULL(),
+          O_('l1', 7, 5, sp('ob_lamp_fat_0', 'ob_lamp_fat'), NS), O_('l2', 6, 11, sp('ob_lamp_fat_0', 'ob_lamp_fat'), NS), O_('l3', 7, 16, sp('ob_lamp_fat_0', 'ob_lamp_fat'), NS),   // 등불 셋(켜짐)
+          O_('cg1', 5, 12, sp('ob_chest'), NS), O_('cg2', 9, 12, sp('ob_chest'), NS), O_('cg3', 8, 15, sp('ob_chest'), NS),   // 비스킷 궤짝(1부 상자)
+          NPC('look', 6, 6, 'up', P.sail, NS),                                                            // 망대의 선원
+          NPC('sail2', 6, 15, 'up', Object.assign(sp('ch_guest_b'), { "pal": "wk_b1" }), NS),             // 키잡이(말 없음)
+          O_('g1', 1, 1, null, NS), O_('g2', 2, 0, null, NS),                                             // 지나가는 불빛 둘(그림 없는 빛)
+          O_('tr', 7, 1, sp('ob_tartane_far'), NS)                                                        // 앞서 가는 수송선(1부 먼 타르탄 — 푸른 등은 빛 하나)
+        ]
+      }),
+      /* 알제 바닷가 — ② 박 2(잿빛 새벽) · 박 3(며칠 뒤 여름 아침) */
+      "p2bg_shore": Object.assign({}, BASE, { "tileset": "town", "vignette": 0.14, "tiles": SHORE,
+        "ambient": [ { "kind": "glint", "every": 1600, "n": [ 2, 3 ] } ],
+        "spawns": { "default": [ 6, 10, "up" ] },
+        "objects": [
+          NPC('qm', 6, 8, 'down', P.qm, NS),                                                              // 보급관(①과 같은 사람)
+          NPC('ns1', 3, 6, 'down', P.sail, NS), NPC('ns2', 11, 5, 'left', P.sail, NS),                    // 천막 줄의 수병(말 없음)
+          O_('k1', 8, 8, sp('ob_chest'), NS), O_('k2', 9, 8, sp('ob_chest'), NS), O_('k3', 8, 9, sp('ob_chest'), NS), O_('k4', 9, 9, sp('ob_chest'), NS),   // 쌓이는 궤짝
+          O_('rb', 5, 11, sp('ob_rowboat'), { "w": 2, "solid": false, "z": -1 }),                         // 물가에 댄 거룻배
+          O_('myship', 9, 17, SHIP(1), { "solid": false, "z": -1 }),                                      // 윌모어의 배(받아 둔 타르탄)
+          O_('eb1', 2, 13, sp('ob_tartane_far'), NS), O_('eb2', 1, 15, sp('ob_tartane_far'), NS), O_('eb3', 3, 16, sp('ob_tartane_far'), NS)   // 흰 도시의 항구에서 빠져나가는 작은 배들
+        ]
+      }),
+      /* 알제 부두 — ③ 박 1(늦은 오후) */
+      "p2bg_alq": Object.assign({}, BASE, { "tileset": "p2u_town", "vignette": 0.1, "tiles": ALQ,
+        "ambient": [ { "kind": "glint", "every": 1400, "n": [ 2, 3 ] } ],
+        "spawns": { "default": [ 8, 12, "up" ] },
+        "objects": [
+          O_('myship', 10, 18, SHIP(0), { "solid": false, "z": -1 }),                                     // 신드바드의 배(받아 둔 타르탄)
+          O_('crt1', 2, 7, sp('ob_chest')), O_('sk1', 3, 7, sp('ob_black_sack')),                         // 세관 앞 짐
+          NPC('po1', 2, 8, 'right', P.port1, NS), NPC('po2', 5, 9, 'left', P.port2, NS),                  // 짐꾼(튀니스 장면 짐꾼 색 그대로)
+          NPC('gd', 4, 6, 'down', P.qm, NS),                                                             // 세관 문 앞 프랑스 보초(보급관과 같은 색)
+          NPC('ham', 11, 6, 'down', P.ham, NS),                                                           // 하미드
+          O_('w1', 11, 6, null, { "solid": false, "event": C('cw1') })                                     // 걷기 자리(골목 어귀)
+        ]
+      }),
+      /* 흰 골목 — ③ 박 1 끝 · 박 2 */
+      "p2bg_lane": Object.assign({}, BASE, { "tileset": "p2u_town", "vignette": 0.16, "tiles": LANE,
+        "spawns": { "default": [ 4, 12, "up" ] },
+        "objects": [
+          NPC('old', 5, 3, 'down', P.old, NS),                                                            // 대문 앞 흰 수염 노인
+          NPC('wa', 3, 4, 'right', P.wa, NS), NPC('wb', 2, 5, 'right', P.wb, NS), NPC('kid', 3, 5, 'right', P.kid, NS),   // 베일 쓴 여자 둘 · 아이
+          O_('under', 3, 3, null, NS),                                                                    // 흰 담 아래(살핌 자리)
+          O_('ck1', 6, 4, sp('ob_chest'), NS), O_('ck2', 7, 4, sp('ob_chest'), NS), O_('ck3', 7, 5, sp('ob_chest'), NS),   // 궤짝 몇
+          O_('lampx', 6, 4, sp('ob_lamp_fat_0', 'ob_lamp_fat'), { "solid": false, "z": 40 }),             // 놋쇠 등잔(1부 기름 등잔 대역 — 궤짝 위)
+          O_('sbx', 6, 5, sp('ob_chest'), NS),                                                            // 맨 마지막 작은 궤
+          NPC('ham', 5, 11, 'up', P.ham, NS)
+        ]
+      }),
+      /* 신드바드의 배 갑판 — ③ 박 3(저녁) · 박 4(이튿날 아침 · 튀니스 앞바다) */
+      "p2bg_deck": Object.assign({}, BASE, { "tileset": "deck", "tiles": DECK,
+        "spawns": { "default": [ 6, 14, "down" ] },
+        "objects": [
+          HULL(),
+          O_('sbx', 7, 16, sp('ob_chest'), NS),                                                           // 하미드 무릎의 작은 궤(1부 상자)
+          NPC('ham', 8, 16, 'left', P.ham, NS),
+          NPC('old', 5, 12, 'down', P.old, NS), NPC('wa', 6, 12, 'down', P.wa, NS), NPC('wb', 9, 12, 'left', P.wb, NS), NPC('kid', 7, 12, 'down', P.kid, NS),
+          O_('cargo', 8, 13, sp('ob_chest'), NS),                                                         // 〈가〉 사들인 짐
+          NPC('ali', 6, 6, 'up', P.ali, NS),                                                              // 이물의 알리
+          NPC('crew', 9, 10, 'left', P.sail, NS),
+          O_('lad', 4, 12, sp('ob_ladder_rope'), { "solid": false, "z": -1 }),                            // 줄사다리(1부 그림)
+          O_('fb', 1, 3, sp('ob_rowboat'), { "w": 2, "solid": false, "z": -1 }),                          // 고깃배(1부 나룻배 — 고깃배 그림은 요청 40절)
+          NPC('fish', 1, 3, 'right', P.fish, NS)
+        ]
+      })
+    });
+
+    const LINE_LOOK = [ ZOOM(2, [ 11.5, 7.8 ], 600), W(500), JUMP('m2', 1, 140), SFX("cloth_slip", 0.03, 1.1), W(500), SFX("drag", 0.03, 1.3), W(600) ];
+    MC.addEvents({
+      /* ================================================================ q_big_algiers_1 — 보급관의 줄 (윌모어) */
+      [C('a1')]: [
+        ...START(MORNL, WILS), FACE('player', 'up'),
+        SHOW('barge', false), SHOW('c1', false), SHOW('c2', false), SHOW('c3', false), SHOW('c4', false), SHOW('c5', false), SHOW('fl1', false), SHOW('fl2', false), SHOW('fl3', false),
+        ZOOM(1, [ 11.5, 8 ], 0),
+        ...PORTM(-6), AMB("feast_crowd", -16, 1000), AIR('port'),                   // 줄 선 사람들의 웅성임
+        FADE(0, 1000), W(400),
+        // 의뢰 글(종이 창 — 이름표 「마르세유 · 해군 보급관」)
+        SFX("page", 0.12, 1.0), W(200),
+        REQ1("해군 보급관이 툴롱으로\n보낼 밀과 포도주를\n마르세유 부두에서"),
+        REQ1("받습니다.\n이번 철 안에 대는\n상회에는 값을"),
+        REQ1("넉넉히 치르고\n관청이 이름을\n기억합니다."),
+        REQ1("약속하고 대지 못한\n상회는 마르세유에서\n이름에 금이 갑니다."),
+        CLOSE,
+        /* ── 박 1 — 줄 ── 〈숫자로 서는 사람〉 */
+        BEAT(1),
+        GOTO('player', [ 12, 11 ], 'up'), ...STEPS(2, 0.03, 1.0, 180, "step_stone"),   // > 천막 앞에 상인들이 길게 줄을 섰다. 윌모어가 줄 끝에 선다
+        W(300),
+        SET('p2bg.l0'), GLOW('m2'),
+        TAP('m2'),                                                                // [살핌: 줄]
+        GLOWOFF('m2'), LOOK('m2'),
+        ...LINE_LOOK,
+        // 맨 앞의 하나가 고개를 저으며 돌아 나온다
+        FACE('m1', 'left'), W(260), FACE('m1', 'right'), W(260), FACE('m1', 'left'), W(260), FACE('m1', 'down'), SFX("cloth_slip", 0.03, 0.9), W(300),
+        GOTO('m1', [ 10, 8 ], 'left'), GOTO('m1', [ 9, 11 ], 'down', true), W(400),
+        ZOOM(1, [ 11.5, 8 ], 500),
+        GOTO('m2', [ 12, 8 ], 'up', true), MOVE('sack', 'U', 300, true), GOTO('m3', [ 12, 9 ], 'up', true), MOVE('cask', 'U', 300, true), SFX("drag", 0.03, 1.1), W(600),
+        SHOW('m1', false),
+        SET('p2bg.g1'), GLOW('w1'), LATER(30000, C('aw1'))                         // [걷기: 줄 앞으로 — 한 사람씩 당겨짐, 세 번]
+      ],
+      [C('aw1')]: [
+        when(ANY([ NF('p2bg.g1'), F('p2bg.w1') ]), [ END ]),
+        SET('p2bg.w1'), GLOWOFF('w1'),
+        GOTO('player', [ 12, 10 ], 'up'), MOVE('mysack', 'U', 300), W(200),
+        ...STAMP('qm'),                                                           // 앞 사람의 납품이 받아들여진다
+        GOTO('m2', [ 15, 9 ], 'right', true), SHOW('sack', false), W(300), GOTO('m3', [ 12, 8 ], 'up', true), MOVE('cask', 'U', 300, true), SFX("drag", 0.03, 1.0), W(600),
+        GOTO('m2', [ 17, 11 ], 'right', true), W(200),
+        SET('p2bg.g2'), GLOW('w2'), LATER(30000, C('aw2'))
+      ],
+      [C('aw2')]: [
+        when(ANY([ NF('p2bg.g2'), F('p2bg.w2') ]), [ END ]),
+        SET('p2bg.w2'), GLOWOFF('w2'), SHOW('m2', false),
+        GOTO('player', [ 12, 9 ], 'up'), MOVE('mysack', 'U', 300), W(200),
+        FACE('qm', 'down'), W(300), JUMP('m3', 1, 140), W(400), SFX("pen", 0.04, 0.9), W(300),   // 앞 사람은 고개를 숙이고 돌아선다(받지 못함)
+        GOTO('m3', [ 15, 8 ], 'right', true), MOVE('cask', 'R R R', 260, true), SFX("drag", 0.04, 0.8), W(300), SFX("drag", 0.04, 0.85), W(500),
+        GOTO('m3', [ 17, 10 ], 'down', true), W(200),
+        SET('p2bg.g3'), GLOW('w3'), LATER(30000, C('aw3'))
+      ],
+      [C('aw3')]: [
+        when(ANY([ NF('p2bg.g3'), F('p2bg.w3') ]), [ END ]),
+        SET('p2bg.w3'), GLOWOFF('w3'), SHOW('m3', false), SHOW('cask', false),
+        GOTO('player', [ 12, 8 ], 'up'), MOVE('mysack', 'U', 300), FACE('player', 'up'),
+        ZOOM(2, [ 11.5, 6.8 ], 600), W(300),
+        QM("다음.\n어느 상회요?"),
+        WIL("톰슨 앤 프렌치,\n윌모어. 밀 이천 자루,\n포도주 삼백 통."),
+        QM("바다에 나가면\n석 달은 먹어야 하오."),
+        QM("이 줄에서 제때\n대는 집은\n절반이오."),
+        CLOSE,
+        // [조작: 견본 자루를 연다] → 흐름: 자루 끈 · 밀알이 흐르는 소리
+        FACE('player', 'right'), W(200), SFX("cloth_slip", 0.05, 0.9), W(300), SFX("pour", 0.025, 1.7), W(500), SFX("pour", 0.02, 1.9), W(500), FACE('player', 'up'),
+        GEUL("밀알이 손바닥으로\n흐른다.\n바구미 하나 없다."),
+        CLOSE,
+        WIL("스무 날 안에\n다 대겠습니다."),
+        CLOSE,
+        // [조작: 납품 약정에 서명] → 흐름: 펜 소리 · 도장
+        SFX("pen", 0.05, 1.0), W(220), SFX("pen", 0.05, 1.15), W(220), SFX("pen", 0.04, 1.3), W(400),
+        JUMP('qm', 1, 140), SFX("thud", 0.07, 1.2), W(500),
+        GEUL("보급관이 도장을\n찍는다."),
+        CLOSE,
+        FADE(1, 1000), AMBOFF(800), W(300),
+        /* ── 박 2 — 수평선의 회색 돛 ── 〈어디로 가는지 모른다〉 — 며칠 뒤. 짐배 곁 */
+        ...HAZEL, SHOW('desk', true), SHOW('mysack', false),
+        SHOW('barge', true), SHOW('c1', true), SHOW('c2', true), SHOW('c3', true), SHOW('c4', true), SHOW('c5', true), SHOW('fl1', true), SHOW('fl2', true), SHOW('fl3', true),
+        PLACE('player', 9, 14, 'right'), PLACE('qm', 15, 14, 'left'), PLACE('mate', 16, 13, 'left'), SHOW('ledger', false),
+        ZOOM(1, [ 12, 13 ], 0),
+        AMB("harbor", -10, 900),
+        FADE(0, 1100), W(400),
+        BEAT(2),
+        // [조작: 짐을 넘긴다] → 흐름: 자루가 하나씩 짐배로 · 넘어갈 때마다 장부에 금(펜 소리)
+        SFX("drag", 0.05, 0.9), W(300), SHOW('c1', false), SFX("thud", 0.05, 0.8), W(200), SFX("pen", 0.04, 1.2), W(400),
+        GEUL("자루가 하나씩 넘어갈\n때마다 보급관이\n장부에 금을 긋는다."),
+        CLOSE,
+        SFX("drag", 0.05, 0.95), W(300), SHOW('c2', false), SFX("thud", 0.05, 0.85), W(200), SFX("pen", 0.04, 1.25), W(400),
+        SFX("drag", 0.05, 0.9), W(300), SHOW('c3', false), SFX("thud", 0.05, 0.8), W(200), SFX("pen", 0.04, 1.2), W(400),
+        SFX("drag", 0.05, 1.0), W(300), SHOW('c4', false), SFX("thud", 0.05, 0.9), W(200), SFX("pen", 0.04, 1.3), W(400),
+        SFX("drag", 0.04, 0.7), W(300), SHOW('c5', false), SFX("thud", 0.05, 0.7), W(200), SFX("pen", 0.04, 1.1), W(500),
+        FACE('player', 'right'),
+        QM("다 왔소.\n날짜도 맞고."),
+        CLOSE,
+        MOVE('barge', 'D D D D', 600, true), SFX("_creak", 0.04, 0.8), W(300), SFX("_oar", 0.04, 0.9), W(1500), SHOW('barge', false),   // 짐배가 떠난다
+        GOTO('player', [ 12, 14 ], 'down'), ...STEPS(2, 0.025, 1.0, 200, "step_stone"),
+        SET('p2bg.s0'), ZOOM(2, [ 12, 17 ], 800), W(400), GLOW('fl2'),
+        TAP('fl2'),                                                               // [살핌: 바다 쪽]
+        GLOWOFF('fl2'), LOOK('fl2'), FACE('player', 'down'),
+        TO({ "sat": 0.6, "tint": "#c8ccd4", "ta": 0.3 }, 900), W(1200),
+        W(900),
+        GEUL("안개 너머 수평선에\n회색 돛이 줄지어 있다.\n동쪽, 툴롱 쪽."),
+        CLOSE,
+        TO(HAZEG, 700), ZOOM(1, [ 12, 13 ], 700), W(300), FACE('player', 'right'),
+        WIL("저 배들은\n어디로 갑니까."),
+        QM("그건\n말 못 하오."),
+        CLOSE,
+        W(1000),                                                                  // 〔쉼 1초〕
+        QM("여름에 또\n부르겠소."),
+        CLOSE,
+        SET('p2bg.mar'),
+        SFX("clue", 0.3, 1.0), W(300),
+        TIP("돈을 받았다."), TIP("마르세유 관청이 윌모어의 상회를 기억한다."),
+        W(400),
+        ...OUT
+      ],
+
+      /* ================================================================ q_big_algiers_2 — 푸른 등 (윌모어) */
+      [C('b1')]: [
+        ...START(NIGHTL, WILS), FACE('player', 'up'),
+        ZOOM(1, [ 6, 9 ], 0),
+        AMB("night_sea", -10, 900), AIR('night'),                                  // 곡 없음 — 물소리
+        FADE(0, 1100), W(400),
+        // 의뢰 글(종이 창 — 이름표 「알제 앞바다 · 해군 보급관」)
+        SFX("page", 0.12, 1.0), W(200),
+        REQ2("해군 보급관이 알제\n바닷가의 천막까지\n비스킷 궤짝과"),
+        REQ2("말먹이를 실어 올\n배를 다시 부릅니다."),
+        REQ2("이번 철 안에 와 주면\n봄보다 값을\n더 치릅니다."),
+        REQ2("앞바다에는 해적 배가\n아직 다니니\n짐을 잃을 수 있습니다."),
+        CLOSE,
+        /* ── 박 1 — 불빛 둘 ── 〈숨긴다〉 */
+        BEAT(1),
+        W(600), JUMP('look', 1, 160), FACE('look', 'down'), W(200),               // > 밤바다. 짐을 가득 실은 윌모어의 배
+        LOOKOUT("불빛 둘이에요.\n남쪽에서 와요."),
+        WIL("등불을\n다 끄십시오."),
+        CLOSE,
+        // [조작: 등불을 끈다] → 흐름: 이물 · 돛대 · 고물 — 빛이 하나씩 꺼진다
+        SFX("candle_pinch", 0.1, 1.0), SPRITE('l1', 'ob_lamp_off'), LIGHT({ "dark": 0.42, "r": 55, "at": "player", "color": "#ffd8a0", "flicker": true, "post": false, "extra": LAMPS.slice(1) }, 300), W(550),
+        SFX("candle_pinch", 0.1, 1.05), SPRITE('l2', 'ob_lamp_off'), LIGHT({ "dark": 0.44, "r": 54, "at": "player", "color": "#ffd8a0", "flicker": true, "post": false, "extra": LAMPS.slice(2) }, 300), W(550),
+        SFX("candle_pinch", 0.1, 1.1), SPRITE('l3', 'ob_lamp_off'), DARKL(null), W(600),
+        GEUL("갑판이 검어진다."),
+        CLOSE,
+        // 〔쉼 2초 — 불빛 둘이 배 곁을 지나간다. 노 소리가 가까워졌다 멀어진다〕
+        DARKL([ { "at": "g1", "r": 16 }, { "at": "g2", "r": 14 } ]),
+        MOVE('g1', 'D D D D D D D D D D D D D D D D D D D D', 160, true), MOVE('g2', 'D D D D D D D D D D D D D D D D D D D D D', 160, true),
+        SFX("_oar", 0.02, 0.9), W(500), SFX("_oar", 0.035, 0.92), W(500), SFX("_oar", 0.05, 0.9), W(500), SFX("_oar", 0.05, 0.93), W(500), SFX("_oar", 0.035, 0.9), W(500), SFX("_oar", 0.02, 0.92), W(600),
+        DARKL([ { "at": "tr", "r": 12 } ]), W(600),
+        SET('p2bg.d0'), GLOW('tr'),
+        TAP('tr'),                                                                // [살핌: 앞쪽 어둠]
+        GLOWOFF('tr'), LOOK('tr'), FACE('player', 'up'), W(900),
+        GEUL("앞서 가는 수송선\n고물에 작은\n푸른 등 하나."),
+        CLOSE,
+        // [조작: 키를 그 등 쪽으로] → 흐름: 키 · 배가 기우는 삐걱 · 물결
+        FACE('sail2', 'up'), SFX("tiller", 0.06, 1.0), W(300), SFX("_creak", 0.05, 0.8), W(400), SFX("wave", 0.04, 0.85), W(500),
+        GEUL("배가 푸른 등의\n물길을 따라간다."),
+        CLOSE,
+        W(400),
+        FADE(1, 1000), AIR(null), AMBOFF(800), W(300),
+        /* ── 박 2 — 해안 천막 ── 〈끌려간 배 하나〉 — 잿빛 새벽 */
+        MAP('p2bg_shore', 'default'), ...DAWNL, AS(WILS), FACE('player', 'up'), ZOOM(1, [ 6.5, 8 ], 0),
+        SHOW('k1', false), SHOW('k2', false), SHOW('k3', false), SHOW('k4', false), SHOW('eb1', false), SHOW('eb2', false), SHOW('eb3', false),
+        AMB("sea_calm", -10, 900), AIR('cove'),
+        FADE(0, 1200), W(400),
+        BEAT(2),
+        W(500), FACE('qm', 'down'),                                               // > 모래 위에 천막이 줄지어 섰다. 보급관이 장부를 들고 물가에 나와 있다
+        QM("또 부르겠다\n했소."),
+        QM("지난밤에 짐배 하나가\n끌려갔소."),
+        when(F('p2bg.lose'), [ WIL("넷에 셋이 왔습니다.\n맨 뒤 짐배를\n잃었습니다.") ], [ WIL("저희 것은 다 왔습니다.\n궤짝 이백.") ]),
+        CLOSE,
+        // [조작: 짐을 넘긴다] → 흐름: 궤짝이 모래 위로 쌓인다(진 판은 셋)
+        FACE('player', 'right'),
+        SFX("drag", 0.05, 0.9), W(300), SHOW('k1', true), SFX("thud", 0.06, 0.8), W(450),
+        SFX("drag", 0.05, 0.95), W(300), SHOW('k2', true), SFX("thud", 0.06, 0.85), W(450),
+        SFX("drag", 0.05, 0.9), W(300), SHOW('k3', true), SFX("thud", 0.06, 0.8), W(450),
+        when(NF('p2bg.lose'), [ SFX("drag", 0.05, 1.0), W(300), SHOW('k4', true), SFX("thud", 0.06, 0.9), W(450) ]),
+        SFX("pen", 0.04, 1.1), W(300),
+        GEUL("궤짝이 모래 위로\n쌓인다."),
+        CLOSE,
+        FADE(1, 1000), AIR(null), AMBOFF(800), W(300),
+        /* ── 박 3 — 문이 열린 성 ── 〈떠나는 배들〉 — 며칠 뒤 아침. 같은 물가 */
+        ...SUMMERL, SHOW('eb1', true), SHOW('eb2', true), SHOW('eb3', true), PLACE('player', 5, 9, 'left'), PLACE('qm', 4, 8, 'down'),
+        ZOOM(1, [ 6.5, 8 ], 0),
+        ...PORTM(-9), AMB("harbor", -14, 900), AIR('cove'),
+        FADE(0, 1100), W(500),
+        BEAT(3),
+        FACE('qm', 'right'), FACE('player', 'left'),
+        QM("성이\n문을 열었소."),
+        CLOSE,
+        SET('p2bg.h0'), GLOW('eb1'),
+        TAP('eb1'),                                                               // [살핌: 흰 도시의 항구]
+        GLOWOFF('eb1'), LOOK('eb1'), FACE('player', 'down'),
+        MOVE('eb1', 'R R R R R R R R R R R', 700, true), W(500), MOVE('eb2', 'R R R R R R R R R R R R', 760, true), W(500), MOVE('eb3', 'R R R R R R R R R R', 820, true), W(1200),
+        GEUL("작은 배들이 하나둘\n동쪽으로 빠져나간다.\n갑판마다 보퉁이와 궤짝."),
+        CLOSE,
+        FACE('player', 'left'),
+        WIL("저 배들은\n어디로 갑니까."),
+        QM("튀니스, 알렉산드리아.\n성 안에 살던\n상인들이오."),
+        CLOSE,
+        SET('p2bg.alg2'),
+        SFX("clue", 0.3, 1.0), W(300),
+        TIP("돈을 받았다."), TIP("알제 앞바다의 해적 배가 줄었다는 말이 돈다."),
+        W(400),
+        ...OUT
+      ],
+
+      /* ================================================================ q_big_algiers_3 — 붉은 끈 (신드바드) */
+      [C('c1')]: [
+        ...START(ALGL, CNT), FACE('player', 'up'),
+        ZOOM(1, [ 7, 7 ], 0),
+        ...PORTM(-6), AMB("harbor", -8, 1000), AIR('port'),
+        FADE(0, 1000), W(400),
+        // 의뢰 글(종이 창 — 이름표 「알제 · 상인 집안의 서기」)
+        SFX("page", 0.12, 1.0), W(200),
+        REQ3("알제에 살던 상인 집안\n다섯 식구가 튀니스로\n건너갈 배를 찾습니다."),
+        REQ3("여름이 가기 전에\n신드바드 선장이 와 주면\n집안의 짐으로"),
+        REQ3("값을 치르겠다고 합니다.\n그 뒤에는\n다른 배를 탑니다."),
+        CLOSE,
+        /* ── 박 1 — 골목 ── 〈두고 가는 집〉 */
+        BEAT(1),
+        // > 부두. 세관 지붕에 새 깃발. 손가락에 잉크가 밴 젊은이가 다가온다(흰 머릿천 · 놋쇠 필통 — 그림은 요청 40절)
+        GOTO('ham', [ 9, 9 ], 'down'), GOTO('ham', [ 8, 11 ], 'down'), ...STEPS(2, 0.025, 1.1, 200, "step_stone"), FACE('player', 'up'),
+        HAM("신드바드 선장이오?\n튀니스로 갈 배를 찾소.", FR),
+        HAM("주인 댁 식구 다섯이오.\n짐도 조금 있소."),
+        CLOSE,
+        GOTO('ham', [ 12, 7 ], 'up'), FACE('ham', 'down'),
+        SET('p2bg.cg1'), GLOW('w1'), LATER(30000, C('cw1'))                        // [걷기: 하미드를 따라 골목으로]
+      ],
+      [C('cw1')]: [
+        when(ANY([ NF('p2bg.cg1'), F('p2bg.cw1') ]), [ END ]),
+        SET('p2bg.cw1'), GLOWOFF('w1'),
+        GOTO('ham', [ 12, 4 ], 'up', true), GOTO('player', [ 11, 6 ], 'up'), ...STEPS(2, 0.025, 1.0, 200, "step_stone"),
+        FADE(1, 700), W(200),
+        MAP('p2bg_lane', 'default'), ...ALGL, AS(CNT), FACE('player', 'up'), ZOOM(2, [ 4.5, 7.4 ], 0),
+        FADE(0, 700),
+        GOTO('ham', [ 5, 7 ], 'up', true), GOTO('player', [ 4, 7 ], 'up'), ...STEPS(3, 0.025, 1.05, 220, "step_stone"),
+        ZOOM(2, [ 4.5, 5.6 ], 700), FACE('ham', 'up'), W(300),
+        SET('p2bg.u0'), GLOW('under'),
+        TAP('under'),                                                             // [살핌: 흰 담 아래]
+        GLOWOFF('under'), LOOK('under'),
+        W(500), FACE('kid', 'down'), W(400), SFX("clank", 0.02, 1.4), W(600),
+        GEUL("노새 두 마리,\n궤짝 몇."),
+        GEUL("흰 수염 노인이\n대문 문고리를 쥐고\n서 있다."),
+        CLOSE,
+        /* ── 박 2 — 궤짝 ── 〈값〉 */
+        BEAT(2),
+        FACE('old', 'down'), W(300),
+        OLD("아버지도 할아버지도\n이 문으로 드나들었소.", AR),
+        FACE('ham', 'left'),
+        HAM("집은 이제\n군대 숙소가 된다 하오."),
+        CLOSE,
+        SET('p2bg.k0'), GLOW('ck1'),
+        TAP('ck1'),                                                               // [살핌: 궤짝]
+        GLOWOFF('ck1'), LOOK('ck1'),
+        ZOOM(2, [ 5, 5 ], 600), SFX("chest", 0.04, 1.1), W(900),
+        GEUL("푸른 타일 꾸러미,\n놋쇠 등잔, 손으로\n베낀 책 몇 권,"),
+        GEUL("돌돌 만 양탄자."),
+        CLOSE, ZOOM(2, [ 4.5, 5.6 ], 500), W(200),
+        FACE('ham', 'left'),
+        HAM("뱃삯 대신\n이걸 사 주시오."),
+        HAM("튀니스에서는\n빈손으로 시작해야 하오."),
+        CLOSE, W(300),
+        when(F('p2bg.alga'), [ CALL(C('ga')) ], [ when(F('p2bg.algb'), [ CALL(C('gb')) ], [
+          { "op": "choice", "var": "p2bg_alg", "opts": [                           // [고름: 「짐을 싸게 사들인다」 / 「그냥 태운다」]
+            { "t": "짐을 싸게 사들인다", "do": [ CALL(C('ga')) ] },
+            { "t": "그냥 태운다", "do": [ CALL(C('gb')) ] }
+          ] }
+        ]) ])
+      ],
+      [C('ga')]: [                                                                // 〈가〉 짐을 싸게 사들인다
+        PICK('alg', 'a'), SET('p2bg.bought'),
+        SIN("반값에\n다 사겠소."),
+        CLOSE,
+        // [조작: 돈주머니를 건넨다] → 흐름: 동전이 든 주머니 · 노인이 세지 않고 품에 넣는다
+        FACE('old', 'left'), SFX("coin_plink", 0.04, 1.0), W(90), SFX("coin_plink", 0.04, 1.2), W(300), SFX("cloth_slip", 0.04, 1.0), JUMP('old', 1, 140), W(500),
+        GEUL("노인이 세지 않고\n품에 넣는다."),
+        CLOSE,
+        // > 노인이 궤짝에서 놋쇠 등잔 하나를 도로 꺼내 품에 안는다. 하미드가 그걸 보고 신드바드를 본다
+        GOTO('old', [ 5, 4 ], 'right'), SFX("clank", 0.03, 1.2), SHOW('lampx', false), SFX("cloth_slip", 0.04, 0.9), FACE('old', 'down'), W(600),
+        GEUL("노인이 궤짝에서\n놋쇠 등잔 하나를\n도로 꺼내 품에 안는다."),
+        CLOSE,
+        FACE('ham', 'up'), W(700), FACE('ham', 'left'), W(500),
+        SIN("그건\n두시오."),
+        CLOSE,
+        W(300), CALL(C('k3'))
+      ],
+      [C('gb')]: [                                                                // 〈나〉 그냥 태운다
+        PICK('alg', 'b'), SET('p2bg.helped'),
+        SIN("짐은 그대들 것이오.\n타시오."),
+        HAM("……뱃삯은?"),
+        SIN("물 긷는 손이나\n빌려 주시오."),
+        CLOSE,
+        // [조작: 궤짝을 싣는다] → 흐름: 궤짝이 하나씩 실린다 · 맨 마지막 작은 궤는 하미드가 든다
+        SFX("drag", 0.05, 0.9), W(300), SHOW('ck3', false), SFX("thud", 0.05, 0.8), W(380),
+        SFX("drag", 0.05, 0.95), W(300), SHOW('ck2', false), SFX("thud", 0.05, 0.85), W(380),
+        SFX("drag", 0.05, 0.9), W(300), SHOW('ck1', false), SHOW('lampx', false), SFX("thud", 0.05, 0.8), W(500),
+        GOTO('ham', [ 5, 5 ], 'right'), SHOW('sbx', false), SFX("cloth_slip", 0.04, 1.0), JUMP('ham', 1, 160), W(400), FACE('ham', 'down'),
+        GEUL("하미드가 맨 마지막\n작은 궤만은 끝까지\n제 손으로 든다."),
+        CLOSE,
+        W(300), CALL(C('k3'))
+      ],
+      [C('k3')]: [
+        FADE(1, 1000), AIR(null), BGM(null, 1000), AMBOFF(900), W(300),
+        /* ── 박 3 — 고물 ── 〈손에 남은 것〉 — 저녁. 멀어지는 흰 도시(곡 빠지고 물소리) */
+        MAP('p2bg_deck', 'default'), ...DUSKL, AS(CNT), FACE('player', 'down'), ZOOM(1, [ 6, 12 ], 0),
+        SHOW('lad', false), SHOW('fb', false), SHOW('fish', false),
+        when(NF('p2bg.ali'), [ SHOW('ali', false) ]), when(NF('p2bg.bought'), [ SHOW('cargo', false) ]),
+        AMB("sea_calm", -8, 900), AIR('sea'),
+        FADE(0, 1200), W(400),
+        BEAT(3),
+        W(600),
+        SET('p2bg.b0'), GLOW('sbx'),
+        TAP('sbx'),                                                               // [살핌: 작은 궤]
+        GLOWOFF('sbx'), LOOK('sbx'),
+        ZOOM(2, [ 6.5, 14.2 ], 600), SFX("page", 0.05, 0.9), W(900),
+        GEUL("붉은 끈으로 묶은\n장부 다발.\n맨 위 장에 상회 도장."),
+        CLOSE, ZOOM(1, [ 6, 12 ], 500), W(200),
+        FACE('ham', 'left'), FACE('player', 'right'),
+        HAM("주인 상회 장부요.\n새 관청이 종이를\n보자 하오."),
+        when(F('p2bg.bought'), [
+          HAM("장부는 아직\n내 손에 있소."),
+          CLOSE,
+          SFX("rope_wrap", 0.04, 1.3), W(400), SFX("rope_wrap", 0.035, 1.4), W(500),   // > 하미드가 끈을 다시 묶는다
+          TO(LATEG, 2600), W(2600),                                                     // 도시가 수평선에 묻힌다
+          SET('p2bg.art'),
+          SFX("clue", 0.3, 1.0), W(300),
+          TIP("타일 · 등잔 · 양탄자를 실었다."), TIP("식구 다섯을 튀니스로 데려간다.")
+        ], [
+          HAM("식구를 내려 주고\n나는 이 배에 남겠소."),
+          HAM("알제로 돌아올 배는\n이 배뿐이오."),
+          SIN("이름은?"),
+          HAM("하미드입니다.\n말을 셋 합니다."),
+          CLOSE,
+          SET('p2bg.ham_join'),
+          SFX("clue", 0.3, 1.0), W(300),
+          TIP("식구 다섯을 튀니스로 데려간다."), TIP("통역 서기 하미드가 무리에 들었다.")
+        ]),
+        W(400),
+        when(F('p2bg.ali'), [ CALL(C('d4')) ], [ ...OUT ])
+      ],
+      [C('d4')]: [
+        /* ── 박 4 — 바깥 바다 ── 〈건네주는 손〉 (알리가 백작 일행에 있을 때만) — 이튿날 아침 */
+        FADE(1, 1000), AIR(null), AMBOFF(800), W(300),
+        ...SUMMERL, FACE('player', 'left'), PLACE('player', 6, 13, 'left'),
+        PLACE('ham', 8, 14, 'left'), PLACE('sbx', 9, 14), PLACE('old', 6, 12, 'left'), PLACE('wa', 7, 12, 'left'), PLACE('wb', 8, 12, 'left'), PLACE('kid', 5, 13, 'left'),
+        PLACE('ali', 6, 6, 'up'), SHOW('ali', true),
+        ZOOM(1, [ 6, 9 ], 0),
+        AMB("sea_calm", -10, 900), AIR('sea'),
+        BAND('cut_a2_tunis_far'),                                                 // > 멀리 튀니스 항구 어귀가 보인다(받아 온 그림 띠). 배는 닻을 내리고 더 다가가지 않는다
+        FADE(0, 1200), W(600),
+        BEAT(4),
+        SFX("_rope", 0.05, 0.7), W(300), SFX("thud", 0.04, 0.6), W(2000),        // 닻
+        BANDOFF, W(400),
+        // > 알리가 이물에 서서 흰 천을 한 번 흔든다. 고깃배 한 척이 노를 저어 다가온다
+        FACE('ali', 'left'), JUMP('ali', 2, 200), SFX("cloth_slip", 0.06, 0.8), W(300), SFX("cloth_slip", 0.05, 1.0), W(500),
+        GEUL("알리가 이물에 서서\n흰 천을 한 번 흔든다."),
+        CLOSE,
+        SHOW('fb', true), SHOW('fish', true),
+        MOVE('fb', 'D D D D D D D D D', 340, true), MOVE('fish', 'D D D D D D D D D', 340, true),
+        SFX("_oar", 0.03, 0.9), W(700), SFX("_oar", 0.04, 0.92), W(700), SFX("_oar", 0.05, 0.9), W(700), SFX("_oar", 0.05, 0.93), W(800),
+        FACE('player', 'left'),
+        FISH("튀니스로 갈 사람들이오?\n우리 배로 옮겨 타시오.", AR),
+        SIN("뱃삯은\n내가 치르겠소."),
+        CLOSE,
+        // [조작: 줄사다리를 내린다] → 흐름: 사다리 · 알리가 아이를 안아 고깃배로 건넨다 · 여자들이 뒤를 따른다
+        SFX("_rope", 0.06, 0.9), W(250), SHOW('lad', true), SFX("rope_wrap", 0.06, 1.0), W(400),
+        GOTO('ali', [ 5, 9 ], 'down'), GOTO('ali', [ 5, 12 ], 'left'), ...STEPS(2, 0.025, 1.0, 220),
+        PLACE('ali', 5, 12, 'left'), GOTO('kid', [ 5, 13 ], 'left'), JUMP('ali', 1, 160), SHOW('kid', false), SFX("cloth_slip", 0.04, 1.2), W(500),
+        GEUL("알리가 아이를 안아\n고깃배로 건넨다."),
+        CLOSE,
+        GOTO('ali', [ 5, 11 ], 'down'),
+        GOTO('wa', [ 5, 12 ], 'left'), SHOW('wa', false), SFX("step_wood", 0.03, 0.9), W(400),
+        GOTO('wb', [ 5, 12 ], 'left'), SHOW('wb', false), SFX("step_wood", 0.03, 1.0), W(400),
+        // > 노인이 사다리 앞에서 멈춘다. 알리가 말없이 손을 내민다. 노인이 그 손을 잡고 내려간다
+        GOTO('old', [ 5, 12 ], 'left'), W(900), FACE('ali', 'down'), W(300),
+        GEUL("노인이 사다리 앞에서\n멈춘다. 알리가 말없이\n손을 내민다."),
+        CLOSE,
+        W(400), SFX("cloth_slip", 0.03, 0.9), SHOW('old', false), SFX("step_wood", 0.03, 0.85), W(500),
+        GEUL("노인이 그 손을 잡고\n내려간다."),
+        CLOSE,
+        when(F('p2bg.bought'), [
+          // 〈가〉 하미드도 내린다
+          FACE('ham', 'left'),
+          HAM("장부는\n내가 지고 가겠소."),
+          CLOSE,
+          SHOW('sbx', false), SFX("cloth_slip", 0.04, 1.0), GOTO('ham', [ 6, 14 ], 'left'), GOTO('ham', [ 5, 13 ], 'left'), W(300), SHOW('ham', false), SFX("step_wood", 0.03, 0.9), W(500)   // > 하미드가 작은 궤를 안고 맨 나중에 내려간다
+        ], [
+          // 〈나〉 하미드는 배에 남는다
+          GOTO('ham', [ 6, 14 ], 'left'),
+          HAM("알제 소식은\n제가 전하겠습니다.", AR),
+          CLOSE,
+          JUMP('ham', 1, 200), W(600)                                              // > 하미드가 뱃전에서 노인에게 고개를 숙인다
+        ]),
+        // > 고깃배가 어귀 쪽으로 멀어진다. 알리가 돛줄을 감는다. 항구 쪽으로는 고개를 돌리지 않는다
+        MOVE('fb', 'U U U U U U U U U U', 420, true), MOVE('fish', 'U U U U U U U U U U', 420, true), SFX("_oar", 0.04, 0.9), W(800),
+        SHOW('lad', false), FACE('ali', 'right'), GOTO('ali', [ 7, 10 ], 'right'), SFX("_rope", 0.05, 1.0), W(300), SFX("_rope", 0.05, 1.08), W(300), SFX("_rope", 0.05, 1.16), W(600),
+        SHOW('fb', false), SHOW('fish', false),
+        SET('p2bg.tunis'),
+        SFX("clue", 0.3, 1.0), W(300),
+        TIP("식구 다섯이 고깃배로 튀니스에 들었다."),
+        W(400),
+        ...OUT
+      ]
+    });
+  }
+
+  function stateBase(name, spr, flags) {
+    const st = MC.game.newState();
+    st.name = '에드몽'; st.dispName = name; st.year = 1830; st.act = 5;
+    st.vars.growth = 6; st.vars.dantesLook = 'd5';
+    st.vars.introSeen = 'dantes,jacopo,captain,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand'; st.vars.roleSeen = 'jacopo,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand';
+    for (const f of flags || []) st.flags[f] = true;
+    try { st.pspr = MC.data.sprites.spr[spr + '_down_0'] ? spr : MC.ch1.growth.sprite(6); } catch (_) {}
+    return st;
+  }
+
+  ST.add('bqg1', {
+    title: 'q_big_algiers_1 큰 의뢰 알제 ① 보급관의 줄', short: '보급관의 줄',
+    map: 'p2bg_mar', at: 'default', start: C('a1'),
+    install, state: () => { install(); return stateBase('윌모어', WILS, []); },
+    optTotal: 0,
+    estimate: '약 1.7분', estimateAll: '1.7분'                                  // 대본 「상자 9 · 조작 6 · 약 1.7분」
+  });
+  ST.add('bqg2', {
+    title: 'q_big_algiers_2 큰 의뢰 알제 ② 푸른 등', short: '푸른 등',
+    map: 'p2bg_sea', at: 'default', start: C('b1'),
+    install, state: () => { install(); return stateBase('윌모어', WILS, KK().lose() ? [ 'p2bg.lose' ] : []); },   // &risk=lose — 위험 판정에 진 판
+    optTotal: 0,
+    estimate: '약 1.5분', estimateAll: '1.5분'                                  // 대본 「상자 8 · 조작 5 · 약 1.5분」
+  });
+  ST.add('bqg3', {
+    title: 'q_big_algiers_3 큰 의뢰 알제 ③ 붉은 끈', short: '붉은 끈',
+    map: 'p2bg_alq', at: 'default', start: C('c1'),
+    install, state: () => { install(); const K = KK(), f = []; const v = K.algQ(); if (v) f.push('p2bg.alg' + v); if (K.aliOn()) f.push('p2bg.ali'); return stateBase('신드바드', CNT, f); },   // &alg=a|b · &ali=0|1
+    optTotal: 0,
+    estimate: '약 2.7분', estimateAll: '2.7분(알리가 있는 판)'                  // 대본 「상자 14 · 약 2.2분」 + 박 4 「약 0.5분」
+  });
+})(window.MC);
+
+</script>
 <script>/* ==== monte2/src/p2_story_guide.js ==== */
 // p2_story_guide.js (v1 12-09 라) — 이야기 장면 진행 안내: 지금 할 일 한 줄 · 꼭 볼 것의 금빛 표시 · 선택 살핌의 흐린 반짝임 · 기다리는 대목의 「다음」 단추 · 처음 한 번 설명 상자.
 // 모든 이야기 장면이 함께 쓴다. 장면마다 다른 것은 아래 SCENES 표(할 일 글 · 선택 살핌 목록)만 — 새 장면을 넣으면 표에 한 칸을 더한다.
@@ -129084,6 +129845,25 @@ window.P2_ART = {
       opt: () => 0,
       wait: { inner: '만 안을 본다', shore: '물가를 본다' }
     },
+    // [12-17 거] 「큰 의뢰 — 알제」(pro42). ① 줄 → 걷기 셋(줄 앞으로) → 바다 쪽 · ② 앞쪽 어둠 → 흰 도시의 항구 · ③ 걷기(하미드를 따라 골목으로) → 흰 담 아래 → 궤짝 → 고름 → 작은 궤
+    bqg1: {
+      free() { return null; },
+      order: ['w1', 'w2', 'w3'],
+      opt: () => 0,
+      wait: { m2: '줄을 본다', fl2: '바다 쪽을 본다' }
+    },
+    bqg2: {
+      free() { return null; },
+      order: [],
+      opt: () => 0,
+      wait: { tr: '앞쪽 어둠을 본다', eb1: '흰 도시의 항구를 본다' }
+    },
+    bqg3: {
+      free() { return null; },
+      order: ['w1'],
+      opt: () => 0,
+      wait: { under: '흰 담 아래를 본다', ck1: '궤짝을 본다', sbx: '작은 궤를 본다' }
+    },
     // [12-17 카] 만찬 ③: 플라타너스 밑으로 걷기 → 흙 → 빌포르 → 안드레아(선택) → ◇5 빌포르의 손 → 두 사람
     din3: {
       free() { return null; },
@@ -129663,7 +130443,7 @@ window.P2_ART = {
     // [12-09 가] 주소 ?scene=amelie: 장사 화면 대신 그 이야기 장면부터(P2.story — p2_story.js). 끝나면 장사 화면으로. [12-09 나] barber · dawn · pro(셋을 이어서) · [12-10 다] diamonds · jacopo · yacht · a1(셋을 이어서) · [12-10 마] catalan · a1(일곱을 이어서) · [12-10 바] inn1~inn4 · inn(넷을 이어서)
     let scene = null; try { scene = new URLSearchParams(location.search).get('scene'); } catch (_) {}
     const root = () => { MC.scene.push(P2.root); try { MC.gfx.landCheck(); } catch (_) {} };
-    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali' || scene === 'vam' || scene === 'hay' || scene === 'jan' || scene === 'jac' || scene === 'brt' || scene === 'alp' || scene === 'vap' || scene === 'hap' || scene === 'fw' || scene === 'rm' || scene === 'pa')) P2.story.open(scene, root); else root(); };
+    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali' || scene === 'vam' || scene === 'hay' || scene === 'jan' || scene === 'jac' || scene === 'brt' || scene === 'alp' || scene === 'vap' || scene === 'hap' || scene === 'fw' || scene === 'bqa' || scene === 'bqg' || scene === 'rm' || scene === 'pa')) P2.story.open(scene, root); else root(); };
     (P2.ui.fontsReady || Promise.resolve()).then(go, go);
   };
 })(window.MC);
