@@ -92136,7 +92136,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-17 하 (받은 그림 넣기 둘째 묶음)';
+  P2.BUILD = '연습판 v1 · 12-17 거 (이야기 이어 하기)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -95177,6 +95177,7 @@ window.P2_ART = {
   BLACK.onInput = () => false;
   function blackOn() { if (!MC.scene.has(BLACK)) { const st = MC.scene.stack, i = st.findIndex(s => s.name === 'field'); if (i >= 0) st.splice(i + 1, 0, BLACK); else MC.scene.push(BLACK); } }
   function blackOff() { BLACK.shot = null; if (MC.scene.has(BLACK)) { const st = MC.scene.stack, i = st.indexOf(BLACK); st.splice(i, 1); } }
+  ST.blackOff = blackOff;   // [12-17 러] 이야기 이어 하기(p2_story_play.js)가 끝에 걷는다
   function shotNow() { try { const g = G(), c = g.makeCanvas(g.W, g.H), x = c.getContext('2d'); x.drawImage(g.canvas, 0, 0); return c; } catch (_) { return null; } }
 
   /* ---------------------------------------------------------------- 맵 위 걷기(가장 가까운 옆 칸까지 — 충돌을 보는 BFS) */
@@ -95666,6 +95667,7 @@ window.P2_ART = {
     MC.scene.clear();
     if (o.seamOut && BLACK.shot) MC.scene.push(BLACK);                       // [12-10 마] 빈 화면(검정) 대신 옮겨 둔 그림
     try { ch1.resetLook(); } catch (_) {}
+    try { const st = MC.state || {}; R.vars = Object.assign({}, st.vars || {}); R.flags = Object.assign({}, st.flags || {}); } catch (_) {}   // [12-17 러] 장면이 끝날 때의 고름(깃발 · 값) — 이어 하기가 뒤 장면에 넘길 것을 되돌리기 전에 읽어 둔다
     unisolate(I, R);
     MC.fx.fade(0, 0);
     ST.last = R; ST.log.push({ id, ms: Math.round(R.ms), boxes: R.boxes, looks: Object.assign({}, R.looks), beats: R.beats.slice(), keyDiff: R.keyDiff, keyAfter: R.keyAfter, blocked: R.blocked, err: R.err || null });
@@ -95842,6 +95844,7 @@ window.P2_ART = {
     if (PK.wrapped || !P2.root || typeof P2.root.onInput !== 'function') return; PK.wrapped = true;
     const base = P2.root.onInput;
     P2.root.onInput = function (ev) {
+      if (P2.view && P2.view.scr === 'scenes' && ST.playAsk && ST.playAsk.on) { if (ev && ev.type === 'back') { ST.playAsk.on = false; return true; } return base.apply(this, arguments); }   // [12-17 러] 되묻는 창이 떠 있으면 끌기 없음 · 뒤로 = 창 닫기
       if (P2.view && P2.view.scr === 'scenes' && ev && ev.y != null && !ev.key && PK.max > 0) {
         const y2 = ev.y * 2;                                                     // 두 배 판 좌표
         if (ev.type === 'down') PK.drag = { id: ev.id, y: y2, y0: y2, moved: false };
@@ -95888,12 +95891,15 @@ window.P2_ART = {
     const list21 = [['bkf1', '별채의 열 시 반'], ['bkf2', '초상과 문설주'], ['bkf3', '규방'], ['aut1', '퐁텐 길 28번지'], ['aut2', '붉은 방과 플라타너스'], ['aut3', '벤치'], ['crd1', '쇼세 당탱 길'], ['crd2', '흰 응접실'], ['hrs1', '오퇴유 대문 앞'], ['hrs2', '샹젤리제 서재'], ['mrl1', '메슬레 길 7번지'], ['mrl2', '유리 덮개'], ['opr1', '오페라'], ['tlg1', '몽레리의 정원'], ['tlg2', '아버지와 아들'], ['inq1', '페루 길의 등'], ['inq2', '퐁텐생조르주 길'], ['din1', '오퇴유의 식탁'], ['din2', '붉은 방'], ['din3', '플라타너스 밑'], ['brs1', '먹지 않는 손님'], ['brs2', '빵과 소금']].filter(it => ST.scenes[it[0]]);   // [12-16 보] 「파리 1838」 아침 식사 셋(대본 장면 머리의 이름)
     const list13 = [['jan1', '호수와 성채'], ['jan2', '성벽 위'], ['jan3', '섬의 정자 터'], ['jan4', '수도원의 종이']].filter(it => ST.scenes[it[0]]);   // [12-15 카] 「자니나」(대본 장면 머리의 이름 ① 호수와 성채 · ② 성벽 위 · ③ 섬의 정자 터 · ④ 수도원의 종이 — 넣은 것만 보임)
     const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }, { title: '「로마 길」', all: 'vam', allT: '둘을 이어서 보기', list: list11 }, { title: '「콘스탄티노플」', all: 'hay', allT: '둘을 이어서 보기', list: list12 }, { title: '「자니나」', all: 'jan', allT: (['', '', '둘', '셋', '넷'][list13.length] || '') + '을 이어서 보기', list: list13 }, { title: '「자코포」', all: 'jac', allT: '셋을 이어서 보기', list: list14 }, { title: '「베르투치오」', all: 'brt', allT: '셋을 이어서 보기', list: list15 }, { title: '「알리」', all: 'alp', allT: '셋을 이어서 보기', list: list16 }, { title: '「밤파」', all: 'vap', allT: '셋을 이어서 보기', list: list17 }, { title: '「하이데 개인」', all: 'hap', allT: '셋을 이어서 보기', list: list18 }, { title: '「작별」', all: 'fw', allT: '둘을 이어서 보기', list: list19 }, { title: '「큰 의뢰 — 에게해」', all: 'bqa', allT: '셋을 이어서 보기', list: list22 }, { title: '「큰 의뢰 — 알제」', all: 'bqg', allT: '셋을 이어서 보기', list: list23 }, { title: '「큰 의뢰 — 리옹」', all: 'bql', allT: '셋을 이어서 보기', list: list24 }, { title: '「로마 1838」', all: 'rm', allT: (['', '', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'][list20.length] || '') + '을 이어서 보기', list: list20 }, { title: '「파리 1838」', all: 'pa', allT: (['', '', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열하나', '열둘', '열셋', '열넷', '열다섯', '열여섯', '열일곱', '열여덟', '열아홉', '스물', '스물하나', '스물둘'][list21.length] || '') + '을 이어서 보기', list: list21 }].filter(q => q.list.length);
+    if (ST.playAskView && ST.playAskView(W, H, btn, T, top)) { PK.max = 0; return; }   // [12-17 러] 「처음부터 하기」 되묻는 창(게임 안 창 — 그동안 목록은 그리지 않는다)
+    const PH = ST.playBlock ? ST.playBlock.h : 0;                                // [12-17 러] 맨 위 「처음부터 하기」 · 「이어 하기」 칸 높이
     const gap = 10, n = groups.reduce((s, q) => s + q.list.length + 1, 0), fixed = groups.length * (18 + 44 + 16) + 14 + 48 + 12;
     const bh = clamp(Math.floor((H - top - fixed - (n - 1) * gap - 6) / n), 50, 64), bb = Math.min(52, bh);
-    const content = groups.reduce((s, q, i) => s + (i ? 8 : 18) + 44 + bh + 16 + q.list.length * (bh + gap), 0) + (14 - gap) + bb + 18;
+    const content = PH + groups.reduce((s, q, i) => s + (i ? 8 : 18) + 44 + bh + 16 + q.list.length * (bh + gap), 0) + (14 - gap) + bb + 18;
     PK.max = Math.max(0, content - (H - top)); PK.y = clamp(PK.y, 0, PK.max);
     const show = (yy, hh) => yy + hh * 0.5 >= top;                               // 위 띠 밑으로 반 넘게 들어간 칸은 그리지 않는다(위 띠가 덮는 자리를 누르지 않게)
     let y = top - PK.y;
+    if (PH) y = ST.playBlock(m, y, bw, btn, T, show, back);                         // [12-17 러] 이야기 이어 하기 단추 둘(p2_story_play.js)
     groups.forEach((q, i) => {
       y += i ? 8 : 18;
       if (y >= top - 10) T(q.title, m, y, { font: 'big', color: '#f0ece0' }); y += 44;
@@ -131296,6 +131302,248 @@ window.P2_ART = {
 })(window.MC);
 
 </script>
+<script>/* ==== monte2/src/p2_story_play.js ==== */
+// p2_story_play.js (v1 12-17 거) — 「이야기 이어 하기」: 이야기 장면 전부를 서막 첫 장면부터 2부 끝 화면까지 한 줄(ST.orderAll)로 이어서 하고,
+//   장면 하나를 끝낼 때마다 다음 자리 · 고른 것을 2부 전용 키 하나(mc34p2v1.story)에 적어 두었다가 그 자리부터 다시 연다.
+//   부르는 곳: p2_story.js 장면 목록(ST.playBlock · ST.playAskView — 맨 위 단추 둘 · 되묻는 창) · p2_main.js(주소 ?play=1 · ?play=new).
+//   새 장면 · 새 글 · 새 그림 없음 — 있는 장면(ST.play)을 차례로 부르고, 묶음이 바뀌는 자리에 해 · 곳 카드(검은 바탕 + 글)만 둔다.
+//   카드 글은 대본 세밀판 각 사건 머리의 「때:」 「곳:」에서만 가져왔다(새 문장 없음) — 차례 · 근거 표: docs/part2_practice/이야기_한줄차례_12-17.md
+//   저장 키: 1부 키(mc34.*)와 교역 저장 키(mc34p2v1.game · mc34p2v1.g4*)는 건드리지 않는다. 장면 격리(p2_story.js snap/unisolate)는 mc34.*만 되돌리므로 이 키는 지워지지 않는다.
+//   고름 넘기기: 장면이 끝날 때의 깃발 · 값(ST.play가 R.vars · R.flags로 남김)과 갈래 틀의 기록(ST.kit19 · kit41 …)을 읽어 저장 키의 c에 싣고,
+//     다음 장면 시작 때 그 장면이 읽는 시험 주소 값(MC.cfg.q — 장면 틀이 부를 때마다 읽는 같은 그릇)이나 틀 값에 넣었다가 장면이 끝나면 되돌린다(아래 apply · collect).
+//   디버그(?debug=1)에서만: ST.playFast(true) — 장면마다 잠깐 열고 바로 끝낸 것으로 치고 다음으로(빠른 넘김 한 바퀴) · ST.playSkip() — 지금 장면만 넘김.
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story, G = () => MC.gfx;
+  const KEY = 'mc34p2v1.story';
+  const Q = () => (MC.cfg && MC.cfg.q) || {};
+  const DEBUG = (() => { const d = Q().debug; return !!d && d !== '0'; })();
+
+  /* ---------------------------------------------------------------- 한 줄 차례(묶음 · 카드) */
+  // y = 해(대본 머리 「때:」에 해가 적힌 사건만) · p = 곳(「곳:」의 머리 낱말). 카드는 앞 카드와 곳이 다르거나, 둘 다 해가 있는데 해가 다를 때만 뜬다.
+  // when(c) = 이 묶음을 하는 조건(c = 지금까지 고른 것). 없으면 늘.
+  const GR = ST.playGroups = [
+    { k: 'pro', ids: ST.order, y: '1829년 2월', p: '리보르노로 가는 뱃길' },
+    { k: 'a1', ids: ST.orderA1, y: '1829년 5월', p: '리보르노' },
+    { k: 'inn', ids: ST.orderInn, y: '1829년 6월', p: '퐁뒤가르 여관' },
+    { k: 'reg', ids: ST.orderReg, y: '1829년 6월', p: '마르세유' },
+    { k: 'mor', ids: ST.orderMor, y: '1829년 6월', p: '마르세유' },
+    { k: 'sep', ids: ST.orderSep, y: '1829년 9월', p: '마르세유' },
+    { k: 'ber', ids: ST.orderBer, y: '1829년 9월', p: '님' },
+    { k: 'brt', ids: ST.orderBrt, p: '님' },
+    { k: 'tit', ids: ST.orderTit, p: '리보르노' },
+    { k: 'jac', ids: ST.orderJac, y: '1830년 봄', p: '리보르노' },
+    { k: 'bqg', ids: ST.orderBqg, y: '1830년 봄', p: '마르세유' },
+    { k: 'bqa', ids: ST.orderBqa, p: '몰타' },
+    { k: 'ali', ids: ST.orderAli, p: '튀니스' },
+    { k: 'alp', ids: ST.orderAlp, p: '백작의 배' },
+    { k: 'cre', ids: ST.orderCre, p: '로마' },
+    { k: 'vam', ids: ST.orderVam, p: '로마 길' },
+    { k: 'vap', ids: ST.orderVap, p: '로마 길', when: c => c.vampa !== 'handed' },   // 대본 ⑦ 「밤파가 벗이 된 뒤(rc_vampa = freed)」 — 관청에 넘긴 판은 건너뜀
+    { k: 'bql', ids: ST.orderBql, y: '1831년 가을', p: '리옹' },
+    { k: 'hay', ids: ST.orderHay, p: '콘스탄티노플' },
+    { k: 'hap1', ids: ['hap1'], p: '본거지 동굴' },
+    { k: 'jan', ids: ST.orderJan, p: '야니나' },
+    { k: 'hap2', ids: ['hap2', 'hap3'], p: '본거지 서고' },
+    { k: 'fw', ids: ST.orderFw, y: '1837년 겨울', p: '몬테크리스토 섬' },
+    { k: 'rm', ids: ST.orderRm, y: '1838년', p: '몬테크리스토 섬' },
+    { k: 'pa', ids: ST.orderPa, y: '1838년 5월', p: '파리' }
+  ];
+  const ORDER = ST.orderAll = [], GOF = [], CARD = [];
+  { let prev = null;
+    for (const g of GR) {
+      const ids = (g.ids || []).filter(id => ST.scenes[id]);
+      if (!ids.length) continue;
+      const show = !prev || g.p !== prev.p || !!(g.y && prev.y && g.y !== prev.y);
+      ids.forEach((id, i) => { ORDER.push(id); GOF.push(g); CARD.push(i === 0 && show ? [g.y, g.p].filter(Boolean) : null); });
+      prev = g;
+    }
+  }
+  ST.orderAllCards = CARD;
+  // 이어 하기로 다시 열 때(또는 처음) 보일 카드: 그 자리나 그 앞의 마지막 카드
+  const cardAtOrBefore = k => { for (let i = k; i >= 0; i--) if (CARD[i]) return CARD[i]; return null; };
+
+  /* ---------------------------------------------------------------- 저장 */
+  const fresh = () => ({ v: 1, i: 0, done: false, c: {} });
+  function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.v === 1 && typeof s.i === 'number' && s.i >= 0) { s.c = s.c || {}; return s; } } catch (_) {} return null; }
+  function save(P) { try { P.t = Date.now(); localStorage.setItem(KEY, JSON.stringify(P)); } catch (_) {} }
+  ST.playKey = KEY;
+  ST.playState = load;
+  ST.playClear = () => { try { localStorage.removeItem(KEY); } catch (_) {} };
+
+  /* ---------------------------------------------------------------- 고름 넘기기 */
+  const vampaOf = c => (c.vampa === 'handed' ? 'handed' : 'freed');
+  // 한 자리(slot)의 실제 장면 id — 지하 묘지는 밤파 갈래로 〈가〉 cat2 / 〈나〉 cat2n(ST.rmSeq와 같은 갈래). 리옹 ②(bql2)는 장면 쪽이 편을 보고 고른다
+  const resolve = (slot, c) => (slot === 'cat2' && vampaOf(c) !== 'freed' && ST.scenes.cat2n ? 'cat2n' : slot);
+  const pick41 = () => (ST.kit41 && ST.kit41.pick) || {};
+  const ROMEPARIS = new Set(ST.orderRm.concat(['cat2n'], ST.orderPa));
+  // 장면을 열기 전: 앞에서 고른 값을 그 장면이 읽는 자리에 넣는다. 돌려주는 함수 = 장면이 끝난 뒤 되돌리기
+  function apply(id, c) {
+    const q = Q(), over = {}, undo = [];
+    if (c.vampa && ROMEPARIS.has(id)) over.vampa = c.vampa;                          // kit25 K.vampa(로마 · 파리 장면 깃발 p2rm.v_*)
+    if (c.why && (id === 'fw1' || id === 'fw2')) over.why = c.why;                     // kit24 K.why — 자코포 이끼 바위 「답한다」 a · 「침묵」 b
+    if (c.brt && /^aut[123]$/.test(id)) over.brt = c.brt;                             // kit32 K.brt — 베르투치오 「님의 문과 담」을 한 판 = done
+    if (id === 'opr1') { if (c.words) over.words = '1'; if (c.free) over.free = '1'; } // kit36 — 하이데 「석판」 · 「매인 배」를 한 판
+    if (id === 'bqa3' && c.rf) over.nik = c.rf === 'b' ? '1' : '0';                   // kit41 K.nik — 에게해 ② 「그냥 태운다」면 ③에 니콜라오스
+    if (/^bql(2|2a|2b|3)$/.test(id) && c.ly) over.ly = c.ly;                          // kit43 K.side — 리옹 ①의 편(w 직공 / m 상인)
+    for (const k of Object.keys(over)) { const had = Object.prototype.hasOwnProperty.call(q, k), v0 = q[k]; q[k] = over[k]; undo.push(() => { if (had) q[k] = v0; else delete q[k]; }); }
+    const keep = (o, k, v) => { if (!o) return; const v0 = o[k]; o[k] = v; undo.push(() => { o[k] = v0; }); };
+    if (c.arms && id !== 'tit1' && ST.kit13) ST.kit13.arms = c.arms;               // 새 이름 ①의 문장 — tit2 · 로마 · 파리의 명함 · 마차 문(kit25 K.arms가 ST.kit13.arms를 읽음)
+    if (/^jan[234]$/.test(id) && c.told && ST.kit18) ST.kit18.told = c.told;        // 자니나 ①의 고름(그 딸에게서 a / 뱃사람 노래 b)
+    if (id === 'cmp1' && c.paid != null && ST.kit30) ST.kit30.paid = !!c.paid;      // 지하 묘지 〈나〉에서 몸값을 낸 판
+    if (id === 'sep2' || id === 'sep3') ST.sepKeep = Object.assign({}, c.sepKeep || {});   // 9월 5일 ①의 고름(에마뉘엘에게 보임 / 혼자)
+    if (/^inn[1-4]$/.test(id)) { keep(ST, 'innSeq', true); ST.innWater = c.innWater || 0; }   // 여관 넷 사이의 물 고른 수(cad_water)
+    if (id === 'sep3') keep(ST, 'sepPick', true);                                    // 결말 첫 화면 = 목록에서 연 것과 같은 기본(결말 ㄱ + 은혜 둘)
+    if (/^mrl[12]$/.test(id) && c.grace) keep(ST, 'sepGrace', c.grace.slice());      // 모렐 집 — 결말에서 보인 은혜 줄(m1 · m2)
+    if (id === 'bqa2') pick41().rf = null;                                            // 지난 판의 기록이 남아 있지 않게
+    if (id === 'bql1') pick41().ly = null;
+    if (id === 'jac3' && ST.kit19 && ST.kit19.pick) ST.kit19.pick.why = null;
+    return () => { for (let i = undo.length - 1; i >= 0; i--) { try { undo[i](); } catch (_) {} } };
+  }
+  // 장면이 끝난 뒤(넘김이 아닐 때만): 뒤 장면에 넘길 것을 c에 싣는다
+  function collect(id, R, c) {
+    const V = R.vars || {}, F = R.flags || {};
+    if (id === 'tit1') { const a = +V.a2_arms || +(ST.kit13 && ST.kit13.arms) || 0; if (a >= 1 && a <= 3) c.arms = a; }
+    if (id === 'jan1' && ST.kit18 && (ST.kit18.told === 'a' || ST.kit18.told === 'b')) c.told = ST.kit18.told;
+    if (id === 'jac3') { const w = ST.kit19 && ST.kit19.pick && ST.kit19.pick.why; if (w === 'a' || w === 'b') c.why = w; }
+    if (id === 'brt1') c.brt = 'done';
+    if (id === 'vam2') { if (F['p2v.handed']) c.vampa = 'handed'; else if (F['p2v.freed']) c.vampa = 'freed'; }
+    if (id === 'hap2') c.words = 1;
+    if (id === 'hap3') c.free = 1;
+    if (id === 'bqa2') { const v = pick41().rf; if (v === 'a' || v === 'b' || v === 'c') c.rf = v; }
+    if (id === 'bql1') { const v = pick41().ly; if (v === 'w' || v === 'm') c.ly = v; }
+    if (id === 'cat2n' && ST.kit30) c.paid = !!ST.kit30.paid;
+    if (id === 'sep1' || id === 'sep2') c.sepKeep = Object.assign({}, ST.sepKeep || {});
+    if (/^inn[1-4]$/.test(id)) c.innWater = ST.innWater || 0;
+    if (id === 'sep3') c.grace = ['m1', 'm2'];
+  }
+
+  /* ---------------------------------------------------------------- 사이 카드(검은 바탕 + 해 · 곳 · 작은 「목록으로」) */
+  const CARD_MS = 2600;
+  function card(lines, fast) {
+    return new Promise(res => {
+      const g = G(), t0 = MC.time.real; let done = false;
+      const fin = v => { if (done) return; done = true; clearTimeout(tm); MC.scene.remove(sc); res(v); };
+      const bx = () => { const w = Math.max(56, MC.text.width('목록으로', 'small') + 16), h = 18; return { x: (g.W - w) >> 1, y: g.H - 34 - (g.safe ? g.safe.bottom : 0), w, h }; };
+      const sc = { name: 'p2_playcard', opaque: true, blocking: true };
+      sc.render = () => {
+        g.clear('#000000');
+        const n = lines.length, y0 = Math.round(g.H * 0.42) - (n - 1) * 10;
+        lines.forEach((s, i) => MC.text.draw(s, g.W >> 1, y0 + i * 20, { align: 'center', color: i === n - 1 ? '#f0ece0' : '#b8b0a0' }));
+        const b = bx(); g.rect(b.x, b.y, b.w, b.h, '#4a4c58'); g.rect(b.x + 1, b.y + 1, b.w - 2, b.h - 2, '#101116');
+        MC.text.draw('목록으로', g.W >> 1, b.y + 4, { align: 'center', color: '#a8a498', font: 'small' });
+      };
+      sc.onInput = ev => {
+        if (ev.type !== 'tap') return true;
+        const b = bx();
+        if (ev.x != null && ev.x >= b.x - 10 && ev.x <= b.x + b.w + 10 && ev.y >= b.y - 10 && ev.y <= b.y + b.h + 10) { fin('exit'); return true; }
+        if (MC.time.real - t0 > 350) fin('next');
+        return true;
+      };
+      sc.onBack = () => fin('exit');
+      ST.playCardNow = { lines: lines.slice(), btn: bx };
+      MC.fx.fade(0, 0);
+      MC.scene.push(sc);
+      const tm = setTimeout(() => fin('next'), fast ? 300 : CARD_MS);
+    }).then(v => { ST.playCardNow = null; return v; });
+  }
+
+  /* ---------------------------------------------------------------- 실행 */
+  const PL = ST.playAll = { running: false, fast: false, fastMs: 1200, skipped: false, cur: null, log: [], cards: [] };
+  function fastWatch(k) {
+    const iv = setInterval(() => {
+      const R = ST.active;
+      if (!PL.running || !PL.fast || !PL.cur || PL.cur.k !== k) { clearInterval(iv); return; }
+      if (R && R.running && R.done && performance.now() - R.t0 > PL.fastMs) { clearInterval(iv); PL.skipped = true; R.done(); }
+    }, 100);
+  }
+  function nextSlot(k, c) { for (let j = k + 1; j < ORDER.length; j++) { const g = GOF[j]; if (g.when && !g.when(c)) continue; return j; } return -1; }
+  async function run(P) {
+    if (ST.active || PL.running) return false;
+    PL.running = true; PL.log = []; PL.cards = [];
+    let first = true;
+    try {
+      while (P.i < ORDER.length) {
+        const k = P.i, g = GOF[k];
+        if (g.when && !g.when(P.c)) { P.i = k + 1; if (P.i >= ORDER.length) P.done = true; save(P); continue; }
+        const cl = first ? cardAtOrBefore(k) : CARD[k];
+        if (cl) { PL.cards.push({ k, lines: cl }); const r = await card(cl, PL.fast); if (r === 'exit') { PL.exit = k; break; } }
+        const id = resolve(ORDER[k], P.c), def = ST.scenes[id];
+        const j = nextSlot(k, P.c), nid = j >= 0 ? resolve(ORDER[j], P.c) : null, nx = nid && !CARD[j] ? ST.scenes[nid] : null;
+        if (!def) { PL.log.push({ k, id, err: 'no scene' }); P.i = k + 1; save(P); continue; }
+        const undo = apply(id, P.c);
+        ST.seam = !first && !cl && !!def.seamIn; ST.seqNext = nid;
+        PL.cur = { k, id }; PL.skipped = false;
+        if (PL.fast) fastWatch(k);
+        let R = null;
+        try { R = await ST.play(id, { chain: true, seamOut: !!(nx && nx.seamIn) }); }
+        finally { ST.seam = false; ST.seqNext = null; undo(); PL.cur = null; }
+        first = false;
+        if (!R || R === true) { PL.log.push({ k, id, err: 'play refused' }); break; }
+        PL.log.push({ k, id, ms: Math.round(R.ms), boxes: R.boxes, skipped: PL.skipped, err: R.err || null });
+        if (!PL.skipped) collect(id, R, P.c);
+        P.i = k + 1; if (nextSlot(k, P.c) < 0) { P.i = ORDER.length; P.done = true; }
+        save(P);
+        if (nx && nx.seamIn) continue;
+        MC.fx.fade(1, 0); await MC.core.waitReal(PL.fast ? 60 : 400);
+      }
+    } catch (e) { MC.core.error(e, 'p2.story.playAll'); }
+    finally { PL.running = false; PL.cur = null; }
+    try { if (ST.blackOff) ST.blackOff(); MC.scene.clear(); } catch (_) {}
+    MC.fx.fade(0, 0);
+    return true;
+  }
+  // mode: 'new' 처음부터(진행을 지움) · 'cont' 이어서(진행이 없거나 끝까지 본 판이면 처음부터). back(): 끝난 뒤 목록을 올린다
+  ST.playStart = function (mode, back) {
+    if (ST.active || PL.running) return Promise.resolve(false);
+    let P = load(); if (mode === 'new' || !P || P.done) P = fresh();
+    save(P); PL.exit = null;
+    if (P2.view) P2.view.scr = 'scenes';
+    return run(P).then(r => { if (P2.view) P2.view.scr = 'scenes'; if (back) back(); return r; });
+  };
+  if (DEBUG) {
+    ST.playFast = on => { PL.fast = on !== false; return PL.fast; };
+    ST.playSkip = () => { const R = ST.active; if (!PL.running || !R || !R.done) return false; PL.skipped = true; R.done(); return true; };
+  }
+
+  /* ---------------------------------------------------------------- 장면 목록 맨 위 칸(p2_story.js pickView가 부른다 — 두 배 판 좌표) */
+  const titleOf = (k, c) => { const id = resolve(ORDER[k] || '', c || {}), d = ST.scenes[id]; return (d && (d.short || d.title)) || id; };
+  const A = ST.playAsk = { on: false };
+  const C = { GOLD: '#e3c36a', CREAM: '#f0ece0', DIM: '#a8a498' };
+  function startFromList(mode, back) { try { MC.scene.remove(P2.root); } catch (_) {} ST.playStart(mode, back); }
+  ST.playBlock = function (m, y, bw, btn, T, show, back) {
+    const P = load(), on = !!(P && !P.done && P.i > 0), end = !!(P && P.done), bh = 56, half = (bw - 12) >> 1;
+    y += 18; if (y >= -10) T('처음부터 끝까지', m, y, { font: 'big', color: C.CREAM }); y += 44;
+    const goNew = () => { if (on) { A.on = true; A.back = back; } else startFromList('new', back); };
+    if (show(y, bh)) {
+      if (on || end) {
+        btn(m, y, half, bh, '처음부터 하기', goNew, { font: 'big' });
+        if (on) btn(m + half + 12, y, bw - half - 12, bh, '이어 하기', () => startFromList('cont', back), { primary: true, font: 'big' });
+        else btn(m + half + 12, y, bw - half - 12, bh, '끝까지 봤습니다', null, { dark: true });   // 누를 곳 없음(fn 없음) · 큰 글은 반 칸에 안 들어 보통 글
+      } else btn(m, y, bw, bh, '처음부터 하기', goNew, { primary: true, font: 'big' });
+    }
+    y += bh + 8;
+    if (on && show(y, 24)) T((P.i + 1) + '번째 · ' + titleOf(P.i, P.c), m + half + 12, y, { color: C.DIM });
+    y += 28;
+    return y;
+  };
+  ST.playBlock.h = 18 + 44 + 56 + 8 + 28;
+  ST.playAskView = function (W, H, btn, T, top) {
+    if (!A.on) return false;
+    const U = P2.ui, P = load();
+    if (!P || P.done || P.i <= 0) { A.on = false; return false; }
+    const m = 24, w = W - 2 * m, h = 250, x = m, y = Math.max(top + 20, Math.round((H - h) / 2) - 20);
+    if (U && U.rect) U.rect(0, top, W, H - top, '#05060c');
+    if (U && U.box) U.box(x, y, w, h, '#191a21', C.GOLD);
+    T('처음부터 다시 할까요?', W >> 1, y + 26, { font: 'big', color: C.CREAM, align: 'center' });
+    T('지금 자리(' + (P.i + 1) + '번째)는 지워집니다.', W >> 1, y + 76, { color: C.DIM, align: 'center' });
+    const bw2 = (w - 3 * 16) >> 1, by = y + h - 16 - 56;
+    btn(x + 16, by, bw2, 56, '그만두기', () => { A.on = false; }, { font: 'big' });
+    btn(x + w - 16 - bw2, by, bw2, 56, '처음부터', () => { A.on = false; startFromList('new', A.back); }, { primary: true, font: 'big' });
+    return true;
+  };
+})(window.MC);
+
+</script>
 <script>/* ==== monte2/src/p2_main.js ==== */
 // p2_main.js (v1 12-01) — 2부 연습판 v1 시작: 1부 화면을 걷어 내고 v1 화면(p2v_scenes)을 올린다. 저장은 v1 전용 키(mc34p2v1.game — 판 0 저장과 섞이지 않는다)
 (function (MC) { 'use strict';
@@ -131312,7 +131560,9 @@ window.P2_ART = {
     // [12-09 가] 주소 ?scene=amelie: 장사 화면 대신 그 이야기 장면부터(P2.story — p2_story.js). 끝나면 장사 화면으로. [12-09 나] barber · dawn · pro(셋을 이어서) · [12-10 다] diamonds · jacopo · yacht · a1(셋을 이어서) · [12-10 마] catalan · a1(일곱을 이어서) · [12-10 바] inn1~inn4 · inn(넷을 이어서)
     let scene = null; try { scene = new URLSearchParams(location.search).get('scene'); } catch (_) {}
     const root = () => { MC.scene.push(P2.root); try { MC.gfx.landCheck(); } catch (_) {} };
-    const go = () => { if (go.done) return; go.done = true; if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali' || scene === 'vam' || scene === 'hay' || scene === 'jan' || scene === 'jac' || scene === 'brt' || scene === 'alp' || scene === 'vap' || scene === 'hap' || scene === 'fw' || scene === 'bqa' || scene === 'bqg' || scene === 'bql' || scene === 'rm' || scene === 'pa')) P2.story.open(scene, root); else root(); };
+    // [12-17 러] 주소 ?play=1: 이야기 이어 하기(진행이 있으면 그 자리부터, 없으면 처음부터) · ?play=new: 처음부터(p2_story_play.js). 끝나거나 나가면 장면 목록으로
+    let play = null; try { play = new URLSearchParams(location.search).get('play'); } catch (_) {}
+    const go = () => { if (go.done) return; go.done = true; if (play && P2.story && P2.story.playStart) { P2.view.scr = 'scenes'; P2.story.playStart(play === 'new' ? 'new' : 'cont', root); return; } if (scene && P2.story && P2.story.open && (P2.story.scenes[scene] || scene === 'pro' || scene === 'a1' || scene === 'inn' || scene === 'reg' || scene === 'mor' || scene === 'sep' || scene === 'ber' || scene === 'tit' || scene === 'cre' || scene === 'ali' || scene === 'vam' || scene === 'hay' || scene === 'jan' || scene === 'jac' || scene === 'brt' || scene === 'alp' || scene === 'vap' || scene === 'hap' || scene === 'fw' || scene === 'bqa' || scene === 'bqg' || scene === 'bql' || scene === 'rm' || scene === 'pa')) P2.story.open(scene, root); else root(); };
     (P2.ui.fontsReady || Promise.resolve()).then(go, go);
   };
 })(window.MC);
