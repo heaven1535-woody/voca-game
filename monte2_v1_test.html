@@ -92148,7 +92148,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-20 다 (받은 그림 셋째 묶음)';
+  P2.BUILD = '연습판 v1 · 12-20 라 (전체 판 ① 1829년 여름까지)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -93833,6 +93833,9 @@ window.P2_ART = {
   const T = (s, x, y, o) => U.text(s, x, y, o);
   const save = () => { try { P2.save(V.S); } catch (_) {} };
   const say = s => { V.msg = s; V.msgT = performance.now(); };
+  // [12-20 라] 전체 판(?full — p2_flow.js)일 때만 있는 것. FLW() = 흐름 장치(없으면 null) · INTRO() = 장사가 열리기 전의 지도 걸음 { to, land, y, tag }(아니면 null)
+  const FLW = () => (P2.flow && P2.flow.on ? P2.flow : null);
+  const INTRO = () => { const f = FLW(); return f ? f.intro() : null; };
   function floatNum(d, s2) { if (!d) return; V.fx.push({ s: sg(d), col: d > 0 ? C.OK : C.UP, s2: s2 || '', t0: performance.now() }); if (V.fx.length > 2) V.fx.shift(); }
   // [v1 12-02 마 손맛] 떠오르는 글(숫자 없이 — 살 때 「짐 +8 · 비단」)
   function floatTxt(s, col) { V.fx.push({ s, col: col || C.CREAM, s2: '', t0: performance.now() }); if (V.fx.length > 2) V.fx.shift(); }
@@ -93901,6 +93904,8 @@ window.P2_ART = {
   function topBar(W) {
     const S = V.S, now = performance.now(); U.rect(0, 0, W, TOP, '#0e0f14'); U.rect(0, TOP - 2, W, 2, C.LINE);
     const y1 = TY ? 4 : 6, y2 = TY ? 24 : 25, lm = TY ? L.mx : 8;
+    // [12-20 라] 전체 판 지도 걸음(장사 전 — 날이 흐르지 않는다): 해(이야기 묶음 표의 「때」)와 다음 곳만. 돈 · 빚 문서 줄은 장사가 열리면
+    const IN = INTRO(); if (IN) { T(IN.y || '', lm, y1, { font: 'bold', color: C.CREAM }); T(U.fit('다음 · ' + (IN.tag || pname(IN.to)), W - 2 * lm), lm, y2, { color: C.DIM }); return; }
     const cs = cashShown(S, now), up = V.roll.to >= V.roll.from;
     T(U.num(cs.v) + '프랑', W - lm, y1, { font: 'bold', r: 'num', color: cs.glow > 0 ? (up ? '#fff3c4' : '#f4c9bd') : C.GOLD, align: 'right' });
     // [v1 12-02 사] 이동하는 동안 날짜와 「n일 남음」이 하루씩 넘어간다(꾸밈 — 판의 날짜는 닿을 때 P2.sail이 바꾼다). 넘어갈 때마다 잠깐 밝게
@@ -93959,7 +93964,10 @@ window.P2_ART = {
     else if (!a && !lessMotion()) for (const r of P2.ROUTES) if (r[2] === 'land' && (r[0] === g.at || r[1] === g.at)) zoomPre(W, mh, MP, r[0], r[1]);
     if (sh) U.rect(0, TOP + mh - sh, W, sh, '#9db5b1');
     for (const r of P2.ROUTES) { if (r[2] === 'land') { if (!(a && !a.rm && a.land && ((r[0] === a.from && r[1] === a.to) || (r[1] === a.from && r[0] === a.to)))) ruts(U.routePts(MP, r[0], r[1]), C.BROWN); } else U.dots(U.routePts(MP, r[0], r[1]), '#5f6f6c', 3 * K, K); }
-    const nb = a || S.phase !== 'arrive' ? [] : P2.reach(S, g), pulse = Math.floor(now / 400) % 2;
+    // [12-20 라] 전체 판 지도 걸음: 다음 곳 하나만 고리(나머지는 닫힘) · 가는 길을 금빛으로
+    const IN = INTRO();
+    const nb = a ? [] : IN ? [IN.to] : S.phase !== 'arrive' ? [] : P2.reach(S, g), pulse = Math.floor(now / 400) % 2;
+    if (IN && !a && IN.to !== g.at) { if (IN.land) ruts(U.routePts(MP, g.at, IN.to), C.GOLD); else U.dots(U.routePts(MP, g.at, IN.to), C.GOLD, 2 * K, K); }
     if (V.sel && !a && V.sel !== g.at && nb.indexOf(V.sel) >= 0) { if (P2.routeKind(g.at, V.sel) === 'land') ruts(U.routePts(MP, g.at, V.sel), C.GOLD); else U.dots(U.routePts(MP, g.at, V.sel), C.GOLD, 2 * K, K); }
     const trip = a ? movePts(a) : null;
     if (a && a.rm) { if (a.land) ruts(U.routePts(MP, a.from, a.to), C.GOLD); else U.dots(U.routePts(MP, a.from, a.to), C.GOLD, 2 * K, K); }
@@ -93967,17 +93975,22 @@ window.P2_ART = {
     else if (a) { const f = ease(animF(a)); U.dots(subPath(trip, f, 1), C.GOLD, 3 * K, K); U.dots(subPath(trip, 0, f), '#8a5a1c', 2 * K, K + 1); }
     if (!a && !lessMotion()) seaGlints(W, mh, now);
     // 소문 예고 곳(다음 보름 · 지금 보름) — 금빛(오름) · 파란(내림) 작은 세모
-    const evs = P2.eventsFor(S, S.turn).concat(P2.eventsFor(S, S.turn + 1));
+    const evs = IN ? [] : P2.eventsFor(S, S.turn).concat(P2.eventsFor(S, S.turn + 1));
     for (const pt in P2.PORTS) {
       const A = P2.PORTS[pt], q = at(pt), x = q[0], y = q[1];
       if (nb.indexOf(pt) >= 0) { ringK(x, y, 5 + pulse, '#ffffff'); ringK(x, y, 6 + pulse, '#ffffff'); }
+      if (IN && !a && pt === IN.to) { ringK(x, y, 9 + pulse, C.GOLD); ringK(x, y, 10 + pulse, C.GOLD); }   // [12-20 라] 빛나는 곳
       // [v1 12-02 바] 빚 문서 한 장을 살 돈이 모였으면 마르세유에 금빛 고리(깜빡임)
-      if (pt === 'mar' && g.at !== 'mar' && P2.sheetReady(S) && pulse) { ringK(x, y, 9, C.GOLD); ringK(x, y, 10, C.GOLD); }
+      if (!IN && pt === 'mar' && g.at !== 'mar' && P2.sheetReady(S) && pulse) { ringK(x, y, 9, C.GOLD); ringK(x, y, 10, C.GOLD); }
       if (V.sel === pt && !a) { ringK(x, y, 10, C.INK); for (let rr = 6 * K; rr <= 9 * K; rr++) G().ring(x, y, rr, C.GOLD); }
       G().rect(x - 2 * K, y - 2 * K, 5 * K, 5 * K, C.INK); G().rect(x - K, y - K, 3 * K, 3 * K, pt === 'mc' ? C.GOLD : A.kind === 'land' ? '#c79a55' : '#d9523c');
     }
     // 보케르 큰 장 깃발(큰 장 보름까지)
-    const ft = P2.fairTurn(); if (S.turn <= ft) { const b = at('bea'), t = S.turn < ft ? P2.dateOf(ft) + ' 장' : '큰 장!', tw = U.w(t, null, 'tag'), ty = Math.max(TOP + 2, b[1] - 50), fh = TY ? 18 : 16; G().rect(b[0] - K, ty + 15, K, b[1] - 10 - ty - 15, C.INK); G().rect(b[0], ty + 15, 12, 8, C.GOLD); U.rect(clamp(b[0] - (tw >> 1), 2, W - tw - 6) - 2, ty - 1, tw + 4, fh, '#f1e6c4'); T(t, clamp(b[0] - (tw >> 1), 2, W - tw - 6), ty + (TY ? 1 : 0), { r: 'tag', color: C.INK }); }
+    // [12-20 라] 깃발 그리기를 함수로(전체 판 지도 걸음은 같은 깃발에 이야기 곳 이름표 — 「퐁뒤가르 여관」)
+    const flagAt = (pt, t) => { const b = at(pt), tw = U.w(t, null, 'tag'), ty = Math.max(TOP + 2, b[1] - 50), fh = TY ? 18 : 16; G().rect(b[0] - K, ty + 15, K, b[1] - 10 - ty - 15, C.INK); G().rect(b[0], ty + 15, 12, 8, C.GOLD); U.rect(clamp(b[0] - (tw >> 1), 2, W - tw - 6) - 2, ty - 1, tw + 4, fh, '#f1e6c4'); T(t, clamp(b[0] - (tw >> 1), 2, W - tw - 6), ty + (TY ? 1 : 0), { r: 'tag', color: C.INK }); return [clamp(b[0] - (tw >> 1), 2, W - tw - 6) - 2, ty - 1, tw + 4, fh]; };
+    const ft = P2.fairTurn(); let tagR = null;
+    if (IN) { if (IN.tag && !a) tagR = flagAt(IN.to, IN.tag); }
+    else if (S.turn <= ft) flagAt('bea', S.turn < ft ? P2.dateOf(ft) + ' 장' : '큰 장!');
     // 우리 배
     // [v1 12-02 아] 서 있을 때: 배는 돛을 접고 닻줄에 매여 천천히 오르내린다 · 마차는 곳 옆(이름표 반대쪽)에 서서 말이 가끔 고개를 까딱한다
     const bob = Math.round(Math.sin(now / 700));
@@ -93991,7 +94004,16 @@ window.P2_ART = {
     // [v1 12-02 사] 지나가는 밤이 지도에 한 번 스친다(가운데에서 가장 짙게) · 옆에서 본 장면 띠
     if (mv) { const tf = Math.sin(Math.PI * clamp(animF(a), 0, 1)); if (tf > 0.02) U.rect(0, TOP, W, Math.min(stripY, TOP + mh) - TOP, 'rgba(18,24,54,' + (0.3 * tf).toFixed(3) + ')'); }
     // 지도 누르기: 가장 가까운 곳을 고른다
-    U.hit(0, TOP, W, mh, ev => { if (V.anim) return; const pt = nearest(ev); V.sel = pt && pt !== V.sel ? pt : pt === V.sel ? pt : null; });
+    U.hit(0, TOP, W, mh, ev => { if (V.anim) return; if (IN) { if (nearest(ev) === IN.to) storyGo(IN); return; } const pt = nearest(ev); V.sel = pt && pt !== V.sel ? pt : pt === V.sel ? pt : null; });
+    // [12-20 라] 빛나는 곳을 누르는 자리: 점 둘레 넉넉히(48) + 이름표 + 이야기 곳 이름표. 화면 좌표는 V.introRect(검사용 — 두 배 판 px)
+    V.introRect = null;
+    if (IN && !a) {
+      const q = at(IN.to), r = V.lab[IN.to], rs = [[q[0] - 24, q[1] - 24, 48, 48]]; if (r) rs.push(r); if (tagR) rs.push(tagR);
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const b of rs) { x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[0] + b[2]); y1 = Math.max(y1, b[1] + b[3]); }
+      x0 = Math.max(0, x0); y0 = Math.max(TOP, y0); x1 = Math.min(W, x1); y1 = Math.min(TOP + mh, y1);
+      V.introRect = [x0, y0, x1 - x0, y1 - y0];
+      for (const b of rs) U.hit(b[0], b[1], b[2], b[3], () => { if (!V.anim) storyGo(IN); });
+    }
     // 아래 판
     panel(W, H, TOP + mh, PH);
     if (mv) moveStrip(a, W, stripY, now);
@@ -94013,6 +94035,16 @@ window.P2_ART = {
     const S = V.S, g = cg(), m = 10; U.rect(0, y0, W, PH, C.DARK); U.rect(0, y0, W, 2, C.GOLD); U.hit(0, y0, W, PH, () => {});
     const by = H - 54, bw = W - 2 * m, tm = L.mx, tw2 = W - 2 * tm, l1 = TY ? 48 : 44, l2 = TY ? 68 : 64;
     if (V.anim && V.anim.cd && V.anim.cd.st === 'band') { seaBand(W, H, y0, PH); return; }
+    // [12-20 라] 전체 판 지도 걸음: 가는 동안은 어디서 어디로만(날이 흐르지 않아 날짜 줄이 없다) · 서 있을 때는 지금 곳 + 빛나는 곳으로 떠나는 단추 하나
+    if (V.anim && V.anim.story) { const a = V.anim; if (!a.rm) y0 += MOVE.SH + 4; T(U.fit(pname(a.from) + ' → ' + (a.tagTo || pname(a.to)), tw2, 'big'), tm, y0 + 10, { font: 'big', color: C.CREAM }); T('누르면 빨리 간다', tm, y0 + l1, { color: C.DIM }); return; }
+    const IN = !V.anim && INTRO();
+    if (IN) {
+      T('지금 ' + pname(g.at), tm, y0 + 10, { font: 'big', color: C.CREAM });
+      T(U.fit('빛나는 곳을 누르면 떠난다', tw2), tm, y0 + l1, { color: C.DIM });
+      const busy = !!(FLW() && FLW().busy);
+      btn(m, by, bw, 46, '출발 → ' + (IN.tag || pname(IN.to)), () => storyGo(IN), { primary: !busy, disabled: busy });
+      return;
+    }
     if (V.anim) { const a = V.anim, nd = animDays(a); if (!a.rm) y0 += MOVE.SH + 4; T(pname(a.from) + ' → ' + pname(a.to), tm, y0 + 10, { font: 'big', color: C.CREAM }); T(nd + (a.land ? '일 뭍길 · ' : '일 항해 · ') + P2.dayDate(S.day + nd) + ' 닿음', tm, y0 + l1, { color: C.DIM }); T('누르면 빨리 간다', tm, y0 + l2, { color: C.DIM }); return; }
     const pt = V.sel;
     if (!pt || pt === g.at) {
@@ -94382,8 +94414,16 @@ window.P2_ART = {
     V.anim = { from: g.at, to: pt, t0: performance.now(), land, kind, rm: lessMotion(), cd: (S.card && !S.card.res) || sea ? { st: 'go', sea } : null, pause: 0, sn: 0 }; V.sel = null; V.scr = 'map'; V.bld = null;
     V.iris = null; snd(land ? 'landGo' : kind === 'push' ? 'seaPush' : 'seaGo');
   }
+  // [12-20 라] 전체 판 지도 걸음: 날 · 카드 · 장사 셈 없이 배(뭍길이면 마차)만 움직인다(움직임 · 띠 · 소리는 교역 이동과 같은 것). 닿으면 P2.flow.walkDone → 장면 사슬
+  function storyGo(I) {
+    const S = V.S, g = cg(); if (!I || !g || V.anim || V.fightAsk || (FLW() && FLW().busy) || I.to === g.at) return;
+    const land = P2.routeKind(g.at, I.to) === 'land'; S.voy = null;
+    V.anim = { from: g.at, to: I.to, t0: performance.now(), land, kind: land ? 'road' : 'cruise', rm: lessMotion(), cd: null, pause: 0, sn: 0, story: true, tagTo: I.tag || '' };
+    V.sel = null; V.scr = 'map'; V.bld = null; V.iris = null; snd(land ? 'landGo' : 'seaGo');
+  }
   function animTick() {
     const a = V.anim; if (!a) return; const S = V.S;
+    if (a.story) { const f = animF(a); while (a.sn < 2 && f >= (a.sn ? 0.72 : 0.3)) { a.sn++; if (!a.skip) snd(a.land ? 'landRun' : 'seaRun'); } if (f >= 1) { V.anim = null; snd(a.land ? 'landIn' : 'seaIn'); if (FLW()) FLW().walkDone(a.to); } return; }
     if (a.cd && a.cd.st === 'go' && animEl(a) >= prepMs(a) + legMs(a) * CARD_F) { if (a.cd.sea) { a.cd.st = 'band'; a.tb = performance.now(); } else { a.cd.st = 'wait'; a.tw = performance.now(); } }
     if (a.cd && a.cd.st === 'band' && performance.now() - a.tb >= BAND_MS) bandPick(S.voy ? S.voy.ord : 0, true);
     // [v1 12-02 사] 가는 동안 낮게 깔리는 물결 · 바퀴 소리 두 번(누름으로 건너뛰면 울리지 않는다)
@@ -94403,6 +94443,7 @@ window.P2_ART = {
     // 도시로 넘어가는 이음: 닿은 곳에서 원이 퍼지며 지도가 그쪽으로 살짝 당겨진다(0.28초). 눌러 건너뛰었으면 없이 바로
     if (V.snapOk && !a.skip && !a.rm && a.endP) V.iris = { t0: performance.now(), x: a.endP[0], y: a.endP[1], snap: V.snapCv, txt: V.snapTxt || [] };
     V.snapOk = false;
+    if (FLW()) FLW().arrived(a.to);   // [12-20 라] 전체 판: 이 곳 · 이 때에 맞는 장면이 있으면(보케르 큰 장) 흐름 장치가 연다
   }
   /* ---------- [12-09 다] 샛길 산적 — 고르기 상자 ----------
      「산적이 길을 막았다」 + 짐 · 설 사람 한 줄씩 + 단추 셋(싸운다 / 맡긴다 · 이길 어림 n% / 짐을 내준다 · 내주면 잃는 짐). 상자가 떠 있는 동안 다른 누름은 먹지 않는다.
@@ -94684,7 +94725,7 @@ window.P2_ART = {
   function cityView(W, H) {
     const S = V.S, g = cg(), pt = g.at, m = 10, picH = clamp(Math.round((H - TOP) * 0.42), 200, 330);
     cityPic(pt, 0, TOP, W, picH);
-    if (P2.story && P2.story.cityButton) P2.story.cityButton(W, TOP, btn);   // [12-09 가] 「서막 첫 장면 보기」(도시 그림 오른쪽 위 — 판 저장은 건드리지 않음)
+    if (P2.story && P2.story.cityButton && !(FLW() && FLW().hideSceneBtn())) P2.story.cityButton(W, TOP, btn);   // [12-20 라] 전체 판은 장면이 제때 저절로 뜨므로 숨김(?debug=1에선 남김)   // [12-09 가] 「서막 첫 장면 보기」(도시 그림 오른쪽 위 — 판 저장은 건드리지 않음)
     const tm = L.mx;
     let y = TOP + picH + 8; const tx = T(pname(pt), tm, y, { font: 'big', color: C.CREAM }); T(P2.dayDate(S.day), tx + (TY ? 12 : 10), y + (TY ? 12 : 10), { color: C.DIM }); y += TY ? 36 : 32;
     T(U.fit(P2.PORTS[pt].note, W - 2 * tm), tm, y, { color: C.DIM }); y += L.lhp;
@@ -94889,7 +94930,7 @@ window.P2_ART = {
     let yy = y + 22; T('1829년 9월 5일', cx, yy, { font: 'big', color: C.INK, align: 'center' }); yy += 52;
     Ls.forEach((s, i) => { for (const l of (i ? wrap(s, w - 36) : wrap(s, w - 36, 'bold'))) { T(l, cx, yy, i ? { color: C.INK2, align: 'center' } : { font: 'bold', color: e === 'r' ? C.RED : C.INK, align: 'center' }); yy += TY ? 24 : 21; } yy += i ? 8 : 16; });
     const next = () => { V.endNext = S.seed; };
-    if (e === 'r') { btn(x + 14, y + h - 122, w - 28, 48, '다시 하기', newRun, { primary: true }); btn(x + 14, y + h - 64, w - 28, 48, '다음', next); }
+    if (e === 'r' && !FLW()) { btn(x + 14, y + h - 122, w - 28, 48, '다시 하기', newRun, { primary: true }); btn(x + 14, y + h - 64, w - 28, 48, '다음', next); }   // [12-20 라] 전체 판엔 「다시 하기」가 없다
     else btn(x + 14, y + h - 64, w - 28, 48, '다음', next, { primary: true });
   }
   function endView(W, H) {
@@ -94906,7 +94947,9 @@ window.P2_ART = {
     yy += 12;
     const rows = [['빚 문서', (r.sheets != null ? r.sheets : P2.sheetN(S)) + '/' + P2.SHEETS.length + '장 · ' + U.num(r.paid || 0)], ['그중 기한에 저절로 산 몫', U.num(r.auto || 0)], ['깨끗한 돈', U.num(r.clean != null ? r.clean : P2.clean(S))], ['남은 자금', U.num(r.cash || 0)], ['장사 이익', U.num(r.profit || 0)], ['항해', (r.steps || 0) + '번'], ['신용 · 의심', r.credit + ' · ' + r.suspicion], ['함께한 사람', (r.people || 0) + '명'], ['끝난 곳', r.at ? pname(r.at) : '바다 위']];
     for (const kv of rows) { T(kv[0], x + (TY ? 16 : 14), yy, { color: C.INK2 }); T(kv[1], x + w - (TY ? 16 : 14), yy, { r: 'num', color: C.INK, align: 'right' }); yy += TY ? 24 : 21; }
-    btn(x + 14, y + h - 64, w - 28, 48, '처음부터 다시', newRun, { primary: true });
+    // [12-20 라] 전체 판: 「처음부터 다시」 대신 다음 걸음이 붙을 자리라는 한 줄(누를 곳 없음)
+    if (FLW()) { for (const l of wrap('여기까지가 지금 만든 데입니다.', w - 28)) { T(l, cx, y + h - 52, { color: C.INK2, align: 'center' }); } }
+    else btn(x + 14, y + h - 64, w - 28, 48, '처음부터 다시', newRun, { primary: true });
   }
 
   /* ---------- 떠오르는 숫자 · 알림 ---------- */
@@ -94931,6 +94974,7 @@ window.P2_ART = {
     const a0 = V.anim; if (V.S && a0 && !a0.rm && !a0.skip && (!a0.cd || a0.cd.st === 'on') && animF(a0) >= 1) snapBoard();
     U.begin(); U.frame(); G().clear(C.DARK); if (!V.S) return;
     animTick();
+    if (FLW() && FLW().frame()) return;   // [12-20 라] 전체 판: 장면 사슬을 여는 중(장사 끝 → 9월 5일)이면 이 프레임은 그리지 않는다
     if (V.drop && (V.scr !== 'city' || V.anim)) V.drop = null;   // 도시를 떠나면(건물 안 · 지도) 내려앉기는 끝
     if (V.S.phase === 'end') { if (V.scr !== 'end') V.msg = ''; V.scr = 'end'; }
     if (V.scr === 'end') endView(W, H);
@@ -132674,10 +132718,14 @@ window.P2_ART = {
     if (/^inn[1-4]$/.test(id)) c.innWater = ST.innWater || 0;
     if (id === 'sep3') c.grace = ['m1', 'm2'];
   }
+  // [12-20 라] 전체 판(p2_flow.js)이 같은 고름 넘기기 · 갈래 · 사이 카드를 쓴다(새 판 · 저장은 그쪽 것)
+  ST.playApply = apply; ST.playCollect = collect; ST.playResolve = resolve;
 
   /* ---------------------------------------------------------------- 사이 카드(검은 바탕 + 해 · 곳 · 작은 「목록으로」) */
   const CARD_MS = 2600;
-  function card(lines, fast) {
+  // [12-20 라] o.noList = 「목록으로」 단추 없이(전체 판 p2_flow.js — 목록이 없다). 없으면 전과 같다
+  function card(lines, fast, o) {
+    const noList = !!(o && o.noList);
     return new Promise(res => {
       const g = G(), t0 = MC.time.real; let done = false;
       const fin = v => { if (done) return; done = true; clearTimeout(tm); MC.scene.remove(sc); res(v); };
@@ -132687,13 +132735,14 @@ window.P2_ART = {
         g.clear('#000000');
         const n = lines.length, y0 = Math.round(g.H * 0.42) - (n - 1) * 10;
         lines.forEach((s, i) => MC.text.draw(s, g.W >> 1, y0 + i * 20, { align: 'center', color: i === n - 1 ? '#f0ece0' : '#b8b0a0' }));
+        if (noList) return;
         const b = bx(); g.rect(b.x, b.y, b.w, b.h, '#4a4c58'); g.rect(b.x + 1, b.y + 1, b.w - 2, b.h - 2, '#101116');
         MC.text.draw('목록으로', g.W >> 1, b.y + 4, { align: 'center', color: '#a8a498', font: 'small' });
       };
       sc.onInput = ev => {
         if (ev.type !== 'tap') return true;
         const b = bx();
-        if (ev.x != null && ev.x >= b.x - 10 && ev.x <= b.x + b.w + 10 && ev.y >= b.y - 10 && ev.y <= b.y + b.h + 10) { fin('exit'); return true; }
+        if (!noList && ev.x != null && ev.x >= b.x - 10 && ev.x <= b.x + b.w + 10 && ev.y >= b.y - 10 && ev.y <= b.y + b.h + 10) { fin('exit'); return true; }
         if (MC.time.real - t0 > 350) fin('next');
         return true;
       };
@@ -132704,6 +132753,7 @@ window.P2_ART = {
       const tm = setTimeout(() => fin('next'), fast ? 300 : CARD_MS);
     }).then(v => { ST.playCardNow = null; return v; });
   }
+  ST.playCard = card;
 
   /* ---------------------------------------------------------------- 실행 */
   const PL = ST.playAll = { running: false, fast: false, fastMs: 1200, skipped: false, cur: null, log: [], cards: [] };
@@ -132802,6 +132852,215 @@ window.P2_ART = {
 })(window.MC);
 
 </script>
+<script>/* ==== monte2/src/p2_flow.js ==== */
+// p2_flow.js (v1 12-20 라) — 「전체 판」: 교역 판(지도 · 배 · 장사)과 이야기 장면을 한 판으로 잇는 계기 장치.
+//   들어가는 길: 주소 ?full=1(저장이 있으면 이어서, 없으면 새 판) · ?full=new(새 판). 이 인자가 없으면 이 파일은 아무것도 하지 않는다
+//     (인자 없는 교역 판 · ?play= · ?scene=는 전과 똑같다 — p2_main.js가 ?full일 때만 FL.start를 부른다).
+//   부르는 곳: p2_main.js(FL.start) · p2v_scenes.js(FL.intro — 지도 걸음 표시 · FL.walkDone — 걸음 끝 · FL.arrived — 장사 중 닿음 · FL.frame — 매 장면 그리기 · FL.hideSceneBtn)
+//
+// ■ 흐름표 FL.table 쓰는 법(다음 걸음이 2막 줄을 더할 때 — 배열 끝에 줄을 더하기만 하면 된다)
+//   한 줄 = { k, on, act, after, to | at, when, ids, y, tag, card, then }
+//     k     = 줄 이름(저장의 F.done에 남는다 — 한 번 끝난 줄은 다시 뜨지 않는다)
+//     on    = 'start'  새 판을 열자마자(지도 없이 곧장 사슬)
+//             'walk'   지도 걸음: 장사가 열리기 전, 지도에서 to 한 곳만 빛나고 눌린다. 누르면 배(뭍길이면 마차)가 움직인 뒤 사슬. 날은 흐르지 않는다
+//             'arrive' 장사 중 교역 이동으로 at에 닿았을 때(when(S, F)가 참일 때만)
+//             'end'    장사가 끝났을 때(교역 판 S.phase === 'end')
+//     act   = 막 번호(F.act와 같을 때만. 지금은 1뿐 — 걸음 ②가 F.act를 바꾼다)
+//     after = 먼저 끝나 있어야 하는 줄 이름들
+//     ids   = 장면 사슬(배열 또는 배열을 돌려주는 함수 — 없는 장면은 거른다). 한 장면이 끝날 때마다 F.seen에 적는다(자리 번호가 아니라 본 장면 모음)
+//     y · tag · card = 화면 글을 새로 쓰지 않으려고 이야기 이어 하기의 묶음 표(ST.playGroups)의 열쇠를 적는다:
+//             y = 지도 걸음 동안 위 띠에 보일 해(그 묶음의 y) · tag = 지도 표지 위에 세울 이름표(그 묶음의 p) · card = 사슬 앞 사이 카드([y, p])
+//     then  = 사슬이 끝난 뒤 할 일: 'open'(장사를 연다) · 'final'(끝 화면)
+//   2막 줄 예(걸음 ④): { k: 'ber', on: 'arrive', act: 2, at: 'nim', after: ['sep'], when: (S, F) => S.T <= 8, ids: () => ST.orderBer }
+//   같은 계기에 둘이 맞으면 표의 앞 줄이 먼저다.
+//
+// ■ 저장: 열쇠 하나 mc34p2v1.full(?debug=1&sk=이름이면 꼬리 .이름) = { v: 1, t, S: 교역 판 상태, F: 흐름 상태 }
+//     F = { act, open: 장사가 열렸나, done: [끝난 줄], seen: [본 장면], c: { 장면에서 넘어온 고름 — p2_story_play.js apply · collect와 같은 그릇 }, cur: 하던 줄(사슬 가운데서 닫으면 그 줄을 이어서) }
+//   옛 열쇠(mc34p2v1.g4 · mc34p2v1.story)는 읽지도 쓰지도 않는다 — 전체 판 동안 P2.save는 이 열쇠에 쓴다. 1부 저장(mc34.*) 격리는 ST.play가 전과 같이 한다.
+//
+// ■ 장면을 열고 닫는 길: ST.play(id, { chain: true, seamOut }) — 이야기 이어 하기(p2_story_play.js run)와 같은 차례(고름 넣기 ST.playApply → 장면 → 고름 싣기 ST.playCollect).
+//   사슬이 끝나면 교역 화면(P2.root)을 다시 올린다(지도 걸음 중이면 지도, 장사 중이면 도시, 끝이면 끝 화면).
+//   교역 결과는 9월 5일 장면이 읽는 값(ST.sepEnd · ST.sepGrace — p2_story_kit11.js endInfo)으로 넘긴다.
+// 디버그(?debug=1)에서만: FL.fast(true) — 장면마다 잠깐 열고 넘김(사이 이음매 · 지도 걸음은 제 속도) · FL.state() — 요약
+// 그림을 새로 그리지 않는다(이 파일에는 그리기 호출이 없다 — 지도 · 표지 · 빛은 p2v_scenes.js 것을 그대로 쓴다).
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2.story;
+  const qs = (() => { try { return new URLSearchParams(location.search); } catch (_) { return new URLSearchParams(''); } })();
+  const DEBUG = (() => { const d = qs.get('debug'); return !!d && d !== '0'; })();
+  const KEY = 'mc34p2v1.full' + (() => { try { const m = /[?&]debug=1/.test(location.search) && /[?&]sk=(\w{1,16})/.exec(location.search); return m ? '.' + m[1] : ''; } catch (_) { return ''; } })();
+  const OPEN_AT = 'mar', OPEN_DAY = 4;   // 장사가 열리는 곳 · 날(4 = 6월 5일 — 모렐 상회 장면의 날짜. 교역 판의 날 0은 6월 1일)
+  const V = () => P2.view;
+  const cg = () => P2.countGroup(V().S);
+
+  const FL = P2.flow = { on: false, busy: false, fast: false, fastMs: 1200, log: [], cur: null, F: null, key: KEY };
+
+  /* ---------------------------------------------------------------- 흐름표(1막까지) */
+  FL.table = [
+    { k: 'pro', on: 'start', act: 1, ids: () => ST.order, card: 'pro' },
+    { k: 'a1liv', on: 'walk', act: 1, after: ['pro'], to: 'liv', y: 'a1', ids: ['diamonds', 'jacopo'] },
+    { k: 'a1gen', on: 'walk', act: 1, after: ['a1liv'], to: 'gen', y: 'a1', ids: ['yacht', 'news'] },
+    { k: 'a1mar', on: 'walk', act: 1, after: ['a1gen'], to: 'mar', y: 'a1', ids: ['landing', 'father', 'catalan'] },
+    { k: 'inn', on: 'walk', act: 1, after: ['a1mar'], to: 'bea', y: 'inn', tag: 'inn', ids: () => ST.orderInn },   // 퐁뒤가르 여관은 보케르 뭍길 위(지도에는 보케르 표지 위 이름표)
+    { k: 'regmor', on: 'walk', act: 1, after: ['inn'], to: 'mar', y: 'reg', ids: () => ST.orderReg.concat(['mor1', 'mor2']), then: 'open' },
+    { k: 'fair', on: 'arrive', act: 1, after: ['regmor'], at: 'bea', when: S => P2.isFair(S.turn), ids: ['fair'] },
+    { k: 'sep', on: 'end', act: 1, after: ['regmor'], ids: () => ST.orderSep, card: 'sep', then: 'final' }
+  ];
+  const GRP = k => (ST.playGroups || []).find(g => g.k === k) || {};
+  const idsOf = row => (typeof row.ids === 'function' ? row.ids() : row.ids || []).filter(id => ST.scenes[id]);
+  const isDone = k => FL.F.done.indexOf(k) >= 0;
+  const ready = row => !isDone(row.k) && (row.act == null || row.act === FL.F.act) && (row.after || []).every(isDone);
+  const rowOf = k => FL.table.find(r => r.k === k) || null;
+  const graceOf = S => { const g = (S && S.story && S.story.grace) || {}; return ['m1', 'm2'].filter(k => g[k]); };
+
+  /* ---------------------------------------------------------------- 저장 */
+  const freshF = () => ({ act: 1, open: false, done: [], seen: [], c: {}, cur: null });
+  FL.save = function () { if (!FL.on || !V() || !V().S) return; try { localStorage.setItem(KEY, JSON.stringify({ v: 1, t: Date.now(), S: V().S, F: FL.F })); } catch (_) {} };
+  function load() {
+    try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!o || o.v !== 1 || !o.S || o.S.v !== 5 || !o.F || !Array.isArray(o.F.done) || !Array.isArray(o.F.seen)) return null;
+      o.F.c = o.F.c || {}; if (o.F.act == null) o.F.act = 1; if (o.S.dock == null) o.S.dock = {}; if (o.S.via === undefined) o.S.via = null; return o; } catch (_) { return null; }
+  }
+  FL.clear = () => { try { localStorage.removeItem(KEY); } catch (_) {} };
+  function newRun() {
+    const S = P2.newGame(Date.now() >>> 0, P2.seenLoad());   // 교역 새 판과 같은 판(난수 차례도 같다) — 배만 몬테크리스토 섬에 둔다(서막이 거기서 끝난다)
+    const g = P2.countGroup(S); g.at = 'mc'; g.dest = null;
+    return { S, F: freshF() };
+  }
+
+  /* ---------------------------------------------------------------- 시작(p2_main.js) */
+  // mode 'new' = 새 판 · 'cont' = 이어서(저장이 없으면 새 판). root() = 교역 화면을 올린다
+  FL.start = function (mode, root) {
+    FL.on = true; FL.root = root;
+    P2.save = () => FL.save();                                   // 교역 화면이 부르는 저장(사고팔기 · 닿음)이 옛 열쇠 g4 대신 이 열쇠로
+    P2.clearSave = () => {};                                     // 옛 열쇠를 지우는 길도 막는다(전체 판엔 「처음부터 다시」 단추가 없다)
+    let o = mode === 'new' ? null : load();
+    if (!o) o = newRun();
+    FL.F = o.F; V().S = o.S; V().sel = null; V().anim = null; V().bld = null;
+    FL.save();
+    return FL.resume();
+  };
+  // 저장된 자리에서 할 일을 고른다: 하던 사슬 → 새 판 첫 사슬 → 장사 끝 사슬 → 화면(지도 걸음 · 도시 · 끝)
+  FL.resume = function () {
+    const S = V().S, F = FL.F;
+    if (F.cur && rowOf(F.cur) && !isDone(F.cur)) return runRow(rowOf(F.cur));
+    const st = FL.table.find(r => r.on === 'start' && ready(r)); if (st) return runRow(st);
+    if (F.open && S.phase === 'end') { const er = FL.table.find(r => r.on === 'end' && ready(r)); if (er) return runRow(er); }
+    showRoot();
+    return Promise.resolve(true);
+  };
+  function scrNow() { const S = V().S; if (!FL.F.open) return 'map'; if (S.phase === 'end') return 'end'; return 'city'; }
+  function showRoot() {
+    const v = V(); v.scr = scrNow(); v.sel = null; v.anim = null; v.bld = null; v.iris = null;
+    if (v.scr === 'end' && isDone('sep')) v.endNext = v.S.seed;   // 9월 5일 장면이 결말 첫 화면(같은 글)을 이미 보였다 — 끝 화면은 숫자 표부터
+    try { if (ST.blackOff) ST.blackOff(); MC.scene.clear(); } catch (_) {}
+    if (FL.root) FL.root();
+    try { MC.fx.fade(1, 0); MC.fx.fade(0, 400); } catch (_) {}
+  }
+
+  /* ---------------------------------------------------------------- 지도 걸음(p2v_scenes.js가 읽는다) */
+  // 장사가 열리기 전이면 { to, land, y, tag, k } — 지도에서 빛나는 한 곳. 장사가 열렸으면 null
+  FL.intro = function () {
+    if (!FL.on || !FL.F || FL.F.open) return null;
+    const row = FL.table.find(r => r.on === 'walk' && ready(r)); if (!row) return null;
+    const g = cg(); if (!g) return null;
+    return { k: row.k, to: row.to, land: P2.routeKind(g.at, row.to) === 'land', y: row.y ? GRP(row.y).y || '' : '', tag: row.tag ? GRP(row.tag).p || '' : '' };
+  };
+  // 지도 걸음의 움직임이 끝났다(배가 to에 닿음 — 날은 흐르지 않는다): 잠깐 그 자리를 보인 뒤 사슬
+  FL.walkDone = function (to) {
+    const I = FL.intro(); if (!I || I.to !== to || FL.busy) return false;
+    const g = cg(); g.at = to; g.dest = null; g.veh = P2.PORTS[to].kind === 'land' ? 'wagon' : 'boat';
+    FL.busy = true; FL.save();
+    setTimeout(() => { FL.busy = false; runRow(rowOf(I.k)); }, 650);
+    return true;
+  };
+  // 장사 중 교역 이동으로 pt에 닿았다(p2v_scenes.js landed). 맞는 줄이 있으면 사슬을 열고 true
+  FL.arrived = function (pt) {
+    if (!FL.on || !FL.F || !FL.F.open || FL.busy) return false;
+    const S = V().S; if (S.phase === 'end') return false;
+    const row = FL.table.find(r => r.on === 'arrive' && ready(r) && r.at === pt && (!r.when || r.when(S, FL.F))); if (!row) return false;
+    FL.busy = true; setTimeout(() => { FL.busy = false; runRow(row); }, 500);
+    return true;
+  };
+  // 매 프레임(p2v_scenes.js drawAll): 장사가 끝났으면 끝 사슬. 사슬을 열거나 여는 중이면 true(그 프레임은 교역 화면을 그리지 않는다)
+  FL.frame = function () {
+    if (!FL.on || !FL.F) return false;
+    if (FL.busy || FL.running) return FL.running || FL.busy === 'run';
+    const S = V().S, v = V();
+    if (FL.F.open && S.phase === 'end' && !v.anim && !v.fightAsk) {
+      const row = FL.table.find(r => r.on === 'end' && ready(r));
+      if (row) { FL.busy = 'run'; setTimeout(() => { FL.busy = false; runRow(row); }, 0); return true; }
+    }
+    return false;
+  };
+  FL.hideSceneBtn = () => FL.on && !DEBUG;
+
+  /* ---------------------------------------------------------------- 사슬 */
+  function fastWatch(id) {
+    const iv = setInterval(() => {
+      const R = ST.active;
+      if (!FL.running || !FL.fast || !FL.cur || FL.cur.id !== id) { clearInterval(iv); return; }
+      if (R && R.running && R.done && performance.now() - R.t0 > FL.fastMs) { clearInterval(iv); FL.skipped = true; R.done(); }
+    }, 100);
+  }
+  async function runRow(row) {
+    if (!row || FL.running || ST.active) return false;
+    const F = FL.F, S = V().S, list = idsOf(row);
+    FL.running = true; F.cur = row.k; FL.save();
+    const sep = row.on === 'end';
+    if (sep) { ST.sepEnd = (S.result && S.result.end) || null; ST.sepGrace = graceOf(S); }   // 9월 5일 장면이 읽는 교역 결과(결말 갈래 · 은혜 줄)
+    try {
+      try { MC.scene.remove(P2.root); } catch (_) {}
+      if (row.card && ST.playCard && list.length && F.seen.indexOf(list[0]) < 0) {   // 사슬 첫 장면 앞에서만(가운데서 이어 하면 카드 없이)
+        const gc = GRP(row.card), lines = [gc.y, gc.p].filter(Boolean);
+        if (lines.length) { FL.cards = (FL.cards || []).concat([lines]); await ST.playCard(lines, FL.fast, { noList: true }); }
+      }
+      let first = true;
+      for (let i = 0; i < list.length; i++) {
+        const slot = list[i]; if (F.seen.indexOf(slot) >= 0) continue;
+        const id = ST.playResolve ? ST.playResolve(slot, F.c) : slot, def = ST.scenes[id]; if (!def) { F.seen.push(slot); continue; }
+        let j = i + 1; while (j < list.length && F.seen.indexOf(list[j]) >= 0) j++;
+        const nid = j < list.length ? (ST.playResolve ? ST.playResolve(list[j], F.c) : list[j]) : null, nx = nid ? ST.scenes[nid] : null;
+        const undo = ST.playApply ? ST.playApply(id, F.c) : () => {};
+        ST.seam = !first && !!def.seamIn; ST.seqNext = nid;
+        FL.cur = { k: row.k, id }; FL.skipped = false;
+        if (FL.fast) fastWatch(id);
+        let R = null;
+        try { R = await ST.play(id, { chain: true, seamOut: !!(nx && nx.seamIn) }); }
+        finally { ST.seam = false; ST.seqNext = null; undo(); FL.cur = null; }
+        first = false;
+        if (!R || R === true) { FL.log.push({ k: row.k, id, err: 'play refused' }); break; }
+        FL.log.push({ k: row.k, id, ms: Math.round(R.ms), boxes: R.boxes, skipped: !!FL.skipped, err: R.err || null });
+        if (!FL.skipped && ST.playCollect) ST.playCollect(id, R, F.c);
+        if (id === 'sep3') F.c.grace = graceOf(S);                  // 이어 하기 판의 기본(은혜 둘) 대신 교역 판에서 고른 은혜 — 뒤 장면(모렐 집)이 읽는다
+        F.seen.push(slot); FL.save();
+        if (nx && nx.seamIn) continue;
+        try { MC.fx.fade(1, 0); } catch (_) {}
+        await MC.core.waitReal(FL.fast ? 60 : 400);
+      }
+      if (idsOf(row).every(id => F.seen.indexOf(id) >= 0)) {
+        F.done.push(row.k); F.cur = null;
+        if (row.then === 'open') openTrade();
+      }
+    } catch (e) { MC.core.error(e, 'p2.flow'); }
+    finally { if (sep) { ST.sepEnd = null; ST.sepGrace = null; } FL.running = false; }
+    FL.save();
+    showRoot();
+    return true;
+  }
+  // 장사를 연다: 상단을 마르세유(모렐 상회 장면의 곳)에 두고 6월 5일부터 날이 흐른다. 교역 규칙 · 숫자는 손대지 않는다
+  function openTrade() {
+    const S = V().S, g = cg(); FL.F.open = true;
+    g.at = OPEN_AT; g.dest = null; g.veh = 'boat'; S.via = null; S.phase = 'arrive';
+    S.day = Math.max(S.day || 0, OPEN_DAY);
+    if (P2.learnHere) P2.learnHere(S);
+  }
+
+  if (DEBUG) {
+    FL.fastOn = on => { FL.fast = on !== false; return FL.fast; };
+    FL.state = () => { const F = FL.F || {}, S = V() && V().S, g = S && P2.countGroup(S); return { on: FL.on, act: F.act, open: F.open, done: (F.done || []).slice(), seen: (F.seen || []).length, cur: F.cur, running: !!FL.running, at: g && g.at, day: S && S.day, turn: S && S.turn, phase: S && S.phase, scr: V() && V().scr, intro: FL.intro(), c: Object.assign({}, F.c || {}) }; };
+  }
+})(window.MC);
+
+</script>
 <script>/* ==== monte2/src/p2_main.js ==== */
 // p2_main.js (v1 12-01) — 2부 연습판 v1 시작: 1부 화면을 걷어 내고 v1 화면(p2v_scenes)을 올린다. 저장은 v1 전용 키(mc34p2v1.game — 판 0 저장과 섞이지 않는다)
 (function (MC) { 'use strict';
@@ -132809,6 +133068,16 @@ window.P2_ART = {
   P2.start = function () {
     try { if (MC.music && MC.music.stop) MC.music.stop(); } catch (_) {}
     try { MC.scene.clear(); } catch (e) { console.warn('[p2] clear', e); }
+    // [12-20 라] 주소 ?full=1(이어서 · 없으면 새 판) · ?full=new(새 판): 교역 + 이야기 「전체 판」(p2_flow.js — 저장 열쇠 mc34p2v1.full 하나, 옛 열쇠 g4 · story는 읽지도 쓰지도 않는다).
+    //   인자가 없거나 ?full=0이면 아래 옛 길 그대로
+    let full = null; try { full = new URLSearchParams(location.search).get('full'); } catch (_) {}
+    if (full && full !== '0' && P2.flow && P2.flow.start) {
+      window.P2 = P2;
+      const rootF = () => { MC.scene.push(P2.root); try { MC.gfx.landCheck(); } catch (_) {} };
+      const goF = () => { if (goF.done) return; goF.done = true; P2.flow.start(full === 'new' ? 'new' : 'cont', rootF); };
+      (P2.ui.fontsReady || Promise.resolve()).then(goF, goF);
+      return;
+    }
     let S = P2.load();
     if (!S) { S = P2.newGame(Date.now() >>> 0, P2.seenLoad()); if (P2.oldSave) S.log.unshift({ k: 'story', t: '교역 규칙이 바뀌어 처음부터 시작한다. 옛 판은 이어 할 수 없다.' }); P2.save(S); }
     P2.view.S = S;
