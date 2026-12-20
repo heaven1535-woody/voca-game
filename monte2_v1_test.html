@@ -92270,7 +92270,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-21 사 (새 그림 쉰셋)';
+  P2.BUILD = '연습판 v1 · 12-21 아 (조작 손질)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -95934,6 +95934,7 @@ window.P2_ART = {
         fin('skip'); return true;
       };
       sc.onBack = () => fin('skip');
+      a.skip = () => fin('skip'); a.look = () => { if (sc.t >= 300) fin('look'); };   // look: 금빛 반짝임(머리 위)을 누른 것 — 아래 대상 칸 판정 밖이라도                                             // [12-21 아] 「다음 ▸」 단추(p2_story_guide.js)가 부른다 — 선택 살핌은 그 단추로만 넘어간다
       MC.scene.push(sc);
     });
   }
@@ -96707,10 +96708,14 @@ window.P2_ART = {
     const s4 = MC.ch1 && MC.ch1.s4u, g = G();
     if (!s4 || !A.on || !img(a.key) || (a.key2 && !img(a.key2))) return Promise.resolve({ ok: false, art: false });
     const MS = a.ms || 2500, BL = !!a.black;
+    // [12-21 아] tap: 대사 · 누름 없이 시간으로만 지나가던 컷을 누를 때까지 세운다(ms 뒤 오른쪽 아래 넘김 표시 · 30초 손이 없으면 저절로).
+    //   빠른 넘김(FL.fast · ?play=1 빠른 판) · 장면 봇(window.__bot)은 예전처럼 ms 뒤 지나간다
+    const P2 = MC.p2, fastNow = () => !!((P2.flow && P2.flow.fast) || (ST.playAll && ST.playAll.fast) || window.__bot);
+    const TAPW = !!a.tap && !fastNow(); let tapped = false;
     return s4.mount({ name: 'p2_artcut', opaque: true, IN: a.IN != null ? a.IN : 500, OUT: BL ? 1 : (a.OUT != null ? a.OUT : 500),
       exit() { if (BL) { try { MC.fx.fade(1, 0); } catch (_) {} } },
-      update(sc) { if (sc.t >= MS) sc.end({ ok: true, art: true }); },
-      input() {},
+      update(sc) { if (sc.t >= MS && (!TAPW || tapped || sc.t >= MS + 30000 || fastNow())) sc.end({ ok: true, art: true }); },
+      input(sc, ev) { if (TAPW && ev && ev.type === 'tap' && sc.t >= Math.min(MS, 900)) tapped = true; },
       render(sc) {
         const t = sc.t, ph = a.push ? Math.round(g.H * a.push) : 0;
         let rect = ph ? [0, -Math.round(ph * easeA(clampA(t / MS, 0, 1))), g.W, g.H + ph] : null;
@@ -96721,6 +96726,7 @@ window.P2_ART = {
         if (!F) { g.clear('#000000'); return; }
         if (a.key2 && lv > 0) F.layer(A.mix(a.key2, lv), 0, 0);
         F.top();
+        if (TAPW && !tapped && t >= MS && MC.ui && MC.ui.nextMark) MC.ui.nextMark(g.W - 16, g.H - 18 - ((g.safe && g.safe.bottom) || 0));   // 대사 창과 같은 넘김 표시
         if (BL && t > MS - 600) g.ditherFill('#000000', Math.round(clampA((t - (MS - 600)) / 600, 0, 1) * 16));
       }
     });
@@ -116899,7 +116905,7 @@ window.P2_ART = {
   /* ---------- 빛 ---------- */
   const lightOf = (grade, vig, light, tone) => [ { "op": "p2act", "do": [ { "tone": tone || null } ] }, Object.assign({ "op": "grade", "ms": 0 }, grade), { "op": "vignette", "a": vig, "ms": 0 }, Object.assign({ "op": "light", "ms": 0 }, light) ];
   const STREETL = lightOf({ "sat": 0.95, "tint": "#ffd49a", "ta": 0.16 }, 0.2, { "dark": 0 });                                 // ① 늦은 오후 — 좁은 길에 비스듬한 볕
-  const WALLL = lightOf({ "sat": 1.05, "tint": "#ff8a48", "ta": 0.34 }, 0.32, { "dark": 0.1 }, 'dusk');                               // ① 해 질 녘 — 해가 담 위에 걸림
+  const WALLL = lightOf({ "sat": 1.1, "tint": "#ff6a34", "ta": 0.34 }, 0.32, { "dark": 0.14, "r": 60, "at": "stone", "color": "#ff9a50", "flicker": false }, 'dusk');   // ① 해 질 녘 — 해가 담 위에 걸림 · [12-21 아] 돌을 세운 뒤의 노을빛(SUNSET · 돌 빛)을 맵이 처음 보일 때부터(컷 cemetery_wall과 같은 때)
   const SUNSET = { "sat": 1.1, "tint": "#ff6a34", "ta": 0.34 };                                                               //   박 3 끝 — 지는 해
   const ROADL = lightOf({ "sat": 0.95, "tint": "#e06a38", "ta": 0.3 }, 0.24, { "dark": 0.08 }, 'dusk');                      // ② 박 1 해 질 녘 — 여관 덧문에 붉은 볕
   const BANKL = lightOf({ "sat": 0.55, "tint": "#34426e", "ta": 0.42 }, 0.42, { "dark": 0.86, "r": 34, "at": "lamp", "color": "#ffc070", "flicker": true, "post": false }, 'night');   // ② 박 2 달 없는 밤 — 등불 하나
@@ -116959,7 +116965,7 @@ window.P2_ART = {
         "objects": [
           O_('foot', 3, 4, null, { "w": 5, "solid": false, "event": C('foot') }),                    // [살핌: 담 밑] 풀만(돌 하나 서 있지 않다)
           O_('stone', 5, 5, sp('ob_stone_lid', 'ob_flagstone'), { "solid": false, "z": -1 }),         // 담 밑의 납작한 돌(1부 돌 뚜껑 그림)
-          NPC('bert', 6, 7, 'left', BERT, { "solid": false }),
+          NPC('bert', 7, 7, 'left', BERT, { "solid": false }),                                         // [12-21 아] 6 → 7: 주인공(4,8)과 두 칸 떨어져 섬(붙어 서서 누가 움직이는지 헷갈림)
           NPC('grave', 9, 6, 'left', { "sprite": GRAVE }, { "solid": false })
         ]
       }),
@@ -117048,7 +117054,7 @@ window.P2_ART = {
         ZOOM(2, [ 5.5, 4.5 ], 800), SFX("_leaves", 0.05, 0.9), W(700), SFX("wind_gust", 0.04, 0.9), W(900),
         ZOOM(1, null, 600),
         // > 베르투치오가 무릎을 꿇는다. 칼을 꺼내 담 밑의 납작한 돌 하나를 집는다(꿇은 그림 없음 — 다가섬 · 옷 소리 · 돌 소리)
-        MOVE('bert', 'U L', 420), FACE('bert', 'up'), SFX("cloth_slip", 0.06, 0.8), W(300), JUMP('bert', 1, 160), W(300),
+        MOVE('bert', 'U L L', 420), FACE('bert', 'up'), SFX("cloth_slip", 0.06, 0.8), W(300), JUMP('bert', 1, 160), W(300),
         SFX("swing", 0.03, 1.6), W(400), SFX("stone_lift", 0.07, 1.2), W(500),
         { "op": "p2drag18", "target": "stone", "n": 1, "dir": "right", "sfx": "knife_carve", "gain": 0.12, "last": [ [ "chisel_slip", 0.05, 1.4 ] ], "lastAt": 300, "t": "끌어서 돌에 새긴다" },   // [조작: 돌에 새긴다 — 끌기 한 번] → 칼끝이 돌을 긁는 소리
         SET('p2bt.carved'),
@@ -118670,9 +118676,9 @@ window.P2_ART = {
 
   /* ---------- 빛 ---------- */
   const lightOf = (grade, vig, light, tone) => [ { "op": "p2act", "do": [ { "tone": tone || null } ] }, Object.assign({ "op": "grade", "ms": 0 }, grade), { "op": "vignette", "a": vig, "ms": 0 }, Object.assign({ "op": "light", "ms": 0 }, light) ];
-  const CAVEL = lightOf({ "sat": 0.7, "tint": "#ff9a50", "ta": 0.16 }, 0.5, { "dark": 0.62, "r": 70, "at": "torch", "color": "#ffb060", "flicker": true, "post": false }, 'dusk');   // ① 큰 방 — 횃불
-  const LAMP1 = { "dark": 0.66, "r": 48, "at": "lamp", "color": "#ffc070", "flicker": true, "post": false };                                                                 // ① 안쪽 굴 — 기름 등잔 하나
-  const LAMPDOWN = { "dark": 0.6, "r": 40, "at": "sand", "color": "#ffc878", "flicker": true, "post": false };                                                                // 등잔을 모래 가까이
+  const CAVEL = lightOf({ "sat": 0.7, "tint": "#ff9a50", "ta": 0.16 }, 0.42, { "dark": 0.48, "r": 80, "at": "torch", "color": "#ffb060", "flicker": true, "post": false }, 'dusk');   // ① 큰 방 — 횃불
+  const LAMP1 = { "dark": 0.5, "r": 60, "at": "lamp", "color": "#ffc070", "flicker": true, "post": false };                                                                 // ① 안쪽 굴 — 기름 등잔 하나
+  const LAMPDOWN = { "dark": 0.55, "r": 44, "at": "sand", "color": "#ffc878", "flicker": true, "post": false };                                                                // 등잔을 모래 가까이
   const LIBL = lightOf({ "sat": 0.85, "tint": "#e8f0ff", "ta": 0.08 }, 0.42, { "dark": 0.5, "r": 54, "at": "table", "color": "#fff2d0", "flicker": false, "post": false });   // ② 바위 틈 낮빛 한 줄 — 탁자 위
   const SUNL = lightOf({ "sat": 1.0, "tint": "#ff8a4a", "ta": 0.3 }, 0.22, { "dark": 0.04 }, 'dusk');                                                                     // ③ 해가 수평선에 닿음 — 물이 붉다
   const GREYG = { "sat": 0.5, "tint": "#7a8496", "ta": 0.32 };                                                                                                            // ③ 해가 넘어감 — 잿빛
@@ -118758,7 +118764,7 @@ window.P2_ART = {
         GOTO('player', [ 5, 6 ], 'up', true), ...STEPS(8, 0.04, 0.85, 400), W(300),
         BGM(null, 2000), AIR({ "kind": "inner" }),                                // 안쪽 굴에 들면 곡이 빠지고 구즐라만
         GOTO('player', [ 4, 3 ], 'right'), W(300), CUT('cut_a2_sand_cave', 3000),   // [12-21 나] 받은 그림 c12_01 — 안쪽 작은 굴 · 기름 등잔 하나(들어선 때)
-        LIGHT(LAMP1, 900), W(900), CUTW('cut_a2_haydee_gusle', 2800),   // [12-21 나] 띠 c12_02 g2 — 모래 위에 앉아 구즐라를 세운 하이데                                                // > 안쪽 굴. 하이데가 모래 위에 앉아 무릎에 작은 구즐라를 세웠다. 곁에 풀린 보따리(구즐라 그림 없음 — 소리)
+        LIGHT(LAMP1, 900), W(900), Object.assign(CUTW('cut_a2_haydee_gusle', 2800), { "tap": true }),   // [12-21 아] tap — 누를 때까지 떠 있음(대사 없이 지나가 사람은 못 봄)   // [12-21 나] 띠 c12_02 g2 — 모래 위에 앉아 구즐라를 세운 하이데                                                // > 안쪽 굴. 하이데가 모래 위에 앉아 무릎에 작은 구즐라를 세웠다. 곁에 풀린 보따리(구즐라 그림 없음 — 소리)
         SET('p2hp.o1w'), GLOW('bundle'),
         TAP('bundle', 6000, 'p2hp_o1'),                                           // [살핌(선택): 풀린 보따리] — 누르지 않으면 넘어간다
         SET('p2hp.o1d'), GLOWOFF('bundle'),
@@ -118775,7 +118781,7 @@ window.P2_ART = {
         BEAT(2),
         SET('p2hp.s1'), GLOW('haydee'), TAP('haydee'), GLOWOFF('haydee'),        // [조작: 듣는다 — 누르면 하이데가 첫 마디를 탄다]
         SONG(1),
-        ZOOM(3, [ 5.5, 3.5 ], 600), W(300), SFX("_dirt", 0.04, 1.4), W(500), SFX("_dirt", 0.03, 1.6), W(300), SFX("_dirt", 0.025, 1.8), W(700), ZOOM(1, null, 500), CUTW('cut_a2_sand_map', 2600),   // → 큰 동그라미 · 작은 동그라미 · 네모 하나
+        ZOOM(3, [ 5.5, 3.5 ], 600), W(300), SFX("_dirt", 0.04, 1.4), W(500), SFX("_dirt", 0.03, 1.6), W(300), SFX("_dirt", 0.025, 1.8), W(700), ZOOM(1, null, 500), Object.assign(CUTW('cut_a2_sand_map', 2600), { "tap": true }),   // → 큰 동그라미 · 작은 동그라미 · 네모 하나
         HAY("호수 가운데 섬,\n물가에 정자가 있었어요."),
         CLOSE,
         SET('p2hp.s2'), GLOW('haydee'), TAP('haydee'), GLOWOFF('haydee'),        // [조작: 듣는다 — 둘째 마디]
@@ -118799,8 +118805,8 @@ window.P2_ART = {
         HAY("얼굴도요.\n손만 생각나요."),
         CLOSE,
         SET('p2hp.l0'),
-        { "op": "p2hold19", "target": "lamp", "ms": 2400, "sfx": "cloth_slip", "end": [ "_crackle", 0.03, 1.2 ], "t": "누른 채 등잔을 낮춘다" },   // [조작: 등잔을 낮춘다 — 길게 누르기]
-        LIGHT(LAMPDOWN, 700), ZOOM(2, [ 5.5, 3.5 ], 700), W(2200),               // → 지워진 고리 자리 곁에 섬 · 정자 · 창이 남아 있다(그림 없음 — 모래에 빛)
+        GLOW('lamp'), Object.assign(TAP('lamp'), { "strict": true }), GLOWOFF('lamp'),   // strict — 대사 넘기던 누름이 이 자리를 건너뛰지 않게(등잔을 눌러야 · 30초 뒤 저절로)                              // [12-21 아] 조작: 등잔을 낮춘다 — 누름 한 번(옛: p2hold19 누른 채 2.4초). 12-16 규칙 — 절차 동작은 흐르는 연출로
+        SFX("cloth_slip", 0.05, 0.9), LIGHT(LAMPDOWN, 1800), ZOOM(2, [ 5.5, 3.5 ], 1400), W(1500), SFX("_crackle", 0.03, 1.2), W(1400),   // 불이 천천히 낮아진다              // → 지워진 고리 자리 곁에 섬 · 정자 · 창이 남아 있다(그림 없음 — 모래에 빛)
         LIGHT(LAMP1, 600), ZOOM(1, null, 500), W(400),                            // 떼면 등잔이 제자리로
         SET('p2hp.l1'),
         HAY("주인님은\n야니나에 가 보셨어요?"),
@@ -118810,7 +118816,7 @@ window.P2_ART = {
         SFX("clue", 0.3, 1.0), W(300),
         TIP("하이데의 노래를 들었다."), TIP("야니나 산길로 갈 수 있으면 그곳에 들를 까닭이 생긴다."),
         // 나가는 법: 백작이 등잔을 내려놓는다 → 본거지 화면
-        SFX("thud", 0.04, 1.3), LIGHT({ "dark": 0.72, "r": 40, "at": "lamp" }, 500), W(800),
+        SFX("thud", 0.04, 1.3), LIGHT({ "dark": 0.62, "r": 44, "at": "lamp" }, 500), W(800),
         ...OUT
       ],
       [C('bundle')]: [ END ],                                                     // 보따리(누르기는 기다림 틀이 받음)
@@ -120135,7 +120141,7 @@ window.P2_ART = {
       }),
       /* 콜로세움 안, 달밤 — 콜로세움 달밤 박 1 · 2 */
       "p2rm_colo": Object.assign({}, BASE, { "tileset": "town", "vignette": 0.4, "tiles": COLO,
-        "spawns": { "default": [8, 18, "up"] },
+        "spawns": { "default": [8, 15, "up"] },                                 // [12-21 아] 18 → 15: 360×660에서 첫 대사(「난 여기 있을게.」) 동안 주인공이 대사 창 밑에 가렸다
         "objects": [
           O_('pil', 5, 11, null, { "solid": false, "event": C('pil3') }),                                  // [걷기: 무너진 층계 아래 그늘의 기둥으로]
           O_('moon', 8, 3, null, { "solid": false, "event": C('moon3') }),                                 // [살핌(선택): 달] — 아치 사이
@@ -121400,7 +121406,7 @@ window.P2_ART = {
         SFX("bell", 0.03, 0.74), W(1400),
         AIR('carnival'), ...FEST(-6), ZOOM(2, [ 16, 7 ], 0), FADE(0, 900),
         SFX("cloth_slip", 0.07, 1.7), W(120), SFX("cloth_slip", 0.06, 1.5), W(140), SFX("cloth_slip", 0.06, 1.9), W(300),
-        CUT('cut_a3_corso_tall', 3200),                                           // [12-16 로] 코르소 → [12-17 마] 길을 따라 본 세로 판 c19_16B(화면을 채움 — 가로 판 cut_a3_corso 뺌)
+        Object.assign(CUT('cut_a3_corso_tall', 3200), { "tap": true }),          // [12-21 아] tap — 누를 때까지 떠 있음                                          // [12-16 로] 코르소 → [12-17 마] 길을 따라 본 세로 판 c19_16B(화면을 채움 — 가로 판 cut_a3_corso 뺌)
         /* ── 박 1 — 마차 위 ── 〈낯선 소동〉 > 마차가 줄지어 걷는 걸음으로 간다 */
         BEAT(1),
         ...PROC([ 'coach', 'bear', 'mk1', 'mk2', 'fr' ]), MOVE('player', 'L L', 700), W(300),
@@ -132215,7 +132221,7 @@ window.P2_ART = {
       free() { return null; },
       order: ['inner'],
       opt: id => (id === 'bundle' && F('p2hp.o1w') && !F('p2hp.o1d')) ? 1 : 0,
-      wait: { bundle: '풀린 보따리를 본다 · 누르면 넘어간다', haydee: '눌러서 듣는다' }
+      wait: { bundle: '풀린 보따리를 본다 · 누르면 넘어간다', haydee: '눌러서 듣는다', lamp: '눌러서 등잔을 낮춘다' }
     },
     // ② 서고의 물건 넷(등잔 · 책 · 지도 · 바위 틈 너머의 배) → 석판에 쓴다(끌기) → 탁자 위의 책 → 석판을 돌려놓는다
     hap2: {
@@ -132776,6 +132782,10 @@ window.P2_ART = {
     if (isHide(c.id)) c.strict = true;                                          // [12-10 바] 찾을 것: 다른 곳을 눌러도 넘어가지 않는다(p2_story.js stWaitTap strict)
     if (!opt && (c.ms == null || c.ms < 30000)) c.ms = 30000;
     const s = cur(), me = { id: c.id, opt, t0: now(), t: (s && s.wait && (typeof s.wait[c.id] === 'function' ? s.wait[c.id]() : s.wait[c.id])) || (opt ? '눈에 걸리는 것이 있다' : '빛나는 곳을 누른다') };
+    // [12-21 아] 선택 살핌(볼 대상이 있는 것)은 「다음 ▸」 단추로만 넘어간다 — 다른 곳을 누르면 넘어가지 않고 반짝임이 한 번 크게 깜빡인다 · 저절로 넘어가지 않는다.
+    //   「기다린다 · 누르면 넘어간다」처럼 대상 없는 기다림은 예전대로(아무 데나 누르면 · ms 뒤 저절로). 빠른 넘김(FL.fast · ?play=1 빠른 판)은 장면째 넘기므로 그대로 지나간다
+    me.c = c;
+    if (opt && !/^기다린다/.test(me.t)) { me.hold = true; me.miss0 = 0; me.t = me.t.replace(/ · 누르면 넘어간다$/, ''); c.strict = true; c.ms = 1e9; }
     GD.wait = me; GD.lastIn = now();
     return Promise.resolve(baseWait.call(this, c)).then(v => { if (GD.wait === me) GD.wait = null; return v; });
   };
@@ -132817,7 +132827,7 @@ window.P2_ART = {
     }
     if (GD.tapHintOn) { GD.tapHintOn = false; GD.tapHintDone = true; try { localStorage.setItem(TAP_KEY, '1'); } catch (_) {} }
     if (GD.stage) return { t: STAGE_TXT[GD.stage.k](GD.stage.c), kind: 'stage', pips: STAGE_PIPS[GD.stage.k] ? STAGE_PIPS[GD.stage.k](GD.stage.c) : null };
-    if (GD.wait) { const nx = GD.wait.opt && now() - GD.wait.t0 >= 5000; return { t: GD.wait.t, kind: 'wait', next: nx, target: GD.wait.id, opt: GD.wait.opt }; }
+    if (GD.wait) { const nx = GD.wait.opt && (GD.wait.hold || now() - GD.wait.t0 >= 5000); return { t: GD.wait.t, kind: 'wait', next: nx, target: GD.wait.id, opt: GD.wait.opt }; }
     if (fieldFree() && !(MC.fx.fadeLevel && MC.fx.fadeLevel() > 0.6)) {   // [12-10 가] 장면 끝 검정으로 가는 동안(조작은 풀렸지만 화면이 거의 검다)은 글을 띄우지 않는다
       const s = cur(), f = s && s.free && s.free(), gold = GD.gold.length > 0;
       let t = f ? f.t : (gold ? '빛나는 곳으로 간다' : '끌어서 걷는다');   // 장면 표에 없는 순간도 빈 채로 두지 않는다
@@ -132863,7 +132873,9 @@ window.P2_ART = {
     if (atTop || peopleUnder(top, h)) top = 8 + (g.safe ? g.safe.top : 0) + (GD.stage || now() - (GD.tagT || -1e9) < 250 ? 12 : 0);   // [12-10 가] 필드 위 「임시 그림」(kit3 소품)이 떠 있어도 그 밑으로
     const age = now() - (GD.capT || 0), a = hot ? 0.8 + 0.2 * Math.sin(now() * 0.008) : age < 4000 ? 1 : Math.max(0.55, 1 - (age - 4000) / 1500 * 0.45);
     x.save(); x.globalAlpha = a;
-    if (top > g.H / 2) {   // [12-13 마 메인] 아래쪽 안내 글 뒤가 밝은 땅(풀 · 모래)이면 흐려진 글이 안 읽힘 → 글 뒤가 밝을 때만 어두운 띠(0.9초마다 한 번 잼)
+    // [12-21 아] 위 · 아래 어디에 떠도 글 뒤에 반투명 어두운 띠(지도 그림 위 흰 글씨가 안 읽혔다 — brt1 주황 지붕 · crn1 돌길). 글꼴 · 크기는 그대로
+    x.globalAlpha = 0.6; g.rect(0, top - 5, g.W, h + 10, '#05060c'); x.globalAlpha = Math.max(a, 0.85);
+    if (false && top > g.H / 2) {   // [12-13 마 메인] 아래쪽 안내 글 뒤가 밝은 땅(풀 · 모래)이면 흐려진 글이 안 읽힘 → 글 뒤가 밝을 때만 어두운 띠(0.9초마다 한 번 잼)
       if (now() - (GD.capBandAt || -1e9) > 900) { GD.capBandAt = now(); try { const sc = x.canvas.width / g.W, d = x.getImageData(Math.round((g.W / 2 - 40) * sc), Math.round((top + 5) * sc), Math.max(1, Math.round(80 * sc)), 1).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; GD.capBand = s / (d.length / 4) > 70 ? 1 : 0; } catch (e) { GD.capBand = 0; } }
       if (GD.capBand) { x.globalAlpha = 0.55; g.rect(0, top - 6, g.W, h + 14, '#05060c'); x.globalAlpha = Math.max(a, 0.85); }
     }
@@ -132893,8 +132905,13 @@ window.P2_ART = {
       const sc = cur(), lift = (sc && sc.lift && sc.lift[id]) || 0;                 // [12-10 가] lift = 코드 소품이 칸보다 위로 크게 그려지는 것(둥근 바위) — 칸 수만큼 더 올림
       let cx = Math.round(r[0] + r[2] / 2), cy = Math.round(r[1] - 4 - (tall ? headUp(a, r[4]) : 0) - lift * r[4]);   // [12-10 가] 사람은 머리가 칸 위로 솟아 있어 그림 키만큼(1부 그림 크기로 잼) 올림
       if (tall && personAbove(a)) { cx = Math.round(r[0] + r[2] + 3); cy = Math.round(r[1] + 1); }   // [12-10 가] 바로 위 칸에 사람이 서 있으면(해넘이의 선원 밑 자코포) 위가 아니라 머리 오른쪽 옆에 — 위 사람을 가리키는 듯 읽히지 않게
-      if (offEdge(cx, r[1] + r[3] / 2)) continue;                              // [12-10 가] 화면 밖(짧은 폰에서 배 위의 자코포 등) — 가장자리 화살표만
-      glint(cx, cy, lost);                                                     // [12-09 마] 금빛 반짝임(장면에 녹는 표시)
+      if (offEdge(cx, r[1] + r[3] / 2)) {                                       // [12-10 가] 화면 밖(짧은 폰에서 배 위의 자코포 등) — 가장자리 화살표만
+        const g = G(), my = r[1] + r[3] / 2, ex = Math.max(10, Math.min(g.W - 10, cx)), ey = my > g.H / 2 ? g.H - 10 - (g.safe ? g.safe.bottom : 0) : 10 + (g.safe ? g.safe.top : 0);
+        GD.goldHit.push({ id, cx: ex, cy: ey, r: null, edge: true });          // [12-21 아] 가장자리 세모를 눌러도 그 반짝임 쪽으로 걸어간다(화면 밖이라 반짝임을 누를 수 없다 — crn1 「빛나는 곳으로」 17칸 위)
+        continue;
+      }
+      GD.goldHit.push({ id, cx, cy, r });                                      // [12-21 아] 누름 자리(반짝임 · 물건 칸) — onInput goldAt
+      glint(cx, cy, lost);                                                    // [12-09 마] 금빛 반짝임(장면에 녹는 표시)
       if (lost) tri(cx, cy - 16 + bob, 1.4);                                   // 한참 가만있을 때만 세모가 내려와 짚는다
     }
   }
@@ -132919,6 +132936,7 @@ window.P2_ART = {
   function drawGoldAt(at, lost) {                                              // [12-10 가] 물건 없는 칸(걸어 들어가면 열리는 트리거) 위의 금빛 반짝임
     const p = MC.field.tileToScreen(at[0], at[1]), q = MC.field.tileToScreen(at[0] + 1, at[1] + 1), cx = Math.round((p[0] + q[0]) / 2), cy = Math.round((p[1] + q[1]) / 2);
     const g = G(); if (cx < 0 || cy < 0 || cx > g.W || cy > g.H) return;
+    GD.goldHit.push({ at, cx, cy, r: [p[0], p[1], q[0] - p[0], q[1] - p[1]] });   // [12-21 아]
     glint(cx, cy, lost);
     if (lost) tri(cx, cy - 16 + Math.round(Math.sin(now() * 0.008) * 3), 1.4);
   }
@@ -132953,7 +132971,7 @@ window.P2_ART = {
     GD.nextBtn = r;
   }
   function render() {
-    GD.nextBtn = null;
+    GD.nextBtn = null; GD.goldHit = [];
     const T = task();
     const free = !!(T && T.kind === 'free');
     if (free && !GD.wasFree) { GD.freeT = now(); }
@@ -132977,7 +132995,10 @@ window.P2_ART = {
     if (T.kind === 'free') { drawFaint(GD.faint); drawGold(goldNow(), lost); if (T.at) drawGoldAt(T.at, lost); }
     if (T.kind === 'stage' && GD.stage.c.target && GD.gold.indexOf(String(GD.stage.c.target)) >= 0) drawGold([String(GD.stage.c.target)], false);   // [12-10 가] 누를 때마다 한 걸음(p2steps) — 누르면 곧장 가는 대상 위에도 반짝임
     if (T.kind === 'wait') {
-      if (T.opt) drawFaint([T.target]);
+      const w = GD.wait, mc = w && w.c ? (w.c.miss || 0) : 0;
+      if (w && w.hold && mc !== w.miss0) { w.miss0 = mc; GD.missT = now(); }      // [12-21 아] 대상 밖을 누름 → 반짝임 한 번 크게
+      if (T.opt && now() - (GD.missT || -1e9) < 700) { const r = objRect(T.target); if (r) { const on = Math.floor((now() - GD.missT) / 175) % 2 === 0; if (on) glint(Math.round(r[0] + r[2] / 2), Math.round(r[1] + r[3] / 2) - 2, true); } else drawFaint([T.target]); }
+      else if (T.opt) drawFaint([T.target]);
       else if (!(isHide(T.target) && now() - GD.wait.t0 < FIND_MS)) {         // [12-10 바] 찾을 것(hide)은 20초 동안 금빛 없이 단서 글만 — 못 찾으면 그때 금빛(한 번 깜빡)
         if (isHide(T.target) && !GD.wait.shown) { GD.wait.shown = true; GD.blinkT = now(); }
         drawGold([T.target], lost);
@@ -132991,15 +133012,52 @@ window.P2_ART = {
   /* ---------------------------------------------------------------- 입력 */
   let faintDown = null;
   function faintAt(x, y) { for (const id of GD.faint) { const r = objRect(id); if (r && x >= r[0] - 6 && x < r[0] + r[2] + 6 && y >= r[1] - 10 && y < r[1] + r[3] + 6) return id; } return null; }
+  let goldDown = null;
+  function goldAt(x, y) {                                                      // 반짝임 둘레(화면 px 20) 또는 그 물건 · 칸 자리
+    for (const h of GD.goldHit || []) {
+      if (Math.hypot(x - h.cx, y - h.cy) <= 20) return h;
+      const r = h.r; if (r && x >= r[0] - 4 && x < r[0] + r[2] + 4 && y >= Math.min(r[1], h.cy) - 6 && y < r[1] + r[3] + 4) return h;
+    }
+    return null;
+  }
+  function walkOK(x, y) { const I = MC.field._in, m = I && I.map && I.map(); return !!(m && x >= 0 && y >= 0 && x < m.w && y < m.h && !I.tileSolid(x, y)); }
+  function goTo(h) {
+    const I = MC.field._in, m = I && I.map && I.map(), pl = MC.field.actor('player'); if (!m || !pl || MC.events.running) return;
+    if (h.id) {
+      const a = MC.field.actor(h.id); if (!a || !a.event) return;
+      const w = a.w || 1, hh = a.h || 1, cx = Math.max(a.x, Math.min(pl.x, a.x + w - 1)), cy = Math.max(a.y, Math.min(pl.y, a.y + hh - 1)), d = Math.abs(cx - pl.x) + Math.abs(cy - pl.y);
+      const list = []; if (d > 1) list.push({ op: 'p2walk', to: [cx, cy] });
+      list.push({ op: 'call', ev: a.event }); MC.events.run(list); return;
+    }
+    if (h.at) {                                                                // 칸(트리거) — 그 칸이 막혀 있으면(벽 위 반짝임) 같은 트리거의 걸을 수 있는 칸, 없으면 곁 칸까지
+      const tr = m.objs.find(o => o.type === 'trigger' && o.event && h.at[0] >= o.x && h.at[0] < o.x + (o.w || 1) && h.at[1] >= o.y && h.at[1] < o.y + (o.h || 1));
+      let goal = walkOK(h.at[0], h.at[1]) ? h.at : null;
+      if (!goal && tr) { let best = 1e9; for (let yy = tr.y; yy < tr.y + (tr.h || 1); yy++) for (let xx = tr.x; xx < tr.x + (tr.w || 1); xx++) if (walkOK(xx, yy)) { const dd = Math.abs(xx - pl.x) + Math.abs(yy - pl.y); if (dd < best) { best = dd; goal = [xx, yy]; } } }
+      const list = [goal ? { op: 'p2walk', at: goal } : { op: 'p2walk', to: h.at }];
+      if (tr) list.push({ op: 'call', ev: tr.event });
+      MC.events.run(list);
+    }
+  }
   function onInput(ev) {
     if (!ST.active || ev.key) return false;
     if (ev.type === 'down' || ev.type === 'tap') GD.lastIn = now();
     const b = GD.nextBtn, inB = b && ev.x >= b[0] - 6 && ev.x < b[0] + b[2] + 6 && ev.y >= b[1] - 6 && ev.y < b[1] + b[3] + 6;
     if (inB) {
+      if (GD.wait && GD.wait.hold) { if (ev.type === 'tap' && GD.wait.c && GD.wait.c.skip) GD.wait.c.skip(); return true; }   // [12-21 아] 선택 살핌: 이 단추로만 넘어간다
       if (GD.wait) return false;                                                // 앉아서 고르는 살핌: 단추 누름 = 「다른 곳을 누름」 → 그 틀이 넘김
       if (ev.type === 'tap' || ev.type === 'up') { if (ev.type === 'up') { if (ST.flush) ST.flush(); GD.freeT = now(); } }
       return true;
     }
+    // [12-21 아] 금빛 반짝임을 누르면: 앉은 살핌이면 「봄」, 걷는 동안이면 그 앞까지 걸어가 연다(물건 · 칸 둘 다). 1부 탭 판정은 사람의 발 칸만 보고
+    //   머리 위 반짝임 · 벽 칸의 반짝임은 빗나갔다(bkf2 · brt1). 누름 전체(down~up)를 여기서 받아 스틱(끌어 걷기)에 넘기지 않는다
+    if (GD.wait && GD.wait.c && GD.wait.c.look && ev.type === 'tap') { const h = goldAt(ev.x, ev.y); if (h && h.id === String(GD.wait.id)) { GD.wait.c.look(); return true; } }
+    if (fieldFree() && GD.goldHit && GD.goldHit.length) {
+      if (ev.type === 'down') { const h = goldAt(ev.x, ev.y); if (h) { goldDown = [h, ev.id, ev.x, ev.y]; return true; } }
+      if (goldDown && ev.id === goldDown[1]) {
+        if (ev.type === 'move' || ev.type === 'tap') return true;
+        if (ev.type === 'up' || ev.type === 'cancel') { const d = goldDown; goldDown = null; if (ev.type === 'up' && Math.hypot(ev.x - d[2], ev.y - d[3]) < 14) goTo(d[0]); return true; }
+      }
+    } else goldDown = null;
     if (fieldFree() && GD.faint.length) {
       if (ev.type === 'down') { const id = faintAt(ev.x, ev.y); if (id) { faintDown = [id, ev.id, ev.x, ev.y]; return true; } }
       if (faintDown && ev.id === faintDown[1]) {
@@ -133043,9 +133101,40 @@ window.P2_ART = {
       MC.scene.push(sc);
     });
   };
+  // [12-21 아] 컷신 줌(cam zoom 2 · 3)이 칸 하나를 초점으로 잡을 때 주인공이 잘라 낸 칸 밖이면(360×660에서 말하는 동안 주인공이 화면 밖 — rmi1 · rmi2 · crn1 · cmp1 · cat2n),
+  //   초점 칸과 주인공이 함께 들어오는 만큼만 초점을 주인공 쪽으로 옮긴다. 둘이 한 화면에 못 들어오면(너무 멂) 예전 초점 그대로. 1부 field.js는 고치지 않는다(MC.field.zoom을 감쌈)
+  if (MC.field && MC.field.zoom && !MC.field._p2zoomKeep) {
+    MC.field._p2zoomKeep = true;
+    const baseZoom = MC.field.zoom;
+    const fitAt = (k, at) => {
+      const pl = MC.field.actor('player'), g = G(); if (!pl || pl.visible === false || pl.present === false || !g) return at;
+      const sb = (g.safe && g.safe.bottom) || 0, st = (g.safe && g.safe.top) || 0, top = st + 20, bot = g.H - 70 - sb;
+      const hw = g.W / k / 16 / 2 - 0.9, hu = ((top + bot) / 2 - top) / k / 16 - 1.6, hd = (bot - (top + bot) / 2) / k / 16 - 0.6;   // 가로 반 폭 · 위(머리까지) · 아래(대사 창 위까지) — 칸 단위
+      const px = pl.x + 0.5, py = pl.y + 0.5; let ax = +at[0], ay = +at[1];
+      const dx = px - ax, dy = py - ay;
+      if (Math.abs(dx) > hw && Math.abs(dx) <= hw * 2 + 0.3) ax = px - Math.sign(dx) * (hw - 0.15);   // 0.15: 아래 반올림(0.1칸)에 다시 밀려나지 않게(cmp1 응접실 — 주인공이 왼쪽 가장자리에 걸렸다)
+      if (dy < -hu && -dy <= hu + hd) ay = py + hu; else if (dy > hd && dy <= hu + hd) ay = py - hd;
+      return (ax !== +at[0] || ay !== +at[1]) ? [Math.round(ax * 10) / 10, Math.round(ay * 10) / 10] : at;
+    };
+    //   옮기는 때는 줌을 걸 때가 아니라 대사가 시작될 때(op say) — 줌만 걸린 살핌 · 그림 자리(cat1 창 아래 사내 등)는 처음 잡은 초점 그대로 둔다
+    MC.field.zoom = function (k, at, o) {
+      try { const kk = Math.round(+k) >= 3 ? 3 : Math.round(+k) >= 2 ? 2 : 1; if (at == null && kk > 1 && GD.lastZoom) { const s0 = MC.field.state ? MC.field.state() : null; if (s0 && s0.zoom && s0.zoom[1] > 1 && s0.map === GD.lastZoom.map) at = GD.lastZoom.at; else GD.lastZoom = null; }   // 엔진도 at 없이 부르면 앞 초점(Z.at)을 그대로 쓴다
+        GD.lastZoom = (ST.active && kk > 1 && Array.isArray(at) && at.length >= 2) ? { k: kk, at, y: o && o.y, map: MC.field.state ? MC.field.state().map : null } : null; } catch (_) {}
+      return baseZoom.call(this, k, at, o);
+    };
+    const baseSay = MC.events.ops.say;
+    if (baseSay) MC.events.ops.say = function (c) {
+      try {
+        const z = GD.lastZoom;
+        const zs = z && MC.field.state ? MC.field.state() : null;              // 맵이 바뀌거나 1로 돌아왔으면(엔진이 Z.k를 1로) 손대지 않는다
+        if (ST.active && z && zs && zs.zoom && zs.zoom[1] === z.k && zs.map === z.map) { const na = fitAt(z.k, z.at); if (na !== z.at) { GD.zoomFit = (GD.zoomFit || 0) + 1; z.at = na; baseZoom.call(MC.field, z.k, na, { ms: 0, y: z.y }); } }
+      } catch (_) {}
+      return baseSay.apply(this, arguments);
+    };
+  }
   const basePlay = ST.play;
   ST.play = async function (id, o) {
-    GD.stage = null; GD.wait = null; GD.gold.length = 0; GD.faint.length = 0; GD.hidden.length = 0; GD.revealed.length = 0; GD.lastIn = now();
+    GD.stage = null; GD.wait = null; GD.lastZoom = null; GD.gold.length = 0; GD.faint.length = 0; GD.hidden.length = 0; GD.revealed.length = 0; GD.lastIn = now();
     return basePlay.call(this, id, o);
   };
 })(window.MC);
@@ -134609,7 +134698,32 @@ window.P2_ART = {
   const V = { mode: null, n: 0, hits: [], sheet: null, msg: '', msgT: 0, card: null, place: '', dir: null, look: null, slip: null, wait: null, busy: false, warned: false, done: null };
   const SC = { name: 'p2_paris', opaque: true, blocking: true };
   const tw = (s, f) => MC.text.width(String(s), f);
-  const tx = (s, x, y, o) => MC.text.draw(String(s), x, y, o || {});
+  // [12-21 아] 화면 글은 장부 화면과 같은 프리텐다드 고해상 글(P2.ui U.PF) — 판에는 그리지 않고 자리만 모았다가 present 뒤 화면 캔버스에 기기 해상도로 얹는다.
+  //   위에 다른 화면(대사 창 등)이 올라와 있으면 예전처럼 도트 글(그 화면이 위를 덮도록). 대사 창 · 검은 카드(곳 카드 · 주 카드)는 도트 그대로.
+  //   글보다 나중에 칠한 불투명 네모는 그 밑 글을 지우고(box), 반투명 막은 흐리게 한다(veil) — 장부 U.cover와 같은 생각
+  const HT = { on: false, L: [], id: -1 }, HF = { body: { px: 12, base: 11, wt: 400 }, small: { px: 10, base: 9, wt: 400 }, bold: { px: 12, base: 11, wt: 700 } };
+  const txDot = (s, x, y, o) => MC.text.draw(String(s), x, y, o || {});
+  const tx = (s, x, y, o) => {
+    o = o || {}; s = String(s);
+    if (!HT.on || !s) return txDot(s, x, y, o);
+    const f = HF[o.font || 'body'] || HF.body, w = tw(s, o.font);
+    const dx = o.align === 'center' ? x - Math.round(w / 2) : o.align === 'right' ? x - w : x;
+    HT.L.push({ s, x: dx, y, w, f, col: o.color || CREAM, a: 1 }); return dx + w;
+  };
+  const coverT = (x, y, w, h, dim) => { if (!HT.on || !HT.L.length) return; HT.L = HT.L.filter(t => { if (t.x + t.w <= x || t.x >= x + w || t.y + 11 <= y || t.y + 2 >= y + h) return true;   // 조금이라도 겹치면 가린다(알림 띠 뒤로 줄 글이 비쳤다) if (dim) { t.a *= 1 - dim; return t.a > 0.02; } return false; }); };
+  (function wrapPresent() {
+    const g = G(); if (!g || g.__p2pw) return; g.__p2pw = true; const orig = g.present;
+    g.present = function () {
+      orig.apply(this, arguments);
+      try {
+        if (!HT.L.length || HT.id !== g.renderId || !(MC.scene.top && MC.scene.top() === SC)) return;
+        const s = g.sctx, k = g.S || 1, PF = (P2.ui && P2.ui.PF) || 'sans-serif';
+        s.save(); s.textBaseline = 'alphabetic'; s.textAlign = 'left';
+        for (const t of HT.L) { s.font = t.f.wt + ' ' + (t.f.px * k) + 'px ' + PF; s.fillStyle = t.col; s.globalAlpha = t.a; s.fillText(t.s, Math.round(t.x * k), Math.round((t.y + t.f.base) * k)); }
+        s.restore();
+      } catch (e) { HT.L = []; MC.core.error(e, 'p2.paris.hi'); }
+    };
+  })();
   function fit(s, w, f) { s = String(s); if (tw(s, f) <= w) return s; while (s.length > 1 && tw(s + '…', f) > w) s = s.slice(0, -1); return s + '…'; }
   function wrap(s, w, f) {
     const out = []; let cur = '';
@@ -134624,7 +134738,7 @@ window.P2_ART = {
     return out;
   }
   function box(x, y, w, h, fill, edge, th) {
-    const g = G(); g.rect(x, y, w, h, fill);
+    const g = G(); g.rect(x, y, w, h, fill); if (!/^rgba/.test(fill) || /,\s*0\.9\d*\)$/.test(fill)) coverT(x, y, w, h);
     if (edge) { const k = th || 1; g.rect(x, y, w, k, edge); g.rect(x, y + h - k, w, k, edge); g.rect(x, y, k, h, edge); g.rect(x + w - k, y, k, h, edge); }
   }
   function triR(x, y, col) { const g = G(); for (let j = 0; j < 5; j++) g.rect(x + j, y + j, 1, 9 - 2 * j, col); }   // 「주 넘기기」 옆 세모 · 기다림 표지(단추 표지 — 그림 아님)
@@ -134633,7 +134747,7 @@ window.P2_ART = {
   function show() { if (MC.scene.stack.indexOf(SC) < 0) { try { MC.fx.fade(0, 0); } catch (_) {} MC.scene.push(SC); } }
   function hide() { try { MC.scene.remove(SC); } catch (_) {} }
   let rErr = 0;
-  SC.render = function () { const g = G(); try { if (V.mode === 'pick') renderPick(g, g.W, g.H); else renderPlay(g, g.W, g.H); } catch (e) { if (rErr++ < 3) MC.core.error(e, 'p2.paris.render'); } };
+  SC.render = function () { const g = G(); HT.L = []; HT.id = g.renderId; HT.on = !!(MC.scene.top && MC.scene.top() === SC && P2.ui && P2.ui.PF && !(V.mode !== 'pick' && V.card)); try { if (V.mode === 'pick') renderPick(g, g.W, g.H); else renderPlay(g, g.W, g.H); } catch (e) { if (rErr++ < 3) MC.core.error(e, 'p2.paris.render'); } };
   SC.onInput = function (ev) { if (ev.type === 'tap' && ev.x != null) tap(ev.x, ev.y); return true; };
   SC.onBack = () => true;
 
@@ -134660,6 +134774,7 @@ window.P2_ART = {
       const py = y0 + i * (rh + 1), L = placeLock(p, n, pw), picked = pw.picks.some(q => OPT_BY[q.id] && OPT_BY[q.id].p === p.k);
       box(8, py, W - 16, rh, '#23252e', picked ? GOLD : L ? '#2d2f38' : '#5a5c68');
       tx(p.name, 16, py + ((rh - 12) >> 1), { color: L ? '#6a6860' : picked ? GOLD : CREAM });
+      if (L && L.why === 'fame') tx('명성 ' + L.gate, W - 14, py + ((rh - 10) >> 1), { align: 'right', color: '#8a8478', font: 'small' });   // [12-21 아] 명성이 모자라 잠긴 곳 — 필요한 값
       hit(8, py, W - 16, rh, () => placeTap(p));
     });
     // 주 넘기기
@@ -134672,12 +134787,12 @@ window.P2_ART = {
   // 반쪽 종이(장부 결 — 종이 · 먹 글). 바깥을 누르면 닫힘
   function renderSheet(g, W, H, safeB) {
     const pw = st(), n = V.n, cx = W >> 1, S0 = V.sheet;
-    g.rect(0, 0, W, H, 'rgba(0,0,0,0.55)');
+    g.rect(0, 0, W, H, 'rgba(0,0,0,0.55)'); coverT(0, 0, W, H, 0.55);
     V.hits = [];
     hit(0, 0, W, H, () => { V.sheet = null; });
     let title, rows;
     if (S0.gift) { title = S0.gift.label; rows = FAV[S0.gift.t].map(([it, lb]) => ({ label: lb, on: pw.picks.some(q => q.id === S0.gift.id && q.item === it), dim: false, fn: () => choose(S0.gift, it) })); }
-    else { const p = S0.p; title = p.name; rows = optsOf(p, n).map(o => ({ label: o.label, on: pw.picks.some(q => q.id === o.id), dim: !!(o.gate && pw.fame < N.GATE[o.gate]), fn: () => optTap(o) })); }
+    else { const p = S0.p; title = p.name; rows = optsOf(p, n).map(o => ({ label: o.label, on: pw.picks.some(q => q.id === o.id), dim: !!(o.gate && pw.fame < N.GATE[o.gate]), need: o.gate ? N.GATE[o.gate] : 0, fn: () => optTap(o) })); }
     const rh = 24, sh = 30 + (rows.length + 1) * (rh + 2) + 6, sy = Math.max(4, H - safeB - 8 - sh);
     box(6, sy, W - 12, sh, PAPER, INK);
     hit(6, sy, W - 12, sh, () => {});                                  // 종이 위 빈 곳은 아무것도 하지 않음
@@ -134685,7 +134800,9 @@ window.P2_ART = {
     let ry = sy + 30;
     for (const r of rows) {
       box(12, ry, W - 24, rh, r.on ? '#efe0b0' : PAPER2, r.on ? '#8a6414' : PAPERD, r.on ? 2 : 1);
-      tx(fit(r.label, W - 40), 20, ry + 6, { color: r.on ? '#8a6414' : r.dim ? INK2 : INK });
+      const nd = r.dim && r.need ? '명성 ' + r.need : '';                     // [12-21 아] 명성이 모자란 줄은 오른쪽에 필요한 값(작게)
+      tx(fit(r.label, W - 40 - (nd ? tw(nd, 'small') + 6 : 0)), 20, ry + 6, { color: r.on ? '#8a6414' : r.dim ? INK2 : INK });
+      if (nd) tx(nd, W - 18, ry + 7, { align: 'right', color: INK2, font: 'small' });
       hit(12, ry, W - 24, rh, r.fn);
       ry += rh + 2;
     }
@@ -134792,9 +134909,9 @@ window.P2_ART = {
   async function playSteps(steps) {
     for (const s of steps) {
       if (s[0] === 'd') { await closeDlg(); V.dir = s[1]; await waitTap(N.DIR_MS); }
-      else if (s[0] === 's') await say(s[1], s[2]);
-      else if (s[0] === 'n') await say('narr', s[1]);
-      else if (s[0] === 'l' || s[0] === 'lo') { await closeDlg(); const ok = await lookAt(s[1], s[0] === 'lo'); if (ok) await say('narr', s[2]); }
+      else if (s[0] === 's') { V.dir = null; await say(s[1], s[2]); }          // [12-21 아] 대사 · 살핌이 시작되면 앞의 지문 글을 지운다(겹쳐 남았다)
+      else if (s[0] === 'n') { V.dir = null; await say('narr', s[1]); }
+      else if (s[0] === 'l' || s[0] === 'lo') { await closeDlg(); V.dir = null; const ok = await lookAt(s[1], s[0] === 'lo'); if (ok) await say('narr', s[2]); }
     }
     await closeDlg();
   }
