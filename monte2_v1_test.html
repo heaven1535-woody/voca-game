@@ -92148,7 +92148,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-20 차 (전체 판 ② 1837년 겨울까지)';
+  P2.BUILD = '연습판 v1 · 12-20 타 (전체 판 ③ 넓은 지도)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -93251,6 +93251,7 @@ window.P2_ART = {
   P2.legDays = (a, b) => { for (const r of P2.ROUTES) if ((r[0] === a && r[1] === b) || (r[1] === a && r[0] === b)) return r[3] || 4; return 99; };
   // 날 수로 가장 가까운 길(다익스트라). 돌려줌 날 수(같은 곳 0, 길이 없으면 99)
   let DD = null; P2.resetDays = () => { DD = null; };
+  P2.resetRoutes = () => { ADJ = null; DIST = null; DD = null; };   // [12-20 타] 2막 넓은 지도가 곳 · 길을 더하고 뺄 때(p2_map2.js)
   P2.daysTo = function (from, to) {
     if (from === to) return 0; if (!DD) DD = {}; const k = from + '>' + to; if (k in DD) return DD[k];
     const dist = {}, done = {}; for (const p in P2.PORTS) dist[p] = 1e9; dist[from] = 0;
@@ -93773,8 +93774,13 @@ window.P2_ART = {
 
   /* ---------- 지도 ---------- */
   const hex = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
-  const BOUNDS = [1.5, 15.2, 35.6, 46.3];                            // 연습판은 서쪽 바다만
+  const BOUNDS1 = [1.5, 15.2, 35.6, 46.3];                           // 연습판은 서쪽 바다만
+  // [12-20 타] 전체 판 2막: 넓은 판(06 UIX-MP-02 경도 1.5~32 · 위도 30.5~46.3 — P2.map2.B2). 같은 배율로 그려 옆으로 민다(p2v_scenes.js 보기 칸). 1막은 그대로
+  let BOUNDS = BOUNDS1, WIDE = false;
   let mapKey = '', mapCv = null, mapM = null, mapAt = null;
+  U.mapWide = on => { on = !!on; if (on === WIDE) return; WIDE = on; BOUNDS = on && P2.map2 ? P2.map2.B2 : BOUNDS1; mapKey = ''; zKey = ''; };
+  U.isWide = () => WIDE;
+  U.bounds = () => BOUNDS;
   // [11-26 고침] 지난 지도 그림의 뭍 · 바다(그린 판 좌표 x, y): 1 = 뭍, 0 = 바다, −1 = 지도 밖. 사건 카드 실루엣이 바다 카드는 물 위에, 뭍 카드는 뭍 위에 서게
   U.mapLand = (x, y) => { if (!mapM || !mapAt) return -1; const i = Math.floor((x - mapAt.x0) / mapAt.s), j = Math.floor((y - mapAt.y0) / mapAt.s); return i < 0 || j < 0 || i >= mapM.w || j >= mapM.h ? -1 : mapM.m[j * mapM.w + i]; };
   U.mapProj = (x0, y0, w, h) => (lon, lat) => [x0 + (lon - BOUNDS[0]) / (BOUNDS[1] - BOUNDS[0]) * w, y0 + (BOUNDS[3] - lat) / (BOUNDS[3] - BOUNDS[2]) * h];
@@ -93794,7 +93800,7 @@ window.P2_ART = {
       const t = document.createElement('canvas'); t.width = w; t.height = h; const tx = t.getContext('2d'), geo = P2.geo;
       const px = lon => (lon - BOUNDS[0]) / (BOUNDS[1] - BOUNDS[0]) * w, py = lat => (BOUNDS[3] - lat) / (BOUNDS[3] - BOUNDS[2]) * h;
       tx.fillStyle = '#000'; tx.fillRect(0, 0, w, h); tx.fillStyle = '#fff';
-      for (const poly of [geo.EU, geo.AF].concat(geo.ISL)) { tx.beginPath(); poly.forEach((p, i) => (i ? tx.lineTo(px(p[0]), py(p[1])) : tx.moveTo(px(p[0]), py(p[1])))); tx.closePath(); tx.fill(); }
+      for (const poly of [geo.EU, geo.AF].concat(geo.ISL, WIDE && P2.map2 ? P2.map2.ISL2 : [])) { /* [12-20 타] 넓은 판에만 몰타 · 고조 · 몬테크리스토 섬 */ tx.beginPath(); poly.forEach((p, i) => (i ? tx.lineTo(px(p[0]), py(p[1])) : tx.moveTo(px(p[0]), py(p[1])))); tx.closePath(); tx.fill(); }
       const src = tx.getImageData(0, 0, w, h).data, m = new Uint8Array(w * h); for (let i = 0; i < w * h; i++) m[i] = src[i * 4] > 127 ? 1 : 0;
       const out = tx.createImageData(w, h), o = out.data, at = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? -1 : m[y * w + x]);
       const cL = hex('#e0d2ac'), cL2 = hex('#d2c296'), cC = hex('#4a3a26'), cS = hex('#9db5b1'), cS2 = hex('#8aa5a3'), cH = hex('#bccdc5');
@@ -93816,7 +93822,7 @@ window.P2_ART = {
   };
   // 점선. sz = 점 크기(작게 판은 2)
   U.dots = (pts, col, step, sz) => { const G = g(), z = sz > 1 ? sz | 0 : 1, o = z >> 1; for (let k = 0; k + 1 < pts.length; k++) { const a = pts[k], b = pts[k + 1], dx = b[0] - a[0], dy = b[1] - a[1], n = Math.max(1, Math.round(Math.hypot(dx, dy) / step)); for (let i = 0; i <= n; i++) { const x = Math.round(a[0] + dx * i / n), y = Math.round(a[1] + dy * i / n); if (z > 1) G.rect(x - o, y - o, z, z, col); else G.px(x, y, col); } } };
-  U.routePts = (P, a, b) => { const A = P2.PORTS[a], B = P2.PORTS[b]; let bend = P2.BENDS[a + '-' + b], rev = false; if (!bend && P2.BENDS[b + '-' + a]) { bend = P2.BENDS[b + '-' + a]; rev = true; } const mid = (bend || []).map(q => P(q[0], q[1])); if (rev) mid.reverse(); return [P(A.lon, A.lat)].concat(mid, [P(B.lon, B.lat)]); };
+  U.routePts = (P, a, b) => { const pp = k => P2.PORTS[k] || (P2.map2 && P2.map2.POINTS[k]), A = pp(a), B = pp(b); /* [12-20 타] 곳이 아닌 점(상륙지)도 */ let bend = P2.BENDS[a + '-' + b], rev = false; if (!bend && P2.BENDS[b + '-' + a]) { bend = P2.BENDS[b + '-' + a]; rev = true; } const mid = (bend || []).map(q => P(q[0], q[1])); if (rev) mid.reverse(); return [P(A.lon, A.lat)].concat(mid, [P(B.lon, B.lat)]); };
   U.icon = (type, x, y, sel) => {                                    // 무리 말(11×11)
     const G = g(); x |= 0; y |= 0; G.rect(x - 1, y - 1, 11, 11, C.DARK); U.box(x - 1, y - 1, 11, 11, 'rgba(0,0,0,0)', sel ? '#ffffff' : C.LINE);
     if (type === 'boat') { G.rect(x + 4, y, 1, 6, C.CREAM); G.rect(x + 5, y + 1, 2, 3, C.CREAM); G.rect(x + 2, y + 2, 2, 2, C.CREAM); G.rect(x + 1, y + 6, 7, 1, C.GOLD); G.rect(x + 2, y + 7, 5, 1, C.GOLD); }
@@ -93841,7 +93847,7 @@ window.P2_ART = {
   const TY = U.TY;
   const L = TY ? { lh: 20, lhp: 20, news: 20, gap: 4, mx: 12, tagH: 18 } : { lh: 17, lhp: 19, news: 17, gap: 0, mx: 10, tagH: 15 };
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-  const pname = pt => P2.PORTS[pt].name, gname = gd => P2.GOODS[gd].name;
+  const pname = pt => (P2.PORTS[pt] || (P2.map2 && P2.map2.POINTS[pt])).name, gname = gd => P2.GOODS[gd].name;
   const cg = () => P2.countGroup(V.S);
   const sg = n => (n >= 0 ? '+' : '−') + U.num(Math.abs(n));
   const jong = s => { s = String(s); const k = s.charCodeAt(s.length - 1); return k >= 0xAC00 && k <= 0xD7A3 ? (k - 0xAC00) % 28 : 0; };
@@ -93854,6 +93860,8 @@ window.P2_ART = {
   const INTRO = () => { const f = FLW(); return f ? f.intro() : null; };
   // [12-20 차] 전체 판 2막(1829년 가을 ~ 1837년 겨울 — 철 단위)일 때만 참. 이때 날짜 · 빚 문서 줄 대신 철, 지도는 어디든 한 철(FL.reach2 · FL.sail2)
   const A2 = () => { const f = FLW(); return !!(f && f.a2 && f.a2()); };
+  // [12-20 타] 2막 넓은 지도(p2_map2.js)가 켜져 있으면 그 자료(아니면 null — 1막 · 인자 없는 교역 판은 늘 null)
+  const M2 = () => (P2.map2 && P2.map2.on && A2() ? P2.map2 : null);
   function floatNum(d, s2) { if (!d) return; V.fx.push({ s: sg(d), col: d > 0 ? C.OK : C.UP, s2: s2 || '', t0: performance.now() }); if (V.fx.length > 2) V.fx.shift(); }
   // [v1 12-02 마 손맛] 떠오르는 글(숫자 없이 — 살 때 「짐 +8 · 비단」)
   function floatTxt(s, col) { V.fx.push({ s, col: col || C.CREAM, s2: '', t0: performance.now() }); if (V.fx.length > 2) V.fx.shift(); }
@@ -93960,17 +93968,83 @@ window.P2_ART = {
   const drawShip = (x, y, k, flip, o) => { k *= K; sprite(SHIP, Math.round(x - 5 * k), Math.round(y - 9 * k), k, 6, flip, o); };
   const drawCart = (x, y, k, flip) => { k *= K; sprite(CART, Math.round(x - 5 * k), Math.round(y - 6 * k), k, 3, flip); };
   const ringK = (x, y, r, col) => { for (let i = 0; i < K; i++) G().ring(x, y, r * K - i, col); };
-  let MP = null; const at = pt => { const A = P2.PORTS[pt], q = MP(A.lon, A.lat); return [Math.round(q[0]), Math.round(q[1])]; };
+  let MP = null; const at = pt => { const A = P2.PORTS[pt] || P2.map2.POINTS[pt], q = MP(A.lon, A.lat); return [Math.round(q[0]), Math.round(q[1])]; };
   function along(pts, f) { const seg = []; let tot = 0; for (let i = 0; i + 1 < pts.length; i++) { const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(d); tot += d; } let t = tot * clamp(f, 0, 1); for (let i = 0; i < seg.length; i++) { const a = pts[i], b = pts[i + 1], d = seg[i] || 1; if (t <= seg[i] || i === seg.length - 1) { const k = Math.min(1, t / d); return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; } t -= seg[i]; } const e = pts[pts.length - 1]; return [e[0], e[1]]; }
   const ease = f => 0.5 - 0.5 * Math.cos(Math.PI * clamp(f, 0, 1));
-  const offOf = pt => { const o = SHIPO[pt] || [0, 0]; return [o[0] * K, o[1] * K]; };
+  const offOf = pt => { const o = SHIPO[pt] || (P2.map2 && P2.map2.SHIPO[pt]) || [0, 0]; return [o[0] * K, o[1] * K]; };
   // [12-20 차] 이웃이 아닌 두 곳(2막 요트 — 먼 길도 한 철): 가장 짧은 길의 길목을 이어 그린다. 이웃이면 전과 같은 U.routePts
   const routeAny = (a, b) => { if (P2.routeKind(a, b)) return U.routePts(MP, a, b); const p = [a].concat(P2.path(a, b)); if (p.length < 2) return U.routePts(MP, a, b); let out = []; for (let i = 0; i + 1 < p.length; i++) out = out.concat(U.routePts(MP, p[i], p[i + 1]).slice(i ? 1 : 0)); return out; };
   const tripPts = (a, b) => { const q0 = at(a), q1 = at(b), o0 = offOf(a), o1 = offOf(b); return [[q0[0] + o0[0], q0[1] + o0[1]]].concat(routeAny(a, b), [[q1[0] + o1[0], q1[1] + o1[1]]]); };
-  function label(pt, W, mx, my) {
-    const q = at(pt), lb = LABEL_D[pt], s = pname(pt), w = U.w(s, null, 'tag'), lh = L.tagH; let lx = lb[2] === 'center' ? q[0] + lb[0] - (w >> 1) : lb[2] === 'right' ? q[0] + lb[0] - w : q[0] + lb[0];
-    lx = clamp(lx, 4, W - w - 4); const ly = Math.max(my + 2, q[1] + lb[1]); const sel = V.sel === pt;
-    U.rect(lx - 2, ly - 1, w + 4, lh + 1, sel ? C.GOLD : '#e9dcb8'); T(s, lx, ly + (TY ? 1 : 0), { r: 'tag', color: pt === 'mc' ? C.RED : C.INK }); V.lab[pt] = [lx - 2, ly - 1, w + 4, lh + 1];
+  // [12-20 타] dim = 닫힌 구역(흐린 이름표 · 누르면 까닭 한 줄) · 넓은 지도에서는 보기 칸 밖의 곳은 이름표를 그리지 않는다(가장자리에 끌려와 붙지 않게)
+  function label(pt, W, mx, my, dim) {
+    const q = at(pt), lb = LABEL_D[pt] || (P2.map2 && P2.map2.LABEL[pt]) || [9, -8, 'left'], s = pname(pt), w = U.w(s, null, 'tag'), lh = L.tagH; let lx = lb[2] === 'center' ? q[0] + lb[0] - (w >> 1) : lb[2] === 'right' ? q[0] + lb[0] - w : q[0] + lb[0];
+    if (M2() && V.mapRect && (q[0] < -2 || q[0] > W + 2 || q[1] < V.mapRect[1] - 2 || q[1] > V.mapRect[1] + V.mapRect[3] + 2)) return;
+    lx = clamp(lx, 4, W - w - 4); let ly = Math.max(my + 2, q[1] + lb[1]); const sel = V.sel === pt;
+    // 넓은 지도: 이름표끼리 겹치면(위 띠에 눌려 같은 줄로 몰릴 때 등) 점 아래 → 점 위 순으로 비킨다. 놓인 자리는 V.labR(겹침 검사용)
+    //   (점 오른쪽 · 왼쪽 × 제자리 · 아래 · 위). 둘 곳이 없으면 이 이름표는 그리지 않는다(보기 칸 가장자리에서만 — 점은 그대로 누를 수 있다)
+    if (M2()) { const R = V.labR || (V.labR = []), hit = (x, y) => R.some(r => x - 2 < r[0] + r[2] && r[0] < x + w + 2 && y - 1 < r[1] + r[3] && r[1] < y + lh), lo = V.mapRect[1] + 2, hi = V.mapRect[1] + V.mapRect[3] - lh - 2;
+      if (hit(lx, ly)) { const xl = clamp(q[0] - 7 - w, 4, W - w - 4), xr = clamp(q[0] + 9, 4, W - w - 4); let ok = false;
+        for (const c of [[lx, q[1] + 7], [lx, q[1] - lh - 8], [lx === xl ? xr : xl, ly], [lx === xl ? xr : xl, q[1] + 7], [lx === xl ? xr : xl, q[1] - lh - 8], [lx, q[1] + 7 + lh + 2]])
+          if (c[1] >= lo && c[1] <= hi && !hit(c[0], c[1])) { lx = c[0]; ly = c[1]; ok = true; break; }
+        if (!ok) return; }
+      R.push([lx - 2, ly - 1, w + 4, lh + 1]); }
+    U.rect(lx - 2, ly - 1, w + 4, lh + 1, sel ? C.GOLD : dim ? '#8f8775' : '#e9dcb8'); T(s, lx, ly + (TY ? 1 : 0), { r: 'tag', color: dim ? '#3c3a36' : pt === 'mc' ? C.RED : C.INK });
+    if (P2.PORTS[pt]) V.lab[pt] = [lx - 2, ly - 1, w + 4, lh + 1];   // 상륙지(곳이 아닌 점)는 누르는 자리가 없다
+  }
+  /* ---------- [12-20 타] 2막 넓은 지도: 보기 칸(V.cam) · 여러 길목 이동(배 ↔ 마차) ----------
+     큰 판 = 1막 지도와 같은 배율로 06 UIX-MP-02 범위(p2_map2.js B2)를 굽고, 보기 칸만큼 옆 · 아래로 민다. 배가 보기 칸 가운데 3분의 1을 벗어나면 따라가고,
+     끌면 따라가기를 멈춘다(다음에 떠날 때 다시). 서 · 남 · 동 단추는 0.25초에 미끄러져 간다(06 UIX-MP-03). 그림은 그리지 않는다(지도 · 어둠 · 고리만) */
+  const bigSize = (W, mh) => { const B1 = P2.map2.B1, B2 = P2.map2.B2; return [Math.round(W * (B2[1] - B2[0]) / (B1[1] - B1[0])), Math.round(mh * (B2[3] - B2[2]) / (B1[3] - B1[2]))]; };
+  function camStep(W, mh, a, g, now) {
+    const [BW, BH] = bigSize(W, mh), WP = U.mapProj(0, 0, BW, BH), c = V.cam || (V.cam = { x: 0, y: 0, follow: true });
+    const wOf = pt => { const A = P2.PORTS[pt]; return WP(A.lon, A.lat); };
+    // c.fx · c.fy = 실제 자리(소수), c.x · c.y = 그리는 자리(정수 — 도트가 칸에 맞게). 끌기는 c.x · c.y를 바로 바꾼다
+    if (c.bw !== BW || c.bh !== BH || c.S !== V.S) { const q = wOf(g.at); c.fx = q[0] - W / 2; c.fy = q[1] - mh / 2; c.bw = BW; c.bh = BH; c.S = V.S; c.follow = true; c.glide = null; }
+    if (c.fx == null || (V.drag && V.drag.on)) { c.fx = c.x; c.fy = c.y; }
+    if (c.glide) { const u = clamp((now - c.glide.t0) / 250, 0, 1), e = u * u * (3 - 2 * u); c.fx = c.glide.x0 + (c.glide.x1 - c.glide.x0) * e; c.fy = c.glide.y0 + (c.glide.y1 - c.glide.y0) * e; if (u >= 1) c.glide = null; }
+    else if (a && !a.rm && zoomAmt(a) > 0) { /* 짧은 뭍길을 당겨 보는 동안은 멈춤 */ }
+    else if (!V.drag || !V.drag.on) {
+      const t = a && !a.rm ? (a.endW || wOf(a.from)) : c.follow ? wOf(g.at) : null;
+      if (t) { const sx = t[0] - c.fx, sy = t[1] - c.fy; let nx = c.fx, ny = c.fy; if (sx < W / 3) nx = t[0] - W / 3; else if (sx > W * 2 / 3) nx = t[0] - W * 2 / 3; if (sy < mh / 3) ny = t[1] - mh / 3; else if (sy > mh * 2 / 3) ny = t[1] - mh * 2 / 3;
+        nx = clamp(nx, 0, BW - W); ny = clamp(ny, 0, BH - mh);
+        // 튀지 않게 다가간다(16ms마다 남은 거리의 3할 · 1px 안이면 붙음) — 떠날 때 보기 칸이 배에서 멀리 있어도 미끄러져 온다
+        const dt = Math.min(64, now - (c.t || now)), k = 1 - Math.pow(0.7, dt / 16.7); c.fx += Math.abs(nx - c.fx) < 1 ? nx - c.fx : (nx - c.fx) * k; c.fy += Math.abs(ny - c.fy) < 1 ? ny - c.fy : (ny - c.fy) * k; }
+    }
+    c.t = now;
+    c.fx = clamp(c.fx, 0, BW - W); c.fy = clamp(c.fy, 0, BH - mh); c.x = Math.round(c.fx); c.y = Math.round(c.fy);
+    return [BW, BH];
+  }
+  // 구역 단추(서 · 남 · 동): 그 바다 가운데로 미끄러져 간다(따라가기는 멈춤 — 떠나면 다시)
+  function camGlide(z, W, mh) {
+    const c = V.cam; if (!c || !c.bw) return; const ll = P2.map2.CENTER[z], q = U.mapProj(0, 0, c.bw, c.bh)(ll[0], ll[1]);
+    c.glide = { x0: c.fx != null ? c.fx : c.x, y0: c.fy != null ? c.fy : c.y, x1: clamp(q[0] - W / 2, 0, c.bw - W), y1: clamp(q[1] - mh / 2, 0, c.bh - mh), t0: performance.now() }; c.follow = false;
+  }
+  // 여러 길목 이동의 점(판 px)과 길목마다 뭍인가. legs = [[곳, 곳, 'sea'|'land'], …]. 바다 끝은 배 자리, 뭍 끝은 마차 자리
+  function legsPts(legs) {
+    const pts = [], land = [];
+    legs.forEach((L0, i) => {
+      const isL = L0[2] === 'land', p = U.routePts(MP, L0[0], L0[1]).map(q => [q[0], q[1]]);
+      if (i === 0) { const q = at(L0[0]); p[0] = isL ? cartAt(L0[0], q) : [q[0] + offOf(L0[0])[0], q[1] + offOf(L0[0])[1]]; }
+      if (i === legs.length - 1) { const q = at(L0[1]); p[p.length - 1] = isL ? cartAt(L0[1], q) : [q[0] + offOf(L0[1])[0], q[1] + offOf(L0[1])[1]]; }
+      if (i > 0) p.shift();
+      for (const q of p) { if (pts.length) land.push(isL); pts.push(q); }
+    });
+    pts.land = land; return pts;
+  }
+  // 같은 종류(바다 · 뭍)끼리 이은 토막과 그 토막이 전체 길이에서 차지하는 몫 [f0, f1]
+  function legRuns(pts) {
+    const land = pts.land || [], seg = []; let tot = 0; for (let i = 0; i + 1 < pts.length; i++) { const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(d); tot += d; }
+    const out = []; let acc = 0; tot = tot || 1;
+    for (let i = 0; i < seg.length; i++) { const l = !!land[i], r = out[out.length - 1]; if (!r || r.land !== l) out.push({ land: l, pts: [pts[i]], f0: acc / tot }); const R = out[out.length - 1]; R.pts.push(pts[i + 1]); acc += seg[i]; R.f1 = acc / tot; }
+    return out;
+  }
+  const landAtF = (pts, f) => { const rs = legRuns(pts); for (const r of rs) if (f <= r.f1 + 1e-9) return r.land; return rs.length ? rs[rs.length - 1].land : false; };
+  // 지금 곳에서 to까지 2막 길목(열린 구역 · 열린 길). 없으면 null
+  function legsTo(from, to) { const m2 = M2(); if (!m2) return null; const p = m2.trip(from, to, V.S); if (!p) return null; const out = []; for (let i = 0; i + 1 < p.length; i++) out.push([p[i], p[i + 1], m2.legKind(p[i], p[i + 1]) || 'sea']); return out; }
+  function drawRuns(pts, f, past) {
+    for (const r of legRuns(pts)) { const span = (r.f1 - r.f0) || 1, u = clamp((f - r.f0) / span, 0, 1);
+      if (r.land) { ruts(subPath(r.pts, u, 1), C.GOLD); if (past) ruts(subPath(r.pts, 0, u), '#6a3a10'); }
+      else { U.dots(subPath(r.pts, u, 1), C.GOLD, (past ? 3 : 2) * K, K); if (past) U.dots(subPath(r.pts, 0, u), '#8a5a1c', 2 * K, K + 1); } }
   }
   // 지도 아래 판 높이: 지도가 화면 세로의 55% 이상(660 기준 지도 400)
   const panelH = H => clamp(Math.round(H * 0.33), 200, 236);
@@ -93981,26 +94055,40 @@ window.P2_ART = {
     //   길이 띠 밑으로 들어가면 그만큼 지도를 위로 민다. 정하고 나면 다시 내려온다
     const mv = a && !a.rm && !(a.cd && a.cd.st === 'wait'), ov = mv ? stripOver(a) : 0, stripY = Math.round(TOP + mh + 2 - (MOVE.SH + 2) * ov); let sh = 0;
     if (ov > 0) { MP = U.mapProj(0, TOP, W, mh); let my = 0; for (const p of tripPts(a.from, a.to)) my = Math.max(my, p[1]); sh = Math.round(clamp(my + 34 - (TOP + mh - MOVE.SH), 0, MOVE.SH - 4) * ov); }
-    MP = U.map(0, TOP - sh, W, mh, K); V.lab = {}; V.mapRect = [0, TOP, W, mh];
+    // [12-20 타] 2막 넓은 지도: 큰 판을 보기 칸(V.cam)만큼 밀어 그린다. V.mapBox = 지도 판의 투영 상자(당겨 보기 · 미리 굽기가 같은 상자를 쓴다 — 1막은 [0, TOP, W, mh] 그대로)
+    const m2 = M2(), cam = m2 ? camStep(W, mh, a, g, now) : null;
+    if (m2) { sh = 0; V.mapBox = [-V.cam.x, TOP - V.cam.y, cam[0], cam[1]]; } else V.mapBox = [0, TOP - sh, W, mh];
+    MP = U.map(V.mapBox[0], V.mapBox[1], V.mapBox[2], V.mapBox[3], K); V.lab = {}; V.labR = []; V.mapRect = [0, TOP, W, mh];
     // [v1 12-02 아] 짧은 뭍길은 가는 동안만 두 곳 사이를 당겨 본다(MP가 당긴 투영으로 바뀐다 — 곳 · 이름표 · 길이 모두 따라온다)
     const zm = a && !a.rm ? zoomAmt(a) : 0; if (zm > 0) MP = zoomMap(W, mh, a, zm, MP);
-    else if (!a && !lessMotion()) for (const r of P2.ROUTES) if (r[2] === 'land' && (r[0] === g.at || r[1] === g.at)) zoomPre(W, mh, MP, r[0], r[1]);
+    else if (!a && !lessMotion()) for (const r of P2.ROUTES) if (r[2] === 'land' && (r[0] === g.at || r[1] === g.at) && (!m2 || shortLand(r[0], r[1]))) zoomPre(W, mh, MP, r[0], r[1]);
     if (sh) U.rect(0, TOP + mh - sh, W, sh, '#9db5b1');
-    for (const r of P2.ROUTES) { if (r[2] === 'land') { if (!(a && !a.rm && a.land && ((r[0] === a.from && r[1] === a.to) || (r[1] === a.from && r[0] === a.to)))) ruts(U.routePts(MP, r[0], r[1]), C.BROWN); } else U.dots(U.routePts(MP, r[0], r[1]), '#5f6f6c', 3 * K, K); }
+    const routesAll = m2 ? P2.ROUTES.concat(m2.XROUTES) : P2.ROUTES;
+    for (const r of routesAll) { if (r[2] === 'land') { if (!(a && !a.rm && a.land && !a.legs && ((r[0] === a.from && r[1] === a.to) || (r[1] === a.from && r[0] === a.to)))) ruts(U.routePts(MP, r[0], r[1]), C.BROWN); } else U.dots(U.routePts(MP, r[0], r[1]), '#5f6f6c', 3 * K, K); }
     // [12-20 라] 전체 판 지도 걸음: 다음 곳 하나만 고리(나머지는 닫힘) · 가는 길을 금빛으로
     const IN = INTRO();
     const a2 = A2(), nb = a ? [] : IN ? [IN.to] : S.phase !== 'arrive' ? [] : a2 ? FLW().reach2(S, g) : P2.reach(S, g), pulse = Math.floor(now / 400) % 2;   // [12-20 차] 2막은 어디든(요트 한 철)
     if (IN && !a && IN.to !== g.at) { if (IN.land) ruts(U.routePts(MP, g.at, IN.to), C.GOLD); else U.dots(U.routePts(MP, g.at, IN.to), C.GOLD, 2 * K, K); }
-    if (V.sel && !a && V.sel !== g.at && nb.indexOf(V.sel) >= 0) { if (P2.routeKind(g.at, V.sel) === 'land') ruts(U.routePts(MP, g.at, V.sel), C.GOLD); else U.dots(routeAny(g.at, V.sel), C.GOLD, 2 * K, K); }
+    const selLegs = m2 && V.sel && !a && V.sel !== g.at && nb.indexOf(V.sel) >= 0 ? legsTo(g.at, V.sel) : null;
+    if (selLegs) drawRuns(legsPts(selLegs), 0, false);   // [12-20 타] 고른 곳까지 열린 길목(바다 점선 · 뭍 바퀴 자국)
+    else if (V.sel && !a && V.sel !== g.at && nb.indexOf(V.sel) >= 0) { if (P2.routeKind(g.at, V.sel) === 'land') ruts(U.routePts(MP, g.at, V.sel), C.GOLD); else U.dots(routeAny(g.at, V.sel), C.GOLD, 2 * K, K); }
     const trip = a ? movePts(a) : null;
-    if (a && a.rm) { if (a.land) ruts(U.routePts(MP, a.from, a.to), C.GOLD); else U.dots(routeAny(a.from, a.to), C.GOLD, 2 * K, K); }
+    if (a && a.legs) drawRuns(trip, a.rm ? 0 : ease(animF(a)), !a.rm);   // [12-20 타] 여러 길목(배 ↔ 마차)
+    else if (a && a.rm) { if (a.land) ruts(U.routePts(MP, a.from, a.to), C.GOLD); else U.dots(routeAny(a.from, a.to), C.GOLD, 2 * K, K); }
     else if (a && a.land) { const f = ease(animF(a)); ruts(subPath(trip, f, 1), C.GOLD); ruts(subPath(trip, 0, f), '#6a3a10'); }
     else if (a) { const f = ease(animF(a)); U.dots(subPath(trip, f, 1), C.GOLD, 3 * K, K); U.dots(subPath(trip, 0, f), '#8a5a1c', 2 * K, K + 1); }
     if (!a && !lessMotion()) seaGlints(W, mh, now);
+    // [12-20 타] 닫힌 구역은 어둡게(구역 다각형 — 경도 · 위도) · 그 안의 곳은 흐린 표지
+    if (m2) { const cx = G().ctx; let any = false; cx.save(); cx.beginPath(); cx.rect(0, TOP, W, mh); cx.clip(); cx.beginPath();
+      for (const z in m2.ZONES) { const Z = m2.ZONES[z]; if (!Z.poly || m2.zoneOpen(z, S)) continue; any = true; Z.poly.forEach((p, i) => { const q = MP(p[0], p[1]); if (i) cx.lineTo(q[0], q[1]); else cx.moveTo(q[0], q[1]); }); cx.closePath(); }
+      if (any) { cx.fillStyle = 'rgba(12,14,24,0.5)'; cx.fill(); } cx.restore();
+      for (const pt in m2.POINTS) { const q = at(pt), open = m2.portOpen(pt, S); G().rect(q[0] - K - 1, q[1] - K - 1, 3 * K + 2, 3 * K + 2, C.INK); G().rect(q[0] - K, q[1] - K, 3 * K, 3 * K, open ? '#e9dcb8' : '#7a7466'); } }
+    const shut = pt => !!(m2 && !m2.portOpen(pt, S));
     // 소문 예고 곳(다음 보름 · 지금 보름) — 금빛(오름) · 파란(내림) 작은 세모
     const evs = IN || a2 ? [] : P2.eventsFor(S, S.turn).concat(P2.eventsFor(S, S.turn + 1));
     for (const pt in P2.PORTS) {
       const A = P2.PORTS[pt], q = at(pt), x = q[0], y = q[1];
+      if (shut(pt)) { G().rect(x - 2 * K, y - 2 * K, 5 * K, 5 * K, '#3a3a40'); G().rect(x - K, y - K, 3 * K, 3 * K, '#7a7062'); if (V.sel === pt && !a) ringK(x, y, 9, '#8f8775'); continue; }
       if (nb.indexOf(pt) >= 0) { ringK(x, y, 5 + pulse, '#ffffff'); ringK(x, y, 6 + pulse, '#ffffff'); }
       if (IN && !a && pt === IN.to) { ringK(x, y, 9 + pulse, C.GOLD); ringK(x, y, 10 + pulse, C.GOLD); }   // [12-20 라] 빛나는 곳
       // [v1 12-02 바] 빚 문서 한 장을 살 돈이 모였으면 마르세유에 금빛 고리(깜빡임)
@@ -94020,10 +94108,12 @@ window.P2_ART = {
     if (a && a.rm) { const pts = trip, f = ease(animF(a)), p = along(pts, f), flip = pts[pts.length - 1][0] < pts[0][0] - 2; if (a.land) cartMap(p[0], p[1], flip, 0, a.kind === 'back', false); else shipMap(p[0], p[1] + bob, sailOf(a, 0, animF(a)), flip, 0); }
     else if (a) { /* 이름표 위에 그린다(아래) */ }
     else { const q = at(g.at), o = offOf(g.at); if (g.veh === 'wagon') { const c = cartAt(g.at, q); cartMap(c[0], c[1], false, 0, false, false, !lessMotion() && Math.floor(now / 450) % 4 === 0); } else shipMap(q[0] + o[0], q[1] + o[1] + (lessMotion() ? 0 : bob), [0, 0, 0], false, 0, true); }
-    for (const pt in P2.PORTS) { if (zm > 0) { const q = at(pt); if (q[0] < 0 || q[0] > W || q[1] < TOP || q[1] > TOP + mh) continue; } label(pt, W, 0, TOP); }
+    for (const pt in P2.PORTS) { if (zm > 0) { const q = at(pt); if (q[0] < 0 || q[0] > W || q[1] < TOP || q[1] > TOP + mh) continue; } label(pt, W, 0, TOP, shut(pt)); }
+    if (m2) for (const pt in m2.POINTS) label(pt, W, 0, TOP, !m2.portOpen(pt, S));   // [12-20 타] 상륙지(누르는 자리 없음)
     for (const e of evs) { const r = V.lab[e.pt]; if (!r) continue; const x = r[0] + r[2] + 1, y = r[1]; U.rect(x, y, 14, r[3], '#e9dcb8'); tri(x + 2, y + (e.up ? 4 : 5) + (TY ? 1 : 0), 6, e.up, e.up ? DGOLD : '#2f5f8a'); }
     // [v1 12-02 사] 가는 배 · 마차는 이름표 위에(짧은 뭍길에서 이름표에 가리지 않게)
-    if (a && !a.rm) moverMap(a, trip, now, zm);
+    if (a && !a.rm && a.legs) { const ax = Object.assign(Object.create(a), { land: landAtF(trip, ease(animF(a))) }); moverMap(ax, trip, now, zm); a.endP = ax.endP; a.seed = ax.seed; if (m2 && a.endP) a.endW = [a.endP[0] + V.cam.x, a.endP[1] - TOP + V.cam.y]; }   // [12-20 타] 길목마다 배 · 마차
+    else if (a && !a.rm) moverMap(a, trip, now, zm);
     // [v1 12-02 사] 지나가는 밤이 지도에 한 번 스친다(가운데에서 가장 짙게) · 옆에서 본 장면 띠
     if (mv) { const tf = Math.sin(Math.PI * clamp(animF(a), 0, 1)); if (tf > 0.02) U.rect(0, TOP, W, Math.min(stripY, TOP + mh) - TOP, 'rgba(18,24,54,' + (0.3 * tf).toFixed(3) + ')'); }
     // 지도 누르기: 가장 가까운 곳을 고른다
@@ -94039,8 +94129,10 @@ window.P2_ART = {
     }
     // 아래 판
     panel(W, H, TOP + mh, PH);
-    if (mv) moveStrip(a, W, stripY, now);
+    if (mv) moveStrip(a.legs ? Object.assign(Object.create(a), { land: landAtF(trip, ease(animF(a))) }) : a, W, stripY, now);
   }
+  // [12-20 타] 당겨 볼 만큼 짧은 뭍길(마르세유 ↔ 보케르 · 치비타베키아 ↔ 로마 — 경도 · 위도 1도 안). 보케르 ↔ 리옹처럼 긴 뭍길은 당기지 않는다
+  const shortLand = (p, q) => { const A = P2.PORTS[p], B = P2.PORTS[q]; return !!(A && B && Math.hypot(A.lon - B.lon, A.lat - B.lat) < 1); };
   function nearest(ev) { for (const pt in V.lab) { const r = V.lab[pt]; if (ev.x >= r[0] - 4 && ev.x < r[0] + r[2] + 4 && ev.y >= r[1] - 4 && ev.y < r[1] + r[3] + 4) return pt; } let best = null, bd = 30; for (const pt in P2.PORTS) { const q = at(pt), d = Math.hypot(ev.x - q[0], ev.y - q[1]); if (d < bd) { bd = d; best = pt; } } return best; }
   // 아는 값으로 그곳의 싼 것 · 비싼 것(평소 값과 견줘). 모르면 null
   function cheapDear(S, pt) {
@@ -94077,13 +94169,21 @@ window.P2_ART = {
       const used = P2.cargoUsed(g), list = Object.keys(g.cargo).map(gd => gname(gd) + ' ' + g.cargo[gd].q).join(' · ');
       T(U.fit('짐 ' + used + '/' + P2.cap(g) + (list ? ' · ' + list : ' · 비었다'), tw2), tm, y0 + l1, { color: C.CREAM });
       T('갈 곳을 지도에서 누른다 · 흰 고리 = 바로 갈 수 있는 곳', tm, y0 + l2, { color: C.DIM });
+      // [12-20 타] 넓은 지도: 서 · 남 · 동 바다로 보기 칸을 옮기는 단추(06 UIX-MP-03 — 끌어도 된다)
+      if (M2()) { const zs = [['west', '서쪽 바다'], ['south', '남쪽 바다'], ['east', '동쪽 바다']], gw = 6, zw = Math.floor((bw - 2 * gw) / 3);
+        zs.forEach((z, i) => btn(m + i * (zw + gw), by - 50, zw, 40, z[1], () => camGlide(z[0], W, y0 - TOP), { dark: true })); }
       if (P2.PORTS[g.at].kind !== 'base' || true) btn(m, by, bw, 46, pname(g.at) + ' 도시로 들어가기', () => { V.scr = 'city'; V.sel = null; });
       return;
     }
     const a2 = A2(), reach = (a2 ? FLW().reach2(S, g) : P2.reach(S, g)).indexOf(pt) >= 0, days = P2.legDays(g.at, pt), arrD = S.day + days;
+    const m2 = M2(), shutP = !!(m2 && !m2.portOpen(pt, S)), why = shutP ? m2.why(pt).split(' · ') : null;   // [12-20 타] 닫힌 구역: 「아직 갈 수 없다」 + 여는 철 한 줄
     const tx = T(pname(pt), tm, y0 + 8, { font: 'big', color: C.CREAM });
-    T(a2 ? (reach ? a2Arrive(S) : '바로 갈 수 없다') : reach ? days + '일 · ' + P2.dayDate(arrD) + ' 닿음' : '바로 갈 수 없다', tx + (TY ? 12 : 10), y0 + (TY ? 20 : 18), { color: reach ? C.CREAM : C.UP });
+    T(shutP ? why[0] : a2 ? (reach ? a2Arrive(S) : '바로 갈 수 없다') : reach ? days + '일 · ' + P2.dayDate(arrD) + ' 닿음' : '바로 갈 수 없다', tx + (TY ? 12 : 10), y0 + (TY ? 20 : 18), { color: reach ? C.CREAM : C.UP });
     let ly = y0 + (TY ? 48 : 42); const line = (s, col) => { T(U.fit(s, tw2), tm, ly, { color: col || C.CREAM }); ly += L.lhp; };
+    if (shutP) { if (why[1]) line(why[1], C.UP); line(P2.PORTS[pt].note, C.DIM); btn(m, by, bw, 46, '아직 갈 수 없다', null, { disabled: true }); return; }
+    // 열린 뭍 곳인데 바로 못 가면(리옹 ← 보케르 · 로마 ← 치비타베키아 · 보케르 ← 마르세유): 먼저 갈 곳
+    const via = m2 && !reach && P2.PORTS[pt].kind === 'land' ? P2.ROUTES.find(r => r[2] === 'land' && (r[0] === pt || r[1] === pt)) : null, viaPt = via ? (via[0] === pt ? via[1] : via[0]) : null;
+    if (viaPt && viaPt !== g.at) { line('뭍길 · ' + pname(viaPt) + '에서 간다', C.DIM); line(P2.PORTS[pt].note, C.DIM); btn(m, by, bw, 46, '먼저 ' + ro(pname(viaPt)), () => { V.sel = viaPt; }); return; }
     line(P2.PORTS[pt].note, C.DIM);
     const cd = cheapDear(S, pt), kn = S.known[pt];
     if (P2.PORTS[pt].kind === 'base') line('장터가 없다 · 보물 동굴', C.DIM);
@@ -94146,7 +94246,7 @@ window.P2_ART = {
   function stripOver(a) { const e = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); }, now = performance.now(); if (a.cd && a.cd.st === 'band') return e((now - a.tb) / STRIP_SLIDE); if (a.tOn) return 1 - e((now - a.tOn) / STRIP_SLIDE); return 0; }
   // 뭍길은 배 자리(바다 쪽으로 비킨 점) 대신 곳 사이 길 그대로 — 마차가 바다 위를 달리지 않게
   //   바닷길은 배 자리(부두 앞 물) → 꺾임 → 배 자리. 곳의 한가운데(뭍)를 지나지 않게 — 예전엔 떠나자마자 곳 이름표 쪽으로 올라갔다가 내려왔다
-  const movePts = a => { if (!a.land) { const p = tripPts(a.from, a.to); return p.length > 3 ? [p[0]].concat(p.slice(2, -2), [p[p.length - 1]]) : p; } const pts = U.routePts(MP, a.from, a.to); pts[0] = cartAt(a.from, pts[0]); pts[pts.length - 1] = cartAt(a.to, pts[pts.length - 1]); return a.kind === 'back' ? backPts(pts) : pts; };
+  const movePts = a => { if (a.legs) return legsPts(a.legs); if (!a.land) { const p = tripPts(a.from, a.to); return p.length > 3 ? [p[0]].concat(p.slice(2, -2), [p[p.length - 1]]) : p; } const pts = U.routePts(MP, a.from, a.to); pts[0] = cartAt(a.from, pts[0]); pts[pts.length - 1] = cartAt(a.to, pts[pts.length - 1]); return a.kind === 'back' ? backPts(pts) : pts; };
   /* [v1 12-02 아] 이동 그림: 제미나이 타르탄 세 장(돛 접음 · 순항 · 강행) · 포장 마차 세 장(달리는 차례). 형태는 그대로 — 배율 · 물들이기 · 좌우 뒤집기만.
      띠에는 1배(판 px 하나 = 도트 하나). 지도에는 같은 그림을 정수배로 줄인 작은 판(2×2 · 3×3 칸에서 가장 많은 색, 같으면 어두운 색 — 가는 돛대 · 테가 남게)에 검은 테 한 칸.
      밤빛 판 · 고개 까딱 판까지 불러올 때 한 번만 만든다(프레임마다 새로 그리지 않는다) */
@@ -94217,7 +94317,7 @@ window.P2_ART = {
   }
   // 뭍길: 마차가 서는 자리(곳 점에서 이름표 반대쪽으로 비킨 판 px — 지도를 당겨도 그대로)
   const CARTO = { bea: [24, 0], mar: [-22, -4] };
-  const cartAt = (pt, q) => { const o = CARTO[pt] || [13 * K, 4 * K]; return [q[0] + o[0], q[1] + o[1]]; };
+  const cartAt = (pt, q) => { const o = CARTO[pt] || (P2.map2 && P2.map2.CARTO[pt]) || [13 * K, 4 * K]; return [q[0] + o[0], q[1] + o[1]]; };
   // 뭍길 무늬: 두 줄 바퀴 자국(바닷길 점선과 한눈에 갈리게)
   function ruts(pts, col) {
     if (!pts || pts.length < 2) return; const Lp = [], Rp = [], o = 1.5 * K;
@@ -94226,17 +94326,19 @@ window.P2_ART = {
   }
   // [v1 12-02 아] 짧은 뭍길(마르세유 ↔ 보케르): 가는 동안만 두 곳 사이를 ZM배로 당겨 본다(떠날 때 0.42초에 걸쳐 들어가고, 닿기 직전에 돌아온다)
   const ZM = 4;
-  function zoomAmt(a) { if (!a || !a.land || a.rm) return 0; const u = Math.min(clamp(animEl(a) / 420, 0, 1), clamp((1 - animF(a)) / 0.16, 0, 1)); return u * u * (3 - 2 * u); }
+  function zoomAmt(a) { if (!a || !a.land || a.rm || a.legs || a.noZoom) return 0; const u = Math.min(clamp(animEl(a) / 420, 0, 1), clamp((1 - animF(a)) / 0.16, 0, 1)); return u * u * (3 - 2 * u); }
   function zoomRect(W, mh, MP0, from, to) { const p0 = MP0(P2.PORTS[from].lon, P2.PORTS[from].lat), p1 = MP0(P2.PORTS[to].lon, P2.PORTS[to].lat), f = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2], Cc = [W / 2, TOP + mh * 0.46]; return { f, Cc, R: [f[0] - Cc[0] / ZM, f[1] - (Cc[1] - TOP) / ZM, W / ZM, mh / ZM] }; }
   // 당긴 지도는 한 번 굽는 데 수십 ms — 뭍길 두 곳에 서 있을 때 지도 화면에서 미리 구워 둔다(떠날 때 끊기지 않게)
-  function zoomPre(W, mh, MP0, from, to) { const k = W + 'x' + mh + from + to; if (V.zPre === k) return; V.zPre = k; setTimeout(() => { try { const Z = zoomRect(W, mh, MP0, from, to); U.mapZoom(0, TOP, W, mh, Z.R, K); } catch (_) {} }, 120); }
+  // [12-20 타] 지도 판의 투영 상자 B = V.mapBox [x0, y0, 폭, 높이](1막 = [0, TOP, W, mh] — 전과 같은 셈 · 2막 넓은 지도 = 보기 칸만큼 민 큰 판)
+  const mapBox = (W, mh) => V.mapBox || [0, TOP, W, mh];
+  function zoomPre(W, mh, MP0, from, to) { const B = mapBox(W, mh), k = W + 'x' + mh + from + to + B.join(','); if (V.zPre === k) return; V.zPre = k; setTimeout(() => { try { const Z = zoomRect(W, mh, MP0, from, to); U.mapZoom(B[0], B[1], B[2], B[3], Z.R, K); } catch (_) {} }, 120); }
   function zoomMap(W, mh, a, z, MP0) {
-    const Z = zoomRect(W, mh, MP0, a.from, a.to), f = Z.f, Cc = Z.Cc, R = Z.R;
+    const Z = zoomRect(W, mh, MP0, a.from, a.to), f = Z.f, Cc = Z.Cc, R = Z.R, B = mapBox(W, mh);
     const zf = 1 + (ZM - 1) * z, T0 = [f[0] + (Cc[0] - f[0]) * z, f[1] + (Cc[1] - f[1]) * z];
     const cx = G().ctx, base = U.mapCanvas && U.mapCanvas();
     cx.save(); cx.beginPath(); cx.rect(0, TOP, W, mh); cx.clip();
-    if (base) { cx.imageSmoothingEnabled = false; cx.drawImage(base, T0[0] - f[0] * zf, T0[1] + (TOP - f[1]) * zf, W * zf, mh * zf); }
-    const zc = U.mapZoom(0, TOP, W, mh, R, K); cx.imageSmoothingEnabled = zf < ZM - 0.01; cx.drawImage(zc, T0[0] + (R[0] - f[0]) * zf, T0[1] + (R[1] - f[1]) * zf, R[2] * zf, R[3] * zf);
+    if (base) { cx.imageSmoothingEnabled = false; cx.drawImage(base, T0[0] + (B[0] - f[0]) * zf, T0[1] + (B[1] - f[1]) * zf, B[2] * zf, B[3] * zf); }
+    const zc = U.mapZoom(B[0], B[1], B[2], B[3], R, K); cx.imageSmoothingEnabled = zf < ZM - 0.01; cx.drawImage(zc, T0[0] + (R[0] - f[0]) * zf, T0[1] + (R[1] - f[1]) * zf, R[2] * zf, R[3] * zf);
     cx.restore(); cx.imageSmoothingEnabled = false;
     return (lon, lat) => { const q = MP0(lon, lat); return [T0[0] + (q[0] - f[0]) * zf, T0[1] + (q[1] - f[1]) * zf]; };
   }
@@ -94266,10 +94368,12 @@ window.P2_ART = {
   }
   // 가만히 있는 지도: 바다가 아주 옅게 일렁인다(바다 칸 위 흐린 반짝임 — 물가에서 떨어진 곳만)
   function seaGlints(W, mh, now) {
-    const key = W + 'x' + mh;
-    if (!V.gl || V.gl.key !== key) { const pts = []; for (let i = 0; i < 900 && pts.length < 26; i++) { const x = 8 + (i * 137) % (W - 16), y = TOP + 8 + (i * 211) % (mh - 16); let ok = true; for (const o of [[0, 0], [-12, 0], [12, 0], [0, -9], [0, 9]]) if (U.mapLand(x + o[0], y + o[1]) !== 0) { ok = false; break; } if (ok) pts.push([x, y, i * 1.37]); } V.gl = { key, pts }; }
+    // [12-20 타] 넓은 지도: 반짝임 자리는 큰 판 기준(보기 칸이 움직여도 바다에 붙어 있게) — 큰 판 전체에 같은 촘촘함으로
+    const B = M2() && V.mapBox ? V.mapBox : null, ox = B ? B[0] : 0, oy = B ? B[1] - TOP : 0, GW = B ? B[2] : W, GH = B ? B[3] : mh;
+    const key = W + 'x' + mh + (B ? ':' + GW + 'x' + GH : '');
+    if (!V.gl || V.gl.key !== key) { const pts = [], need = B ? Math.round(26 * GW * GH / (W * mh)) : 26; for (let i = 0; i < 900 * need / 26 && pts.length < need; i++) { const x = 8 + (i * 137) % (GW - 16), y = TOP + 8 + (i * 211) % (GH - 16); let ok = true; for (const o of [[0, 0], [-12, 0], [12, 0], [0, -9], [0, 9]]) if (U.mapLand(x + ox + o[0], y + oy + o[1]) !== 0) { ok = false; break; } if (ok) pts.push([x, y, i * 1.37]); } V.gl = { key, pts }; }
     const ts = now / 1000;
-    for (const q of V.gl.pts) { const v = Math.sin(ts * 1.1 + q[2]); if (v > 0.55) U.rect(q[0] + Math.round(Math.sin(ts * 0.7 + q[2]) * K), q[1], 3 * K, K, 'rgba(236,244,240,' + ((v - 0.55) * 1.0).toFixed(2) + ')'); }
+    for (const q of V.gl.pts) { const X = q[0] + ox, Y = q[1] + oy; if (B && (X < -8 || X > W + 8 || Y < TOP - 4 || Y > TOP + mh)) continue; const v = Math.sin(ts * 1.1 + q[2]); if (v > 0.55) U.rect(X + Math.round(Math.sin(ts * 0.7 + q[2]) * K), Y, 3 * K, K, 'rgba(236,244,240,' + ((v - 0.55) * 1.0).toFixed(2) + ')'); }
   }
   /* [v1 12-02 아] 옆에서 본 장면 띠: 판 px 그대로(폭 W · 높이 MOVE.SH) — 그림 도트 하나 = 판 px 하나, 바탕도 같은 촘촘함의 단순한 층(굵은 테 결)으로 그린다.
      층: 하늘 · 해/달 · 별 → 먼 해안 · 언덕(느리게) → 바다 띠 · 물결 / 들 · 나무 · 이정표 → 배 · 마차 → 앞 물결(선체 아래를 덮어 물에 잠긴 듯) / 길 · 먼지.
@@ -94451,8 +94555,13 @@ window.P2_ART = {
   // [12-20 차] 전체 판 2막: 요트로 한 철(이웃이 아니어도). 움직임 · 띠 · 소리는 지도 걸음과 같은 것. 닿으면 P2.flow.sail2(이동 · 도착 · 철 정산) → landed
   function departA2(pt) {
     const S = V.S, g = cg(); if (!pt || !g || V.anim || V.fightAsk || !A2() || (FLW() && (FLW().busy || FLW().running)) || FLW().reach2(S, g).indexOf(pt) < 0) return false; endStep();
-    const land = P2.routeKind(g.at, pt) === 'land'; S.voy = null;
+    let land = P2.routeKind(g.at, pt) === 'land'; S.voy = null;
+    // [12-20 타] 넓은 지도: 열린 길목을 이어 간다(바다 길목 = 배 · 뭍 길목 = 마차). 길목 하나뿐인 짧은 뭍길만 전처럼 당겨 본다. 떠나면 보기 칸이 다시 배를 따라간다
+    const legs = legsTo(g.at, pt), one = legs && legs.length === 1 ? legs[0] : null;
+    if (legs) land = legs.every(l => l[2] === 'land');
     V.anim = { from: g.at, to: pt, t0: performance.now(), land, kind: land ? 'road' : 'cruise', rm: lessMotion(), cd: null, pause: 0, sn: 0, a2: true };
+    if (legs && !(one && one[2] === 'land' && shortLand(one[0], one[1]))) { V.anim.legs = legs; if (land) V.anim.noZoom = true; }
+    if (legs && V.cam) { V.cam.follow = true; V.cam.glide = null; }
     V.sel = null; V.scr = 'map'; V.bld = null; V.iris = null; snd(land ? 'landGo' : 'seaGo');
     return true;
   }
@@ -94715,6 +94824,7 @@ window.P2_ART = {
   }
   function cityPic(pt, x0, y0, W, h) {
     const im = artImg(pt); if (im) { cityArt(pt, x0, y0, W, h, im); return; }
+    if (P2.map2 && P2.map2.PORTS[pt]) { nameTag(pt, x0, y0, W, h); return; }   // [12-20 타] 2막 새 곳: 그림 자리는 비우고 이름표(코드로 풍경을 그리지 않는다)
     const sky = SKY[pt] || SKY.liv, land = P2.PORTS[pt].kind === 'land', isle = pt === 'mc';
     for (let i = 0; i < 6; i++) U.rect(x0, y0 + Math.round(i * h * 0.1), W, Math.ceil(h * 0.1), i < 3 ? sky[0] : sky[1]);
     U.rect(x0, y0 + Math.round(h * 0.6), W, h - Math.round(h * 0.6), land ? '#b8a46e' : '#5c8aa0');
@@ -94740,6 +94850,17 @@ window.P2_ART = {
       const r = [bx - 4, py - 4, cw + 8, base - py + 4]; V.bRects.push(r);
       U.hit(r[0], r[1], r[2], r[3], () => openBld(b.id));
     });
+  }
+  // [12-20 타] 이름표 화면(그림이 없는 2막 새 곳 — 그림을 받으면 p2_map2.js M.CITY_ART에 한 줄 넣으면 이 화면 대신 그림이 뜬다):
+  //   어두운 빈 칸 + 가운데 곳 이름(큰 글) · 바다 곳 / 뭍 도시 한 줄 + 아래쪽에 건물 단추(교역소 · 술집 — 누르는 자리는 그림 판과 같은 V.bRects)
+  function nameTag(pt, x0, y0, W, h) {
+    const A = P2.PORTS[pt]; U.rect(x0, y0, W, h, '#14151b'); U.rect(x0 + 8, y0 + 8, W - 16, h - 16, '#1b1c24'); U.rect(x0, y0 + h - 2, W, 2, '#0e0f14');
+    const s = pname(pt), cy = y0 + Math.round(h * 0.3);
+    T(s, x0 + (W >> 1), cy, { font: 'big', color: C.CREAM, align: 'center' });
+    T(A.kind === 'land' ? '뭍 도시' : '항구', x0 + (W >> 1), cy + (TY ? 34 : 30), { color: C.DIM, align: 'center' });
+    const bs = buildings(pt), gap = 10, bw = Math.floor((W - 32 - gap * (bs.length - 1)) / bs.length), bh = 52, by = y0 + h - bh - 20;
+    V.bRects = [];
+    bs.forEach((b, i) => { const bx = x0 + 16 + i * (bw + gap); btn(bx, by, bw, bh, b.name, () => openBld(b.id)); V.bRects.push([bx, by, bw, bh]); });
   }
   // 곳마다 다른 먼 풍경 하나(임시 도트 — 그림은 다음 단계): 마르세유 언덕 성당 · 제노바 등대 · 리보르노 네모 요새 · 치비타베키아 둥근 요새 · 나폴리 화산 · 팔레르모 둥근 지붕 · 섬 바위산 · 보케르 언덕 성
   function landmark(pt, x0, y0, W, h) {
@@ -94867,9 +94988,17 @@ window.P2_ART = {
     });
     bldBottom(W, H);
   }
-  const SHORTP = { mar: '마르', gen: '제노', liv: '리보', civ: '치비', nap: '나폴', pal: '팔레', bea: '보케' };
+  const SHORTP = { mar: '마르', gen: '제노', liv: '리보', civ: '치비', nap: '나폴', pal: '팔레', bea: '보케', tun: '튀니', alg: '알제', mal: '몰타', smy: '스미', con: '콘스', ale: '알렉', lyo: '리옹', rom: '로마', jan: '야니' };
+  // [12-20 타] 2막 넓은 지도: 칸은 일곱 그대로 — 지금 곳 + 아는 값이 새로운 곳 차례(모자라면 서쪽 곳으로 채움)
+  function priceCols(S, g) {
+    const west = ['mar', 'gen', 'liv', 'civ', 'nap', 'pal', 'bea']; if (!M2()) return west;
+    const age = pt => { const k = S.known[pt]; const ds = k ? Object.values(k).filter(e => P2.knownOk(S, e)).map(e => e.day || 0) : []; return ds.length ? Math.max(...ds) : -1; };
+    const rest = Object.keys(P2.PORTS).filter(pt => pt !== g.at && P2.PORTS[pt].kind !== 'base' && age(pt) >= 0).sort((p, q) => age(q) - age(p));
+    const out = P2.PORTS[g.at].kind !== 'base' ? [g.at] : []; for (const pt of rest.concat(west)) { if (out.length >= 7) break; if (out.indexOf(pt) < 0) out.push(pt); }
+    return out;
+  }
   function pricesView(W, H) {
-    const S = V.S, g = cg(), m = 8, pts = ['mar', 'gen', 'liv', 'civ', 'nap', 'pal', 'bea'];
+    const S = V.S, g = cg(), m = 8, pts = priceCols(S, g);
     bldHead(W, '시세표', '아는 값만');
     const y0 = TOP + 50, nameW = 74, cw = Math.floor((W - nameW - m) / pts.length);
     pts.forEach((pt, j) => { const x = nameW + j * cw, k = S.known[pt], ds = k ? Object.values(k).filter(e => P2.knownOk(S, e)).map(e => e.day || 0) : []; const here = pt === g.at;
@@ -95142,7 +95271,15 @@ window.P2_ART = {
       HI.on = true; HI.id = g.renderId;
     },
     onInput(ev) {
-      if ((ev.type === 'tap' || ev.type === 'down' || ev.type === 'up' || ev.type === 'move') && ev.x != null) ev = Object.assign({}, ev, { x: ev.x * 2, y: ev.y * 2 });
+      if ((ev.type === 'tap' || ev.type === 'down' || ev.type === 'up' || ev.type === 'move' || ev.type === 'cancel') && ev.x != null) ev = Object.assign({}, ev, { x: ev.x * 2, y: ev.y * 2 });
+      // [12-20 타] 2막 넓은 지도 끌기: 지도 칸에서 누른 채 12px(판) 넘게 움직이면 보기 칸을 민다(따라가기 멈춤). 그보다 짧으면 엔진이 누름(tap)으로 넘긴다
+      if (ev.type === 'down' || ev.type === 'move' || ev.type === 'up' || ev.type === 'cancel') {
+        const R = V.mapRect, c = V.cam;
+        if (ev.type === 'down') { V.drag = M2() && c && V.scr === 'map' && !V.anim && !V.fightAsk && R && ev.y >= R[1] && ev.y < R[1] + R[3] ? { id: ev.id, x0: ev.x, y0: ev.y, cx: c.x, cy: c.y, on: false } : null; return !!V.drag; }
+        const D = V.drag; if (!D || (ev.id != null && D.id != null && ev.id !== D.id)) return false;
+        if (ev.type === 'move' && c) { const dx = ev.x - D.x0, dy = ev.y - D.y0; if (!D.on && Math.hypot(dx, dy) > 12) D.on = true; if (D.on) { c.glide = null; c.follow = false; c.x = clamp(D.cx - dx, 0, c.bw - V.mapRect[2]); c.y = clamp(D.cy - dy, 0, c.bh - V.mapRect[3]); c.x = Math.round(c.x); c.y = Math.round(c.y); c.fx = c.x; c.fy = c.y; } return true; }
+        V.drag = null; return true;
+      }
       if (ev.type === 'tap') {
         const now = performance.now();
         // [v1 12-02 라] 건물 내려앉기 중: 누르면 바로 보통 화면. 그 누름은 그대로 단추에도 간다(막지 않음 · 빈 곳을 눌러 건너뛴 것은 누름 수에 넣지 않는다)
@@ -133069,6 +133206,7 @@ window.P2_ART = {
     let o = mode === 'new' ? null : load();
     if (!o) o = newRun();
     FL.F = o.F; V().S = o.S; V().sel = null; V().anim = null; V().bld = null;
+    if (P2.map2) P2.map2.set(o.F.act === 2, o.S);               // [12-20 타] 2막 저장이면 넓은 지도(1막이면 그대로)
     FL.save();
     return FL.resume();
   };
@@ -133143,6 +133281,7 @@ window.P2_ART = {
   // 갈 수 있는 곳: 지금 곳 밖의 모든 곳(요트 — 먼 길도 한 철). 보케르(뭍)는 마르세유에서만 뭍길로. 보케르에서는 바다 곳 어디로든(배는 마르세유 부두에서 짐을 다시 싣는다)
   FL.reach2 = function (S, g) {
     if (!FL.a2() || !g || S.phase !== 'arrive') return [];
+    if (P2.map2 && P2.map2.on) return P2.map2.reach(S, g);   // [12-20 타] 넓은 지도: 열린 구역 · 열린 길로 이어진 곳만(p2_map2.js M.reach)
     return Object.keys(P2.PORTS).filter(pt => pt !== g.at && (P2.PORTS[pt].kind !== 'land' || g.at === 'mar'));
   };
   // 철 끝: 정산(P2.season) → 다음 철(T34가 지나면 판 끝)
@@ -133151,6 +133290,7 @@ window.P2_ART = {
     P2.season(S);
     if (S.T >= T_END) { S.phase = 'end'; S.result = a2Result(S); return; }
     S.T++;
+    if (P2.map2) P2.map2.sync(S);         // [12-20 타] 철에 따라 바뀌는 세관 · 금지품(알제)
     if (P2.learnHere) P2.learnHere(S);   // 새 철의 그곳 값을 안다(정산이 값을 흔든 뒤)
   }
   function a2Result(S) { const g = cg(); return { a2: true, cash: S.cash, credit: S.credit, suspicion: S.suspicion, people: Object.keys(S.people).length, steps: S.steps || 0, at: g ? g.at : null, T: S.T }; }
@@ -133179,7 +133319,8 @@ window.P2_ART = {
     S.card = null; S.voy = null; S.via = null; S.lway = null; S.fightPend = null; S.cardDD = 0; S.log = [];
     if (g) { g.dest = null; if (!g.at) g.at = 'mar'; }
     S.day = (S.day || 0) + 26;            // 9월 5일 → 10월 1일쯤(아는 값의 나이 셈에만)
-    P2.season(S, true);                   // 값 · 술집 · 재고만 새로(급료는 9월 5일에 냈다)
+    if (P2.map2) P2.map2.set(true, S);    // [12-20 타] 넓은 지도: 새 곳 · 길 · 구역(정산이 새 곳 값도 흔들도록 그 앞에)
+    P2.season(S, true);                  // 값 · 술집 · 재고만 새로(급료는 9월 5일에 냈다)
     if (P2.learnHere) P2.learnHere(S);
     FL.toMap = true;
   }
@@ -133263,8 +133404,264 @@ window.P2_ART = {
   if (DEBUG) {
     FL.fastOn = on => { FL.fast = on !== false; return FL.fast; };
     FL.state = () => { const F = FL.F || {}, S = V() && V().S, g = S && P2.countGroup(S); return { on: FL.on, act: F.act, T: S && S.T, season: S && S.T ? FL.seasonName(S.T) : null, open: F.open, done: (F.done || []).slice(), seen: (F.seen || []).length, cur: F.cur, running: !!FL.running, at: g && g.at, day: S && S.day, turn: S && S.turn, phase: S && S.phase, scr: V() && V().scr, intro: FL.intro(), cash: S && S.cash, c: Object.assign({}, F.c || {}) }; };
-    FL.toT = n => { const S = V().S; if (!FL.a2()) return false; S.T = Math.max(1, Math.min(T_END, n | 0)); FL.save(); return S.T; };
+    FL.toT = n => { const S = V().S; if (!FL.a2()) return false; S.T = Math.max(1, Math.min(T_END, n | 0)); if (P2.map2) P2.map2.sync(S); FL.save(); return S.T; };
   }
+})(window.MC);
+
+</script>
+<script>/* ==== monte2/src/p2_map2.js ==== */
+// p2_map2.js (v1 12-20 타) — 전체 판 2막의 넓은 지도: 새 곳 아홉 · 길 열둘(+ 곳이 아닌 상륙지에 닿는 길 둘) · 구역 다섯 · 해안선 보탬.
+//   자료 출처: monte2_v1/data_draft/p2_act2_data.json(12-20 아) · docs/part2_practice/전체판_2막_자료_12-20.md — 기획 02 SYS-MP · 04 ECO-PR-02 · 06 UIX-MP.
+//   켜는 곳: p2_flow.js(2막에 들어갈 때 · 2막 저장을 불러올 때 M.set(true, S) · 철이 바뀔 때 M.sync(S)). 끄면(1막 · 인자 없는 교역 판 · ?play= · ?scene=) 이 파일은 아무것도 바꾸지 않는다
+//     — 1막의 곳 · 길 · 값 · 지도는 그대로(새 곳을 P2.PORTS에 넣으면 새 판의 난수 차례가 바뀌므로 2막에 들 때만 넣는다).
+//   그림을 그리지 않는다(지도 · 표지 · 어둠은 p2v_scenes.js가 이 자료로 그린다). 해안선 보탬(ISL2)은 그림이 아니라 지리 자료(경도 · 위도).
+//
+// ■ 곳 · 길 · 구역을 더하는 법(다음 걸음)
+//   곳: M.PORTS에 { name, lon, lat, kind: 'sea'|'land', customs, note, zone } 한 줄 + M.FACTOR(물건 배수) + M.LABEL(이름표 [dx, dy, 'left'|'right'|'center'])
+//       + 바다 곳이면 M.SHIPO(배 자리 [dx, dy] × 2), 뭍 곳이면 M.CARTO(마차 자리 — 판 px). 도시 그림을 받으면 M.CITY_ART에 한 줄(꼴은 p2_data.js CITY_ART).
+//   길: M.ROUTES에 [곳, 곳, 'sea'|'land', 날] + M.BENDS['a-b'](꺾는 자리 — 바닷길이 뭍을 지나지 않게) + M.ROUTE_ZONE['a-b'] + M.RISK['a-b'](해적 · 산적, 폭풍 — 아직 셈에 안 씀).
+//       곳이 아닌 점(상륙지)에 닿는 길은 M.XROUTES(교역 셈의 곳 표 P2.PORTS에 없으므로 P2.ROUTES에 넣지 않는다 — 지도 · 길 찾기에만).
+//   구역: M.ZONES[id] = { name, T(뼈대에서 열리는 철), after(먼저 열려야 할 구역), poly(닫혀 있을 때 어둡게 덮는 자리 — 경도 · 위도) }.
+//       열림 셈은 M.zoneOpen — 걸음 ④가 bqa3(에게해 ③)를 마친 판을 알게 되면 M.bqa3Done = S => … 를 넣는다(그 전에는 T15로만).
+(function (MC) { 'use strict';
+  const P2 = MC.p2;
+  const M = P2.map2 = { on: false, bqa3Done: null };
+
+  // 지도 범위(서경 · 동경 · 남위 · 북위): 1막 = p2_ui.js BOUNDS 그대로 · 2막 = 06 UIX-MP-02. 서쪽 끝 · 북쪽 끝이 같아 1막 지도는 2막 지도의 왼쪽 위와 겹친다(같은 배율)
+  M.B1 = [1.5, 15.2, 35.6, 46.3];
+  M.B2 = [1.5, 32, 30.5, 46.3];
+
+  /* ---------------------------------------------------------------- 곳 아홉(자료 ports — 좌표 · 세관 그대로) */
+  // note = 곳 한 줄 소개(지도 아래 판 · 도시 화면 — 1막 곳과 같은 꼴: 무엇이 싸고 비싼가. 04 ECO-PR-02의 배수로 씀)
+  M.PORTS = {
+    tun: { name: '튀니스', lon: 10.18, lat: 36.8, kind: 'sea', customs: 0.15, zone: 'south', note: '올리브기름과 산호가 싸다. 포도주가 귀하다.' },
+    alg: { name: '알제', lon: 3.06, lat: 36.75, kind: 'sea', customs: 0.2, zone: 'south', note: '산호가 싸다. 비단과 포도주가 잘 팔린다.' },
+    mal: { name: '몰타', lon: 14.51, lat: 35.9, kind: 'sea', customs: 0.3, zone: 'south', note: '영국 해군의 섬. 담배가 싸고 밀이 비싸다.' },
+    smy: { name: '스미르나', lon: 27.14, lat: 38.42, kind: 'sea', customs: 0.15, zone: 'east', note: '담배가 싸다. 산호가 잘 팔린다.' },
+    con: { name: '콘스탄티노플', lon: 28.98, lat: 41.01, kind: 'sea', customs: 0.2, zone: 'east', note: '술탄의 도시. 담배와 비단이 싸고 산호가 비싸다.' },
+    ale: { name: '알렉산드리아', lon: 29.92, lat: 31.2, kind: 'sea', customs: 0.15, zone: 'east', note: '밀이 싸다. 포도주와 산호를 찾는다.' },
+    lyo: { name: '리옹', lon: 4.84, lat: 45.76, kind: 'land', customs: 0.35, zone: 'west', note: '비단 짜는 도시. 비단이 싸고 산호가 비싸다.' },
+    rom: { name: '로마', lon: 12.5, lat: 41.9, kind: 'land', customs: 0.3, zone: 'rome', note: '교황의 도시. 비단과 산호가 잘 팔린다.' },
+    jan: { name: '야니나', lon: 20.85, lat: 39.66, kind: 'land', customs: 0.1, zone: 'janina', note: '산속 호숫가 도시. 담배가 싸다.' }
+  };
+  // 곳이 아닌 점: 이오니아 바닷가 상륙지(야니나로 가는 길목 — 장도 화면도 없다. 자료 points — 프레베자 자리, 확신 낮음). 파리는 지도 밖(위도 48.86)이라 두지 않는다
+  M.POINTS = { ion: { name: '상륙지', lon: 20.75, lat: 38.96 } };
+
+  /* ---------------------------------------------------------------- 길 */
+  // [곳, 곳, 종류, 날] — 날은 교역 셈의 P2.legDays용 어림(2막은 한 번 떠나면 한 철이라 화면에는 안 나온다)
+  M.ROUTES = [
+    ['bea', 'lyo', 'land', 8],   // L2 프랑스 길(세관)
+    ['civ', 'rom', 'land', 3],   // L3 로마 길
+    ['mar', 'alg', 'sea', 11],   // S10 먼 길
+    ['pal', 'tun', 'sea', 6],    // S11 먼 길
+    ['pal', 'mal', 'sea', 7],    // S12 먼 길
+    ['tun', 'alg', 'sea', 10],   // S13
+    ['tun', 'mal', 'sea', 6],    // S14
+    ['nap', 'smy', 'sea', 22],   // S15 먼 길(메시나 해협)
+    ['mal', 'ale', 'sea', 20],   // S16 먼 길
+    ['mal', 'smy', 'sea', 20],   // S17 먼 길
+    ['smy', 'con', 'sea', 8],    // S18(다르다넬스)
+    ['smy', 'ale', 'sea', 12]    // S19
+  ];
+  // 곳이 아닌 상륙지에 닿는 길(메인 12-20 17:45 정함 4 — 몰타–상륙지 먼 길 하나 · 02 L4 산길)
+  M.XROUTES = [['mal', 'ion', 'sea', 12], ['ion', 'jan', 'land', 3]];
+  // 꺾는 자리(경도, 위도): 자료 routes의 꺾임을 셈으로 다시 맞춤 — 메시나 · 다르다넬스는 해협 가운데로, 이즈미르 만 어귀는 카라부룬 곶에서 띄움
+  M.BENDS = {
+    'mar-alg': [[4.7, 40.0]],
+    'pal-tun': [[12.3, 38.35], [11.25, 37.3], [10.6, 37.15]],
+    'pal-mal': [[12.3, 38.35], [12.0, 37.4]],
+    'tun-alg': [[10.05, 37.55], [8.0, 37.35], [5.0, 37.15], [3.9, 37.05]],
+    'tun-mal': [[10.6, 37.15], [11.25, 37.3]],
+    'nap-smy': [[14.8, 39.6], [15.62, 38.55], [15.64, 38.25], [15.57, 38.1], [15.52, 37.92], [16.4, 37.6], [22.4, 36.0], [23.3, 36.05], [25.5, 37.3], [26.25, 38.75], [26.8, 38.8]],
+    'mal-smy': [[22.4, 36.0], [23.3, 36.05], [25.5, 37.3], [26.25, 38.75], [26.8, 38.8]],
+    'smy-con': [[26.8, 38.8], [26.25, 38.75], [25.9, 39.4], [26.0, 39.9], [26.17, 40.07], [26.5, 40.25], [26.75, 40.43], [27.6, 40.65], [28.7, 40.85]],
+    'smy-ale': [[26.8, 38.8], [26.25, 38.75], [25.9, 37.6], [26.9, 35.7]]
+  };
+  // 길이 속한 구역(그 구역이 열려야 지난다). 1막 길(서쪽)은 늘 열림
+  M.ROUTE_ZONE = { 'bea-lyo': 'west', 'civ-rom': 'rome', 'mar-alg': 'south', 'pal-tun': 'south', 'pal-mal': 'south', 'tun-alg': 'south', 'tun-mal': 'south',
+    'nap-smy': 'east', 'mal-ale': 'east', 'mal-smy': 'east', 'smy-con': 'east', 'smy-ale': 'east', 'mal-ion': 'janina', 'ion-jan': 'janina' };
+  // 길 위험 [해적(뭍길은 산적), 폭풍] — 자료 routes 그대로(「→」 뒤 값은 조건이 풀린 뒤). 지금 교역 셈(P2.risk)은 길마다 값을 쓰지 않는다 — 걸음 ④ 뒤 밸런스에서
+  M.RISK = { 'bea-lyo': [1, 0], 'civ-rom': [3, 0], 'mar-alg': [3, 2], 'pal-tun': [2, 1], 'pal-mal': [1, 1], 'tun-alg': [3, 1], 'tun-mal': [1, 1],
+    'nap-smy': [2, 2], 'mal-ale': [1, 1], 'mal-smy': [2, 2], 'smy-con': [3, 1], 'smy-ale': [2, 1], 'mal-ion': [2, 1], 'ion-jan': [2, 0] };
+
+  /* ---------------------------------------------------------------- 구역 */
+  // T = 뼈대에서 열리는 철(메인 12-20 정함: 남쪽 T4 · 동쪽 T10 · 야니나 산길 = 동쪽 && (bqa3 마침 || T15)). poly = 닫혀 있을 때 덮는 어둠(경도 · 위도)
+  M.ZONES = {
+    west: { name: '서쪽 바다', T: 1 },
+    rome: { name: '로마 길', T: 1 },
+    south: { name: '남쪽 바다', T: 4, poly: [[1.5, 38.3], [8.3, 38.3], [11.75, 37.75], [12.3, 37.45], [13.6, 37.05], [14.55, 36.55], [15.4, 36.42], [16.6, 36.42], [16.6, 30.5], [1.5, 30.5]] },
+    east: { name: '동쪽 바다', T: 10, after: 'south', poly: [[16.6, 30.5], [16.6, 36.42], [20.9, 37.15], [21.75, 38.2], [22.6, 39.7], [22.25, 41.0], [22.25, 46.3], [32, 46.3], [32, 30.5]] },
+    janina: { name: '야니나 산길', T: 15, after: 'east', poly: [[20.3, 38.7], [21.15, 38.7], [21.4, 39.6], [21.25, 40.2], [20.4, 40.2], [20.2, 39.5]] }   // 상륙지 · 산길 · 야니나 둘레만(바다를 덮지 않게 — 12-20 타 화면 확인 뒤 줄임)
+  };
+  // 구역 단추(06 UIX-MP-03 — 서 · 남 · 동)가 미끄러져 갈 가운데(경도 · 위도)
+  M.CENTER = { west: [8.6, 41.6], south: [8.4, 36.6], east: [26.2, 37.6] };
+  M.zoneOpen = function (z, S) {
+    const Z = M.ZONES[z]; if (!Z) return true; const T = (S && S.T) || 1;
+    if (Z.after && !M.zoneOpen(Z.after, S)) return false;
+    if (z === 'janina' && M.bqa3Done && M.bqa3Done(S)) return true;
+    return T >= Z.T;
+  };
+  const zoneOfPt = pt => (M.PORTS[pt] ? M.PORTS[pt].zone : pt === 'ion' ? 'janina' : 'west');
+  M.portOpen = (pt, S) => M.zoneOpen(zoneOfPt(pt), S);
+  const rkey = (a, b) => (M.ROUTE_ZONE[a + '-' + b] ? a + '-' + b : b + '-' + a);
+  M.routeZone = (a, b) => M.ROUTE_ZONE[rkey(a, b)] || 'west';
+  M.routeOpen = (a, b, S) => M.zoneOpen(M.routeZone(a, b), S);
+  M.risk = (a, b) => M.RISK[rkey(a, b)] || null;
+  // 닫힌 곳을 눌렀을 때 한 줄(「아직 갈 수 없다」 꼴 — 까닭은 열리는 철)
+  //   (뼈대의 여는 철은 뒤 구역일수록 늦다 — 야니나 T15 > 동쪽 T10 > 남쪽 T4 — 그래서 그 곳 구역의 철 하나만 말한다)
+  const eun = s => { const k = s.charCodeAt(s.length - 1); return k >= 0xAC00 && k <= 0xD7A3 && (k - 0xAC00) % 28 ? '은' : '는'; };
+  M.why = function (pt) {
+    const Z = M.ZONES[zoneOfPt(pt)]; if (!Z) return '아직 갈 수 없다';
+    const when = P2.flow && P2.flow.seasonName ? P2.flow.seasonName(Z.T) : '';
+    return '아직 갈 수 없다 · ' + Z.name + eun(Z.name) + ' ' + when + '에 열린다';
+  };
+
+  /* ---------------------------------------------------------------- 물건 배수 · 세관 · 금지품(04 ECO-PR-02 — 코드 물건 여덟만) */
+  // 자료 goods2.factor는 열여섯 물건(밀 · 포도주 · 기름 · 비누 · 건포도 · 면화 · 면직물 · 비단 · 유황 · 산호 · 향신료 · 양탄자 · 미술품 · 담배 · 무기 · 약재) — 코드에 있는 여덟만 옮긴다
+  //   (나머지 여덟 물건은 코드 GOODS에 없다 — 자료 goods2.newGoods에 기준값 · 깊이 · 부피가 있으니 물건을 늘리는 걸음에서)
+  M.FACTOR = {
+    tun: { wheat: 0.85, wine: 1.4, oil: 0.7, soap: 1.0, silk: 1.3, sulfur: 1.1, coral: 0.8, tobacco: 0.9 },
+    alg: { wheat: 1.1, wine: 1.3, oil: 0.95, soap: 1.1, silk: 1.35, sulfur: 1.2, coral: 0.85, tobacco: 1.0 },
+    mal: { wheat: 1.3, wine: 1.15, oil: 1.1, soap: 1.15, silk: 1.2, sulfur: 1.2, coral: 1.1, tobacco: 0.85 },
+    smy: { wheat: 1.0, wine: 1.1, oil: 0.95, soap: 1.1, silk: 0.9, sulfur: 1.1, coral: 1.3, tobacco: 0.7 },
+    con: { wheat: 1.3, wine: 1.2, oil: 1.15, soap: 1.2, silk: 0.85, sulfur: 1.2, coral: 1.4, tobacco: 0.75 },
+    ale: { wheat: 0.7, wine: 1.4, oil: 1.2, soap: 1.25, silk: 1.2, sulfur: 1.25, coral: 1.3, tobacco: 1.0 },
+    lyo: { wheat: 1.25, wine: 0.85, oil: 1.2, soap: 1.2, silk: 0.7, sulfur: 1.3, coral: 1.5, tobacco: 2.0 },
+    rom: { wheat: 1.2, wine: 0.95, oil: 1.05, soap: 1.3, silk: 1.4, sulfur: 1.1, coral: 1.5, tobacco: 1.4 },
+    jan: { wheat: 1.2, wine: 1.1, oil: 1.0, soap: 1.3, silk: 1.2, sulfur: 1.2, coral: 1.3, tobacco: 0.8 }
+  };
+  // 알제: T4(알제 점령) 뒤 세관 0.20 → 0.45 · 담배 금지(04 ECO-PR-01 · ECO-RK-02). 리옹은 늘 담배 금지
+  M.ALG_T = 4;
+
+  /* ---------------------------------------------------------------- 도시 그림 · 표지 자리 */
+  // 튀니스만 그림이 있다(art/city_tunis.png — 라 굴레트 항구, 묶음은 city_*.png를 이미 싣는다). 건물 자리 b는 그림 좌표(720×474): 교역소 = 요새 앞 부두 · 술집 = 왼쪽 흰 집들. 간판 자리(sg)는 없어 이름 상자로 뜬다
+  // 나머지 여덟은 그림이 없다 → p2v_scenes.js 이름표 화면(그림 자리는 비우고 곳 이름 · 건물 단추). 받으면 여기에 한 줄 + 묶기는 그대로(city_*.png를 모두 싣는다)
+  M.CITY_ART = {
+    tun: { file: 'tunis', fx: 0.25, fy: 0.5, b: { trade: [104, 188, 318, 104], tavern: [0, 204, 64, 82] }, tint: '#e0cfb0' }
+  };
+  // 이름표 자리(판 px — p2v_scenes.js LABEL_D와 같은 꼴 [dx, dy, 정렬]) · 배 자리(× 2 — SHIPO와 같은 꼴) · 마차 자리(판 px — CARTO와 같은 꼴)
+  M.LABEL = { tun: [9, -8, 'left'], alg: [9, -8, 'left'], mal: [-7, -7, 'right'], smy: [-7, -7, 'right'], con: [-7, -18, 'right'], ale: [0, -20, 'center'],
+    lyo: [9, -7, 'left'], rom: [9, -8, 'left'], jan: [9, -8, 'left'], ion: [-7, 2, 'right'] };
+  M.SHIPO = { tun: [6, -6], alg: [0, -6], mal: [10, 6], smy: [-12, 6], con: [-6, 14], ale: [0, -6] };
+  M.CARTO = { lyo: [-24, 2], rom: [18, 30], jan: [-24, 2] };
+
+  /* ---------------------------------------------------------------- 해안선 보탬(지리 자료 — 2막 지도에만 굽는다. 1막 지도는 그대로) */
+  // 몰타 · 고조(발레타 둘레, 실제 해안을 대여섯 점으로 줄임) · 몬테크리스토 섬(지름 약 4km — 지도에서는 한두 칸)
+  M.ISL2 = [
+    [[14.33, 35.99], [14.42, 35.96], [14.52, 35.91], [14.57, 35.85], [14.54, 35.81], [14.45, 35.83], [14.37, 35.86], [14.32, 35.93]],   // 몰타
+    [[14.19, 36.07], [14.27, 36.08], [14.34, 36.04], [14.3, 36.01], [14.2, 36.03]],                                                    // 고조
+    [[10.29, 42.36], [10.33, 42.36], [10.35, 42.33], [10.32, 42.31], [10.28, 42.33]]                                                   // 몬테크리스토
+  ];
+
+  /* ---------------------------------------------------------------- 켜기 · 끄기 */
+  const added = { ports: [], routes: 0 };
+  let rk0 = null, ban0 = null;
+  const isLandPt = pt => !!(P2.PORTS[pt] && P2.PORTS[pt].kind === 'land');
+  // 2막의 길 종류: 곳 사이 길(P2.ROUTES)이 없더라도 야니나와 바다 곳 사이는 뭍길로 친다(상륙지에서 산길 — 짐은 마차에, 산적 위험 · 마차 삯 · 부두 짐은 교역 셈 그대로)
+  function routeKind2(a, b) {
+    const k = rk0(a, b); if (k || !M.on) return k;
+    if ((a === 'jan' && b !== 'jan' && P2.PORTS[b] && !isLandPt(b)) || (b === 'jan' && P2.PORTS[a] && !isLandPt(a))) return 'land';
+    return null;
+  }
+  M.set = function (on, S) {
+    on = !!on;
+    if (on !== M.on) {
+      if (on) {
+        for (const pt in M.PORTS) if (!P2.PORTS[pt]) { const A = M.PORTS[pt]; P2.PORTS[pt] = { name: A.name, lon: A.lon, lat: A.lat, kind: A.kind, customs: A.customs, note: A.note }; added.ports.push(pt); }
+        added.routes = P2.ROUTES.length; for (const r of M.ROUTES) P2.ROUTES.push(r.slice());
+        for (const k in M.BENDS) P2.BENDS[k] = M.BENDS[k];
+        for (const pt in M.FACTOR) P2.FACTOR[pt] = Object.assign({}, M.FACTOR[pt]);
+        for (const pt in M.CITY_ART) P2.CITY_ART[pt] = M.CITY_ART[pt];
+        rk0 = P2.routeKind; P2.routeKind = routeKind2;
+        ban0 = (P2.GOODS.tobacco.ban || []).slice();
+      } else {
+        for (const pt of added.ports) { delete P2.PORTS[pt]; delete P2.FACTOR[pt]; delete P2.CITY_ART[pt]; }
+        added.ports = []; P2.ROUTES.length = added.routes || P2.ROUTES.length;
+        for (const k in M.BENDS) delete P2.BENDS[k];
+        if (rk0) P2.routeKind = rk0; rk0 = null;
+        if (ban0) P2.GOODS.tobacco.ban = ban0; ban0 = null;
+      }
+      M.on = on; TRIP = {};
+      if (P2.resetRoutes) P2.resetRoutes();
+      if (P2.ui && P2.ui.mapWide) P2.ui.mapWide(on);
+    }
+    if (on && S) M.fill(S);
+  };
+  // 저장 판에 새 곳의 값 자리 · 재고 · 술집이 없으면 만든다(난수를 쓰지 않는다 — 다음 철 정산이 값을 흔든다)
+  M.fill = function (S) {
+    S.stock = S.stock || {}; S.tavern = S.tavern || {};
+    for (const pt in M.PORTS) {
+      if (!S.stock[pt]) { S.stock[pt] = {}; for (const gd in P2.GOODS) S.stock[pt][gd] = 0; }
+      else for (const gd in P2.GOODS) if (S.stock[pt][gd] == null) S.stock[pt][gd] = 0;
+      if (S.supply && !S.supply[pt]) { S.supply[pt] = {}; for (const gd in P2.GOODS) S.supply[pt][gd] = P2.limitOf(pt, gd); }
+      if (!S.tavern[pt]) S.tavern[pt] = [];
+    }
+    M.sync(S);
+  };
+  // 철에 따라 바뀌는 것(알제 세관 · 담배 금지)
+  M.sync = function (S) {
+    if (!M.on) return; const T = (S && S.T) || 1, late = T >= M.ALG_T;
+    if (P2.PORTS.alg) P2.PORTS.alg.customs = late ? 0.45 : M.PORTS.alg.customs;
+    const b = (ban0 || []).slice(); if (b.indexOf('lyo') < 0) b.push('lyo'); if (late && b.indexOf('alg') < 0) b.push('alg');
+    P2.GOODS.tobacco.ban = b; TRIP = {};
+  };
+
+  /* ---------------------------------------------------------------- 길 찾기 · 갈 수 있는 곳 */
+  M.pos = pt => P2.PORTS[pt] || M.POINTS[pt] || null;
+  // 길 하나의 점(경도 · 위도 — 꺾임 포함)
+  M.legLL = function (a, b) {
+    const A = M.pos(a), B = M.pos(b); let bend = P2.BENDS[a + '-' + b] || M.BENDS[a + '-' + b], rev = false;
+    if (!bend && (P2.BENDS[b + '-' + a] || M.BENDS[b + '-' + a])) { bend = P2.BENDS[b + '-' + a] || M.BENDS[b + '-' + a]; rev = true; }
+    const mid = (bend || []).map(q => [q[0], q[1]]); if (rev) mid.reverse();
+    return [[A.lon, A.lat]].concat(mid, [[B.lon, B.lat]]);
+  };
+  const llLen = pts => { let L = 0; for (let i = 0; i + 1 < pts.length; i++) L += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); return L; };
+  // 두 점 사이 길의 종류(곳 사이 길 · 상륙지 길). 없으면 null
+  M.legKind = function (a, b) { const k = (rk0 || P2.routeKind)(a, b); if (k) return k; for (const r of M.XROUTES) if ((r[0] === a && r[1] === b) || (r[1] === a && r[0] === b)) return r[2]; return null; };
+  // 열린 길로 가는 가장 짧은 차례(경도 · 위도 길이 — 꺾임 포함). 돌려줌 [from, …, to] 또는 null. 철마다(구역이 바뀌므로) 다시 셈
+  let TRIP = {};
+  M.trip = function (from, to, S) {
+    if (!from || !to || from === to) return null;
+    const key = from + '>' + to + '>' + ['south', 'east', 'janina'].map(z => (M.zoneOpen(z, S) ? 1 : 0)).join('');
+    if (key in TRIP) return TRIP[key];
+    // 뭍 곳(보케르 · 리옹 · 로마 · 야니나)과 상륙지는 막다른 데라(뭍길 이웃 하나 둘뿐) 바닷길 사이를 거쳐 가는 일이 없다 — 거름 없이 그대로 찾는다
+    const edges = []; for (const r of P2.ROUTES.concat(M.XROUTES)) if (M.routeOpen(r[0], r[1], S)) edges.push([r[0], r[1], llLen(M.legLL(r[0], r[1]))]);
+    const dist = {}, prev = {}, done = {}; dist[from] = 0;
+    for (;;) {
+      let u = null; for (const n in dist) if (!done[n] && (u === null || dist[n] < dist[u])) u = n;
+      if (u === null || u === to) break; done[u] = 1;
+      for (const e of edges) { const v = e[0] === u ? e[1] : e[1] === u ? e[0] : null; if (!v) continue;
+        const d = dist[u] + e[2]; if (dist[v] == null || d < dist[v]) { dist[v] = d; prev[v] = u; } }
+    }
+    let out = null; if (dist[to] != null) { out = [to]; for (let c = to; c !== from; c = prev[c]) out.unshift(prev[c]); }
+    return (TRIP[key] = out);
+  };
+  // 2막에서 갈 수 있는 곳(p2_flow.js FL.reach2가 부른다): 열린 구역의 곳 가운데
+  //   바다 곳 · 섬 = 열린 바닷길로 이어지면 어디든(요트 — 먼 길도 한 철) / 뭍 곳 = 뭍길 이웃에서만(보케르 ← 마르세유 · 리옹 ← 보케르 · 로마 ← 치비타베키아),
+  //   야니나만 바다 곳 어디서든(상륙지까지 배 → 산길 마차, 한 철). 뭍 곳에서는 뭍길 이웃 + 열린 바다 곳(마차로 관문 곳까지 → 배)
+  M.reach = function (S, g) {
+    const at = g.at, out = []; if (!P2.PORTS[at]) return out;
+    for (const pt in P2.PORTS) {
+      if (pt === at || !M.portOpen(pt, S)) continue;
+      if (isLandPt(pt)) { if ((rk0 || P2.routeKind)(at, pt) === 'land' || (pt === 'jan' && !isLandPt(at) && M.trip(at, pt, S))) out.push(pt); continue; }
+      if (M.trip(at, pt, S)) out.push(pt);
+    }
+    return out;
+  };
+
+  /* ---------------------------------------------------------------- 검사(?debug=1 — 콘솔) */
+  // 열린 길이 뭍을 지나는 칸 세기: 지도 판(U.mapLand)으로 길마다 1px씩 걸어 곳 둘레(끝에서 r px)를 뺀 뭍 칸 수. MP = 지금 지도 투영
+  M.checkLand = function (MP, r) {
+    const U = P2.ui, res = []; r = r || 10;
+    for (const R of P2.ROUTES.concat(M.XROUTES)) { if (R[2] !== 'sea') continue;
+      const pts = M.legLL(R[0], R[1]).map(q => MP(q[0], q[1])); let n = 0, tot = 0, where = [];
+      const a = pts[0], z = pts[pts.length - 1];
+      for (let i = 0; i + 1 < pts.length; i++) { const p = pts[i], q = pts[i + 1], d = Math.hypot(q[0] - p[0], q[1] - p[1]), k = Math.max(1, Math.round(d));
+        for (let j = 0; j <= k; j++) { const x = p[0] + (q[0] - p[0]) * j / k, y = p[1] + (q[1] - p[1]) * j / k; if (Math.hypot(x - a[0], y - a[1]) < r || Math.hypot(x - z[0], y - z[1]) < r) continue; tot++; if (U.mapLand(x, y) === 1) { n++; if (where.length < 4) where.push([Math.round(x), Math.round(y)]); } } }
+      res.push({ r: R[0] + '-' + R[1], land: n, of: tot, at: where });
+    }
+    return res;
+  };
 })(window.MC);
 
 </script>
