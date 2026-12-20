@@ -92148,7 +92148,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-20 타 (전체 판 ③ 넓은 지도)';
+  P2.BUILD = '연습판 v1 · 12-20 파 (전체 판 ④ 1837년까지의 사건)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -132894,7 +132894,7 @@ window.P2_ART = {
   ST.playClear = () => { try { localStorage.removeItem(KEY); } catch (_) {} };
 
   /* ---------------------------------------------------------------- 고름 넘기기 */
-  const vampaOf = c => (c.vampa === 'handed' ? 'handed' : 'freed');
+  const vampaOf = c => (c.vampa === 'handed' || c.vampa === 'none' ? c.vampa : 'freed');   // [12-20 파] none = 밤파를 못 만난 판(전체 판 — 1837년 겨울이 지날 때 p2_flow_act2.js가 넣음) → 지하 묘지 cat2n
   // 한 자리(slot)의 실제 장면 id — 지하 묘지는 밤파 갈래로 〈가〉 cat2 / 〈나〉 cat2n(ST.rmSeq와 같은 갈래). 리옹 ②(bql2)는 장면 쪽이 편을 보고 고른다
   const resolve = (slot, c) => (slot === 'cat2' && vampaOf(c) !== 'freed' && ST.scenes.cat2n ? 'cat2n' : slot);
   const pick41 = () => (ST.kit41 && ST.kit41.pick) || {};
@@ -132911,6 +132911,13 @@ window.P2_ART = {
     if ((id === 'bqc2' || id === 'bqc3') && c.rl) over.rl = c.rl;                  // kit44 K.start2 · start3 — 콜레라 ①의 고름(a 도매상 / b 시료원)
     if (id === 'bqc3' && c.rl2) over.rl2 = c.rl2;                                   // kit44 K.start3 — 콜레라 ②의 고름(a 약재상 / b 의사)
     if (id === 'bqe3' && c.eg) over.eg = c.eg;                                     // kit45 K.start3 — 이집트 ②의 고름(a 밀만 / b 궤짝도 — rc_arms, ③은 기록 깃발만)
+    // [12-20 파] 전체 판 2막부터: 본 기록에서 넘기는 값(시험 주소와 같은 이름 — 장면 틀이 읽는 그릇). 못 본 판은 '0'(없는 판) · 신용장 못 받은 판은 〈라〉 · 서기는 〈B〉.
+    //   이어 하기 판(?play=)과 1막은 손대지 않는다(전과 같음). busoni · wil(가면을 잃었나)은 가면 규칙이 없어 넘기지 않음(늘 남은 판)
+    if (P2.flow && P2.flow.on && P2.flow.F && P2.flow.F.act >= 2) {
+      for (const k of ['ali', 'hay', 'jan', 'lasso', 'pep']) over[k] = c[k] ? '1' : '0';
+      over.letter = c.letter || 'd'; over.clerk = c.clerk || 'b';
+      if (c.paris5 === 0) over.paris5 = '0';
+    }
     for (const k of Object.keys(over)) { const had = Object.prototype.hasOwnProperty.call(q, k), v0 = q[k]; q[k] = over[k]; undo.push(() => { if (had) q[k] = v0; else delete q[k]; }); }
     const keep = (o, k, v) => { if (!o) return; const v0 = o[k]; o[k] = v; undo.push(() => { o[k] = v0; }); };
     if (c.arms && id !== 'tit1' && ST.kit13) ST.kit13.arms = c.arms;               // 새 이름 ①의 문장 — tit2 · 로마 · 파리의 명함 · 마차 문(kit25 K.arms가 ST.kit13.arms를 읽음)
@@ -132947,6 +132954,14 @@ window.P2_ART = {
     if (id === 'sep1' || id === 'sep2') c.sepKeep = Object.assign({}, ST.sepKeep || {});
     if (/^inn[1-4]$/.test(id)) c.innWater = ST.innWater || 0;
     if (id === 'sep3') c.grace = ['m1', 'm2'];
+    // [12-20 파] 전체 판이 뒤 장면에 넘길 본 기록(이어 하기 판에는 apply가 이 값을 쓰지 않는다)
+    if (id === 'ali2') c.ali = 1;
+    if (id === 'hay2') c.hay = 1;
+    if (id === 'jan4') c.jan = 1;
+    if (id === 'alp2') c.lasso = 1;
+    if (id === 'vap3') c.pep = 1;
+    if (id === 'cre1') c.clerk = +V.credit_wilmore === 2 ? 'b' : 'a';                 // 로마 셈방 고름 — 2 「모르는 이름」 = 조사 장면 서기 〈B〉
+    if ((id === 'fw1' || id === 'fw2') && V.rc_paris5 != null) c.paris5 = String(V.rc_paris5) ? 1 : 0;   // 데려갈 사람을 하나도 안 고른 판만 0
   }
   // [12-20 라] 전체 판(p2_flow.js)이 같은 고름 넘기기 · 갈래 · 사이 카드를 쓴다(새 판 · 저장은 그쪽 것)
   ST.playApply = apply; ST.playCollect = collect; ST.playResolve = resolve;
@@ -133107,7 +133122,7 @@ window.P2_ART = {
 //             y = 지도 걸음 동안 위 띠에 보일 해(그 묶음의 y) · tag = 지도 표지 위에 세울 이름표(그 묶음의 p) · card = 사슬 앞 사이 카드([y, p])
 //             2막 줄의 카드는 [지금 철(「1830년 봄」), 묶음의 p]. card가 함수면 그 함수가 돌려준 줄들
 //     then  = 사슬이 끝난 뒤 할 일: 'open'(장사를 연다) · 'final'(끝 화면) · 'act2'(1829년 가을 지도로 — 2막 시작)
-//   2막 줄 예(걸음 ④): { k: 'ber', on: 'arrive', act: 2, at: 'nim', after: ['sep'], T: [1, 8], ids: () => ST.orderBer, card: 'ber' }
+//   [12-20 파] 2막 줄은 p2_flow_act2.js가 이 표에 더한다(걸음 ④ — 사건표 SPEC · 줄 더하는 법은 그 파일 머리). at: '*' = 어디에 닿든(이동 단계 사건 — when이 이번 떠남의 길을 본다)
 //   한 번 닿을 때 맞는 줄이 여럿이면 차례로 다 연다(이야기 줄 → kind 'quest' 줄, 각각 표 차례). 앞 줄이 끝나 뒤 줄의 after가 풀리면 그것도 이어서.
 //
 // ■ 2막의 철(02 SYS-TN-01): S.T = 1 ~ 34. 계절 = (T − 3) mod 4 → 봄 · 여름 · 가을 · 겨울, 해 = 1830 + floor((T − 3) / 4). T1 = 1829년 가을 · T3 = 1830년 봄 · T34 = 1837년 겨울.
@@ -133155,9 +133170,7 @@ window.P2_ART = {
     { k: 'sep', on: 'end', act: 1, after: ['regmor'], ids: () => ST.orderSep, card: 'sep', then: 'final' },
     // [12-20 차] 1막 끝 화면의 「이어 간다」 → 사이 카드 「1829년 가을」 → 2막 지도
     { k: 'a2', on: 'next', act: 1, after: ['sep'], ids: [], card: () => [FL.seasonName(1)], then: 'act2' },
-    // [12-20 차] 2막 시험 줄 두 묶음(장치 증명 — 나머지 2막 줄은 걸음 ④)
-    { k: 'tit', on: 'arrive', act: 2, at: 'liv', ids: () => ST.orderTit, card: 'tit' },                         // 티투스 은행(2막 아무 철)
-    { k: 'bqg1', on: 'arrive', act: 2, at: 'mar', T: [3, 3], kind: 'quest', ids: ['bqg1'], card: 'bqg' },      // 알제 큰 의뢰 첫 단계(1830년 봄)
+    // [12-20 파] 2막 줄(원작 · 개인 · 큰 의뢰 38 묶음 + 작별 fw)은 p2_flow_act2.js가 이 자리(a2end 앞)에 넣는다 — 12-20 차의 시험 줄 tit · bqg1은 그 파일의 진짜 줄로 바뀜
     // [12-20 차] 1837년 겨울이 지난 뒤: 지금은 끝 화면만(걸음 ⑤가 이 줄 앞에 작별 · 로마 · 파리 줄을 더하거나 ids를 채운다)
     { k: 'a2end', on: 'end', act: 2, ids: [], then: 'final' }
   ];
@@ -133170,7 +133183,7 @@ window.P2_ART = {
   const inT = (row, S) => !row.T || (S.T >= row.T[0] && S.T <= row.T[1]);
   // 닿은 곳 pt에서 지금 열 줄 하나(이야기 줄 먼저, 다음 kind 'quest' — 각각 표 차례)
   function arriveRow(pt) {
-    const S = V().S, ok = r => r.on === 'arrive' && ready(r) && r.at === pt && inT(r, S) && (!r.when || r.when(S, FL.F));
+    const S = V().S, ok = r => r.on === 'arrive' && ready(r) && (r.at === pt || r.at === '*') && inT(r, S) && (!r.when || r.when(S, FL.F));   // [12-20 파] '*' = 이동 단계 사건
     return FL.table.find(r => ok(r) && r.kind !== 'quest') || FL.table.find(r => ok(r) && r.kind === 'quest') || null;
   }
   function cardLines(row) {
@@ -133662,6 +133675,279 @@ window.P2_ART = {
     }
     return res;
   };
+})(window.MC);
+
+</script>
+<script>/* ==== monte2/src/p2_flow_act2.js ==== */
+// p2_flow_act2.js (v1 12-20 파) — 전체 판 2막(1829년 가을 ~ 1837년 겨울)의 사건표: 이야기 장면(자리 30~77 — 원작 8 · 개인 15 · 큰 의뢰 15)을
+//   지도 위에서 제 곳 · 제 철에 닿을 때 뜨게 흐름표(p2_flow.js FL.table)에 줄을 더한다. p2_flow.js 바로 뒤에 읽힌다.
+//   전체 판(?full)이 아니면 이 파일은 아무것도 하지 않는다(줄은 표에 있어도 F.act === 2일 때만 맞는다 · 감싼 함수들은 FL.on이 아니면 그대로 넘긴다).
+//   새 장면 · 새 글 · 새 그림 없음. 사이 카드는 [지금 철, 곳 이름](지도의 곳 이름 · 이야기 이어 하기 묶음 표 ST.playGroups의 곳)만,
+//   놓친 소식은 대본 세밀판 ⑪(큰 의뢰 단계마다 「놓쳤을 때 — 소식」) · ⑤(베르투치오 갈래 ㄴ 「소식(T9)」)의 글을 그대로(따옴표 「」만 뺌).
+//   자료: data_draft/p2_act2_data.json(events) · docs/part2_practice/전체판_2막_자료_12-20.md 6절 · 메인 정함(NEXT.md 12-20 17:45) · 표: docs/part2_practice/전체판_2막_사건표_12-20.md
+//
+// ■ 줄 더하는 법 — 아래 SPEC에 한 줄. 표 차례 = 같은 닿음에서 여는 차례(이동 단계 사건 → 곳 사건 → 본거지, 그 뒤 큰 의뢰)
+//   { k, ids, at | route | base, after, win, need, gap, quest, dl, news, card }
+//     k      = 줄 이름(F.done) · ids = 장면 자리(배열 또는 함수)
+//     at     = 닿는 곳 id(곳 사건) · route = 지난 길(이동 단계 사건 — 곳 쌍 배열 [[a, b], …] 또는 'sea' = 아무 바닷길) · base = true(본거지 몬테크리스토 섬에 들 때 차례로 하나)
+//              이동 단계 · 본거지 줄도 흐름표에는 on 'arrive'로 들어간다(route 줄은 at '*' — 어디에 닿든, 이번 떠남의 길 F.leg를 본다)
+//     after  = 먼저 끝나 있어야 할 줄 · win(S) = [처음, 끝] 닿는 철 범위 · need(S, c) = 그 밖의 조건(c = 넘어온 고름 F.c)
+//     gap    = 이 줄들과 다른 철이어야(「다시 지날 때」 — 앞 사건을 본 그 떠남에는 뜨지 않음)
+//     quest  = 큰 의뢰 단계(kind 'quest' — 한 번 닿을 때 이야기 줄 다음)
+//     dl(S)  = 기한 철(놓침 셈 — 이 철이 지나도록 못 보면 사슬이 끝나고 다음 도시 화면 알림 줄에 news) · news(c) = 놓친 소식 줄들(대본 글 그대로)
+//     card   = 사이 카드의 곳 줄(문자열 · 함수 · null = 철만)
+//   2막 철 · 구역: 지도에서 떠날 때의 철에 그 구역이 열려 있어야 간다(p2_map2.js M.reach) — 그래서 구역의 곳에 처음 닿는 철은 「여는 철 + 1」(arr(z)).
+//
+// ■ 한 번 닿을 때(p2_flow.js runRows): 맞는 줄을 차례로 다 연다. 다만 한 철에 장면이 넷을 넘게 되면(CAP) 뒤 줄은 다음에 닿을 때로 미룬다
+//   (기한이 이번 철인 줄은 미루지 않는다). 본거지 줄은 한 철에 하나.
+// ■ 저장(F 안 — p2_flow.js 저장 v 2 그대로): F.dT = { 줄: 끝난 철 } · F.leg = { T, path } 이번 떠남의 길 · F.miss = [놓친 줄] · F.lastCard(같은 철 같은 카드 거름)
+// ■ 넘기는 값(F.c — p2_story_play.js apply · collect와 같은 그릇): 줄이 끝날 때 ali · hay · jan · lasso(alp2) · pep(vap3) = 1, cre가 끝나면 letter(그때 신용 — 04 신용장 등급 네 칸).
+//   1837년 겨울이 지나면 vam을 못 본 판 vampa = 'none'(→ cat2n), cre를 못 본 판 letter = 'd' · clerk = 'b'.
+// 디버그(?debug=1)에서만: FL.a2plan() — 지금 철에 열릴 수 있는 줄과 갈 곳(검사 봇용)
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2 && P2.story, FL = P2 && P2.flow;
+  if (!FL || !ST || !FL.table) return;
+  const V = () => P2.view;
+  const cg = () => P2.countGroup(V().S);
+  const M = () => P2.map2 || null;
+  const DEBUG = (() => { try { const d = new URLSearchParams(location.search).get('debug'); return !!d && d !== '0'; } catch (_) { return false; } })();
+  const CAP = 4;                                                   // 한 철에 여는 장면 수의 위 끝(메인 정함 10)
+  const ZT0 = { south: 4, east: 10, janina: 15 };                  // 지도 자료(p2_map2.js M.ZONES)가 없을 때의 여는 철(메인 정함 3)
+
+  const Fx = () => FL.F;
+  const done = k => { const F = Fx(); return !!(F && F.done.indexOf(k) >= 0); };
+  const dT = k => { const F = Fx(); return F && F.dT && F.dT[k] != null ? F.dT[k] : null; };
+  const zT = z => { const m = M(); return (m && m.ZONES && m.ZONES[z] && m.ZONES[z].T) || ZT0[z] || 1; };
+  const arr = z => zT(z) + 1;                                       // 그 구역의 곳에 처음 닿을 수 있는 철
+  const winter = S => (((S.T - 3) % 4) + 4) % 4 === 3;
+  const GP = k => ((ST.playGroups || []).find(g => g.k === k) || {}).p || null;
+  const PN = pt => (P2.PORTS[pt] && P2.PORTS[pt].name) || null;
+  const dd = (k, n) => { const t = dT(k); return t == null ? null : t + n; };
+
+  // 이번 떠남의 길(F.leg — FL.sail2를 감싸 적는다)이 곳 쌍 하나를 지났나 · 바닷길을 지났나
+  const legNow = S => { const L = Fx() && Fx().leg; return L && L.T === S.T && Array.isArray(L.path) && L.path.length > 1 ? L.path : null; };
+  const kindOf = (a, b) => { const m = M(); try { return (m && m.legKind ? m.legKind(a, b) : P2.routeKind(a, b)) || null; } catch (_) { return null; } };
+  function passed(S, route) {
+    const p = legNow(S); if (!p) return false;
+    for (let i = 0; i + 1 < p.length; i++) {
+      const a = p[i], b = p[i + 1];
+      if (route === 'sea') { if (kindOf(a, b) === 'sea') return true; continue; }
+      for (const r of route) if ((r[0] === a && r[1] === b) || (r[0] === b && r[1] === a)) return true;
+    }
+    return false;
+  }
+
+  /* ---------------------------------------------------------------- 사건표(2막 묶음 38) */
+  const L3 = [['civ', 'rom']], L1 = [['mar', 'bea']];
+  const SOUTH = [['mar', 'alg'], ['pal', 'tun'], ['pal', 'mal'], ['tun', 'alg'], ['tun', 'mal']];   // S10 ~ S14
+  const AEGEAN = [['nap', 'smy'], ['mal', 'smy'], ['smy', 'con']];                                   // S15 · S17 · S18
+  const notHanded = (S, c) => c.vampa !== 'handed';                // 밤파가 벗이 된 판(이어 하기 묶음 표 vap의 when과 같은 셈)
+  const SPEC = [
+    // ── 이동 단계(길을 지날 때) — 같은 닿음에서 곳 사건보다 먼저(자료 eventOrder.stage)
+    { k: 'vam', ids: () => ST.orderVam, route: L3, after: ['tit'], card: () => GP('vam') },
+    { k: 'jac2', ids: ['jac2'], route: 'sea', after: ['jac1'], gap: ['jac1'], need: S => winter(S), card: () => GP('alp') },
+    { k: 'brt2', ids: ['brt2'], route: L1, after: ['brt1'], gap: ['brt1'], card: null },
+    { k: 'alp1', ids: ['alp1'], route: SOUTH, after: ['ali'], gap: ['ali'], card: () => GP('alp') },
+    { k: 'alp3', ids: ['alp3'], route: 'sea', after: ['alp2'], gap: ['alp2'], card: () => GP('alp') },
+    { k: 'vap1', ids: ['vap1'], route: L3, after: ['vam'], gap: ['vam'], need: notHanded, card: () => GP('vap') },
+    { k: 'vap2', ids: ['vap2'], route: L3, after: ['vap1'], gap: ['vap1'], need: notHanded, card: () => GP('vap') },
+    // ── 곳에 닿을 때 — 원작(05 표 차례: ber · ali · tit · hay · jan · cre) → 개인
+    { k: 'ber', ids: () => ST.orderBer, at: 'bea', win: () => [1, 8], dl: () => 8, card: () => GP('ber'),
+      news: () => ['퐁뒤가르 여관 주인이 잡혀 와 자백했다.', '같은 일로 갇혔던 코르시카 사람은 두 해 만에 풀려났다.'] },   // [대본] ⑤ 갈래 ㄴ 소식(T9) 둘
+    { k: 'ali', ids: () => ST.orderAli, at: 'tun', after: ['tit'] },
+    { k: 'tit', ids: () => ST.orderTit, at: 'liv', need: S => (S.T >= 8 && (S.cash || 0) >= 120000) || S.T >= 14 },          // 메인 정함 2
+    { k: 'hay', ids: () => ST.orderHay, at: 'con', after: ['tit'] },
+    { k: 'jan', ids: () => ST.orderJan, at: 'jan', after: ['hap1'] },
+    { k: 'cre', ids: () => ST.orderCre, at: 'rom', after: ['tit'] },
+    { k: 'jac1', ids: ['jac1'], at: 'liv', win: () => [3, 34] },
+    { k: 'brt1', ids: ['brt1'], at: 'bea', after: ['ber', 'tit'], card: () => GP('brt') },
+    { k: 'brt3', ids: ['brt3'], at: 'mar', after: ['brt2'] },
+    { k: 'vap3', ids: ['vap3'], at: 'rom', after: ['vam'], win: () => [33, 34], need: notHanded },
+    // ── 본거지(몬테크리스토 섬에 들 때 한 철에 하나 — 차례 hap1 → jac3 → alp2 → hap2 → hap3, 자료 eventOrder.baseQueue)
+    { k: 'hap1', ids: ['hap1'], base: true, after: ['hay'], card: () => GP('hap1') },
+    { k: 'jac3', ids: ['jac3'], base: true, after: ['jac2'] },
+    { k: 'alp2', ids: ['alp2'], base: true, after: ['alp1'] },
+    { k: 'hap2', ids: ['hap2'], base: true, after: ['hap1'], card: () => GP('hap2') },
+    { k: 'hap3', ids: ['hap3'], base: true, after: ['hap2'], card: () => GP('hap2') },
+    // ── 큰 의뢰(단계마다 기한 · 놓치면 사슬 끝 + 소식 — 대본 ⑪ 5절)
+    { k: 'bqa3', ids: ['bqa3'], quest: true, route: AEGEAN, after: ['bqa2'], win: () => [dd('bqa2', 1), dd('bqa2', 3)], dl: () => dd('bqa2', 3), card: null,
+      news: () => ['북쪽 곶 뒤의 해적이 자리를 옮겼다는 말이 돈다.'] },
+    { k: 'bqa1', ids: ['bqa1'], quest: true, at: 'mal', win: () => [arr('south'), Math.min(8, arr('south') + 2)], dl: () => Math.min(8, arr('south') + 2),
+      news: () => ['몰타에 피란민 배가 혼자 들어왔다. 뒤를 밟던 배는 동쪽으로 돌아갔다고 한다.'] },
+    { k: 'bqa2', ids: ['bqa2'], quest: true, at: 'smy', after: ['bqa1'], win: () => [arr('east'), arr('east') + 2], dl: () => arr('east') + 2,
+      news: () => ['스미르나의 피란민들이 다른 배를 탔다. 뱃삯이 두 배였다고 한다.'] },
+    { k: 'bqg1', ids: ['bqg1'], quest: true, at: 'mar', win: () => [3, 3], dl: () => 3,
+      news: () => ['함대가 남쪽으로 떠났다.'] },                     // 「받고 못 했으면 한 줄 더」는 받기가 없어 뺌
+    { k: 'bqg2', ids: ['bqg2'], quest: true, at: 'alg', after: ['bqg1'], win: () => [4, 4], dl: () => 4,
+      news: () => ['알제 앞바다 수송은 다른 상회가 맡았다.'] },
+    { k: 'bqg3', ids: ['bqg3'], quest: true, at: 'alg', after: ['bqg2'], win: () => [5, 8], dl: () => 8,
+      news: () => ['알제 부두에서 튀니스로 갈 배를 찾던 상인 집안이 다른 배를 탔다.'] },
+    { k: 'bql1', ids: ['bql1'], quest: true, at: 'lyo', win: () => [9, 9], dl: () => 9,
+      news: () => ['리옹 언덕에 검은 깃발이 올랐다. 비단 값이 흔들린다.'] },
+    { k: 'bql2', ids: ['bql2'], quest: true, at: 'lyo', after: ['bql1'], win: () => [10, 11], dl: () => 11,
+      news: c => [c.ly === 'm' ? '리옹 비단 상회가 봄 주문을 다른 상회에 주었다.' : '리옹의 직기 목수 하나가 언덕을 떠났다는 말이 돈다. 어디로 갔는지는 아무도 모른다.'] },
+    { k: 'bql3', ids: ['bql3'], quest: true, at: 'lyo', after: ['bql2'], win: () => [19, 19], dl: () => 19,
+      news: () => ['리옹에서 다시 종이 울렸다. 며칠 만에 그쳤다고 한다.'] },
+    { k: 'bqc1', ids: ['bqc1'], quest: true, at: 'lyo', win: () => [11, 12], dl: () => 12,
+      news: () => ['리옹 시료원이 약재를 다른 길로 구했다. 값은 두 배였다고 한다.'] },          // 놓쳐도 ②는 뜬다(정함 12-09) — ③만 닫힘
+    { k: 'bqc2', ids: ['bqc2'], quest: true, at: 'mar', win: () => [23, 24], dl: () => 24,
+      news: () => ['마르세유 검역이 풀렸다. 그사이 약재 값이 크게 올랐었다고 한다.'] },
+    { k: 'bqc3', ids: ['bqc3'], quest: true, at: 'mar', after: ['bqc1', 'bqc2'], win: () => [25, 27], dl: () => 27, need: (S, c) => c.rl === 'b' && c.rl2 === 'b',   // 메인 정함 7(대본대로)
+      news: () => ['마르세유의 젊은 의사가 혼자 남쪽 배를 탔다고 한다.'] },
+    { k: 'bqe1', ids: ['bqe1'], quest: true, at: 'ale', win: () => [Math.max(11, arr('east')), 13], dl: () => 13,
+      news: () => ['알렉산드리아의 빵값이 두 배가 되었다고 한다.'] },
+    { k: 'bqe2', ids: ['bqe2'], quest: true, at: 'con', after: ['bqe1'], win: () => [Math.max(12, dd('bqe1', 1) || 12), 14], dl: () => 14,
+      news: () => ['콘스탄티노플이 곡식을 흑해 쪽에서 들여왔다.'] },
+    { k: 'bqe3', ids: ['bqe3'], quest: true, at: 'ale', after: ['bqe2'], win: () => [15, 16], dl: () => 16,
+      news: () => ['알렉산드리아 면화 창고가 마르세유의 다른 상회와 계약을 맺었다.'] }
+  ];
+  const BY = {}; SPEC.forEach(s => { BY[s.k] = s; });
+  const BASE = SPEC.filter(s => s.base).map(s => s.k);
+  const idsN = s => { const a = typeof s.ids === 'function' ? s.ids() : s.ids; return (a || []).length; };
+
+  /* ---------------------------------------------------------------- 조건 */
+  // 이번 철에 이미 연 장면 수(끝난 철 F.dT로 셈)
+  const usedNow = S => { let n = 0; for (const k in BY) if (dT(k) === S.T) n += idsN(BY[k]); return n; };
+  const baseNow = S => BASE.some(k => dT(k) === S.T);
+  const winOf = s => (s.win ? s.win() : null);
+  const inWin = (s, S) => { const w = winOf(s); return !w || (w[0] != null && w[1] != null && S.T >= w[0] && S.T <= w[1]); };
+  // 곳 · 길을 빼고 열릴 수 있나(봇 · 놓침 셈이 함께 씀)
+  function canOpen(s, S) {
+    const F = Fx(), c = (F && F.c) || {};
+    if (!inWin(s, S)) return false;
+    if (s.need && !s.need(S, c)) return false;
+    if (s.gap) for (const k of s.gap) { const t = dT(k); if (t == null || t >= S.T) return false; }
+    return true;
+  }
+  function when(s) {
+    return (S, F) => {
+      if (!FL.a2() || !canOpen(s, S)) return false;
+      if (s.route && !passed(S, s.route)) return false;
+      if (s.base && baseNow(S)) return false;
+      const u = usedNow(S), w = winOf(s);
+      if (u > 0 && u + idsN(s) > CAP && !(s.quest && w && w[1] === S.T)) return false;   // 한 철 장면 넷 넘으면 다음에 닿을 때로(기한이 이번 철인 큰 의뢰는 그대로)
+      return true;
+    };
+  }
+  // 사이 카드: [지금 철, 곳] — 같은 철에 같은 카드가 이미 떴으면 거름(한 번 닿음에 리보르노 줄 둘 등)
+  function cardFn(s) {
+    return () => {
+      const S = V().S, F = Fx();
+      const place = s.card === undefined ? (s.base ? PN('mc') : PN(s.at)) : (typeof s.card === 'function' ? s.card() : s.card);
+      const lines = [FL.seasonName(S.T), place].filter(Boolean), key = lines.join('|');
+      if (F.lastCard && F.lastCard.T === S.T && F.lastCard.s === key) return [];
+      F.lastCard = { T: S.T, s: key };
+      return lines;
+    };
+  }
+  function rowOf(s) {
+    const r = { k: s.k, on: 'arrive', act: 2, at: s.route ? '*' : s.base ? 'mc' : s.at, ids: s.ids, card: cardFn(s), when: when(s) };
+    if (s.after) r.after = s.after.slice();
+    if (s.quest) r.kind = 'quest';
+    return r;
+  }
+
+  /* ---------------------------------------------------------------- 표에 넣기 */
+  // 시험 줄(tit · bqg1 — 12-20 차)은 이 진짜 줄로 바꾼다. 나머지는 a2end 앞에(표 차례 = SPEC 차례)
+  {
+    const T = FL.table, drop = new Set(['tit', 'bqg1']);
+    for (let i = T.length - 1; i >= 0; i--) if (T[i].act === 2 && drop.has(T[i].k)) T.splice(i, 1);
+    let at = T.findIndex(r => r.k === 'a2end'); if (at < 0) at = T.length;
+    const rows = SPEC.map(rowOf);
+    rows.push({ k: 'fw', on: 'end', act: 2, ids: () => ST.orderFw, card: 'fw' });   // 1837년 겨울이 지난 뒤 작별 둘(카드 [1837년 겨울, 몬테크리스토 섬]) → a2end
+    T.splice(at, 0, ...rows);
+    const end = T.find(r => r.k === 'a2end'); if (end) end.after = (end.after || []).concat(['fw']);
+  }
+
+  /* ---------------------------------------------------------------- 넘기는 값 · 끝난 철 */
+  const SEEN = { ali: 'ali', hay: 'hay', jan: 'jan', alp2: 'lasso', vap3: 'pep' };
+  const letterOf = cr => (cr >= 80 ? 'a' : cr >= 60 ? 'b' : cr >= 40 ? 'c' : 'd');   // 04 ECO-A4-01 신용장 등급 네 칸
+  function stamp() {
+    const F = Fx(), S = V() && V().S; if (!FL.on || !F || F.act !== 2 || !S) return;
+    F.dT = F.dT || {}; F.c = F.c || {};
+    for (const k of F.done) {
+      if (!BY[k] && k !== 'fw') continue;
+      if (F.dT[k] != null) continue;
+      F.dT[k] = S.T;
+      if (SEEN[k]) F.c[SEEN[k]] = 1;                                 // 빠른 넘김(collect를 안 부름)에서도 본 기록은 남게
+      if (k === 'cre') F.c.letter = letterOf(S.credit || 0);
+      if (k === 'bqg1' && P2.map2 && P2.map2.sync) P2.map2.sync(S);   // 길 찾기 기억(TRIP)을 비워 알제 길이 다시 셈되게
+    }
+  }
+  function closeAct(S) {                                             // 1837년 겨울이 지남: 못 본 사건의 값
+    const F = Fx(); if (!F) return; F.c = F.c || {};
+    if (!done('vam') && !F.c.vampa) F.c.vampa = 'none';
+    if (!done('cre')) { if (!F.c.letter) F.c.letter = 'd'; if (!F.c.clerk) F.c.clerk = 'b'; }
+  }
+  // 놓침: 기한 철을 넘긴 줄(앞 단계는 다 끝났고 조건도 맞던 것) → 사슬 끝 · 소식 줄
+  function missCheck(S) {
+    const F = Fx(); if (!F) return 0; F.miss = F.miss || []; let n = 0;
+    for (const s of SPEC) {
+      if (!s.dl || done(s.k) || F.miss.indexOf(s.k) >= 0) continue;
+      if ((s.after || []).some(a => !done(a))) continue;
+      const d = s.dl(); if (d == null || S.T <= d) continue;
+      if (s.need && !s.need(S, F.c || {})) continue;
+      F.miss.push(s.k); n++;
+      for (const t of (s.news ? s.news(F.c || {}) : [])) S.log.push({ k: 'story', t });
+    }
+    return n;
+  }
+  function afterSeason(S) {
+    if (!FL.a2()) return;
+    missCheck(S);
+    if (S.phase === 'end') closeAct(S);
+  }
+
+  /* ---------------------------------------------------------------- 감싸기(p2_flow.js 함수 — FL.on이 아니면 그대로) */
+  const save0 = FL.save;
+  FL.save = function () { try { stamp(); } catch (e) { MC.core.error(e, 'p2.flow2.stamp'); } return save0.apply(this, arguments); };
+  const sail0 = FL.sail2;
+  FL.sail2 = function (to) {
+    const S = V().S, g = cg(), from = g && g.at;
+    let path = null;
+    if (FL.a2()) { try { const m = M(); path = m && m.trip ? m.trip(from, to, S) : null; } catch (_) { path = null; } if (!path) path = [from, to]; }
+    const ok = sail0.apply(this, arguments);
+    if (ok && FL.a2()) { Fx().leg = { T: S.T, path }; afterSeason(S); FL.save(); }
+    return ok;
+  };
+  const stay0 = FL.stay2;
+  FL.stay2 = function () {
+    if (FL.a2() && Fx()) Fx().leg = null;                             // 머문 철엔 이동 단계 사건이 없다
+    const S = V().S, ok = stay0.apply(this, arguments);
+    if (ok && FL.a2()) { afterSeason(S); FL.save(); }
+    return ok;
+  };
+  // 알제 ②(T4): 함대를 따르므로 남쪽 바다가 닫힌 1830년 봄에도 알제(와 마르세유–알제 길)만은 열린다(자료 bqg2 「남쪽 무시」) — 지도 자료(p2_map2.js)의 곳 · 길 열림을 감쌈
+  const fleet = S => !!(FL.a2() && S && S.T === 3 && done('bqg1') && !done('bqg2'));
+  // 야니나 산길: 동쪽 && (에게해 ③ 마침 || T15) — 지도 자료가 bqa3을 알게
+  const hookMap = () => {
+    const m = P2.map2; if (!m || m.__fl2) return; m.__fl2 = true;
+    m.bqa3Done = () => done('bqa3');
+    const po = m.portOpen, ro = m.routeOpen;
+    m.portOpen = function (pt, S) { return (pt === 'alg' && fleet(S)) || po.apply(this, arguments); };
+    m.routeOpen = function (a, b, S) { return (((a === 'mar' && b === 'alg') || (a === 'alg' && b === 'mar')) && fleet(S)) || ro.apply(this, arguments); };
+  };
+  hookMap();
+  const start0 = FL.start;
+  FL.start = function () { hookMap(); return start0.apply(this, arguments); };   // 지도 자료 파일이 이 파일보다 늦게 읽혀도
+
+  FL.a2spec = SPEC;
+  if (DEBUG) {
+    // 지금 철에서 떠나면 닿는 철(S.T + 1)에 열릴 수 있는 줄과 갈 곳 — 검사 봇용. 돌려줌 [{ k, to: [곳…], route, base, quest, dl }]
+    FL.a2plan = function (Tn) {
+      const S = V().S; if (!FL.a2() || !S) return [];
+      const S2 = Object.assign({}, S, { T: Tn || S.T + 1 }), out = [];
+      for (const s of SPEC) {
+        if (done(s.k) || (Fx().miss || []).indexOf(s.k) >= 0) continue;
+        if ((s.after || []).some(a => !done(a))) continue;
+        if (!canOpen(s, S2)) continue;
+        const to = s.base ? ['mc'] : s.at ? [s.at] : s.route === 'sea' ? ['*sea'] : s.route.map(r => r[1]).concat(s.route.map(r => r[0]));
+        out.push({ k: s.k, to, route: !!s.route, base: !!s.base, quest: !!s.quest, dl: s.dl ? s.dl() : null });
+      }
+      return out;
+    };
+    FL.a2miss = () => ((Fx() && Fx().miss) || []).slice();
+  }
 })(window.MC);
 
 </script>
