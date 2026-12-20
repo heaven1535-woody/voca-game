@@ -92219,7 +92219,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-21 마 (파리의 한 주)';
+  P2.BUILD = '연습판 v1 · 12-21 바 (기한 뒤의 알리 · 하이데)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -96227,9 +96227,9 @@ window.P2_ART = {
     const list7 = [['ber1', '면회실'], ['ber2', '고해와 증언']].filter(it => ST.scenes[it[0]]);
     const list8 = [['tit1', '섬의 값'], ['tit2', '새 이름']].filter(it => ST.scenes[it[0]]);   // [12-13 라] 「새 이름」 둘(대본 장면 머리의 이름 ① 섬의 값 · ② 새 이름)
     const list9 = [['cre1', '셈방'], ['cre2', '남의 장부']].filter(it => ST.scenes[it[0]]);   // [12-13 마] 「로마 셈방」 둘(대본 장면 머리의 이름 ① 셈방 · ② 남의 장부)
-    const list10 = [['ali1', '바르도의 마당'], ['ali2', '떠나는 배']].filter(it => ST.scenes[it[0]]);   // [12-13 바] 「튀니스」 둘(대본 장면 머리의 이름 ① 바르도의 마당 · ② 떠나는 배)
+    const list10 = [['ali1', '바르도의 마당'], ['ali2', '떠나는 배'], ['alate', '기한 뒤의 알리']].filter(it => ST.scenes[it[0]]);   // [12-13 바] 「튀니스」 둘(대본 장면 머리의 이름 ① 바르도의 마당 · ② 떠나는 배)
     const list11 = [['vam1', '로마 길'], ['vam2', '무릎 꿇은 두목']].filter(it => ST.scenes[it[0]]);   // [12-15 자] 「로마 길」 둘(대본 장면 머리의 이름 ① 로마 길 · ② 무릎 꿇은 두목)
-    const list12 = [['hay1', '엘 코비르의 방'], ['hay2', '안채의 문']].filter(it => ST.scenes[it[0]]);   // [12-15 차] 「콘스탄티노플」 둘(대본의 곳 이름 · 장면 머리의 이름 ① 엘 코비르의 방 · ② 안채의 문)
+    const list12 = [['hay1', '엘 코비르의 방'], ['hay2', '안채의 문'], ['hlate', '기한 뒤의 하이데']].filter(it => ST.scenes[it[0]]);   // [12-15 차] 「콘스탄티노플」 둘(대본의 곳 이름 · 장면 머리의 이름 ① 엘 코비르의 방 · ② 안채의 문)
     const list14 = [['jac1', '운하의 거룻배'], ['jac2', '겨울 키'], ['jac3', '이끼 바위']].filter(it => ST.scenes[it[0]]);   // [12-16 사] 「자코포」 개인 사건 셋(대본 장면 이름)
     const list15 = [['brt1', '님의 문과 담'], ['brt2', '론강의 등불'], ['brt3', '고향 젊은이']].filter(it => ST.scenes[it[0]]);   // [12-16 아] 「베르투치오」 개인 사건 셋(대본 장면 이름)
     const list16 = [['alp1', '짐칸과 흰 도시'], ['alp2', '훈련장의 염소'], ['alp3', '천에 감싼 노']].filter(it => ST.scenes[it[0]]);   // [12-16 파] 「알리」 개인 사건 셋(대본 장면 이름)
@@ -134779,6 +134779,244 @@ window.P2_ART = {
     row.card = () => (PW.started(n) ? [] : typeof c0 === 'function' ? c0() : []);   // 그 주를 이미 시작했으면(고르는 도중에 닫음) 카드 없이 「이번 주」부터
     row.pre = () => pre(n);
     row.post = () => post(n);
+  }
+})(window.MC);
+
+</script>
+<script>/* ==== monte2/src/p2_story_late.js ==== */
+// p2_story_late.js (v1 12-21 버) — 기한 뒤 두 장면: ev_a2_ali_late 「기한 뒤의 알리」 · ev_a4_haydee_late 「기한 뒤의 하이데」
+//   (대본 docs/part2_scenario/대본_세밀판_6_2막나_12-08.md 265~283줄 · 682~697줄, 자리는 대본_세밀판_9_4막앞_12-09.md 312줄).
+//   읽는 차례: p2_paris_week.js 뒤 · p2_main.js 앞(pw1 줄의 row.post — 1주 소식 · 「이번 주」 — 는 줄의 장면이 모두 끝난 뒤 돌아 hlate 다음에 뜬다). 이 파일이 읽힐 때는 이야기 이어 하기 차례(p2_story_play.js ORDER)가 이미 짜여 있어 ?play=1 한 줄 차례에는 들어가지 않는다.
+//   부르는 곳: 전체 판(?full) 흐름표 — 아래 「흐름표에 끼우기」. 장면 목록(이야기 장면 보기)은 p2_story.js list10 · list12에 한 줄씩(끼울것.md). ?scene=alate · hlate는 p2_main.js가 등록된 장면을 그대로 연다.
+// 대사는 대본 글자 그대로(「 / 」 자리 = 줄바꿈 \n). 한 줄 13자를 넘으면 띄어쓰기에서 줄만 더 나눴다(글자는 그대로) — 석 줄 안에 들어가 상자 수는 대본과 같다.
+//   alate 첫 상자: 대본 「튀니스에서 나리가 맡겨 둔 / 총이랑 칼, 베이한테 드렸어요.」는 「 / 」 앞이 14자 · 뒤가 17자라 「 / 」 자리 대신 띄어쓰기 두 곳에서 석 줄로 나눔.
+//   「>」 줄은 상자가 아니라 걷는 그림 움직임 · 소리로. 대본의 [조작] 한 번 = 살핌 하나(알리를 본다 / 하이데를 본다 — 회상 컷으로 이어지는 한 박).
+//   [흐린 테] p2artcut에 테 흐림이 없어 회상은 들어갈 때 · 나올 때 빛바랜 색(되감기 SEPIA — pro17과 같은 값) + 되감기 소리로 바꿈. 컷 그림 자체는 받은 그대로.
+// [12-15 사용자 「그림은 되도록 코드로 그리지 않는다」 · 「코드로 그린 손만 뺀다」] 코드로 그린 그림 없음:
+//   · 맵 = 서막 섬 칸(p2jc_isle — 작별 ② 부두와 같은 칸) · 1부 indoor 타일(샹젤리제 작은 살롱 — 오퇴유 ①과 같은 칸)
+//   · 사람 = 백작(kit13 ch_p2_count) · 알리(kit15 ch_p2_ali) · 하이데(kit17 ch_p2h_haydee, 성인 몸 틀) · 자코포(1부 ch_jacopo) · 선장(1부 ch_sailor)
+//   · 물건 = 1부 거룻배 · 작은 탁자 · 컷 = 받아 둔 cut_a2_ali(고물의 두 사람) · cut_a2_cabin_woman(창가의 하이데 성인 판)
+//   · 알리의 몸짓은 손 그림 없이 작은 뜀 · 옷 스침 + 몸짓을 적은 상자(튀니스 장면 p2u_ali와 같은 꼴)
+// 이벤트 머리말 (p2lt) · 깃발 p2lt. — src 전체에서 찾아 없는 것.
+// 맵(모두 save:false):
+//   p2lt_dock  = 본거지 바위 만(서막 섬 칸 그대로 — 작별 ②의 부두 자리 6, 21 둘레)
+//   p2lt_salon = 샹젤리제 30번지 작은 살롱(1부 indoor 9×11 — 오퇴유 ①의 p2au_salon과 같은 칸): 창 둘(2 · 6, 1) · 벽난로(4,1) · 작은 탁자(4,3) · 문(4,6)
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2 && P2.story;
+  if (!ST || !ST.add) return;
+  const SPR = (MC.data && MC.data.sprites && MC.data.sprites.spr) || {};
+  const has = n => !!(SPR[n] || SPR[n + '_0'] || SPR[n + '_down_0']);
+  const one = n => (!SPR[n] && !SPR[n + '_down_0'] && SPR[n + '_0']) ? { "sprite": n, "anim": 500 } : { "sprite": n };
+  const sp = (n, fb) => (has(n) ? one(n) : fb && has(fb) ? one(fb) : {});
+
+  /* ---------- 명령 조각(앞 장면과 같은 꼴) ---------- */
+  const SAY = (who, t, face) => Object.assign({ "op": "say", "who": who, "t": t }, face ? { "face": face } : {});
+  const CNT_ = t => SAY("dantes", t), ALI_ = t => SAY("p2lt_ali", t);
+  // [12-21 메인 정함 ②] 하이데가 백작에게 하는 말 = lang 「그리스 말」 — 이미 들어간 4막 장면(pro36 오페라 HAYG · HAYW)의 관행과 같게. 백작 줄은 표시 없이(메인 지시 범위)
+  const HAY_ = t => Object.assign(SAY("p2hp_hay", t), { "lang": "그리스 말" });
+  const CNTG_ = t => Object.assign(SAY("dantes", t), { "lang": "그리스 말" });   // [12-21 바 · 메인] 백작이 하이데에게 하는 말도 그리스 말(pro36 CNTG 관행)
+  const W = ms => ({ "op": "wait", "ms": ms });
+  const F = f => ({ "flag": f }), NF = f => ({ "not": { "flag": f } });
+  const when = (c, t, e) => (e ? { "op": "if", "cond": c, "then": t, "else": e } : { "op": "if", "cond": c, "then": t });
+  const CLOSE = { "op": "fade", "to": 0, "ms": 0 };
+  const GLOW = id => ({ "op": "glow", "id": id }), GLOWOFF = id => ({ "op": "glow", "id": id, "off": true });
+  const FACE = (id, dir) => ({ "op": "face", "id": id, "dir": dir });
+  const LOOK = id => ({ "op": "p2look", "id": id, "opt": false });                    // 살핌 기록(장면 끝 화면 「살핌 1」)
+  const SFX = (id, gain, pitch) => ({ "op": "sfx", "id": id, "gain": gain, "pitch": pitch });
+  const GOTO = (id, at, face, async) => Object.assign({ "op": "p2goto", "id": id, "at": at }, face ? { "face": face } : {}, async ? { "async": true } : {});
+  const PLACE = (id, x, y, dir) => ({ "op": "place", "id": id, "at": [ x, y, dir || 'down' ] });
+  const SHOW = (id, v) => ({ "op": "show", "id": id, "v": v !== false });
+  const FADE = (to, ms) => ({ "op": "fade", "to": to, "ms": ms });
+  const HUDOFF = { "op": "hud", "show": false }, LBOFF = { "op": "letterbox", "on": false, "ms": 0 };
+  const JUMP = (id, h, ms) => ({ "op": "jump", "id": id, "h": h, "ms": ms || 220 });
+  const ZOOM = (z, at, ms) => Object.assign({ "op": "cam", "zoom": z, "ms": ms != null ? ms : 500 }, at ? { "at": at } : {});
+  const TAP = (id, ms) => ({ "op": "p2waittap", "id": id, "ms": ms || 30000 });
+  const AMBOFF = ms => ({ "op": "amb", "id": null, "fade": ms || 800 });
+  const BGM = (id, fade) => ({ "op": "bgm", "id": id, "fade": fade != null ? fade : 1200 });
+  const MUS = (fn, args) => ({ "op": "music", "fn": fn, "args": args });
+  const AIR = k => ({ "op": "p2air24", "kind": k });                         // kit24 바탕 소리(새벽 부두: 바람 · 파도 · 밧줄 · 먼 갈매기)
+  const CUT = (key, ms) => ({ "op": "p2artcut", "key": key, "ms": ms || 2500 });   // 받은 온 화면 컷(그림이 없거나 ?cutart=0이면 바로 끝남 — 소리 · 빛만 남는다)
+  const STEPS = (n, gain, pitch, gap, id) => { const o = []; for (let i = 0; i < n; i++) o.push(SFX(id || "step_stone", gain || 0.04, (pitch || 0.9) + (i % 2) * 0.05), W(gap || 300)); return o; };
+  const C = id => '(p2lt)' + id;
+  const CNT = 'ch_p2_count', ALIS = 'ch_p2_ali', HAYS = 'ch_p2h_haydee';
+  const JACS = sp('ch_jacopo', 'ch_sailor');
+  const AS = spr => ({ "op": "sprite", "id": "player", "sprite": spr });
+  const START = (light, z) => [ HUDOFF, LBOFF, AS(CNT), FADE(1, 0), { "op": "p2black", "on": false }, ...light, ZOOM(z || 2, null, 0) ];
+  const OUT = [ FADE(1, 1000), AIR(null), AMBOFF(800), BGM(null, 900), W(300), { "op": "p2done" } ];
+
+  /* ---------- 빛 ---------- */
+  const lightOf = (grade, vig, light, tone) => [ { "op": "p2act", "do": [ { "tone": tone || null } ] }, Object.assign({ "op": "grade", "ms": 0 }, grade), { "op": "vignette", "a": vig, "ms": 0 }, Object.assign({ "op": "light", "ms": 0 }, light) ];
+  const DOCKG = { "sat": 0.6, "tint": "#9aa4b8", "ta": 0.28 };
+  const DOCKL = lightOf(DOCKG, 0.28, { "dark": 0.08 }, null);                 // 겨울 부두 낮 — 잿빛 바다(작별 ② 새벽보다 조금 밝게)
+  const SALG = { "sat": 0.95, "tint": "#ffc880", "ta": 0.14 };
+  const SALL = lightOf(SALG, 0.22, { "dark": 0 }, null);                     // 샹젤리제 작은 살롱 — 5월 오후 넷 시의 볕
+  const SEPIA = { "op": "p2act", "do": [ { "grade": { "sat": 0.25, "tint": "#c8a070", "ta": 0.42 }, "ms": 300 } ] };   // 되감기(pro17과 같은 값) — 「흐린 테」 대신
+  const BACK = g => ({ "op": "p2act", "do": [ { "grade": g, "ms": 450 } ] });
+  const MEM_IN = [ CLOSE, SFX("rewind", 0.3, 0.9), SEPIA, { "op": "vignette", "a": 0.55, "ms": 300 }, W(320) ];
+  const MEM_OUT = (g, vig) => [ SFX("rewind", 0.22, 1.05), BACK(g), { "op": "vignette", "a": vig, "ms": 450 }, W(450) ];
+
+  /* ---------- 맵 칸 ---------- */
+  const SALON = [ "^^^^^^^^^", "^#W#F#W#^", "^.......^", "^.:::::.^", "^.:::::.^", "^.......^", "^^^^.^^^^", "^^^^.^^^^", "^^^^^^^^^", "^^^^^^^^^", "^^^^^^^^^" ];
+
+  let installed = false;
+  function install() {
+    if (installed) return; installed = true;
+    const H1 = ST.scenes.hap1 || (ST.wipScenes && ST.wipScenes.hap1);
+    if (H1 && H1.install) H1.install();                                        // 하이데 화자(p2hp_hay · 성인 초상 pt2_haydee) · 서막 섬 만(p2jc_isle)
+    if (ST.kit13 && ST.kit13.makeSprites) ST.kit13.makeSprites();              // 백작 걷는 그림
+    if (ST.kit15 && ST.kit15.makeSprites) ST.kit15.makeSprites();              // 알리 걷는 그림(튀니스 장면 그대로)
+    if (ST.kit17 && ST.kit17.makeSprites) ST.kit17.makeSprites();              // 하이데 걷는 그림(성인 몸 틀)
+    const SPK = (MC.data && MC.data.speakers) || {}, add = {};
+    if (!SPK.p2lt_ali) add.p2lt_ali = { "name": "알리", "portrait": null, "color": "#e8e0cc", "voice": "think" };   // 말이 없다 — 상자 글은 몸짓을 적은 줄(튀니스 장면 p2u_ali와 같은 꼴)
+    if (!SPK.p2lt_cap) add.p2lt_cap = { "name": "선장", "portrait": null, "color": "#c8d0dc", "voice": (SPK.jacopo && SPK.jacopo.voice !== undefined) ? SPK.jacopo.voice : "jacopo" };     // 자코포가 없는 판의 이름 없는 선장(대본 — 같은 말로)
+    if (Object.keys(add).length) MC.addSpeakers(add);
+    const O_ = (id, x, y, spr, o) => Object.assign({ "id": id, "type": "thing", "x": x, "y": y }, typeof spr === 'string' ? { "sprite": spr } : spr || {}, o || {});
+    const NPC = (id, x, y, dir, s, o) => Object.assign({ "id": id, "type": "npc", "x": x, "y": y, "dir": dir }, s, o || {});
+    const BASE = { "ui": "act5", "save": false, "banner": false, "landZoom": 2 };
+    const NS = { "solid": false };
+    const isle = (MC.data.maps.p2jc_isle && MC.data.maps.p2jc_isle.tiles) || (MC.data.maps.p2_isle2 && MC.data.maps.p2_isle2.tiles) || [];
+    MC.addMaps({
+      "p2lt_dock": Object.assign({}, BASE, { "tileset": "town", "vignette": 0.28, "tiles": isle.slice(),
+        "spawns": { "default": [ 6, 21, "down" ] },
+        "objects": [
+          NPC('boat', 5, 25, 'down', sp('ob_rowboat'), { "w": 2, "solid": false }),       // 막 닿은 거룻배(1부 거룻배 그림 — 작별 ②와 같은 자리)
+          NPC('jacopo', 6, 24, 'up', JACS, Object.assign({ "cond": F('p2lt.jac') }, NS)),
+          NPC('cap', 6, 24, 'up', sp('ch_sailor'), Object.assign({ "cond": NF('p2lt.jac') }, NS)),
+          NPC('ali', 6, 24, 'up', { "sprite": ALIS }, NS)                                   // 처음엔 숨김(배 안) — 자코포 뒤로 내린다
+        ] }),
+      "p2lt_salon": Object.assign({}, BASE, { "tileset": "indoor", "edgeFill": false, "vignette": 0.22, "tiles": SALON, "spawns": { "default": [ 4, 6, "up" ] },
+        "objects": [
+          O_('tbl', 4, 3, sp('ob_table_small')),
+          NPC('haydee', 6, 2, 'up', { "sprite": HAYS }, NS)                                 // 창가 — 창(6,1) 바로 아래에서 창을 보고 섰다(카메라 가운데 x 5 — 360×660에서 화면 안)
+        ] })
+    });
+
+    const J = t => when(F('p2lt.jac'), [ SAY("jacopo", t) ], [ SAY("p2lt_cap", t) ]);   // 자코포 · 선장 — 같은 말
+    const JGO = (at, face) => when(F('p2lt.jac'), [ GOTO('jacopo', at, face) ], [ GOTO('cap', at, face) ]);
+    const JFACE = dir => when(F('p2lt.jac'), [ FACE('jacopo', dir) ], [ FACE('cap', dir) ]);
+
+    MC.addEvents({
+      /* ================================================================ ev_a2_ali_late — 기한 뒤의 알리 */
+      [C('a1')]: [
+        ...START(DOCKL, 2.4), PLACE('player', 6, 21, 'down'), SHOW('ali', false), ZOOM(2.4, [ 6, 22.6 ], 0),
+        AIR('dock'),
+        BGM("isle_motif", 1500), MUS('duck', [ -14, 900000 ]),                   // 〔p2_cave 층 둘〕 — 2부 곡이 없어 1부 섬 동기를 작별 ①(모든 층 −10dB)보다 낮게
+        FADE(0, 900), W(300),
+        // > 부두. 자코포가 배에서 내리고, 그 뒤로 흰 웃옷의 사내가 내린다.
+        SFX("_wash", 0.07, 0.8), W(300),
+        when(F('p2lt.jac'), [ JUMP('jacopo', 1, 200) ], [ JUMP('cap', 1, 200) ]), SFX("thud", 0.05, 1.0), W(200),   // 배에서 부두로 한 걸음
+        JGO([ 6, 22 ], 'up'), ...STEPS(2, 0.04, 0.95, 260, "step_wood"),
+        SHOW('ali', true), JUMP('ali', 2, 240), SFX("thud", 0.06, 1.1), W(250),   // 흰 웃옷의 사내가 배에서 부두로
+        GOTO('ali', [ 7, 23 ], 'up'), W(300),
+        JFACE('up'),
+        J("튀니스에서 나리가\n맡겨 둔 총이랑 칼,\n베이한테 드렸어요."),
+        J("대신 이 사람을\n데려왔고요.\n말은 못 해요."),
+        CLOSE,
+        // [조작: 살핌 — 알리를 본다] → 회상 컷
+        GLOW('ali'), TAP('ali'), GLOWOFF('ali'), LOOK('ali'),
+        // [컷: cm2_a2_ali 회상 — 흐린 테. 그림 속 백작 자리는 그대로 둔다] 받은 고물의 두 사람(cut_a2_ali) 그대로
+        ...MEM_IN, CUT('cut_a2_ali', 3000), ...MEM_OUT(DOCKG, 0.28),
+        CNT_("오는 동안\n이 사람은 어디 있었소?"),
+        J("우리 배 짐칸에요.\n아프리카가 보이면\n내려가 숨어요."),
+        CLOSE, W(300),
+        // 알리: [몸짓] — 손 그림 없이 작은 뜀 · 옷 스침
+        FACE('ali', 'up'), SFX("cloth_slip", 0.08, 1.5), JUMP('ali', 1, 200),
+        ALI_("오른손 바닥을\n가슴에 댄다."),
+        CLOSE, W(900),
+        ...OUT
+      ],
+
+      /* ================================================================ ev_a4_haydee_late — 기한 뒤의 하이데 */
+      [C('b1')]: [
+        ...START(SALL, 2.5), PLACE('player', 4, 6, 'up'), ZOOM(2.5, [ 5, 3.2 ], 0),
+        BGM("isle_motif", 1500), MUS('duck', [ -9, 900000 ]),                    // 〔p2_salon −9dB, 하프만〕 — 2부 곡이 없어 하프 층 대역(pro17 HARP와 같은 1부 섬 동기 −9dB)
+        FADE(0, 900), W(300),
+        GOTO('player', [ 4, 4 ], 'up'), W(200), FACE('player', 'right'), W(300),
+        // [조작: 살핌 — 창가의 하이데] → 회상 컷
+        GLOW('haydee'), TAP('haydee'), GLOWOFF('haydee'), LOOK('haydee'),
+        // [컷: cm2_a2_haydee 회상 — 흐린 테] 받은 창가의 하이데 성인 판(cut_a2_cabin_woman)
+        ...MEM_IN, CUT('cut_a2_cabin_woman', 3200), ...MEM_OUT(SALG, 0.22),
+        HAY_("그 상인 집 창으로\n배를 셌어요. 날마다."),
+        CLOSE, FACE('haydee', 'left'), W(400),
+        CNTG_("오래 기다리게 했습니다."),
+        CNTG_("상인은 그사이 죽었고\n증서는 찾지 못했습니다."),
+        CLOSE, W(600),
+        FACE('haydee', 'up'), W(500),                                              // 다시 창 쪽으로
+        HAY_("……주인님.\n여기는 바다가\n안 보이네요."),
+        CLOSE, W(1000),
+        ...OUT
+      ]
+    });
+  }
+
+  function stateBase(name, year, flags) {
+    const st = MC.game.newState();
+    st.name = '에드몽'; st.dispName = name; st.year = year; st.act = 5;
+    st.vars.growth = 6; st.vars.dantesLook = 'd5';
+    st.vars.introSeen = 'dantes,jacopo,captain,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand'; st.vars.roleSeen = 'jacopo,caderousse,mercedes,father,faria,inspector,villefort,morrel,jailer,governor,fernand';
+    for (const f of flags || []) st.flags[f] = true;
+    try { st.pspr = MC.data.sprites.spr[CNT + '_down_0'] ? CNT : MC.ch1.growth.sprite(6); } catch (_) {}
+    return st;
+  }
+  const Q = () => (MC.cfg && MC.cfg.q) || {};
+  const jacHere = () => { const j = Q().jac; return !(j === '0' || j === 'c'); };   // kit24 K.jac와 같은 갈래(&jac=0 죽음 · c 잡힘 — 그 밖은 있음)
+
+  ST.add('alate', {
+    title: 'ev_a2_ali_late 기한 뒤의 알리', short: '기한 뒤의 알리',
+    map: 'p2lt_dock', at: 'default', start: C('a1'),
+    install, state: () => { install(); return stateBase('백작', 1837, jacHere() ? [ 'p2lt.jac' ] : []); },
+    optTotal: 0,
+    estimate: '약 0.6분', estimateAll: '0.6분'                                  // 대본 「상자 5 · 조작 1 · 약 0.6분」
+  });
+  ST.add('hlate', {
+    title: 'ev_a4_haydee_late 기한 뒤의 하이데', short: '기한 뒤의 하이데',
+    map: 'p2lt_salon', at: 'default', start: C('b1'),
+    install, state: () => { install(); return stateBase('백작', 1838, []); },
+    optTotal: 0,
+    estimate: '약 0.5분', estimateAll: '0.5분'                                  // 대본 「상자 4 · 조작 1 · 약 0.5분」
+  });
+
+  /* ---------- 초상: 백작 이름표(dantes)는 다른 1837 · 1838 장면처럼 pt2_edmond(임시) ---------- */
+  if (ST.art && ST.art.SWAP) { ST.art.SWAP.alate = { dantes: 'pt2_edmond' }; ST.art.SWAP.hlate = { dantes: 'pt2_edmond' }; }
+
+  /* ---------- 진행 안내(p2_story_guide.js GD.SCENES와 같은 꼴) ---------- */
+  if (ST.guide && ST.guide.SCENES) {
+    ST.guide.SCENES.alate = { free() { return null; }, order: [], opt: () => 0, wait: { ali: '알리를 본다' } };
+    ST.guide.SCENES.hlate = { free() { return null; }, order: [], opt: () => 0, wait: { haydee: '하이데를 본다' } };
+  }
+
+  /* ---------- 흐름표에 끼우기(전체 판 ?full — p2_flow.js FL.table) ---------- */
+  //   알리: 작별 줄(fw — 장부 화면의 「이어 간다」로 열림, 카드 = 장부 아래 글 → [1837년 겨울, 몬테크리스토 섬]) 맨 앞. 카드 뒤 · fw1 앞
+  //   하이데: 파리 1주 줄(pw1 — 아침 식사 셋) 맨 뒤. bkf3 뒤 · 2주 카드(1주 소식 → 주 카드) 앞
+  //   2막에서 그 사람을 만났으면(본 기록 F.c.ali · F.c.hay — 빠른 넘김에서도 stamp가 남김, 또는 줄 ali · hay가 끝남) 끼우지 않는다.
+  //   조건은 그 줄을 도는 동안 바뀌지 않는다(2막 끝난 뒤의 값). 빠른 넘김(FL.fast)은 다른 장면과 같이 1.2초 뒤 넘김.
+  const FL = P2.flow;
+  if (FL && FL.table) {
+    const missed = (row, key) => { const Fx = FL.F; if (!FL.on || !Fx) return false; const c = Fx.c || {}; return !c[key] && (Fx.done || []).indexOf(row) < 0; };
+    const idsAll = r => (typeof r.ids === 'function' ? r.ids() : r.ids || []);
+    const fw = FL.table.find(r => r.k === 'fw' && r.act === 2);
+    if (fw && !fw.__lt) { const r0 = { ids: fw.ids }; fw.__lt = true; fw.ids = () => (missed('ali', 'ali') ? [ 'alate' ] : []).concat(idsAll(r0)); }
+    const pw1 = FL.table.find(r => r.k === 'pw1' && r.act === 2);
+    if (pw1 && !pw1.__lt) { const r0 = { ids: pw1.ids }; pw1.__lt = true; pw1.ids = () => idsAll(r0).concat(missed('hay', 'hay') ? [ 'hlate' ] : []); }
+  }
+
+  /* ---------- 작별 둘에 「알리가 기한 뒤에 든 판」 넘기기(전체 판에서만) ---------- */
+  //   p2_story_play.js apply는 전체 판 2막부터 못 본 사람을 q.ali = '0'으로 넘긴다. 작별 ①(pro24 startFlags)은 q.ali === 'late'일 때만 알리를 사람들 맨 뒤에 세운다(p2fw.alilate).
+  //   알리를 기한 뒤에 데려온 판(alate가 끼는 판)은 fw1 · fw2에만 'late'로 바꿔 넘긴다. 되돌리기 = 이 값 먼저, 그다음 원래 apply의 되돌리기.
+  const ap0 = ST.playApply;
+  if (ap0 && !ap0.__lt) {
+    ST.playApply = function (id, c) {
+      const undo0 = ap0.apply(this, arguments);
+      let undo1 = null;
+      try {
+        if ((id === 'fw1' || id === 'fw2') && FL && FL.on && FL.F && FL.F.act >= 2 && c && !c.ali) {
+          const q = Q(), had = Object.prototype.hasOwnProperty.call(q, 'ali'), v0 = q.ali;
+          q.ali = 'late'; undo1 = () => { if (had) q.ali = v0; else delete q.ali; };
+        }
+      } catch (_) { undo1 = null; }
+      return () => { if (undo1) { try { undo1(); } catch (_) {} } if (typeof undo0 === 'function') undo0(); };
+    };
+    ST.playApply.__lt = true;
   }
 })(window.MC);
 
