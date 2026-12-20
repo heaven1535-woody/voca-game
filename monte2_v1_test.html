@@ -92219,7 +92219,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-21 라 (첫 누름 · 도착 연출 · 간판 손질)';
+  P2.BUILD = '연습판 v1 · 12-21 마 (파리의 한 주)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -133521,6 +133521,7 @@ window.P2_ART = {
         const many = lines.length && typeof lines[0] !== 'string' ? lines : [lines];
         for (const c of many) { const ls = Array.isArray(c) ? c : (c && c.lines) || []; if (!ls.length) continue; FL.cards = (FL.cards || []).concat([ls]); await ST.playCard(ls, FL.fast, { noList: true, ms: c && c.ms, hi: c && c.hi }); }
       }
+      if (row.pre) await row.pre();                                     // [12-21 마] 장면 앞 걸이(파리의 한 주 「이번 주」 고르기 — p2_paris_week.js) · 스스로 저장 상태를 보고 건너뜀
       let first = true;
       for (let i = 0; i < list.length; i++) {
         const slot = list[i]; if (F.seen.indexOf(slot) >= 0) continue;
@@ -133544,6 +133545,7 @@ window.P2_ART = {
         try { MC.fx.fade(1, 0); } catch (_) {}
         await MC.core.waitReal(FL.fast ? 60 : 400);
       }
+      if (row.post && idsOf(row).every(id => F.seen.indexOf(id) >= 0)) await row.post();   // [12-21 마] 장면 뒤 걸이(파리의 한 주 행동 결과) — 줄 끝(done) 앞
       if (idsOf(row).every(id => F.seen.indexOf(id) >= 0)) {
         F.done.push(row.k); F.cur = null; ok = true;
         if (row.then === 'open') openTrade();
@@ -134184,7 +134186,7 @@ window.P2_ART = {
   const weekCard = n => ({ lines: ['1838년 ' + WEEKS[n][0], '파리 · ' + n + '/10주'] });
   function weekCards(n) {
     const out = [];
-    if (NEWS && n === 2) out.push(newsCard(1));                    // W1 소식은 아침 식사 뒤(W1만 사건이 먼저)
+    if (NEWS && n === 2 && !(P2.paris && P2.paris.N && P2.paris.N.NEWS1_W1)) out.push(newsCard(1));   // W1 소식은 아침 식사 뒤(W1만 사건이 먼저) — [12-21 마] 파리의 한 주가 있으면 1주 고르기 앞(p2_paris_week.js post)
     out.push(weekCard(n));
     if (NEWS && n >= 2) out.push(newsCard(n));
     return out.filter(Boolean);
@@ -134219,9 +134221,565 @@ window.P2_ART = {
     return r;
   };
 
-  FL.a5 = { WEEKS, weekCards, ledgerCards };
+  FL.a5 = { WEEKS, weekCards, ledgerCards, newsCard };
   // 지금 어느 주인가(줄 이름 pwN이 하던 줄이거나 마지막에 끝난 줄) — 디버그 · 검사용
   FL.week = () => { const F = Fx(); if (!F) return 0; const cur = F.cur && /^pw(\d+)$/.exec(F.cur); if (cur) return +cur[1]; let w = 0; for (const k of F.done) { const m = /^pw(\d+)$/.exec(k); if (m) w = Math.max(w, +m[1]); } return w; };
+})(window.MC);
+
+</script>
+<script>/* ==== monte2/src/p2_paris_week.js ==== */
+// p2_paris_week.js (v1 12-21 머 — 준비판) — 전체 판 「파리의 한 주」: 파리 열 주(p2_flow_end.js 줄 pw1~pw10)마다 「이번 주」 화면에서 백작의 행동 둘
+//   (방문 · 초대 · 선물 · 오페라나 무도회)을 고르고, 고른 행동이 대본 ⑭(docs/part2_scenario/대본_세밀판_14_파리의한주_안내글_12-09.md 가 절) 글 그대로 지나간다.
+//   p2_flow_end.js 바로 뒤에 읽힌다. 전체 판(?full)이 아니면 아무것도 하지 않는다(줄 pwN은 전체 판에서만 돈다 — ?play=1 · ?scene= · 인자 없는 교역 판은 그대로).
+//   부르는 곳: p2_flow.js runRow의 row.pre(카드 뒤 · 장면 앞) · row.post(장면 뒤 · 줄 끝 앞) — 이 파일이 pw1~pw10 줄에 붙인다.
+//
+// ■ 차례(대본 ⑭ 가-0 「소식 → 지시 → 결과(정해진 주면 이야기 사건 먼저)」 · 05 SCN-A4-03)
+//   W1: 주 카드 → 아침 식사(bkf1~3) → [post] 1주 소식 → 「이번 주」 고르기 → 행동 둘
+//   W2~W9: 소식 · 주 카드 → [pre] 「이번 주」 고르기 → 그 주 이야기 장면 → [post] 행동 둘
+//   W10: 소식 · 주 카드 → [pre] 고르기 → 행동 둘 → 빵과 소금(brs1 · brs2 — 크레딧) — 대본 ⑭ 가-0 [제안] 「W10만 남은 행동을 사건 앞에」(N.W10_FIRST)
+// ■ 화면: 「이번 주」(곳 여덟 줄 · 행동 칸 둘 · 반쪽 종이 · 「주 넘기기」)와 행동 화면(검은 바탕 + 글 카드 · 지문 글 · 살핌 단추 · 알림 종이) — 이 파일의 씬 p2_paris 하나.
+//   대사 · 결과 글 · 쪽지는 1부 대사 창(MC.dialogue.say) 그대로 — 화자는 이 파일이 p2pw_ 앞가지로 더한다(얼굴은 받은 그림 pt2_* · 없는 사람은 이름표만).
+//   그림을 새로 그리지 않는다: 창 · 글 · 단추(네모) · 빛/어둠과 「주 넘기기」 옆 작은 세모(단추 표지)만. 곳 그림 · 살핌 대상 그림이 없는 자리는 글 카드(끼울것.md 「받을 그림 목록」).
+// ■ 저장: p2_flow.js 저장 v 2의 F 안에 F.pw 하나(없으면 기본 — 옛 저장도 그대로 열림). 고르는 도중에 닫으면 그 주 「이번 주」 화면부터(카드 없이),
+//   행동 도중에 닫으면 그 행동 처음부터(끝난 행동은 다시 하지 않음 — 효과는 행동 끝에 한 번).
+//   F.pw = { v:1, fame, w(지금 주), ph('pick' 고르는 중 · 'go' 행동 중 · 'done'), picks:[{id, item}], i(다음에 할 행동), spent(이번 주 쓴 돈), vis{곳:번}, inv{무리:번}, tie{사람:연줄}, star[만찬 준비 ★], news1, log }
+// ■ 빠른 넘김(FL.fast — 봇 · 디버그): 「이번 주」 화면 없이 앞에서부터 고를 수 있는 둘을 고르고, 행동 글 없이 효과만 넣는다.
+// ■ 정할 숫자는 모두 N(아래 한곳). 대본 · 05에 없는 값은 끼울것.md 「정할 숫자」에 후보 · 까닭.
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2 && P2.story, FL = P2 && P2.flow;
+  if (!FL || !ST || !FL.table) return;
+  const G = () => MC.gfx;
+  const C = P2.C || {}, CREAM = C.CREAM || '#efe6cf', DIM = '#aea893', GOLD = C.GOLD || '#e3c36a', DARK = C.DARK || '#15161c', INK = C.INK || '#2b2118', INK2 = C.INK2 || '#6b5a44', PAPER = C.PAPER || '#e0d2ac', PAPER2 = C.PAPER2 || '#f1e6c4', PAPERD = C.PAPERD || '#b9a67c';
+  const num = n => (P2.ui && P2.ui.num ? P2.ui.num(n) : String(Math.round(n)));
+  const PW = P2.paris = {};
+
+  /* ---------------------------------------------------------------- 정할 숫자(한곳) */
+  const N = PW.N = {
+    ACTS: 2,                                                         // 한 주 행동 수(기획안 10절 · 02 SYS-AC-05 「둘」. 05 12절은 「사건이 하나를 쓴다」 — 정할 ①)
+    FAME0: 20,                                                       // 명성 처음 [정할 ② — 04 ECO-A4-02 식의 재료(응접실 · 귀족 의뢰 · 연줄 · 백작 턴)가 판에 없다]
+    SPEND: { a: 150000, b: 80000, c: 40000, d: 20000 },             // 주마다 쓸 돈 = 신용장 등급(F.c.letter — 04 ECO-A4-01 네 칸) [정할 ③ — 대본 ⑭가 04를 가리킴]
+    GAIN: { visit: 2, invite: 5, opera: 3, ball: 3, giftFav: 6, gift: 3 },   // 명성 오름(⑭ 가-0 표 · 04). 무도회 +3은 ⑭ [제안]
+    TIE: { fav: 2, plain: 1 },                                       // 연줄(⑭ 가-3 · 02 SYS-IT-05)
+    COST: { visit: 0, invite: 8000, opera: 5000, ball: 5000,        // ⑭ 가-0 표(방문 0 · 무도회 5,000은 [제안])
+      gift: 3000,                                                    // 「그냥」 선물 [정할 ④ — 04는 3,000~20,000만]
+      'her:horses': 15000, 'cr:gun': 5000, 'cr:horse': 10000,        // 좋아하는 것 [정할 ④]
+      'deb:news': 3000 },                                            // 드브레의 소식 3,000(⑭ [제안])
+    GATE: { opera: 20, bank: 30, villefort: 40, ball: 50, fr3: 20, dang: 30, vil: 40 },   // 명성 문턱(⑭ · 04 ECO-A4-02)
+    OPERA_STEP: [40, 60], BALL_STEP: [60, 75],                       // 복도 인사 · 무도회 갈래 경계(⑭ [제안] 20~39 / 40~59 / 60~ · 50~59 / 60~74 / 75~)
+    STAR_LAST: 8,                                                    // 만찬 준비 ★을 붙이는 마지막 주(9주 행동은 만찬 장면 뒤라 쓸 데가 없다 — 정할 ⑤)
+    W10_FIRST: true,                                                 // 10주는 행동을 빵과 소금 앞에(⑭ [제안] 메인에게 3)
+    NEWS1_W1: true,                                                  // 1주 소식을 아침 식사 뒤 · 고르기 앞에(⑭ 「소식 → 지시」. false면 전처럼 2주 머리 — p2_flow_end.js weekCards가 읽는다)
+    SHOW_STAR: true,                                                 // 「이번 주」 위 줄에 ★ 수
+    CARD_MS: 1800, DIR_MS: 6000, LOOK_OPT_MS: 6000                   // 곳 카드 · 지문 글이 저절로 넘어가는 때 · 선택 살핌을 기다리는 때(ms)
+  };
+
+  /* ---------------------------------------------------------------- 화자(1부 대사 창) */
+  // [이름, 얼굴(받은 그림 pt2_* — 없으면 이름표만), 목소리, 이름 색]. 목소리 · 색은 같은 사람의 장면 화자(kit31 · 33 · 34 · 35 · 36 · 25)와 같다
+  const PFX = 'p2pw_';
+  const SPK = {
+    cnt: ['백작', 'pt2_edmond', '@dantes', '#f0ece0'], fer: ['페르낭', 'pt2_fernand', 'fernand', '#e8b8a0'], dan: ['당글라르', 'pt2_danglars', 'danglars', '#c8c0d8'],
+    her: ['당글라르 부인', 'pt2_hermine', 'mercedes', '#f0c0cc'], deb: ['드브레', null, 'villefort', '#c8d4e8'], hel: ['빌포르 부인', 'pt2_heloise', 'mercedes', '#d8c8e8'],
+    ed: ['에두아르', null, 'boy', '#c0d8f0'], vil: ['빌포르', 'pt2_villefort', 'villefort', '#b8c4d8'], srv: ['하인', null, 'guest', '#d0d0c8'],
+    coc: ['코클레스', null, 'father', '#c8c0b0'], jul: ['쥘리', 'pt2_julie', 'mercedes', '#f0b8c8'], emm: ['에마뉘엘', 'pt2_emmanuel', 'guest', '#c8d8b0'],
+    max: ['막시밀리앙', 'pt2_maximilien', 'morrel', '#b8c8f0'], bea: ['보샹', null, 'guest', '#e0c8a8'], cr: ['샤토르노', null, 'captain', '#d8c8b8'],
+    ber: ['베르투치오', 'pt2_bertuccio', 'p2_bert', '#d8b890'], box: ['옆 칸', null, 'guest', '#c8c4b8'], hos: ['주인 부인', null, 'mercedes', '#e8d0c0'],
+    ush: ['칸 안내인', null, 'guest', '#c8c4b8'], clk: ['서기', null, 'guest', '#c8c4b8'], gate: ['문지기', null, 'father', '#c8c0b0']
+  };
+  let spkDone = false;
+  function speakers() {
+    if (spkDone) return; spkDone = true;
+    const T = (MC.data && MC.data.speakers) || {}, ptc = (MC.data && MC.data.ptC) || {}, add = {}, dv = (T.dantes && T.dantes.voice) || 'dantes';
+    const has = n => !!(n && (ptc[n] || (MC.gfx && MC.gfx.hasSprite && MC.gfx.hasSprite(n))));
+    for (const k of Object.keys(SPK)) { const id = PFX + k, s = SPK[k]; if (T[id]) continue; add[id] = { name: s[0], portrait: has(s[1]) ? s[1] : null, color: s[3], voice: s[2] === '@dantes' ? dv : s[2] }; }
+    try { if (Object.keys(add).length && MC.addSpeakers) MC.addSpeakers(add); } catch (e) { console.warn('[p2.paris] speakers', e); }
+  }
+  const D = () => MC.dialogue;
+  async function say(who, t) { if (FL.fast || !D()) return; await D().say({ who: who === 'narr' ? 'narr' : PFX + who, t }); }
+  async function closeDlg() { try { if (D() && D().open) await D().close(); } catch (_) {} }
+
+  /* ---------------------------------------------------------------- 곳 · 행동(대본 ⑭ 가-0 「곳과 주」 · 가-2 표 · 가-5) */
+  // w = 열리는 첫 주 · w1 = 1주의 알림줄(아침 식사로 이미 만남) · wNo = 주가 아직일 때 알림줄 · seal1 = 1주는 알림 없이 잠김 · gate = 곳 전체의 명성 문턱
+  const PL = [
+    { k: 'morcerf', name: '모르세르 저택', w: 2, w1: '이번 주는 이미 만났다' },
+    { k: 'bank', name: '당글라르 은행', w: 4, wNo: '남작을 아직 만나지 않았다', gate: 'bank' },
+    { k: 'villefort', name: '빌포르 저택', w: 5, wNo: '그 집과 아직 인사가 없다', gate: 'villefort' },
+    { k: 'morrel', name: '모렐 집', w: 6, wNo: '아직 그 집을 찾지 않았다' },
+    { k: 'paper', name: '신문사', w: 2, w1: '이번 주는 이미 만났다' },
+    { k: 'champs', name: '샹젤리제 저택', w: 1 },
+    { k: 'auteuil', name: '오퇴유 저택', w: 10, wNo: '집을 고치는 중이다', seal1: true },
+    { k: 'opera', name: '오페라', w: 1 }
+  ];
+  // 반쪽 종이의 줄: id · a(행동) · t(대상) · label(줄 글) · slot(행동 칸 글 — ⑭ 「방문 · 당글라르 은행」 꼴) · w([첫 주, 끝 주] — 밖이면 줄을 숨김) · gate(줄의 명성 문턱)
+  const OPT = {
+    morcerf: [
+      { id: 'v:morcerf', a: 'visit', t: 'morcerf', label: '방문', slot: '방문 · 모르세르 저택' },
+      { id: 'g:fer', a: 'gift', t: 'fer', label: '선물 · 페르낭', slot: '선물 · 페르낭' }
+    ],
+    bank: [
+      { id: 'v:bank_b', a: 'visit', t: 'bank_b', label: '방문 · 남작에게', slot: '방문 · 남작에게' },
+      { id: 'v:bank_w', a: 'visit', t: 'bank_w', label: '방문 · 부인에게', slot: '방문 · 부인에게' },
+      { id: 'g:dan', a: 'gift', t: 'dan', label: '선물 · 당글라르', slot: '선물 · 당글라르' },
+      { id: 'g:her', a: 'gift', t: 'her', label: '선물 · 당글라르 부인', slot: '선물 · 당글라르 부인' }
+    ],
+    villefort: [
+      { id: 'v:villefort', a: 'visit', t: 'villefort', label: '방문', slot: '방문 · 빌포르 저택' },
+      { id: 'g:hel', a: 'gift', t: 'hel', label: '선물 · 빌포르 부인', slot: '선물 · 빌포르 부인' }
+    ],
+    morrel: [{ id: 'v:morrel', a: 'visit', t: 'morrel', label: '방문', slot: '방문 · 모렐 집' }],
+    paper: [
+      { id: 'v:paper', a: 'visit', t: 'paper', label: '방문', slot: '방문 · 신문사' },
+      { id: 'g:bea', a: 'gift', t: 'bea', label: '선물 · 보샹', slot: '선물 · 보샹' }
+    ],
+    champs: [
+      { id: 'i:max', a: 'invite', t: 'max', label: '초대 · 막시밀리앙', slot: '초대 · 막시밀리앙' },
+      { id: 'i:fr3', a: 'invite', t: 'fr3', label: '초대 · 벗 셋', slot: '초대 · 벗 셋', gate: 'fr3' },
+      { id: 'i:dang', a: 'invite', t: 'dang', label: '초대 · 당글라르 부부', slot: '초대 · 당글라르 부부', w: [4, 10], gate: 'dang' },
+      { id: 'i:vil', a: 'invite', t: 'vil', label: '초대 · 빌포르 부부', slot: '초대 · 빌포르 부부', w: [10, 10], gate: 'vil' },
+      { id: 'i:mor', a: 'invite', t: 'mor', label: '초대 · 모렐 집안', slot: '초대 · 모렐 집안', w: [6, 10] },
+      { id: 'g:deb', a: 'gift', t: 'deb', label: '선물 · 드브레', slot: '선물 · 드브레' },
+      { id: 'g:cr', a: 'gift', t: 'cr', label: '선물 · 샤토르노', slot: '선물 · 샤토르노' }
+    ],
+    auteuil: [{ id: 'i:mor_a', a: 'invite', t: 'mor_a', label: '초대 · 모렐 집안', slot: '초대 · 모렐 집안', w: [10, 10] }],
+    opera: [
+      { id: 'o:opera', a: 'opera', t: 'opera', label: '오페라', slot: '오페라', gate: 'opera' },
+      { id: 'o:ball', a: 'ball', t: 'ball', label: '무도회', slot: '무도회', w: [2, 9], gate: 'ball' }
+    ]
+  };
+  const OPT_BY = {};
+  for (const p of PL) for (const o of OPT[p.k] || []) { o.p = p.k; OPT_BY[o.id] = o; }
+  // 선물: 좋아하는 것(⑭ 가-3 「05의 짝」 — 물건 이름은 그 표 그대로) · 알게 되는 길(⑭ [제안] 「그 집을 한 번 방문하면 풀린다」 — 샤토르노는 집이 없어 벗 셋 초대로 [머 제안])
+  const FAV = { her: [['horses', '말 한 쌍']], deb: [['news', '소식']], cr: [['gun', '사냥총'], ['horse', '말']] };
+  const KNOW = { her: pw => (pw.vis.bank_w || 0) > 0, deb: pw => (pw.vis.bank_w || 0) > 0, cr: pw => (pw.inv.fr3 || 0) > 0 };
+  // 명성이 모자란 자리(⑭ 가-5 〈나〉 — 누르면 한 상자만 · 행동을 쓰지 않음 · 알림줄에 까닭)
+  const REFUSE = {
+    opera: { who: 'ush', t: '첫째 층 칸은 다 나갔습니다.', msg: () => '명성 20부터 칸을 얻는다' },
+    bank: { who: 'clk', t: '남작님은 오늘\n손님을 안 받으십니다.', msg: () => '명성 30부터 남작이 만난다' },
+    villefort: { who: 'gate', t: '약속 없는 손님은\n들이지 않소.', msg: () => '명성 40부터 문이 열린다' },
+    ball: { who: 'ber', t: '초대장은 아직입니다, 각하.', msg: () => '명성 50부터 초대장이 온다' },
+    invite: { who: 'ber', t: '답장이 왔습니다.\n선약이 있답니다.', msg: g => '명성 ' + g + '부터 그 집이 온다' }
+  };
+
+  /* ---------------------------------------------------------------- 상태(F.pw) */
+  const F = () => FL.F;
+  const save = () => { try { FL.save(); } catch (_) {} };
+  function st() {
+    const f = F(); let p = f.pw;
+    if (!p || typeof p !== 'object' || p.v !== 1) p = f.pw = { v: 1, fame: null, w: 0, ph: 'pick', picks: [], i: 0, spent: 0, vis: {}, inv: {}, tie: {}, star: [], news1: false, log: [] };
+    for (const k of ['vis', 'inv', 'tie']) if (!p[k] || typeof p[k] !== 'object') p[k] = {};
+    for (const k of ['picks', 'star', 'log']) if (!Array.isArray(p[k])) p[k] = [];
+    if (typeof p.fame !== 'number') p.fame = N.FAME0;
+    if (typeof p.spent !== 'number') p.spent = 0;
+    if (typeof p.i !== 'number') p.i = 0;
+    return p;
+  }
+  function ensureWeek(n) { const p = st(); if (p.w !== n) { p.w = n; p.ph = 'pick'; p.picks = []; p.i = 0; p.spent = 0; p.news1 = false; save(); } return p; }
+  const budget = () => N.SPEND[(F().c && F().c.letter) || 'd'] || N.SPEND.d;
+  const costOf = (o, item) => (o.a === 'gift' ? (item ? N.COST[o.t + ':' + item] || 0 : N.COST.gift) : N.COST[o.a] || 0);
+  function pending(p) { let s = 0; for (let j = p.i; j < p.picks.length; j++) { const o = OPT_BY[p.picks[j].id]; if (o) s += costOf(o, p.picks[j].item); } return s; }
+  const left = () => { const p = st(); return budget() - p.spent - pending(p); };
+  PW.started = n => !!(FL.on && F() && F().pw && F().pw.w === n);
+  PW.on = () => !!FL.on;
+  PW.state = () => JSON.parse(JSON.stringify(st()));
+
+  // 곳이 잠겼나(주 · 명성). null = 열림
+  function placeLock(p, n, pw) {
+    if (n < p.w) return { why: 'week', msg: n === 1 && p.w1 ? p.w1 : n === 1 && p.seal1 ? '' : p.wNo || p.w1 || '' };
+    if (p.gate && pw.fame < N.GATE[p.gate]) return { why: 'fame', ref: REFUSE[p.gate], gate: N.GATE[p.gate] };
+    return null;
+  }
+  const optsOf = (p, n) => (OPT[p.k] || []).filter(o => !o.w || (n >= o.w[0] && n <= o.w[1]));
+
+  /* ---------------------------------------------------------------- 대본 ⑭ 글(장면 하나 = 차례 배열) */
+  // ['d', 지문] 글로 · ['s', 화자, 대사(「 / 」 = \n)] · ['n', 글:] · ['l', 살핌 대상, 보이는 것] · ['lo', …] 선택 살핌
+  // c = { n: 주, first: 처음 가나, letter: 신용장 등급, fame: 행동 앞 명성, grace2: 은혜 2(페늘롱) 판 }
+  const W_ = (n, a, b) => n >= a && n <= (b == null ? 99 : b);
+  function scMorcerf(c) {
+    const S = [['d', '응접실. 페르낭이 검은 연미복 차림으로 창가에 서 있다. 앉으라는 손짓을 먼저 하지 않는다.']];
+    S.push(['s', 'fer', !c.first && W_(c.n, 2, 6) ? '또 오셨습니까. 앉으십시오.' : '아들 일로는 지난번에\n인사를 드렸습니다.']);
+    S.push(['s', 'cnt', '지나던 길입니다.\n오래 있지 않겠습니다.'], ['l', '벽의 칼', '굽은 칼 한 쌍. 자루에 동방 글자. 칼집 끝마다 작은 흠이 많다.'], ['s', 'fer', '그리스에서 쓰던 칼입니다.\n오래전 일입니다.']);
+    if (!c.first && W_(c.n, 7)) S.push(['s', 'fer', '오페라의 그\n그리스 아가씨는\n어느 집 딸입니까.'], ['s', 'cnt', '제가 맡아\n돌보는 사람입니다.'], ['l', '페르낭의 손', '담배 상자 뚜껑을 열었다 닫는다. 담배는 꺼내지 않는다.']);
+    S.push(['lo', '층계 위', '위층에서 피아노가 몇 소리 나다 멎는다. 아무도 내려오지 않는다.'], ['s', 'fer', '아내는 몸이 좋지 않습니다.'], ['s', 'cnt', '부인께 안부를\n전해 주십시오.'], ['n', '페르낭은 문간까지\n배웅하지 않았다.']);
+    return S;
+  }
+  function scBankB(c) {
+    const S = [['d', '남작의 방. 책상 위에 공채 시세표가 펼쳐져 있다. 남작은 일어나기 전에 시세표부터 접는다.']];
+    if (c.letter === 'd') S.push(['s', 'dan', '또 왔소?'], ['s', 'dan', '……오셨습니까.\n앉으십시오.']);   // 〈라〉 신용장 등급이 가장 낮은 판 — 처음 가면부터
+    else S.push(['s', 'dan', !c.first && W_(c.n, 4, 7) ? '또 오셨습니까. 앉으십시오.' : '백작님! 이번 주는\n얼마를 찾으시겠습니까.']);
+    S.push(['s', 'cnt', '오늘은 돈 일이 아닙니다.'], ['s', 'dan', '돈 일이 아닌\n손님은 드뭅니다.']);
+    if (!c.first && W_(c.n, 8)) S.push(['d', '시세표가 서랍 위에 접혀 있다. 연필 자국이 없다.'], ['s', 'dan', '신호기가\n안개를 먹었답니다.\n안개를요.'], ['s', 'cnt', '들었습니다.'], ['s', 'dan', '안개에 진 사람은\n저 하나뿐입니다.'], ['l', '서랍', '남작이 서랍을 무릎으로 밀어 닫는다.']);
+    else S.push(['l', '접힌 시세표', '스페인 공채 줄에 연필 자국이 여럿. 같은 숫자를 몇 번이나 덧썼다.'], ['s', 'dan', '스페인 공채입니다.\n오르면 크게 오릅니다.'], ['s', 'cnt', '크게 내리기도 합니다.'], ['s', 'dan', '그러니 재미가 있는 겁니다.']);
+    S.push(['n', '남작은 손님이 나가기 전에\n시세표를 다시 폈다.']);
+    return S;
+  }
+  function scBankW(c) {
+    const r8 = !c.first && W_(c.n, 8), S = [];
+    S.push(['s', 'her', !c.first && W_(c.n, 4, 7) ? '또 와 주셨네요.\n앉으세요, 앉으세요.' : '백작님! 다들\n백작님 말 얘기뿐이에요.']);
+    S.push(['s', 'deb', r8 ? '신호기 얘기는\n이 방에서 하지 않습니다.' : '대신께서도 백작님 이름을\n물으셨습니다.']);
+    S.push(['s', 'cnt', '제 이름은 짧습니다.'], ['l', '드브레의 손', '부인의 부채를 대신 들고 있다. 접었다 펴는 손이 익숙하다.'], ['s', 'her', '드브레 씨는\n모르는 게 없어요.\n대신 곁이라서요.'], ['s', 'deb', '아는 척을 잘할 뿐입니다.']);
+    if (r8 && c.n >= 10) S.push(['s', 'her', '남편은 요즘\n이탈리아 청년 얘기만 해요.']);   // W10(만찬 뒤)에만 — 메인 12-09
+    if (r8) S.push(['lo', '옆방', '피아노 두 대가 같은 곡을 친다. 한 대가 한 마디 늦다.']);
+    S.push(['n', '부채는 끝까지\n드브레의 손에 있었다.']);
+    return S;
+  }
+  function scVil(c) {
+    const S = [];
+    if (!c.first) S.push(['d', '응접실로 가는 복도. 닫힌 문 앞에 늙은 하인이 의자를 놓고 앉아 있다.'], ['l', '닫힌 문', '안에서 바퀴 달린 의자가 조금 움직이는 소리.'], ['s', 'srv', '어르신 방입니다.\n말씀은 못 하셔도\n다 들으십니다.'], ['s', 'cnt', '방해하지 않겠습니다.']);
+    S.push(['d', '에두아르가 바닥에 엎드려 그림책을 넘긴다. 손님이 들어와도 고개를 들지 않는다.'], ['s', 'hel', '백작님!\n에두아르, 인사드리렴.'], ['s', 'ed', '안녕하세요.'], ['s', 'hel', '그날 말 일은\n아직도 꿈에 나와요.'], ['s', 'cnt', '다들 무사했으니\n다행입니다.'],
+      ['l', '탁자의 책', '이탈리아 말로 된 약초 책. 갈피마다 마른 잎이 끼워져 있다.'], ['s', 'hel', '이탈리아에서\n배운 취미예요.\n풀은 약도 되고……'], ['s', 'cnt', '양에 따라 다릅니다.']);
+    if (!c.first && W_(c.n, 6, 9)) S.push(['d', '집무실 문이 열린다. 빌포르가 서류를 든 채 선다.'], ['s', 'vil', '백작.\n아내가 또 붙잡았습니까.'], ['s', 'vil', '서류가 많아서. 실례합니다.'], ['d', '문이 닫힌다. 펜 소리가 다시 난다.']);
+    if (!c.first && W_(c.n, 10)) S.push(['d', '집무실 문은 열리지 않는다. 펜 소리도 나지 않는다.'], ['s', 'srv', '검사님은 오늘\n아무도 안 만나십니다.']);
+    S.push(['n', '부인은 책을 덮지 않고\n손님을 배웅했다.']);
+    return S;
+  }
+  function scMorrel(c) {
+    const S = [['s', 'coc', '이쪽이오.\n마님은 정원에 계시오.'], ['s', 'jul', '오셨어요!\n장미가 막 피었어요.'], ['s', 'emm', '상회 문은 닫아도\n정원 일은 끝이 없습니다.']];
+    if (c.first) S.push(['l', '거실 창 너머 유리 덮개', '붉은 비단 지갑. 유리에 먼지 한 점 없다.'], ['s', 'jul', '날마다 제가 닦아요.'], ['s', 'cnt', '……그렇습니까.']);
+    else {
+      S.push(['s', 'max', '휴가가 길지 않습니다.\n그래도 들르십시오.']);
+      if (c.grace2) S.push(['d', '정원 끝에서 페늘롱이 모자를 벗는다. 아무 말도 하지 않는다.']);
+      S.push(['s', 'jul', '다음엔 저녁을\n드시고 가세요.'], ['s', 'cnt', '다음에 오겠습니다.']);
+    }
+    S.push(['n', '돌아가는 마차 안에서\n백작은 창을 열어 두었다.']);
+    return S;
+  }
+  function scPaper(c) {
+    const late = W_(c.n, 7), S = [['s', 'bea', '백작님이\n신문사엘 다 오시다니.'], ['s', 'bea', '앉으십시오.\n의자는 하나뿐입니다만.'], ['s', 'cnt', '서 있겠습니다.'], ['l', '벽의 교정지', '내일 치 사교 소식. 「몬테크리스토」가 두 번 지워졌다 다시 쓰였다.']];
+    if (c.first) S.push(['s', 'bea', '쓸까 말까 하던 참입니다.'], ['s', 'cnt', '쓰실 만한 일은 없습니다.']);
+    else if (!late) S.push(['s', 'bea', '그리스 소식은\n늘 반쯤 틀립니다.'], ['s', 'bea', '멀어서 그렇습니다.']);
+    else S.push(['s', 'bea', '오페라의 그 아가씨를\n쓰지 말라는 말씀입니까.'], ['s', 'cnt', '그렇습니다.']);
+    S.push(['n', !c.first && late ? '이튿날 신문에\n그 아가씨는 없었다.' : '이튿날 신문에\n그 이름은 없었다.']);
+    return S;
+  }
+  const VISIT = { morcerf: scMorcerf, bank_b: scBankB, bank_w: scBankW, villefort: scVil, morrel: scMorrel, paper: scPaper };
+  const INV = {
+    max: () => [['s', 'ber', '모렐 대위님이\n오셨습니다, 각하.'], ['s', 'max', '말을 타고 왔습니다.\n마차는 답답합니다.'], ['s', 'cnt', '마구간에\n자리를 내 두라 하겠습니다.'], ['lo', '막시밀리앙의 훈장', '십자 훈장 하나. 리본 끝이 닳았다.'], ['s', 'max', '이 집은 조용해서 좋습니다.'], ['n', '대위는 늦도록\n아프리카 이야기를 했다.']],
+    fr3: () => [['s', 'cr', '소문보다 집이 큽니다.'], ['s', 'deb', '소문보다 하인이 적습니다.'], ['s', 'bea', '소문보다\n주인이 말이 적습니다.'], ['s', 'cnt', '그래서 소문이\n생기는 모양입니다.'], ['lo', '위층', '현 몇 줄을 퉁기는 소리가 났다 그친다. 셋이 함께 천장을 본다. 아무도 묻지 않는다.'], ['n', '셋은 돌아가는 마차에서\n그 소리로 내기를 했다.']],
+    dang: c => [['s', 'dan', c.first ? '은그릇이 전부 진짜입니까.' : '오늘은\n은그릇을 안 세겠습니다.'], ['s', 'her', '여보,\n그런 걸 묻는 게 아니에요.'], ['s', 'cnt', '진짜입니다.'], ['l', '남작의 눈', '접시 가장자리의 문장을 센다. 셋까지 세다 멈춘다.'], ['s', 'dan', W_(c.n, 8) ? '이 집 한 채가\n요즘 제 한 주 손해입니다.' : '이 집 한 채가\n제 은행 한 철 이익입니다.'], ['n', '남작은 돌아가며\n마차 바퀴의 금테를 보았다.']],
+    vil: () => [['s', 'ber', '검사님 내외가\n오셨습니다, 각하.'], ['d', '베르투치오가 문을 연 손을 한참 내리지 못한다. 손님들은 이미 안에 있다.'], ['s', 'vil', '오래는 못 있습니다.\n내일 공판이라.'], ['s', 'hel', '이 사람은\n늘 내일이 공판이에요.'], ['s', 'cnt', '법은 쉬는 날이 없습니다.'], ['l', '빌포르의 잔', '포도주를 빨리 비운다. 하인이 다시 채운다.'], ['n', '검사는 약속대로\n한 시간 만에 일어섰다.']],
+    mor: () => [['s', 'jul', '이렇게 큰 집에 사시면\n쓸쓸하지 않아요?'], ['s', 'cnt', '넓은 데 익숙합니다.'], ['s', 'emm', '바다에 오래\n계셨다고 들었습니다.'], ['s', 'cnt', '오래 있었습니다.'], ['n', '쥘리는 꽃 한 다발을\n식탁에 두고 갔다.']],
+    mor_a: () => [['d', '쥘리와 에마뉘엘이 새 잔디를 밟는다. 막시밀리앙은 큰 나무 그늘에 앉는다.'], ['l', '큰 나무', '플라타너스. 밑동 둘레에 새 흙. 백작은 그 나무 쪽으로 걷지 않는다.'], ['s', 'jul', '정원이\n마르세유 집보다 넓어요.'], ['s', 'cnt', '넓기만 합니다.'], ['n', '해가 지기 전에\n손님들은 돌아갔다.']]
+  };
+  // 선물: 쪽지(글:) + 받은 쪽의 답 + 지문(⑭ 가-3)
+  const GIFT_FAV = {
+    'her:horses': [['n', '마차에 맞는 말\n한 쌍을 보냅니다.'], ['s', 'her', '이번 말은\n아무도 못 팔게 할 거예요.']],
+    'deb:news': [['n', '동방 항구들의\n이번 주 밀 값입니다.'], ['s', 'deb', '숫자는 꽃보다 반갑습니다.']],
+    'cr:gun': [['n', '영국에서 온 사냥총입니다.\n가을 사냥에.'], ['s', 'cr', '콩스탄틴에서 이게 있었으면\n좋았겠습니다.']],
+    'cr:horse': [['n', '아랍 말 한 필입니다.'], ['s', 'cr', '모렐이 샘을 내겠습니다.']]
+  };
+  const GIFT_PLAIN = {
+    her: [['s', 'her', '어머, 고마워요.'], ['d', '곧 하녀에게 건넨다']],
+    deb: [['s', 'deb', '고맙습니다. 잘 두겠습니다.'], ['d', '포장을 풀지 않는다']],
+    cr: [['s', 'cr', '이거 과분합니다.'], ['d', '한 번 들어 보고 내려놓는다']],
+    dan: [['s', 'dan', '값을 여쭤봐도 되겠습니까.']],
+    hel: [['s', 'hel', '이런 건 처음 받아 봐요.']],
+    fer: [['s', 'fer', '받아 두겠습니다.']],
+    bea: [['s', 'bea', '기사로는 안 쓰겠습니다.']]
+  };
+  function scOpera(c) {
+    const S = [['d', '막간. 객석의 불이 밝다. 맞은편 칸마다 오페라글라스가 이쪽으로 돈다.'], ['l', '옆 칸', '칸막이 너머 귓속말.']];
+    if (c.n <= 5) S.push(['s', 'box', '저 사람이래요.\n섬을 산 백작.'], ['s', 'box', '섬값이 아니라\n금값을 치렀겠지.']);
+    else if (c.n >= 7) { S.push(['s', 'box', '오늘은 그\n그리스 아가씨가\n안 왔네요.'], ['s', 'box', '모르세르 백작도\n안 보이는군.']); if (c.n >= 8) S.push(['s', 'box', '당글라르 칸도\n오늘은 비었어.']); }
+    if (c.fame >= N.OPERA_STEP[1]) S.push(['d', '복도에 사람이 줄을 선다. 문간의 알리 앞 은쟁반에 명함이 쌓인다.'], ['s', 'cr', '오늘 밤은 무대보다\n백작님 칸이 붐빕니다.']);
+    else if (c.fame >= N.OPERA_STEP[0]) S.push(['s', 'deb', '대신의 칸이 비었습니다.\n들르시겠습니까.'], ['s', 'cnt', '막이 오르면\n제 칸으로 가겠습니다.']);
+    else S.push(['d', '지나가던 신사들이 모자만 들어 보이고 지나간다.'], ['s', 'cr', '백작님, 여기서도 뵙습니다.']);
+    S.push(['n', '막이 내릴 때까지\n백작은 무대만 보았다.']);
+    return S;
+  }
+  function scBall(c) {
+    const S = [['d', '백작이 들어서자 계단의 웅성이 한 박자 낮아진다.'], ['s', 'srv', '몬테크리스토\n백작님 드십니다.']];
+    if (c.fame >= N.BALL_STEP[1]) S.push(['d', '춤이 한 곡 끝날 때마다 누군가 백작 곁에 와 선다. 백작은 자리를 옮기지 않는다.']);
+    else if (c.fame >= N.BALL_STEP[0]) S.push(['s', 'hos', '우리 집 계단을\n오르신 건 처음이시지요.'], ['s', 'cnt', '처음입니다.']);
+    else S.push(c.n <= 3 ? ['s', 'cr', '춤은 안 추십니까.'] : ['s', 'her', '백작님은 춤을 안 추시죠?'], ['s', 'cnt', '추지 않습니다.']);
+    S.push(['l', '쟁반', '얼음 과자와 과일. 백작은 들지 않는다.'], ['n', '마차가 떠난 뒤에도\n계단의 꽃은 그대로였다.']);
+    return S;
+  }
+  // 6주 오페라는 그 주 사건(opr1)과 같은 저녁(⑭ 가-4 · ⑩ [제안]) — 장면 없이 효과만
+  function stepsOf(o, pk, c) {
+    if (o.a === 'visit') return VISIT[o.t](c);
+    if (o.a === 'invite') return INV[o.t](c);
+    if (o.a === 'gift') return pk.item ? GIFT_FAV[o.t + ':' + pk.item] || null : GIFT_PLAIN[o.t] || null;
+    if (o.a === 'opera') return c.n === 6 ? null : scOpera(c);
+    if (o.a === 'ball') return scBall(c);
+    return null;
+  }
+  // 들어오는 카드: 곳 이름 + 【들어옴】의 첫 마디(길 · 층) — 나머지 동선은 그림이 생기면(받을 그림 목록)
+  const CARD = { morcerf: ['모르세르 저택', '엘데르 길'], bank_b: ['당글라르 은행', '쇼세 당탱 길'], bank_w: ['당글라르 은행', '같은 집 이층'], villefort: ['빌포르 저택'], morrel: ['모렐 집', '메슬레 길'], paper: ['신문사 이층'], opera: ['르 펠레티에 길 오페라'], ball: ['센 강 건너 오래된 저택'] };
+  function cardOf(o) {
+    if (o.a === 'visit') return CARD[o.t] || [o.slot];
+    if (o.a === 'opera' || o.a === 'ball') return CARD[o.a];
+    if (o.a === 'invite') return [o.t === 'mor_a' ? '오퇴유 저택' : '샹젤리제 저택'];
+    return [o.slot];
+  }
+  // 만찬 준비 ★(⑭ 가-1 [제안] — 방문의 덤): 처음 가면 / 다시 가면
+  const STAR = { bank_b: f => (f ? '공채 시세표' : null), bank_w: f => (f ? '자리표 — 부인과 드브레' : null), villefort: f => (f ? '이탈리아 약초 책' : '1815년 판화') };
+
+  /* ---------------------------------------------------------------- 씬(그리기 · 누르기) */
+  const V = { mode: null, n: 0, hits: [], sheet: null, msg: '', msgT: 0, card: null, place: '', dir: null, look: null, slip: null, wait: null, busy: false, warned: false, done: null };
+  const SC = { name: 'p2_paris', opaque: true, blocking: true };
+  const tw = (s, f) => MC.text.width(String(s), f);
+  const tx = (s, x, y, o) => MC.text.draw(String(s), x, y, o || {});
+  function fit(s, w, f) { s = String(s); if (tw(s, f) <= w) return s; while (s.length > 1 && tw(s + '…', f) > w) s = s.slice(0, -1); return s + '…'; }
+  function wrap(s, w, f) {
+    const out = []; let cur = '';
+    for (const word of String(s).split(' ')) {
+      const t = cur ? cur + ' ' + word : word;
+      if (tw(t, f) <= w) { cur = t; continue; }
+      if (cur) out.push(cur);
+      cur = word;
+      while (tw(cur, f) > w && cur.length > 1) { let i = cur.length - 1; while (i > 1 && tw(cur.slice(0, i), f) > w) i--; out.push(cur.slice(0, i)); cur = cur.slice(i); }
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+  function box(x, y, w, h, fill, edge, th) {
+    const g = G(); g.rect(x, y, w, h, fill);
+    if (edge) { const k = th || 1; g.rect(x, y, w, k, edge); g.rect(x, y + h - k, w, k, edge); g.rect(x, y, k, h, edge); g.rect(x + w - k, y, k, h, edge); }
+  }
+  function triR(x, y, col) { const g = G(); for (let j = 0; j < 5; j++) g.rect(x + j, y + j, 1, 9 - 2 * j, col); }   // 「주 넘기기」 옆 세모 · 기다림 표지(단추 표지 — 그림 아님)
+  const hit = (x, y, w, h, fn) => V.hits.push({ x, y, w, h, fn });
+  function msg(s) { V.msg = s; V.msgT = MC.time.real; }
+  function show() { if (MC.scene.stack.indexOf(SC) < 0) { try { MC.fx.fade(0, 0); } catch (_) {} MC.scene.push(SC); } }
+  function hide() { try { MC.scene.remove(SC); } catch (_) {} }
+  let rErr = 0;
+  SC.render = function () { const g = G(); try { if (V.mode === 'pick') renderPick(g, g.W, g.H); else renderPlay(g, g.W, g.H); } catch (e) { if (rErr++ < 3) MC.core.error(e, 'p2.paris.render'); } };
+  SC.onInput = function (ev) { if (ev.type === 'tap' && ev.x != null) tap(ev.x, ev.y); return true; };
+  SC.onBack = () => true;
+
+  // 「이번 주」 — 판 180×330(360×660) 기준. 누르는 자리는 모두 판 22 이상(화면 44 px 이상)
+  function renderPick(g, W, H) {
+    const pw = st(), n = V.n, cx = W >> 1, safeB = (g.safe && g.safe.bottom) || 0, WK = (FL.a5 && FL.a5.WEEKS && FL.a5.WEEKS[n]) || null;
+    V.hits = [];
+    g.clear(DARK);
+    tx('1838년 ' + (WK ? WK[0] : ''), cx, 6, { align: 'center', color: CREAM });
+    const star = N.SHOW_STAR && n <= N.STAR_LAST && pw.star.length ? ' · ★ ' + pw.star.length : '';   // ★은 주 줄에(돈 줄은 150,000이면 폭이 꽉 참 — 12-21 마 화면에서 잘림 확인)
+    tx('파리 · ' + n + '/10주' + star, cx, 22, { align: 'center', color: DIM });
+    tx(fit('쓸 돈 ' + num(left()) + ' · 명성 ' + pw.fame, W - 12), cx, 38, { align: 'center', color: GOLD });
+    // 행동 칸 둘
+    for (let i = 0; i < N.ACTS; i++) {
+      const sy = 56 + i * 24, pk = pw.picks[i], o = pk ? OPT_BY[pk.id] : null;
+      box(8, sy, W - 16, 22, o ? '#3a2f18' : '#191a21', o ? GOLD : '#3b3d48');
+      tx('행동 ' + (i + 1), 14, sy + 7, { color: DIM, font: 'small' });
+      tx(o ? fit(o.slot, W - 60) : '비어 있음', 48, sy + 5, { color: o ? GOLD : DIM });   // 가장 긴 칸 글 115(「선물 · 당글라르 부인」) — 폭 120
+      if (o) hit(8, sy, W - 16, 22, () => unpick(i));
+    }
+    // 곳 여덟
+    const by = H - 30 - safeB, y0 = 56 + N.ACTS * 24 + 6, rh = Math.max(22, Math.min(30, Math.floor((by - 6 - y0) / PL.length) - 1));
+    PL.forEach((p, i) => {
+      const py = y0 + i * (rh + 1), L = placeLock(p, n, pw), picked = pw.picks.some(q => OPT_BY[q.id] && OPT_BY[q.id].p === p.k);
+      box(8, py, W - 16, rh, '#23252e', picked ? GOLD : L ? '#2d2f38' : '#5a5c68');
+      tx(p.name, 16, py + ((rh - 12) >> 1), { color: L ? '#6a6860' : picked ? GOLD : CREAM });
+      hit(8, py, W - 16, rh, () => placeTap(p));
+    });
+    // 주 넘기기
+    box(8, by, W - 16, 24, '#3a2f18', GOLD);
+    const lw = tw('주 넘기기'); tx('주 넘기기', cx - 4, by + 6, { align: 'center', color: GOLD }); triR(cx - 4 + (lw >> 1) + 6, by + 8, GOLD);
+    hit(8, by, W - 16, 24, nextWeek);
+    if (V.sheet) renderSheet(g, W, H, safeB);
+    if (V.msg && MC.time.real - V.msgT < 2400) { const w = Math.min(W - 12, tw(V.msg) + 20), x = (W - w) >> 1, y = Math.round(H * 0.44); box(x, y, w, 22, 'rgba(14,15,20,0.94)', GOLD); tx(fit(V.msg, w - 10), W >> 1, y + 5, { align: 'center', color: GOLD }); }
+  }
+  // 반쪽 종이(장부 결 — 종이 · 먹 글). 바깥을 누르면 닫힘
+  function renderSheet(g, W, H, safeB) {
+    const pw = st(), n = V.n, cx = W >> 1, S0 = V.sheet;
+    g.rect(0, 0, W, H, 'rgba(0,0,0,0.55)');
+    V.hits = [];
+    hit(0, 0, W, H, () => { V.sheet = null; });
+    let title, rows;
+    if (S0.gift) { title = S0.gift.label; rows = FAV[S0.gift.t].map(([it, lb]) => ({ label: lb, on: pw.picks.some(q => q.id === S0.gift.id && q.item === it), dim: false, fn: () => choose(S0.gift, it) })); }
+    else { const p = S0.p; title = p.name; rows = optsOf(p, n).map(o => ({ label: o.label, on: pw.picks.some(q => q.id === o.id), dim: !!(o.gate && pw.fame < N.GATE[o.gate]), fn: () => optTap(o) })); }
+    const rh = 24, sh = 30 + (rows.length + 1) * (rh + 2) + 6, sy = Math.max(4, H - safeB - 8 - sh);
+    box(6, sy, W - 12, sh, PAPER, INK);
+    hit(6, sy, W - 12, sh, () => {});                                  // 종이 위 빈 곳은 아무것도 하지 않음
+    tx(fit(title, W - 24), cx, sy + 9, { align: 'center', color: INK });
+    let ry = sy + 30;
+    for (const r of rows) {
+      box(12, ry, W - 24, rh, r.on ? '#efe0b0' : PAPER2, r.on ? '#8a6414' : PAPERD, r.on ? 2 : 1);
+      tx(fit(r.label, W - 40), 20, ry + 6, { color: r.on ? '#8a6414' : r.dim ? INK2 : INK });
+      hit(12, ry, W - 24, rh, r.fn);
+      ry += rh + 2;
+    }
+    box(12, ry, W - 24, rh, PAPER2, PAPERD); tx('닫기', cx, ry + 6, { align: 'center', color: INK2 });
+    hit(12, ry, W - 24, rh, () => { V.sheet = null; });
+  }
+  // 행동 화면: 검은 바탕 · 곳 카드 · 지문 글 · 살핌 단추 · 알림 종이
+  function renderPlay(g, W, H) {
+    const cx = W >> 1, now = MC.time.real;
+    g.clear('#000000');
+    if (V.card) { const L = V.card, n = L.length, y0 = Math.round(H * 0.42) - (n - 1) * 10; L.forEach((s, i) => tx(s, cx, y0 + i * 20, { align: 'center', color: i === n - 1 ? '#f0ece0' : '#b8b0a0' })); return; }
+    if (V.place) tx(V.place, cx, 8, { align: 'center', color: '#8a8478', font: 'small' });
+    if (V.dir) wrap(V.dir, W - 24).forEach((l, i) => tx(l, 12, 30 + i * 16, { color: '#c8c0b0' }));
+    if (V.look) {
+      const L = V.look, w = Math.min(W - 16, tw(L.t) + 28), h = 26, x = (W - w) >> 1, y = Math.round(H * 0.46), on = Math.floor(now / 450) % 2 === 0;
+      box(x - 2, y - 2, w + 4, h + 4, 'rgba(227,195,106,' + (on ? '0.22' : '0.10') + ')');
+      box(x, y, w, h, '#23252e', on ? '#fff3c4' : GOLD, 2);
+      tx(fit(L.t, w - 12), cx, y + 7, { align: 'center', color: CREAM });
+      L.r = [x, y, w, h];
+    }
+    if (V.slip) {
+      const L = V.slip, w = W - 16, h = 14 + L.length * 16 + 8, x = 8, y = Math.round(H * 0.36);
+      box(x, y, w, h, PAPER, INK);
+      L.forEach((s, i) => tx(fit(s, w - 12), cx, y + 10 + i * 16, { align: 'center', color: INK }));
+      if (Math.floor(now / 500) % 2 === 0) triR(x + w - 12, y + h - 12, INK2);
+    } else if (V.wait && V.dir && Math.floor(now / 500) % 2 === 0) triR(W - 16, Math.round(H * 0.46), '#8a8478');
+  }
+  function tap(x, y) {
+    if (V.busy) return;
+    const now = MC.time.real;
+    if (V.look) { const r = V.look.r; if (r && x >= r[0] - 8 && x < r[0] + r[2] + 8 && y >= r[1] - 8 && y < r[1] + r[3] + 8) return V.look.fin(true); if (V.look.opt && now - V.look.t0 > 400) V.look.fin(false); return; }
+    if (V.wait) { if (now - V.wait.t0 > 300) V.wait.fin(); return; }
+    if (V.mode !== 'pick') return;
+    for (let i = V.hits.length - 1; i >= 0; i--) { const h = V.hits[i]; if (x >= h.x && x < h.x + h.w && y >= h.y && y < h.y + h.h) { try { h.fn(); } catch (e) { MC.core.error(e, 'p2.paris.tap'); } return; } }
+  }
+  function waitTap(ms) {
+    return new Promise(res => { let tm = null; const fin = () => { if (!V.wait || V.wait.fin !== fin) return; V.wait = null; if (tm) clearTimeout(tm); res(); }; V.wait = { fin, t0: MC.time.real }; if (ms) tm = setTimeout(fin, ms); });
+  }
+  function lookAt(t, opt) {
+    return new Promise(res => { let tm = null; const fin = v => { if (!V.look || V.look.fin !== fin) return; V.look = null; if (tm) clearTimeout(tm); res(v); }; V.look = { t, opt, t0: MC.time.real, fin, r: null }; if (opt) tm = setTimeout(() => fin(false), N.LOOK_OPT_MS); });
+  }
+
+  /* ---------------------------------------------------------------- 고르기 */
+  function placeTap(p) {
+    const L = placeLock(p, V.n, st());
+    if (L) { if (L.why === 'fame') return refuse(L.ref, L.gate); if (L.msg) msg(L.msg); return; }
+    V.sheet = { p };
+  }
+  function optTap(o) {
+    const pw = st();
+    if (o.gate && pw.fame < N.GATE[o.gate]) return refuse(o.a === 'invite' ? REFUSE.invite : REFUSE[o.gate], N.GATE[o.gate]);
+    const at = pw.picks.findIndex(q => q.id === o.id);
+    if (at >= 0) { pw.picks.splice(at, 1); save(); V.sheet = null; V.warned = false; return; }   // 고른 것을 다시 누르면 뺀다
+    if (o.a === 'gift' && FAV[o.t] && KNOW[o.t](pw)) { V.sheet = { gift: o }; return; }
+    choose(o, null);
+  }
+  function choose(o, item) {
+    const pw = st(), at = pw.picks.findIndex(q => q.id === o.id);
+    if (at >= 0 && (pw.picks[at].item || null) === (item || null)) { pw.picks.splice(at, 1); save(); V.sheet = null; return; }
+    // 초대는 한 주에 한 무리(⑭ 가-2) — 다른 무리를 누르면 바꾼다 · 같은 사람의 선물은 물건만 바꾼다
+    const rest = pw.picks.filter(q => q.id !== o.id && !(o.a === 'invite' && q.id.indexOf('i:') === 0));
+    if (rest.length >= N.ACTS) return msg('이번 주 행동은 둘이다');
+    let c = 0; for (const q of rest) { const oo = OPT_BY[q.id]; if (oo) c += costOf(oo, q.item); }
+    if (budget() - pw.spent - c - costOf(o, item) < 0) return msg('이번 주 쓸 돈이 모자란다');
+    rest.push({ id: o.id, item: item || null });
+    pw.picks = rest; save(); V.sheet = null; V.warned = false;
+  }
+  function unpick(i) { const pw = st(); pw.picks.splice(i, 1); save(); V.warned = false; }
+  async function refuse(R, gate) {
+    if (V.busy) return; V.busy = true;
+    try { await say(R.who, R.t); await closeDlg(); } finally { V.busy = false; }
+    msg(R.msg(gate));
+  }
+  function nextWeek() {
+    const pw = st();
+    if (pw.picks.length < N.ACTS && !V.warned) { V.warned = true; return msg(pw.picks.length === 0 ? '행동 1이 비었다' : '행동 2가 비었다'); }   // ⑭ 넘기기 전 요약 「행동 2가 비었다」 — 한 번 알리고, 다시 누르면 넘김
+    pw.ph = 'go'; save();
+    V.mode = null; V.sheet = null;
+    const d = V.done; V.done = null; if (d) d();
+  }
+  function autoPick(n) {                                             // 빠른 넘김: 앞에서부터 고를 수 있는 둘
+    const pw = st();
+    for (const p of PL) {
+      if (pw.picks.length >= N.ACTS) break;
+      if (placeLock(p, n, pw)) continue;
+      for (const o of optsOf(p, n)) {
+        if (pw.picks.length >= N.ACTS) break;
+        if ((o.gate && pw.fame < N.GATE[o.gate]) || pw.picks.some(q => q.id === o.id) || (o.a === 'invite' && pw.picks.some(q => q.id.indexOf('i:') === 0))) continue;
+        const item = o.a === 'gift' && FAV[o.t] && KNOW[o.t](pw) ? FAV[o.t][0][0] : null;
+        if (costOf(o, item) > left()) continue;
+        pw.picks.push({ id: o.id, item });
+      }
+    }
+    pw.ph = 'go'; save();
+  }
+  async function pick(n) {
+    if (FL.fast) return autoPick(n);
+    V.n = n; V.sheet = null; V.warned = false; V.msg = ''; V.card = V.dir = V.look = V.slip = null;
+    await new Promise(res => { V.done = res; V.mode = 'pick'; show(); });
+    hide();
+  }
+
+  /* ---------------------------------------------------------------- 행동 하나 */
+  async function playSteps(steps) {
+    for (const s of steps) {
+      if (s[0] === 'd') { await closeDlg(); V.dir = s[1]; await waitTap(N.DIR_MS); }
+      else if (s[0] === 's') await say(s[1], s[2]);
+      else if (s[0] === 'n') await say('narr', s[1]);
+      else if (s[0] === 'l' || s[0] === 'lo') { await closeDlg(); const ok = await lookAt(s[1], s[0] === 'lo'); if (ok) await say('narr', s[2]); }
+    }
+    await closeDlg();
+  }
+  function applyEff(o, pk, c, pw, n) {
+    let d = 0, tie = 0, star = null; const cost = costOf(o, pk.item);
+    if (o.a === 'visit') {
+      d = N.GAIN.visit; pw.vis[o.t] = (pw.vis[o.t] || 0) + 1;
+      const s = n <= N.STAR_LAST && STAR[o.t] ? STAR[o.t](c.first) : null; if (s && pw.star.indexOf(s) < 0) { pw.star.push(s); star = s; }
+    } else if (o.a === 'invite') { d = N.GAIN.invite; pw.inv[o.t] = (pw.inv[o.t] || 0) + 1; }
+    else if (o.a === 'gift') { const fav = !!pk.item; d = fav ? N.GAIN.giftFav : N.GAIN.gift; tie = fav ? N.TIE.fav : N.TIE.plain; pw.tie[o.t] = (pw.tie[o.t] || 0) + tie; }
+    else if (o.a === 'opera') d = N.GAIN.opera;
+    else if (o.a === 'ball') d = N.GAIN.ball;
+    pw.fame += d; pw.spent += cost;
+    // 【얻음】 줄(⑭ 가-0 · 06 UIX-CP-07 「명성 +2 → 34」 꼴)
+    const L = ['명성 +' + d + ' → ' + pw.fame];
+    if (cost) L.push('쓸 돈 −' + num(cost) + ' → ' + num(budget() - pw.spent));
+    if (tie) L.push('연줄 +' + tie);
+    if (star) L.push('만찬 준비 ★ +1', star);                          // 이름은 따로 한 줄(한 줄에 두면 「자리표 — 부인과 드브레」가 폭 밖 — 12-21 마)
+    return L;
+  }
+  async function runAction(pk, n) {
+    const pw = st(), o = OPT_BY[pk.id];
+    if (!o) { pw.i++; save(); return; }
+    try {
+      const first = o.a === 'visit' ? !(pw.vis[o.t] > 0) : o.a === 'invite' ? !(pw.inv[o.t] > 0) : true;
+      const fc = F().c || {}, c = { n, first, letter: fc.letter || 'd', fame: pw.fame, grace2: Array.isArray(fc.grace) && fc.grace.indexOf('m2') >= 0 };
+      const steps = stepsOf(o, pk, c);
+      if (steps && !FL.fast) {
+        const cd = cardOf(o);
+        V.mode = 'play'; V.dir = null; V.slip = null; V.place = ''; V.card = cd; show();
+        await waitTap(N.CARD_MS);
+        V.card = null; V.place = cd[0];
+        await playSteps(steps);
+      }
+      const L = applyEff(o, pk, c, pw, n);
+      pw.i++; pw.log.push([n, pk.id, pk.item || '', pw.fame]); if (pw.log.length > 40) pw.log.shift();
+      save();
+      if (!FL.fast) { V.mode = 'play'; V.dir = null; show(); V.slip = L; await waitTap(0); V.slip = null; }
+    } catch (e) {
+      MC.core.error(e, 'p2.paris.action');
+      if (pw.picks[pw.i] === pk) { pw.i++; save(); }
+    }
+  }
+  async function play(n) {
+    const pw = st();
+    try { while (pw.i < pw.picks.length) await runAction(pw.picks[pw.i], n); }
+    finally { V.mode = null; V.card = V.dir = V.look = V.slip = null; V.wait = null; await closeDlg(); hide(); }
+    pw.ph = 'done'; save();
+  }
+
+  /* ---------------------------------------------------------------- 흐름표에 붙이기(p2_flow.js runRow의 row.pre · row.post) */
+  async function pre(n) {
+    if (!FL.on || !F() || n === 1) return;
+    speakers();
+    const pw = ensureWeek(n);
+    if (pw.ph === 'pick') await pick(n);
+    if (n === 10 && N.W10_FIRST && pw.ph === 'go') await play(n);
+  }
+  async function post(n) {
+    if (!FL.on || !F() || (n === 10 && N.W10_FIRST)) return;
+    speakers();
+    const pw = ensureWeek(n);
+    if (n === 1 && N.NEWS1_W1 && pw.ph === 'pick' && !pw.news1) {
+      const nc = FL.a5 && FL.a5.newsCard ? FL.a5.newsCard(1) : null;
+      if (nc && ST.playCard) { FL.cards = (FL.cards || []).concat([nc.lines]); await ST.playCard(nc.lines, FL.fast, { noList: true, ms: nc.ms, hi: nc.hi }); }
+      pw.news1 = true; save();
+    }
+    if (pw.ph === 'pick') await pick(n);
+    if (pw.ph === 'go') await play(n);
+  }
+  for (let n = 1; n <= 10; n++) {
+    const row = FL.table.find(r => r.k === 'pw' + n); if (!row) continue;
+    const c0 = row.card;
+    row.card = () => (PW.started(n) ? [] : typeof c0 === 'function' ? c0() : []);   // 그 주를 이미 시작했으면(고르는 도중에 닫음) 카드 없이 「이번 주」부터
+    row.pre = () => pre(n);
+    row.post = () => post(n);
+  }
 })(window.MC);
 
 </script>
