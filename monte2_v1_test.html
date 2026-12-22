@@ -92483,7 +92483,7 @@ window.P2_ART = {
     haggle: { name: '값 깎기', cls: 'clerk', t: '사고팔 때 값 차이가 줄어든다' },
     rumor: { name: '소문 밝음', cls: 'clerk', t: '소문의 값이 더 정확해진다' }
   };
-  P2.BUILD = '연습판 v1 · 12-23 다 (얼굴 · 싸움 둘 · 의뢰 게시판 · 새 그림)';
+  P2.BUILD = '연습판 v1 · 12-23 라 (첫 화면 · 차림표 · 파리의 약점 아홉)';
   /* ---------- [v1 12-08 이야기 층] docs/part2_practice/이야기층_시안_12-02.md — 사용자 12-08 「추천대로」: 글 가(담백) · 섬의 금 둠 · 마디 3 제노바 · 리보르노 6월 16일 ~ 7월 말 ·
      페늘롱 태울 수 있음 · 4-2 당글라르 이름 · 결말 ㄹ 끊고 다시. 글은 시안 문서의 「가」 칸 그대로(뒤마 원문 · 출판 번역 아님)
      on = 켬(주소 ?story=0이면 끔 — 이야기 카드 · 소식 · 메아리 · 결말 첫 화면이 모두 없고 판은 지금 v1과 같다)
@@ -94329,6 +94329,7 @@ window.P2_ART = {
   function topBar(W) {
     const S = V.S, now = performance.now(); U.rect(0, 0, W, TOP, '#0e0f14'); U.rect(0, TOP - 2, W, 2, C.LINE);
     const y1 = TY ? 4 : 6, y2 = TY ? 24 : 25, lm = TY ? L.mx : 8;
+    if (V.scr === 'scenes' && P2.front && P2.front.list) { T('장면 골라 보기', lm, 15, { font: 'bold', color: C.CREAM }); return; }   // [12-23 T2] 첫 화면에서 온 목록 — 하던 장사가 없어 날짜 · 돈을 적지 않는다
     // [12-20 라] 전체 판 지도 걸음(장사 전 — 날이 흐르지 않는다): 해(이야기 묶음 표의 「때」)와 다음 곳만. 돈 · 빚 문서 줄은 장사가 열리면
     const IN = INTRO(), F1 = FIRST();
     if (F1) {   // [12-22 M] 「첫 장사」: 해 + 돈 / 지금 할 일
@@ -94340,7 +94341,7 @@ window.P2_ART = {
     const cs = cashShown(S, now), up = V.roll.to >= V.roll.from;
     T(U.num(cs.v) + '프랑', W - lm, y1, { font: 'bold', r: 'num', color: cs.glow > 0 ? (up ? '#fff3c4' : '#f4c9bd') : C.GOLD, align: 'right' });
     // [12-20 차] 2막: 첫 줄 해 · 철(「1830년 봄」), 둘째 줄 남은 철. 빚 문서 일곱 칸 · 「며칠 남음」은 없다
-    if (A2()) { const f = FLW(); T(f.seasonName(S.T), lm, y1, { font: 'bold', color: C.CREAM }); if (S.phase !== 'end') goal2(W, lm, y2, now, f);   /* [12-23 N2] 남은 철만 적던 줄 → 지금 목표 하나 */
+    if (A2()) { const f = FLW(), LP = S.phase === 'end' && P2.paris && P2.paris.ledger ? P2.paris.ledger() : null; T(LP ? LP.title : f.seasonName(S.T), lm, y1, { font: 'bold', color: C.CREAM });   /* [12-23 W2] 파리를 마친 마지막 장부는 1838년 7월 */ if (S.phase !== 'end') goal2(W, lm, y2, now, f);   /* [12-23 N2] 남은 철만 적던 줄 → 지금 목표 하나 */
       U.hit(W >> 1, 0, W - (W >> 1), TOP, () => { const g = cg(); let c = 0; if (g) for (const gd in g.cargo) c += g.cargo[gd].cost; say('돈 ' + U.num(S.cash) + ' · 짐 값 ' + U.num(c) + ' · 합 ' + U.num(S.cash + c)); }); return; }
     // [v1 12-02 사] 이동하는 동안 날짜와 「n일 남음」이 하루씩 넘어간다(꾸밈 — 판의 날짜는 닿을 때 P2.sail이 바꾼다). 넘어갈 때마다 잠깐 밝게
     const md = moveDay(); if (md !== V.mdLast) { V.mdLast = md; V.mdT = md ? now : -1e9; }
@@ -95697,12 +95698,14 @@ window.P2_ART = {
   function endView2(W, H) {
     const S = V.S, r = S.result || {}, m = 14, x = m, w = W - 2 * m, y = TOP + 20, h = H - TOP - 40, cx = x + (w >> 1);
     U.rect(0, TOP, W, H - TOP, C.DARK); U.box(x, y, w, h, C.PAPER, C.INK);
-    let yy = y + 16; T(FLW().seasonName(34), cx, yy, { font: 'big', color: C.INK, align: 'center' }); yy += 52;
+    const LP = P2.paris && P2.paris.ledger ? P2.paris.ledger() : null;   // [12-23 W2] 파리 열 주를 마친 판의 마지막 장부(p2_paris_week.js)
+    let yy = y + 16; T(LP ? LP.title : FLW().seasonName(34), cx, yy, { font: 'big', color: C.INK, align: 'center' }); yy += 52;
     const rows = [['남은 자금', U.num(r.cash != null ? r.cash : S.cash)], ['항해', (r.steps || 0) + '번'], ['신용 · 의심', (r.credit != null ? r.credit : S.credit) + ' · ' + (r.suspicion != null ? r.suspicion : S.suspicion)], ['함께한 사람', (r.people || 0) + '명'], ['끝난 곳', r.at ? pname(r.at) : '바다 위']];
     const lt = FLW().F && FLW().F.c && FLW().F.c.letter, SP = P2.paris && P2.paris.N && P2.paris.N.SPEND; if (lt && SP && SP[lt]) rows.push(['신용장 · 파리 한 주 쓸 돈', U.num(SP[lt])]);   // [12-23 N2] 그해 겨울 신용으로 매긴 등급
-    for (const kv of rows) { T(kv[0], x + (TY ? 16 : 14), yy, { color: C.INK2 }); T(kv[1], x + w - (TY ? 16 : 14), yy, { r: 'num', color: C.INK, align: 'right' }); yy += TY ? 24 : 21; }
+    for (const kv of LP ? LP.rows : rows) { T(kv[0], x + (TY ? 16 : 14), yy, { color: C.INK2 }); T(kv[1], x + w - (TY ? 16 : 14), yy, { r: 'num', color: C.INK, align: 'right' }); yy += TY ? 24 : 21; }
+    if (LP) T(LP.note, cx, yy + 22, { color: C.INK, align: 'center' });
     const nr = FLW().nextRow(); if (nr) btn(x + 14, y + h - 64, w - 28, 48, '이어 간다', () => FLW().next(), { primary: true });
-    else T('연습판은 여기까지입니다.', cx, y + h - 52, { color: C.INK2, align: 'center' });   // [12-21 가 · 메인] 끝까지 본 뒤 — 멈춘 것이 아니라 끝이라는 한 줄(누를 곳 없음)
+    else { T('연습판은 여기까지입니다.', cx, y + h - 92, { color: C.INK2, align: 'center' }); if (P2.front) btn(x + 14, y + h - 64, w - 28, 48, '첫 화면으로', () => P2.front.home(), { primary: true }); }   // [12-21 가 · 메인] 끝까지 본 뒤 — 멈춘 것이 아니라 끝이라는 한 줄 · [12-23 T2] 돌아갈 단추
   }
   function endView(W, H) {
     if (A2()) return endView2(W, H);
@@ -96922,7 +96925,8 @@ window.P2_ART = {
   ST.pickView = function (W, H, btn, T, top) {
     wrapRoot();
     const m = 16, bw = W - 2 * m, back = () => { MC.scene.push(P2.root); };
-    const go = name => { MC.scene.remove(P2.root); P2.view.scr = 'city'; ST.open(name, back); };
+    const FT = P2.front && P2.front.list ? P2.front : null;                       // [12-23 T2] 첫 화면의 「장면 골라 보기」로 왔으면 도시가 없다 — 장면 뒤에는 다시 이 목록, 아래 단추는 「첫 화면으로」
+    const go = name => { MC.scene.remove(P2.root); P2.view.scr = FT ? 'scenes' : 'city'; ST.open(name, back); };
     const list = [['amelie', '젊은 아멜리'], ['barber', '리보르노 이발소'], ['dawn', '새벽의 섬'], ['customs', '루카 바닷가'], ['island', '몬테크리스토 섬'], ['left', '남겨진 사람'],
       ['stone', '둥근 바위'], ['treasure', '두 번째 입구'], ['night', '굴 어귀의 밤']].filter(it => ST.scenes[it[0]]);
     // [12-10 다] 「보물」 아래에 「뱃사람 신드바드」 셋(대본 1막 제목에서 「막」을 뺀 이름) — 이어 보기 단추 + 장면 셋
@@ -96959,7 +96963,7 @@ window.P2_ART = {
     const list13 = [['jan1', '호수와 성채'], ['jan2', '성벽 위'], ['jan3', '섬의 정자 터'], ['jan4', '수도원의 종이']].filter(it => ST.scenes[it[0]]);   // [12-15 카] 「자니나」(대본 장면 머리의 이름 ① 호수와 성채 · ② 성벽 위 · ③ 섬의 정자 터 · ④ 수도원의 종이 — 넣은 것만 보임)
     const groups = [{ title: '이야기 장면 · 「보물」', all: 'pro', allT: '처음부터 이어서 보기', list }, { title: '「뱃사람 신드바드」', all: 'a1', allT: '일곱을 이어서 보기', list: list2 }, { title: '「퐁뒤가르 여관」', all: 'inn', allT: '넷을 이어서 보기', list: list3 }, { title: '「감찰관의 서재」', all: 'reg', allT: '셋을 이어서 보기', list: list4 }, { title: '「모렐 상회」', all: 'mor', allT: '셋을 이어서 보기', list: list5 }, { title: '「9월 5일」', all: 'sep', allT: '셋을 이어서 보기', list: list6 }, { title: '「님 감옥」', all: 'ber', allT: '둘을 이어서 보기', list: list7 }, { title: '「새 이름」', all: 'tit', allT: '둘을 이어서 보기', list: list8 }, { title: '「로마 셈방」', all: 'cre', allT: '둘을 이어서 보기', list: list9 }, { title: '「튀니스」', all: 'ali', allT: '둘을 이어서 보기', list: list10 }, { title: '「로마 길」', all: 'vam', allT: '둘을 이어서 보기', list: list11 }, { title: '「콘스탄티노플」', all: 'hay', allT: '둘을 이어서 보기', list: list12 }, { title: '「자니나」', all: 'jan', allT: (['', '', '둘', '셋', '넷'][list13.length] || '') + '을 이어서 보기', list: list13 }, { title: '「자코포」', all: 'jac', allT: '셋을 이어서 보기', list: list14 }, { title: '「베르투치오」', all: 'brt', allT: '셋을 이어서 보기', list: list15 }, { title: '「알리」', all: 'alp', allT: '셋을 이어서 보기', list: list16 }, { title: '「밤파」', all: 'vap', allT: '셋을 이어서 보기', list: list17 }, { title: '「하이데 개인」', all: 'hap', allT: '셋을 이어서 보기', list: list18 }, { title: '「작별」', all: 'fw', allT: '둘을 이어서 보기', list: list19 }, { title: '「큰 의뢰 — 에게해」', all: 'bqa', allT: '셋을 이어서 보기', list: list22 }, { title: '「큰 의뢰 — 알제」', all: 'bqg', allT: '셋을 이어서 보기', list: list23 }, { title: '「큰 의뢰 — 리옹」', all: 'bql', allT: '셋을 이어서 보기', list: list24 }, { title: '「큰 의뢰 — 콜레라」', all: 'bqc', allT: '셋을 이어서 보기', list: list25 }, { title: '「큰 의뢰 — 이집트」', all: 'bqe', allT: '셋을 이어서 보기', list: list26 }, { title: '「로마 1838」', all: 'rm', allT: (['', '', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'][list20.length] || '') + '을 이어서 보기', list: list20 }, { title: '「파리 1838」', all: 'pa', allT: (['', '', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열하나', '열둘', '열셋', '열넷', '열다섯', '열여섯', '열일곱', '열여덟', '열아홉', '스물', '스물하나', '스물둘'][list21.length] || '') + '을 이어서 보기', list: list21 }].filter(q => q.list.length);
     if (ST.playAskView && ST.playAskView(W, H, btn, T, top)) { PK.max = 0; return; }   // [12-17 러] 「처음부터 하기」 되묻는 창(게임 안 창 — 그동안 목록은 그리지 않는다)
-    const PH = ST.playBlock ? ST.playBlock.h : 0;                                // [12-17 러] 맨 위 「처음부터 하기」 · 「이어 하기」 칸 높이
+    const PH = ST.playBlock && !FT ? ST.playBlock.h : 0;                         // [12-17 러] 맨 위 「처음부터 하기」 · 「이어 하기」 칸 높이 · [12-23 T2] 첫 화면에서 왔으면 바로 앞 쪽에 같은 단추가 있어 뺀다
     const gap = 10, n = groups.reduce((s, q) => s + q.list.length + 1, 0), fixed = groups.length * (18 + 44 + 16) + 14 + 48 + 12;
     const bh = clamp(Math.floor((H - top - fixed - (n - 1) * gap - 6) / n), 50, 64), bb = Math.min(52, bh);
     const content = PH + groups.reduce((s, q, i) => s + (i ? 8 : 18) + 44 + bh + 16 + q.list.length * (bh + gap), 0) + (14 - gap) + bb + 18;
@@ -96984,7 +96988,7 @@ window.P2_ART = {
       if (PK.y > 2) for (let i = 0; i < 6; i++) U.rect(cx - i, top + 8 - k + i, i * 2 + 1, 1, '#e3c36a');
     }
     { const U = P2.ui; if (U && U.rect) { U.rect(0, Hv, W, H - Hv, '#0e0f14'); U.rect(0, Hv, W, 1, '#c9a24d'); U.hit(0, Hv, W, H - Hv, () => {}); }
-      btn(m, Hv + 8, bw, 46, '도시로 돌아가기', () => { P2.view.scr = 'city'; }, { primary: true, font: 'big' }); }
+      btn(m, Hv + 8, bw, 46, FT ? '첫 화면으로' : '도시로 돌아가기', () => { if (FT) FT.home(); else P2.view.scr = 'city'; }, { primary: true, font: 'big' }); }
   };
 
   /* ---------------------------------------------------------------- [12-10 차] 대본 괄호 지시(작게 · 낮게 · 아래층에서 …)를 대사 상자에 쓰지 않고 보여 주기
@@ -128064,6 +128068,7 @@ window.P2_ART = {
 //   시험 주소(갈래 — 새 값은 &dn 하나, 나머지는 앞 장면 값 이름 그대로):
 //     &dn=…        덧붙는 장면 ◇1~◇6(대본 「4. 만찬」 머리 표). 없으면 여섯 다 열림 · &dn=0 = 뼈대만(카드 0) · &dn=1,4 = ◇1 · ◇4만.
 //                  대본 [제안] 「열리는 조건은 카드 완성 하나」 — 연습판에는 카드가 없어 주소 값으로만. 「만찬 준비」로 더 보이는 물건은 이번에 넣지 않음(NEXT 미룬 일).
+//     &dns=1,5,6   [12-23 W2] 만찬 준비 ★ — 그 ◇ 장면에 물건 한 줄을 더 보임(대본 「(만찬 준비 …)」 — 1 시세표 · 5 판화 · 6 약초 책). 열고 닫지는 않는다. 없으면 전처럼 안 나옴(전체 판에서만 p2_paris_week.js가 넘김)
 //     &brt=0       베르투치오가 없는 판(만찬 ① 박 2 문틈을 통째로 뺌). kit32의 &brt(done · auto · 기본 〈나〉) 값 이름에 「0」 하나를 더함 —
 //                  대본 「05 SCN-A2-02로 늘 합류하므로 생기지 않는 판. 생기면 이 박을 통째로 뺀다」. kit32에서 0은 기본 〈나〉와 같이 읽힌다.
 //     &paris5=0    데려온 다섯이 없는 판(kit25 · pro25 · pro28 · pro30과 같은 값) — 만찬 ① 박 1 현관 양쪽의 하인 차림 둘이 빠짐.
@@ -128088,6 +128093,7 @@ window.P2_ART = {
   K.p5 = () => q.paris5 !== '0';
   K.flags = () => {
     const f = K.dn().map(n => 'p2dn.d' + n);
+    for (const n of String(q.dns || '').split(/[,\s]+/).map(Number)) if (n === 1 || n === 5 || n === 6) f.push('p2dn.s' + n);   // [12-23 W2] 만찬 준비 ★
     if (K.noBrt()) f.push('p2dn.nobrt');
     if (K.p5()) f.push('p2dn.p5');
     return f;
@@ -128545,6 +128551,7 @@ window.P2_ART = {
           ZOOM(3, [ 7.8, 8.6 ], 500), SFX("spoon", 0.012, 1.6), W(250), SFX("spoon", 0.012, 1.7), W(250), SFX("spoon", 0.012, 1.8), W(250), SFX("spoon", 0.012, 1.9), W(500),
           CUTW('cut_a4_counting_fingers', 2800),                                  // [12-17 더] 띠 그림 c31_07B(오른손 하나가 오른쪽 아래에서 · 짙은 푸른 소매 · 새끼손가락 금반지 · 손가락 다섯이 하나씩 떨어져 식탁보를 짚음 · 포크 · 잔)
           ...NARR("식탁보 위에서 / 손가락이 숫자를 센다. / 넷까지 세고 다시 처음부터."),
+          when(F('p2dn.s1'), [ ...NARR("응접실에서 가져온 / 시세표가 당글라르의 / 접시 곁에 접혀 있다."), ...NARR("그는 펴 보지 않는다.") ]),   // [12-23 W2] (만찬 준비 「시세표」) ★
           CLOSE, ZOOM(2, [ 6, 8.4 ], 500), FACE('dang', 'up')
         ]),
         when(F('p2dn.d2'), [                                                     // ◇2 드브레를 향한 눈길 · 당글라르 「아내가 흘리는 정보」
@@ -128671,6 +128678,7 @@ window.P2_ART = {
           GLOW('hel'), TAP('hel'), GLOWOFF('hel'), LOOK('hel'),                  // [살핌: 빌포르 부인의 눈]
           ZOOM(3, [ 4.5, 4 ], 400), W(400),
           ...NARR("빌포르 부인의 눈이 / 백작의 손가락 끝에 가 있다. / 깜박이지 않는다."),
+          when(F('p2dn.s6'), [ ...NARR("응접실 탁자에서 펼쳐 둔 / 이탈리아 약초 책이 / 그녀의 손가방 곁에 있다."), ...NARR("그녀가 그 쪽을 / 한 번 본다.") ]),   // [12-23 W2] (만찬 준비 「약초 책」) ★
           CLOSE,
           FACE('player', 'up'), SFX("phial", 0.03, 1.6), W(500), SFX("gasp", 0.02, 1.2), JUMP('her', -1, 260), W(500),
           ...NARR("백작이 한 방울을 / 당글라르 부인의 입술에 떨군다. / 부인이 눈을 뜬다."),
@@ -128748,6 +128756,7 @@ window.P2_ART = {
           ZOOM(3, [ 7.5, 9.4 ], 500), SFX("glass_clink", 0.04, 0.55),
           CUTW('cut_a4_cup_saucer', 2800), W(300),                                // [12-17 파] 띠 그림 c31_12(오른손 하나가 오른쪽 아래에서 · 받침에 닿는 잔의 반짝임 — 검은 테 안쪽만 잘라 씀)
           ...NARR("커피 잔을 받은 손. / 잔과 받침이 한 번 부딪는다. / 다시는 부딪지 않는다."),
+          when(F('p2dn.s5'), [ ...NARR("응접실 창 너머 벽에 / 걸린 판화 한 장 —"), ...NARR("1815년 봄, 파리로 / 들어오는 행렬."), ...NARR("빌포르는 / 그쪽을 보지 않는다.") ]),   // [12-23 W2] (만찬 준비 「판화」) ★
           CLOSE
         ]),
         /* ── 박 3 — 내일 ── 〈두 사람의 약속〉 잔디의 커피 상 — p2_salon −12dB */
@@ -135189,11 +135198,11 @@ window.P2_ART = {
   // [12-20 라] o.noList = 「목록으로」 단추 없이(전체 판 p2_flow.js — 목록이 없다). 없으면 전과 같다
   // [12-21 가] o.ms = 저절로 넘어가는 때(없으면 2.6초) · o.hi = 밝게 쓸 줄(번호 또는 'all' — 없으면 마지막 줄). 전체 판의 주 소식 · 장부 글 카드(p2_flow_end.js)
   function card(lines, fast, o) {
-    const noList = !!(o && o.noList), ms = (o && o.ms) || CARD_MS, hi = o ? o.hi : null;
+    const noList = !!(o && o.noList), ms = (o && o.ms) || CARD_MS, hi = o ? o.hi : null, LB = PL.backT || '목록으로';   // [12-23 T2] 첫 화면에서 연 이어 하기면 「첫 화면으로」
     return new Promise(res => {
       const g = G(), t0 = MC.time.real; let done = false;
       const fin = v => { if (done) return; done = true; clearTimeout(tm); MC.scene.remove(sc); res(v); };
-      const bx = () => { const w = Math.max(56, MC.text.width('목록으로', 'small') + 16), h = 18; return { x: (g.W - w) >> 1, y: g.H - 34 - (g.safe ? g.safe.bottom : 0), w, h }; };
+      const bx = () => { const w = Math.max(56, MC.text.width(LB, 'small') + 16), h = 18; return { x: (g.W - w) >> 1, y: g.H - 34 - (g.safe ? g.safe.bottom : 0), w, h }; };
       const sc = { name: 'p2_playcard', opaque: true, blocking: true };
       sc.render = () => {
         g.clear('#000000');
@@ -135201,7 +135210,7 @@ window.P2_ART = {
         lines.forEach((s, i) => MC.text.draw(s, g.W >> 1, y0 + i * 20, { align: 'center', color: (hi === 'all' || (hi != null ? i === hi : i === n - 1)) ? '#f0ece0' : '#b8b0a0' }));
         if (noList) return;
         const b = bx(); g.rect(b.x, b.y, b.w, b.h, '#4a4c58'); g.rect(b.x + 1, b.y + 1, b.w - 2, b.h - 2, '#101116');
-        MC.text.draw('목록으로', g.W >> 1, b.y + 4, { align: 'center', color: '#a8a498', font: 'small' });
+        MC.text.draw(LB, g.W >> 1, b.y + 4, { align: 'center', color: '#a8a498', font: 'small' });
       };
       sc.onInput = ev => {
         if (ev.type !== 'tap') return true;
@@ -135231,15 +135240,15 @@ window.P2_ART = {
   function nextSlot(k, c) { for (let j = k + 1; j < ORDER.length; j++) { const g = GOF[j]; if (g.when && !g.when(c)) continue; return j; } return -1; }
   async function run(P) {
     if (ST.active || PL.running) return false;
-    PL.running = true; PL.log = []; PL.cards = [];
+    PL.running = true; PL.quit = false; PL.log = []; PL.cards = [];
     let first = true;
     try {
-      while (P.i < ORDER.length) {
+      while (P.i < ORDER.length && !PL.quit) {
         const k = P.i, g = GOF[k];
         if (g.when && !g.when(P.c)) { P.i = k + 1; if (P.i >= ORDER.length) P.done = true; save(P); continue; }
         const mid = !!(first && P.ck && ST.ck && P.ck.id === resolve(ORDER[k], P.c) && ST.ck.ok(P.ck));   // [12-22 C] 장면 안 저장 마디(p2_story_ck.js)에서 이어 하면 카드 없이 곧장
         const cl = mid ? null : first ? cardAtOrBefore(k) : CARD[k];
-        if (cl) { PL.cards.push({ k, lines: cl }); const r = await card(cl, PL.fast); if (r === 'exit') { PL.exit = k; break; } }
+        if (cl) { PL.cards.push({ k, lines: cl }); const r = await card(cl, PL.fast); if (PL.quit) break; if (r === 'exit') { PL.exit = k; break; } }
         const id = resolve(ORDER[k], P.c), def = ST.scenes[id];
         const j = nextSlot(k, P.c), nid = j >= 0 ? resolve(ORDER[j], P.c) : null, nx = nid && !CARD[j] ? ST.scenes[nid] : null;
         if (!def) { PL.log.push({ k, id, err: 'no scene' }); P.i = k + 1; save(P); continue; }
@@ -135252,6 +135261,7 @@ window.P2_ART = {
         try { R = await ST.play(id, { chain: true, seamOut: !!(nx && nx.seamIn), ck: mid ? P.ck : null }); }
         finally { if (ST.ck) ST.ck.sink = null; ST.seam = false; ST.seqNext = null; undo(); PL.cur = null; }
         first = false;
+        if (PL.quit) break;                                                     // [12-23 T2] 차림표의 「첫 화면으로」 — 저장은 마지막 마디(P.ck) 그대로
         if (!R || R === true) { PL.log.push({ k, id, err: 'play refused' }); break; }
         P.ck = null;
         PL.log.push({ k, id, ms: Math.round(R.ms), boxes: R.boxes, skipped: PL.skipped, err: R.err || null });
@@ -135268,12 +135278,21 @@ window.P2_ART = {
     return true;
   }
   // mode: 'new' 처음부터(진행을 지움) · 'cont' 이어서(진행이 없거나 끝까지 본 판이면 처음부터). back(): 끝난 뒤 목록을 올린다
-  ST.playStart = function (mode, back) {
+  // [12-23 T2] label = 사이 카드의 돌아가는 단추 글(첫 화면에서 열면 「첫 화면으로」, 없으면 전처럼 「목록으로」)
+  ST.playStart = function (mode, back, label) {
     if (ST.active || PL.running) return Promise.resolve(false);
+    PL.backT = label || null;
     let P = load(); if (mode === 'new' || !P || P.done) P = fresh();
     save(P); PL.exit = null;
     if (P2.view) P2.view.scr = 'scenes';
     return run(P).then(r => { if (P2.view) P2.view.scr = 'scenes'; if (back) back(); return r; });
+  };
+  // [12-23 T2] 게임 안 차림표(p2_title.js)의 「첫 화면으로」: 도는 장면을 끊고 이어 하기를 끝낸다. 장면이 안 끝나면 false
+  ST.playQuit = async function () {
+    if (!PL.running) return true; const R = ST.active; PL.quit = true; if (ST.ck) ST.ck.sink = null;
+    if (R) { try { MC.events.reset(); } catch (_) {} if (R.done) R.done(); }
+    const t0 = performance.now(); while (PL.running && performance.now() - t0 < 5000) await new Promise(r => setTimeout(r, 40));
+    return !PL.running;
   };
   if (DEBUG) {
     ST.playFast = on => { PL.fast = on !== false; return PL.fast; };
@@ -135369,13 +135388,15 @@ window.P2_ART = {
   const qs = (() => { try { return new URLSearchParams(location.search); } catch (_) { return new URLSearchParams(''); } })();
   const DEBUG = (() => { const d = qs.get('debug'); return !!d && d !== '0'; })();
   const FIRSTQ = qs.get('full') === 'first';   // [12-23 T] 주소 ?full=first: 「첫 장사」(리보르노 항구)부터 바로 보기 — 열 때마다 새로, 저장 열쇠는 따로(.first — 이어 하던 판은 건드리지 않는다)
-  const KEY = 'mc34p2v1.full' + (FIRSTQ ? '.first' : '') + (() => { try { const m = /[?&]debug=1/.test(location.search) && /[?&]sk=(\w{1,16})/.exec(location.search); return m ? '.' + m[1] : ''; } catch (_) { return ''; } })();
+  const KEYSK = (() => { try { const m = /[?&]debug=1/.test(location.search) && /[?&]sk=(\w{1,16})/.exec(location.search); return m ? '.' + m[1] : ''; } catch (_) { return ''; } })();
+  const keyOf = slot => 'mc34p2v1.full' + (slot ? '.' + slot : '') + KEYSK;   // [12-23 T2] slot = '' 본 판 · 'first' 'sum' 'aut' 'rome' 'paris' 골라서 하기(첫 화면 p2_title.js) — 저마다 따로 저장
+  let KEY = keyOf(FIRSTQ ? 'first' : '');
   const OPEN_AT = 'mar', OPEN_DAY = 4;   // 장사가 열리는 곳 · 날(4 = 6월 5일 — 모렐 상회 장면의 날짜. 교역 판의 날 0은 6월 1일)
   const T_END = 34, SEASON_DAYS = 91;    // [12-20 차] 2막 마지막 철(1837년 겨울) · 한 철의 날 수(아는 값의 나이 셈에만)
   const V = () => P2.view;
   const cg = () => P2.countGroup(V().S);
 
-  const FL = P2.flow = { on: false, busy: false, fast: false, fastMs: 1200, log: [], cur: null, F: null, key: KEY };
+  const FL = P2.flow = { on: false, busy: false, fast: false, fastMs: 1200, log: [], cur: null, F: null, key: KEY, gen: 0 };   // [12-23 T2] gen = 차례표 번호: 첫 화면으로 나갈 때마다 하나 는다(FL.quit) — 끊긴 사슬이 뒤늦게 저장을 고치거나 화면을 올리지 못하게
 
   /* ---------------------------------------------------------------- 철 이름 */
   const SEASONS = ['봄', '여름', '가을', '겨울'];
@@ -135422,13 +135443,20 @@ window.P2_ART = {
   /* ---------------------------------------------------------------- 저장 */
   const freshF = () => ({ act: 1, open: false, done: [], seen: [], c: {}, cur: null });
   FL.save = function () { if (!FL.on || !V() || !V().S) return; try { localStorage.setItem(KEY, JSON.stringify({ v: 2, t: Date.now(), S: V().S, F: FL.F })); } catch (_) {} };
-  function load() {
-    try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!o || (o.v !== 1 && o.v !== 2) || !o.S || o.S.v !== 5 || !o.F || !Array.isArray(o.F.done) || !Array.isArray(o.F.seen)) return null;
+  function load(k) {
+    try { const o = JSON.parse(localStorage.getItem(k || KEY) || 'null'); if (!o || (o.v !== 1 && o.v !== 2) || !o.S || o.S.v !== 5 || !o.F || !Array.isArray(o.F.done) || !Array.isArray(o.F.seen)) return null;
       o.F.c = o.F.c || {}; if (o.F.act == null) o.F.act = 1; if (o.S.dock == null) o.S.dock = {}; if (o.S.via === undefined) o.S.via = null;
       if (o.F.act === 2 && !(o.S.T >= 1)) o.S.T = 1;   // [12-20 차] v 1은 1막 도중(그대로) · 2막인데 철이 없으면 첫 철
       return o; } catch (_) { return null; }
   }
   FL.clear = () => { try { localStorage.removeItem(KEY); } catch (_) {} };
+  // [12-23 T2] 첫 화면이 쓰는 것: 저장 한 벌을 들여다보기만(지금 판은 그대로) · 앞 저장 한 벌(「처음부터」를 누르면 본 판을 …bak으로 남긴다 — 다만 첫 장면도 못 넘긴 판은 이미 남겨 둔 판을 덮지 않는다)
+  FL.peek = slot => load(keyOf(slot));
+  const BAK = () => keyOf('') + '.bak';
+  FL.bakKeeps = () => { const o = load(keyOf('')); return !!o && !!(o.F.act === 2 || o.F.done.length || o.F.seen.length || !load(BAK())); };   // 지금 「처음부터」를 누르면 본 판이 남겨지나
+  function keepBak() { try { if (FL.bakKeeps()) localStorage.setItem(BAK(), localStorage.getItem(keyOf(''))); } catch (_) {} }
+  FL.peekBak = () => load(BAK());
+  FL.swapBak = () => { try { const a = localStorage.getItem(keyOf('')), b = localStorage.getItem(BAK()); if (!b) return false; localStorage.setItem(keyOf(''), b); if (a) localStorage.setItem(BAK(), a); else localStorage.removeItem(BAK()); return true; } catch (_) { return false; } };   // 앞 판과 지금 판을 서로 바꾼다
   function newRun() {
     const S = P2.newGame(Date.now() >>> 0, P2.seenLoad());   // 교역 새 판과 같은 판(난수 차례도 같다) — 배만 몬테크리스토 섬에 둔다(서막이 거기서 끝난다)
     const g = P2.countGroup(S); g.at = 'mc'; g.dest = null;
@@ -135446,17 +135474,61 @@ window.P2_ART = {
   // [12-23 T] ?full=first — 11번째 장면(자코포의 배)까지 끝난 새 판. 그 뒤(요트 장면 …)는 보통 판과 같이 이어진다
   function firstRun() { const o = newRun(); P2.countGroup(o.S).at = FT.from; o.F.done = ['pro', FT.prev]; o.F.seen = idsOf(rowOf('pro')).concat(idsOf(rowOf(FT.prev))); return o; }
 
+  /* ---------------------------------------------------------------- [12-23 T2] 골라서 하기(첫 화면) — 그 때까지 다 지나온 것으로 친 새 판 */
+  //   'first' 첫 장사 · 'sum' 1829년 여름 장사(6월 5일 마르세유) · 'aut' 1829년 가을 · 'rome' 1838년 로마 · 'paris' 파리 첫 주. 셈 · 값은 새로 짓지 않는다:
+  //   여름 장사는 봇(P2.simOne — 화면 없이 같은 규칙)이 한 판 지나온 것, 가을은 그 끝에서 enterAct2 그대로. 1837년 겨울의 돈 · 신용만 보통 사람 100판의 가운데값(work_1224/N2/sim/final2.txt mid: 23만 · 64)을 적는다
+  const A1K = ['pro', 'a1liv', 'a1gen', 'a1mar', 'inn', 'regmor'];
+  const seenAll = ks => [].concat(...ks.map(k => (rowOf(k) ? idsOf(rowOf(k)) : [])));
+  function summerRun() {                                           // 빚 문서 일곱 장을 다 산 첫 판(서른 판 안에 없으면 가장 많이 산 판)
+    let B = null; const s0 = Date.now() >>> 0;
+    for (let i = 0; i < 30; i++) { const q = P2.simOne('greedy', (s0 + i * 7919) >>> 0, { sea: 'smart', land: 'smart', sheet: 'keep', story: 'heart' }); if (!B || P2.sheetN(q) > P2.sheetN(B)) B = q; if (q.result && q.result.ok) { B = q; break; } }
+    B.bot = null; return B;
+  }
+  function pickRun(kind) {
+    if (kind === 'first') return firstRun();
+    const o = newRun(), F = FL.F = o.F; V().S = o.S;                 // openTrade · enterAct2가 지금 판을 읽는다
+    F.done = A1K.slice(); F.seen = seenAll(A1K); F.ft = { st: 'done' };
+    if (kind === 'sum') { for (const p of [FT.from, FT.to]) { cg().at = p; if (P2.learnHere) P2.learnHere(o.S); } openTrade(); return { S: V().S, F }; }   // 첫 장사로 두 곳에 가 본 만큼 안다(firstBack과 같음)
+    V().S = summerRun(); F.open = true; const more = ['fair', 'sep', 'a2']; F.done = F.done.concat(more); F.seen = F.seen.concat(seenAll(more)); F.c.grace = graceOf(V().S); enterAct2();
+    if (kind === 'rome' || kind === 'paris') {
+      const S = V().S, all = (FL.a2spec || []).map(s => s.k).concat(['fw']); F.dT = {}; F.miss = []; F.told = {}; F.dT.fw = T_END;
+      for (const k of all) F.dT[k] = T_END;                          // 끝난 철을 미리 적는다 — 저장할 때 작위 값 · 의뢰 보상을 다시 치르지 않게(p2_flow_act2.js stamp)
+      F.done = F.done.concat(all); F.seen = F.seen.concat(seenAll(all));
+      Object.assign(F.c, { grace: ['m1', 'm2'], arms: 1, told: 'a', why: 'a', brt: 'done', vampa: 'freed', words: 1, free: 1, clerk: 'a', letter: 'b', ali: 1, hay: 1, jan: 1, lasso: 1, pep: 1, paris5: 1, rf: 'a', alg: 'a', ly: 'w', ly3: 'a', rl: 'b', rl2: 'b', eg: 'a' });   // 1837년까지의 일을 다 본 판
+      S.T = T_END; S.cash = 232000; S.credit = 64; S.steps = (S.steps || 0) + T_END; S.phase = 'end'; S.result = a2Result(S); FL.toMap = false;
+      if (kind === 'paris') { F.done.push('rm'); F.seen = F.seen.concat(seenAll(['rm'])); }
+    }
+    return { S: V().S, F };
+  }
+
+  /* ---------------------------------------------------------------- [12-23 T2] 첫 화면으로 나가기(p2_title.js TI.home) */
+  // 도는 장면이 있으면 이벤트를 되돌리고 장면 틀을 끝낸다(ST.play가 1부 상태 · 소리를 되돌림) — 저장은 마지막 마디(F.ck) 그대로라 「이어서」면 그 마디부터. 장면이 안 끝나면 false
+  FL.quit = async function () {
+    if (!FL.on) return true; FL.gen++; const R = ST.active; if (ST.ck) ST.ck.sink = null;
+    if (R) { try { MC.events.reset(); } catch (_) {} if (R.done) R.done(); const t0 = performance.now(); while (ST.active && performance.now() - t0 < 5000) await new Promise(r => setTimeout(r, 40)); if (ST.active) return false; }
+    else FL.save();
+    if (P2.paris && P2.paris.off) P2.paris.off();                    // 「이번 주」를 고르던 중(기다림은 그대로 버려진다 — runRow가 gen을 본다)
+    FL.running = false; FL.busy = false; FL.cur = null; FL.toMap = false; FL.toast = null; FL.fadeIn = FL.fadeOut = null; FL.on = false; ST.mapSkip = false;
+    const v = V(); v.S = null; v.sel = null; v.bld = null; v.anim = null; v.fightAsk = null; v.stamp = null; v.iris = null; v.drop = null; v.msg = ''; v.fx = []; v.big = null; v.confirmEnd = 0; v.confirmTit = 0; v.endNext = null;
+    P2.save = () => {};                                             // 뒤에 다른 것(이야기만 보기)을 하는 동안 이 판도 옛 열쇠 g4도 쓰지 않는다. FL.start가 다시 건다
+    if (P2.map2 && P2.map2.on) P2.map2.set(false);                   // 넓은 지도를 걷는다(새 판의 곳 · 재고는 1829년 여름 것으로 만든다)
+    return true;
+  };
+
   /* ---------------------------------------------------------------- 시작(p2_main.js) */
   // mode 'new' = 새 판 · 'cont' = 이어서(저장이 없으면 새 판). root() = 교역 화면을 올린다
-  FL.start = function (mode, root) {
-    FL.on = true; FL.root = root;
+  // [12-23 T2] o0 = 첫 화면에서 왔을 때 { slot, pick } — slot 저장 자리('' 본 판) · pick 새로 만들 때 어느 때부터(pickRun)
+  FL.start = function (mode, root, o0) {
+    if (o0) { KEY = FL.key = keyOf(o0.slot || ''); if (P2.map2 && P2.map2.on) P2.map2.set(false); }
+    if (mode === 'new' && KEY === keyOf('')) keepBak();
+    FL.gen++; FL.on = true; FL.root = root;
     if (ST) ST.mapSkip = true;                                   // [12-20 차] 장면 안의 코드 지도 대목을 건너뜀(p2_story.js)
     voySkip();                                                   // [12-23 T]
     if (P2.BENDS && !P2.BENDS['mc-mar']) P2.BENDS['mc-mar'] = [[10.05, 42.78], [9.62, 43.13], [8.6, 43.17], [7.1, 43.1], [5.9, 43.17]];   // [12-23 T] 섬 → 마르세유 지도 걸음의 바닷길(그리기용 — 코르시카 북쪽 곶을 돈다. 장면 안 해도 p2_story_kit6.js stVoy6과 같은 길 · 교역 길 표에는 없다)
     P2.save = () => FL.save();                                   // 교역 화면이 부르는 저장(사고팔기 · 닿음)이 옛 열쇠 g4 대신 이 열쇠로
     P2.clearSave = () => {};                                     // 옛 열쇠를 지우는 길도 막는다(전체 판엔 「처음부터 다시」 단추가 없다)
     let o = mode === 'new' ? null : load();
-    if (FIRSTQ) o = firstRun(); else if (!o) o = newRun();
+    if (FIRSTQ && !o0) o = firstRun(); else if (!o) o = o0 && o0.pick ? pickRun(o0.pick) : newRun();
     FL.F = o.F; V().S = o.S; V().sel = null; V().anim = null; V().bld = null;
     if (P2.map2) P2.map2.set(o.F.act === 2, o.S);               // [12-20 타] 2막 저장이면 넓은 지도(1막이면 그대로)
     FL.save();
@@ -135649,11 +135721,12 @@ window.P2_ART = {
   }
   // 줄 여럿을 차례로(2막의 한 번 닿음 — 앞 줄이 끝나면 그곳에 맞는 다음 줄을 다시 찾는다). arrive = 닿음에서 왔다(뒤 줄을 이어 찾는다)
   async function runRows(rows, arrive) {
-    if (FL.running || ST.active) return false;
-    const F = FL.F; let row = rows[0], n = 0;
+    if (!FL.on || FL.running || ST.active) return false;
+    const F = FL.F, gen = FL.gen; let row = rows[0], n = 0;
     while (row && n++ < 6) {
       F.q = arrive ? 1 : null;
       const ok = await runRow(row);
+      if (gen !== FL.gen) return false;                            // [12-23 T2] 첫 화면으로 나갔다 — 저장(F.cur · F.ck · F.q)은 나간 자리 그대로 둔다
       if (!ok || !arrive || F.act !== 2 || V().S.phase === 'end') break;
       const g = cg(); row = g ? arriveRow(g.at) : null;
     }
@@ -135663,7 +135736,7 @@ window.P2_ART = {
   }
   async function runRow(row) {
     if (!row || FL.running || ST.active) return false;
-    const F = FL.F, S = V().S, list = idsOf(row);
+    const F = FL.F, S = V().S, list = idsOf(row), gen = FL.gen;
     FL.running = true; F.cur = row.k; FL.save();
     const sep = row.k === 'sep';
     if (sep) { ST.sepEnd = (S.result && S.result.end) || null; ST.sepGrace = graceOf(S); }   // 9월 5일 장면이 읽는 교역 결과(결말 갈래 · 은혜 줄)
@@ -135675,11 +135748,13 @@ window.P2_ART = {
         const lines = cardLines(row);
         // [12-21 가] 카드 여러 장: 카드 함수가 줄 배열의 목록을 돌려주면 차례로(한 장 = 글 줄 배열 또는 { lines, ms, hi } — p2_story_play.js card의 o.ms · o.hi). 글 줄 배열 하나면 전과 같다
         const many = lines.length && typeof lines[0] !== 'string' ? lines : [lines];
-        for (const c of many) { const ls = Array.isArray(c) ? c : (c && c.lines) || []; if (!ls.length) continue; FL.cards = (FL.cards || []).concat([ls]); await ST.playCard(ls, FL.fast, { noList: true, ms: c && c.ms, hi: c && c.hi }); }
+        for (const c of many) { const ls = Array.isArray(c) ? c : (c && c.lines) || []; if (!ls.length) continue; FL.cards = (FL.cards || []).concat([ls]); await ST.playCard(ls, FL.fast, { noList: true, ms: c && c.ms, hi: c && c.hi }); if (gen !== FL.gen) return false; }
       }
       if (row.pre) await row.pre();                                     // [12-21 마] 장면 앞 걸이(파리의 한 주 「이번 주」 고르기 — p2_paris_week.js) · 스스로 저장 상태를 보고 건너뜀
+      if (gen !== FL.gen) return false;                              // [12-23 T2]
       let first = true;
       for (let i = 0; i < list.length; i++) {
+        if (gen !== FL.gen) return false;                            // [12-23 T2] 장면 사이 검은 동안에 나갔다
         const slot = list[i]; if (F.seen.indexOf(slot) >= 0) continue;
         const id = ST.playResolve ? ST.playResolve(slot, F.c) : slot, def = ST.scenes[id]; if (!def) { F.seen.push(slot); continue; }
         let j = i + 1; while (j < list.length && F.seen.indexOf(list[j]) >= 0) j++;
@@ -135694,6 +135769,7 @@ window.P2_ART = {
         try { R = await ST.play(id, { chain: true, seamOut: !!(nx && nx.seamIn), ck }); }
         finally { if (ST.ck) ST.ck.sink = null; ST.seam = false; ST.seqNext = null; undo(); FL.cur = null; }
         first = false;
+        if (gen !== FL.gen) return false;                            // [12-23 T2] 장면 도중에 나갔다 — 본 장면으로 적지 않고 마디(F.ck)를 남긴다
         if (!R || R === true) { FL.log.push({ k: row.k, id, err: 'play refused' }); break; }
         F.ck = null;                                                // [12-22 C] 장면이 끝났다
         FL.log.push({ k: row.k, id, ms: Math.round(R.ms), boxes: R.boxes, skipped: !!FL.skipped, err: R.err || null, T: S.T });
@@ -135705,6 +135781,7 @@ window.P2_ART = {
         await MC.core.waitReal(FL.fast ? 60 : 400);
       }
       if (row.post && idsOf(row).every(id => F.seen.indexOf(id) >= 0)) await row.post();   // [12-21 마] 장면 뒤 걸이(파리의 한 주 행동 결과) — 줄 끝(done) 앞
+      if (gen !== FL.gen) return false;                              // [12-23 T2]
       if (idsOf(row).every(id => F.seen.indexOf(id) >= 0)) {
         F.done.push(row.k); F.cur = null; ok = true;
         if (row.then === 'open') openTrade();
@@ -135712,7 +135789,7 @@ window.P2_ART = {
         else if (row.then === 'isle') { const g = cg(); if (g) { g.at = 'mc'; g.dest = null; g.veh = 'boat'; } }   // [12-23 T]
       }
     } catch (e) { MC.core.error(e, 'p2.flow'); }
-    finally { if (sep) { ST.sepEnd = null; ST.sepGrace = null; } FL.running = false; }
+    finally { if (sep) { ST.sepEnd = null; ST.sepGrace = null; } if (gen === FL.gen) FL.running = false; }   // [12-23 T2] 나간 사슬이 뒤늦게 끝나면서 새 판의 표시를 내리지 않게
     FL.save();
     return ok;
   }
@@ -136730,6 +136807,12 @@ window.P2_ART = {
 //   F.pw = { v:1, fame, w(지금 주), ph('pick' 고르는 중 · 'go' 행동 중 · 'done'), picks:[{id, item}], i(다음에 할 행동), spent(이번 주 쓴 돈), vis{곳:번}, inv{무리:번}, tie{사람:연줄}, star[만찬 준비 ★], news1, log }
 // ■ 빠른 넘김(FL.fast — 봇 · 디버그): 「이번 주」 화면 없이 앞에서부터 고를 수 있는 둘을 고르고, 행동 글 없이 효과만 넣는다.
 // ■ 정할 숫자는 모두 N(아래 한곳). 대본 · 05에 없는 값은 끼울것.md 「정할 숫자」에 후보 · 까닭.
+// ■ [12-23 W2] 「열 주 안에 세 원수의 약점 아홉을 쥔다」 — 설계 work_1225/W1/파리설계.md(기획안 10절 · 02 SYS-NW-03 · SYS-AC-05 · 05 SCN-A4-01 · 02 · 06 UIX-PR-03).
+//     조각: 본 장면(F.seen — 알림 「약점 조각 …」이 뜨는 장면 + 4주 · 8주)과 행동 속 살핌(F.pw.log)이 준다. 둘이면 증거 카드 한 장. 확률 없음 · 행동 하나에 하나(그 집에 묶인 것 가운데 덜 찬 쪽 — ⑭).
+//     조사: 한 주 +3 · 원수의 집 +8(지난주에 간 그 집이면 +12) · 신문사 −5 · 돈 −5(한 주에 또 쓰면 값 두 배) · 8주 조사 장면 −30 · 오페라 · 무도회 · 모렐 집에 간 주는 안 오름.
+//     문: 은행 · 빌포르(방문 · 초대)의 문턱 = 지금 문턱과 조사 가운데 큰 쪽.
+//     끝: 쥔 것이 만찬의 덧붙는 장면(kit39 &dn) · 빵과 소금의 속마음(kit40 &fc) · 마지막 장부(p2v_scenes.js endView2)로 간다. 전체 판에서만 넘긴다 — ?play · ?scene은 전처럼 다 보인다.
+//     상태는 따로 저장하지 않고 calc()가 있는 기록에서 셈한다(옛 저장도 그대로 열림). 새로 적는 것: F.pw.br{주: 돈 쓴 횟수} · log의 다섯째 칸(옆방을 안 봄) · told(장면 조각을 보인 주) · gd(첫 안내) · F.out(3부로).
 (function (MC) { 'use strict';
   const P2 = MC.p2, ST = P2 && P2.story, FL = P2 && P2.flow;
   if (!FL || !ST || !FL.table) return;
@@ -136754,7 +136837,13 @@ window.P2_ART = {
     STAR_LAST: 8,                                                    // 만찬 준비 ★을 붙이는 마지막 주(9주 행동은 만찬 장면 뒤라 쓸 데가 없다 — 정할 ⑤)
     W10_FIRST: true,                                                 // 10주는 행동을 빵과 소금 앞에(⑭ [제안] 메인에게 3)
     NEWS1_W1: true,                                                  // 1주 소식을 아침 식사 뒤 · 고르기 앞에(⑭ 「소식 → 지시」. false면 전처럼 2주 머리 — p2_flow_end.js weekCards가 읽는다)
-    SHOW_STAR: true,                                                 // 「이번 주」 위 줄에 ★ 수
+    SHOW_STAR: true,                                                 // ★ 수([12-23 W2] 위 줄 → 오퇴유 저택 줄의 「만찬까지 n주」 앞)
+    // [12-23 W2] 약점 · 조사(설계 4절 — 메인 12-23: 원수의 집 +8). 셈으로 맞춘 값은 foe · again · paper 셋뿐, 나머지는 04 ECO-A4
+    NEED: 2,                                                         // 조각 몇이면 증거 카드 한 장(02 SYS-NW-03)
+    NA_W: 7,                                                         // 「옛 이름」의 둘째 조각이 열리는 주(「페르낭의 손」 살핌)
+    INQ: { carry: 0.5, week: 3, foe: 8, again: 12, paper: -5, trick: 30, max: 100 },   // 조사: 처음 = 의심 × carry · 한 주 · 원수의 집 · 지난주에 간 그 집 · 신문사 · 8주 조사 장면
+    BRIBE: { cost: 10000, d: 5 },                                    // 검찰청에 돈을 쓴다(⑭ 921 · 04) — 한 주에 또 쓰면 값이 두 배
+    FAME_MAX: 100,
     CARD_MS: 1800, DIR_MS: 30000, LOOK_OPT_MS: 0                     // 곳 카드 · 지문 글이 저절로 넘어가는 때 · 선택 살핌을 기다리는 때(ms). [12-23 Q] 이야기 장면과 같은 규칙으로 — 지문은 누를 때까지(6초 → 30초) · 선택 살핌은 「다음」 단추로만(0 = 저절로 지나가지 않음)
   };
 
@@ -136779,8 +136868,9 @@ window.P2_ART = {
     try { if (Object.keys(add).length && MC.addSpeakers) MC.addSpeakers(add); } catch (e) { console.warn('[p2.paris] speakers', e); }
   }
   const D = () => MC.dialogue;
-  async function say(who, t) { if (FL.fast || !D()) return; await D().say({ who: who === 'narr' ? 'narr' : PFX + who, t }); }
+  async function say(who, t) { if (FL.fast || !D()) return; await D().say({ who: who === 'narr' || who === 'think' ? who : PFX + who, t }); }
   async function closeDlg() { try { if (D() && D().open) await D().close(); } catch (_) {} }
+  const snd = (id, gain) => { const s = MC.ch1 && MC.ch1.s4u; try { if (s && s.snd) s.snd(id, { gain }); else MC.sfx.play(id, { gain }); } catch (_) {} };   // [12-23 W2] 1부 소리(clue 단서 · discover 새 약점 · coin_plink 동전)
 
   /* ---------------------------------------------------------------- 곳 · 행동(대본 ⑭ 가-0 「곳과 주」 · 가-2 표 · 가-5) */
   // w = 열리는 첫 주 · w1 = 1주의 알림줄(아침 식사로 이미 만남) · wNo = 주가 아직일 때 알림줄 · seal1 = 1주는 알림 없이 잠김 · gate = 곳 전체의 명성 문턱
@@ -136838,8 +136928,8 @@ window.P2_ART = {
   // 명성이 모자란 자리(⑭ 가-5 〈나〉 — 누르면 한 상자만 · 행동을 쓰지 않음 · 알림줄에 까닭)
   const REFUSE = {
     opera: { who: 'ush', t: '첫째 층 칸은 다 나갔습니다.', msg: () => '명성 20부터 칸을 얻는다' },
-    bank: { who: 'clk', t: '남작님은 오늘\n손님을 안 받으십니다.', msg: () => '명성 30부터 남작이 만난다' },
-    villefort: { who: 'gate', t: '약속 없는 손님은\n들이지 않소.', msg: () => '명성 40부터 문이 열린다' },
+    bank: { who: 'clk', t: '남작님은 오늘\n손님을 안 받으십니다.', msg: g => '명성 ' + g + '부터 남작이 만난다' },
+    villefort: { who: 'gate', t: '약속 없는 손님은\n들이지 않소.', msg: g => '명성 ' + g + '부터 문이 열린다' },   /* [12-23 W2] 조사가 올린 문턱이면 그 수 */
     ball: { who: 'ber', t: '초대장은 아직입니다, 각하.', msg: () => '명성 50부터 초대장이 온다' },
     invite: { who: 'ber', t: '답장이 왔습니다.\n선약이 있답니다.', msg: g => '명성 ' + g + '부터 그 집이 온다' }
   };
@@ -136861,7 +136951,7 @@ window.P2_ART = {
   const budget = () => N.SPEND[(F().c && F().c.letter) || 'd'] || N.SPEND.d;
   const costOf = (o, item) => (o.a === 'gift' ? (item ? N.COST[o.t + ':' + item] || 0 : N.COST.gift) : N.COST[o.a] || 0);
   function pending(p) { let s = 0; for (let j = p.i; j < p.picks.length; j++) { const o = OPT_BY[p.picks[j].id]; if (o) s += costOf(o, p.picks[j].item); } return s; }
-  const left = () => { const p = st(); return budget() - p.spent - pending(p); };
+  const left = () => { const p = st(); return budget() - p.spent - pending(p) - brPaid(p.w); };
   PW.started = n => !!(FL.on && F() && F().pw && F().pw.w === n);
   PW.on = () => !!FL.on;
   PW.state = () => JSON.parse(JSON.stringify(st()));
@@ -136869,10 +136959,96 @@ window.P2_ART = {
   // 곳이 잠겼나(주 · 명성). null = 열림
   function placeLock(p, n, pw) {
     if (n < p.w) return { why: 'week', msg: n === 1 && p.w1 ? p.w1 : n === 1 && p.seal1 ? '' : p.wNo || p.w1 || '' };
-    if (p.gate && pw.fame < N.GATE[p.gate]) return { why: 'fame', ref: REFUSE[p.gate], gate: N.GATE[p.gate] };
+    if (p.gate) { const need = FOEP[p.k] ? Math.max(N.GATE[p.gate], calc().q) : N.GATE[p.gate]; if (pw.fame < need) return { why: 'fame', ref: REFUSE[p.gate], gate: need, inq: need > N.GATE[p.gate] }; }   /* [12-23 W2] 원수의 집은 조사만큼 문턱이 오른다 */
     return null;
   }
   const optsOf = (p, n) => (OPT[p.k] || []).filter(o => !o.w || (n >= o.w[0] && n <= o.w[1]));
+
+  /* ---------------------------------------------------------------- [12-23 W2] 약점 아홉 · 빌포르의 조사 */
+  // 약점 아홉 — 차례 = 위 띠의 칸 차례(원수마다 셋). 앞의 여섯 = 만찬의 덧붙는 장면 ◇1~6(대본 ⑩ 4절 표). 이름은 기획안 10절 · 장면 알림의 글 그대로
+  const WKS = [
+    { k: 'sp', foe: 0, name: '투기 버릇' }, { k: 'wi', foe: 0, name: '아내가 흘리는 정보' }, { k: 'da', foe: 0, name: '딸의 혼처' },
+    { k: 'au', foe: 1, name: '오퇴유의 비밀' }, { k: 'fa', foe: 1, name: '아버지의 과거' }, { k: 'po', foe: 1, name: '집안의 독' },
+    { k: 'ja', foe: 2, name: '야니나의 배신' }, { k: 'hy', foe: 2, name: '하이데의 증언' }, { k: 'na', foe: 2, name: '옛 이름' }
+  ];
+  const FOES = [{ name: '당글라르', pt: 'pt2_danglars', s: '돈줄 · 대신들과의 연줄' }, { name: '빌포르', pt: 'pt2_villefort', s: '법의 방패 · 흠 없는 평판' }, { name: '페르낭', pt: 'pt2_fernand', s: '훈장과 귀족원 · 아들의 우정' }];   // 강점 = 기획안 10절 「세 원수」
+  // 조각을 주는 장면: 앞의 아홉 해(알림이 뜨는 넷) · 파리의 주(2 · 6주는 알림이 뜬다 · 4주 = 05 11절 「1부 되감기」가 있는 장면 · 8주 = 빌포르가 제 발로 와 「오퇴유 집은?」을 묻는 장면 — 메인 12-23)
+  const SCN_A2 = { cre2: 'sp', hay2: 'hy', jan4: 'ja', brt1: 'au' }, SCN_PA = { 2: ['aut3', 'au'], 4: ['hrs2', 'fa'], 6: ['opr1', 'hy'], 8: ['inq2', 'au'] };
+  const FOEP = { bank: 1, villefort: 1 }, FOE = { 'v:morcerf': 1, 'v:bank_b': 1, 'v:bank_w': 1, 'v:villefort': 1, 'i:dang': 1, 'i:vil': 1 };   // 조사가 문턱을 올리는 곳 · 조사를 올리는 행동
+  // 조각이 되는 살핌(대본 ⑭의 살핌 이름 그대로) → 약점
+  const LOOK_OF = { '벽의 칼': ['ja', 'na'], '페르낭의 손': ['na'], '접힌 시세표': ['sp'], '서랍': ['sp'], '드브레의 손': ['wi'], '옆방': ['da'], '탁자의 책': ['po'], '닫힌 문': ['fa'], '벽의 교정지': ['ja'], '남작의 눈': ['da'], '빌포르의 잔': ['po', 'fa'] };
+  // 행동이 줄 수 있는 약점(⑭ 【얻음】 줄 · 05 11절의 짝). look = 옆방을 보았나
+  function giveOf(o, S, n, look) {
+    const v = o.a === 'visit' ? S.vis[o.t] || 0 : 0;
+    if (o.id === 'v:bank_b') return ['sp'];
+    if (o.id === 'v:bank_w') return n >= 8 && v > 0 && look ? ['da', 'wi'] : ['wi'];
+    if (o.id === 'v:villefort') return v > 0 ? ['fa', 'po'] : ['po'];
+    if (o.id === 'v:morcerf') return !v ? ['ja'] : n < N.NA_W && S.f.na > 0 ? ['ja'] : ['na', 'ja'];
+    if (o.id === 'v:paper') return v > 0 ? ['ja'] : [];
+    return o.id === 'i:dang' ? ['da'] : o.id === 'i:vil' ? ['po', 'fa'] : [];
+  }
+  const low = (S, ks) => { let b = null; for (const k of ks) if (S.f[k] < N.NEED && (b == null || S.f[k] < S.f[b])) b = k; return b; };   // 덜 찬 쪽(⑭ 빌포르 저택)
+  const clQ = v => Math.max(0, Math.min(N.INQ.max, v)), sg = v => (v < 0 ? '−' : '+') + num(Math.abs(v));
+  const calmOf = o => o.a === 'opera' || o.a === 'ball' || o.id === 'v:morrel';
+  const inqOf = (o, S, n) => (FOE[o.id] ? (S.last[o.id] === n - 1 ? N.INQ.again : N.INQ.foe) : o.id === 'v:paper' ? N.INQ.paper : 0);
+  const brN = n => { const b = st().br; return (b && b[n]) || 0; }, brNext = n => N.BRIBE.cost * Math.pow(2, brN(n)), brPaid = n => N.BRIBE.cost * (Math.pow(2, brN(n)) - 1);
+  function stepS(S, n, id, look) {                                   // 행동 하나를 셈에 더한다
+    const o = OPT_BY[id]; if (!o) return; const k = low(S, giveOf(o, S, n, look)); if (k) S.f[k]++;
+    S.q = clQ(S.q + inqOf(o, S, n)); if (calmOf(o)) S.calm = true; S.last[id] = n;
+    if (o.a === 'visit') S.vis[o.t] = (S.vis[o.t] || 0) + 1;
+  }
+  // 지금까지의 조각과 조사를 처음부터 다시 셈한다. extra = 고르기만 한 행동까지. 한 주의 차례: 돈 쓰기(고를 때) → 장면 → 행동 → 주 끝 +3
+  function calc(extra) {
+    const f = F(), pw = st(), S0 = (P2.view && P2.view.S) || {}, seen = id => f.seen.indexOf(id) >= 0;
+    const S = { f: {}, q: clQ(Math.round((S0.suspicion || 0) * N.INQ.carry)), vis: {}, last: {}, cards: 0, calm: false };
+    for (const w of WKS) S.f[w.k] = 0;
+    for (const id in SCN_A2) if (seen(id)) S.f[SCN_A2[id]]++;
+    for (let n = 1; n <= pw.w; n++) {
+      S.q = clQ(S.q - N.BRIBE.d * brN(n)); S.calm = false;
+      const s = SCN_PA[n]; if (s && seen(s[0])) { if (S.f[s[1]] < N.NEED) S.f[s[1]]++; if (n === 8) S.q = clQ(S.q - N.INQ.trick); }
+      for (const e of pw.log) if (e[0] === n) stepS(S, n, e[1], !e[4]);
+      if (extra && n === pw.w) for (const q of extra) stepS(S, n, q.id, true);
+      if (n < pw.w || pw.ph === 'done') S.q = clQ(S.q + (S.calm ? 0 : N.INQ.week));
+    }
+    S.cards = WKS.filter(w => S.f[w.k] >= N.NEED).length;
+    return S;
+  }
+  const heldOf = (S, i) => WKS.filter(w => w.foe === i && S.f[w.k] >= N.NEED).length;   // 원수 하나의 증거 카드 수
+  const gateOf = o => (!o.gate ? 0 : FOE[o.id] ? Math.max(N.GATE[o.gate], calc().q) : N.GATE[o.gate]);
+  const pieceOf = (o, S, n) => low(S, giveOf(o, S, n, true));
+  // 그 곳에 아직 얻을 조각이 있나: 2 있음 · 1 있으나 지금은 문이 닫힘 · 0 없음
+  function markOf(p, S, n, L) { const pw = st(), a = optsOf(p, n).filter(o => !pw.picks.some(q => q.id === o.id) && pieceOf(o, S, n)); return !a.length ? 0 : !L && a.some(o => pw.fame >= gateOf(o)) ? 2 : 1; }
+  const weekDay = m => (FL.a5 && FL.a5.WEEKS && FL.a5.WEEKS[m] ? FL.a5.WEEKS[m][0] : '');
+  // 약점판 오른쪽 글: 남은 조각을 얻는 곳. 장면으로 올 것이면 그 주의 날짜
+  function atOf(k, S, n) {
+    if (S.f[k] >= N.NEED) return '';
+    for (const m of [2, 4, 6, 8]) if (SCN_PA[m][1] === k && m >= n && F().seen.indexOf(SCN_PA[m][0]) < 0) return weekDay(m);
+    if (k === 'sp' || k === 'wi') return '당글라르 은행';
+    if (k === 'da') return '샹젤리제 저택';
+    if (k === 'fa' || k === 'po') return '빌포르 저택';
+    if (k === 'na' && S.f.na > 0 && n < N.NA_W) return weekDay(N.NA_W);
+    return k === 'ja' || k === 'na' ? '모르세르 저택' : '';
+  }
+  // 행동 앞뒤의 차이 → 알림 종이의 줄(「조사 +8 → 33」 · 「약점 조각 「투기 버릇」」 · 「증거 카드가 되었다 · 2/9」)
+  function diffLines(a, b) {
+    const L = []; if (b.q !== a.q) L.push('조사 ' + sg(b.q - a.q) + ' → ' + b.q);
+    for (const w of WKS) if (b.f[w.k] > a.f[w.k]) { L.push('약점 조각 「' + w.name + '」'); if (b.f[w.k] === N.NEED) L.push('증거 카드가 되었다 · ' + b.cards + '/9'); }
+    return L;
+  }
+  // 반쪽 종이의 둘째 줄: 그 행동이 바꾸는 수
+  function effOf(o, item, S, n) {
+    const d = inqOf(o, S, n), fav = o.a === 'gift' && (item || (FAV[o.t] && KNOW[o.t](st())));
+    const a = ['명성 ' + sg(o.a === 'gift' ? (fav ? N.GAIN.giftFav : N.GAIN.gift) : N.GAIN[o.a])];
+    if (d) a.push('조사 ' + sg(d)); else if (calmOf(o)) a.push('이번 주 조사 안 오름');
+    if (o.a === 'gift') a.push('연줄 ' + sg(fav ? N.TIE.fav : N.TIE.plain));
+    return a.join(' · ');
+  }
+  // 이대로 넘기면 다음 주에 문이 닫히나(⑭ 894 「조사가 ○○을 넘는다」)
+  function shutNext(n) {
+    const pw = st(), S = calc(pw.picks), trick = n === 8 && F().seen.indexOf('inq2') < 0 ? N.INQ.trick : 0; let fame = pw.fame;
+    for (const q of pw.picks) { const o = OPT_BY[q.id]; if (o) fame += o.a === 'gift' ? (q.item ? N.GAIN.giftFav : N.GAIN.gift) : N.GAIN[o.a] || 0; }
+    return clQ(S.q - trick) + (S.calm ? 0 : N.INQ.week) > Math.min(N.FAME_MAX, fame);
+  }
 
   /* ---------------------------------------------------------------- 대본 ⑭ 글(장면 하나 = 차례 배열) */
   // ['d', 지문] 글로 · ['s', 화자, 대사(「 / 」 = \n)] · ['n', 글:] · ['l', 살핌 대상, 보이는 것] · ['lo', …] 선택 살핌 · ['a', 그림] 바탕 그림을 바꿈([12-23 Q])
@@ -137012,13 +137188,14 @@ window.P2_ART = {
 
   /* ---------------------------------------------------------------- 씬(그리기 · 누르기) */
   const V = { mode: null, n: 0, hits: [], sheet: null, msg: '', msgT: 0, card: null, place: '', dir: null, look: null, slip: null, wait: null, busy: false, warned: false, done: null,
-    art: null, artPrev: null, artT: 0, near: null };                 // [12-23 Q] 바탕 그림 · 앞 그림(칸마다 바뀌는 동안) · 바뀐 때 · 당겨 보는 자리
+    art: null, artPrev: null, artT: 0, near: null,                   // [12-23 Q] 바탕 그림 · 앞 그림(칸마다 바뀌는 동안) · 바뀐 때 · 당겨 보는 자리
+    foes: null, foesFin: null, ask: false, ban: null, want: null, wi: -1, side: false, warnQ: false, bandT: -1e9 };   // [12-23 W2] 약점판 · 그것이 닫힐 때 · 돈 쓰기 상자 · 조각 띠 · 이번 행동이 줄 약점 · 그 살핌의 차례 · 옆방을 보았나 · 조사 알림을 냈나
   PW.V = V;                                                          // [12-23 Q] 검사용(지금 무엇이 떠 있나)
   const SC = { name: 'p2_paris', opaque: true, blocking: true };
   // [12-23 Q] 고해상 글(HT)로 그리는 동안은 그 글꼴의 실제 폭으로 잰다 — 도트 글꼴 폭(한 글자 12칸)으로 재서 가운데 글이 왼쪽으로 밀리고 들어갈 글이 「…」로 잘렸다(「초대 · 당글라르…」)
   const TWC = new Map(); let twx = null;
   const tw = (s, f) => {
-    s = String(s); if (!HT.on) return MC.text.width(s, f);
+    s = String(s); if (!HT.on) return MC.text.width(s, DOTF[f] || f);
     const h = HF[f || 'body'] || HF.body, font = h.wt + ' ' + (h.px * 8) + 'px ' + ((P2.ui && P2.ui.PF) || 'sans-serif'), k = h.wt + '/' + h.px + '/' + s; let w = TWC.get(k); if (w != null) return w;
     twx = twx || document.createElement('canvas').getContext('2d'); twx.font = font; w = Math.ceil(twx.measureText(s).width / 8);
     try { if (!document.fonts || document.fonts.check(font, s)) { if (TWC.size > 600) TWC.clear(); TWC.set(k, w); } } catch (_) {}
@@ -137027,8 +137204,8 @@ window.P2_ART = {
   // [12-21 아] 화면 글은 장부 화면과 같은 프리텐다드 고해상 글(P2.ui U.PF) — 판에는 그리지 않고 자리만 모았다가 present 뒤 화면 캔버스에 기기 해상도로 얹는다.
   //   위에 다른 화면(대사 창 등)이 올라와 있으면 예전처럼 도트 글(그 화면이 위를 덮도록). 대사 창 · 검은 카드(곳 카드 · 주 카드)는 도트 그대로.
   //   글보다 나중에 칠한 불투명 네모는 그 밑 글을 지우고(box), 반투명 막은 흐리게 한다(veil) — 장부 U.cover와 같은 생각
-  const HT = { on: false, L: [], id: -1 }, HF = { body: { px: 12, base: 11, wt: 400 }, small: { px: 10, base: 9, wt: 400 }, bold: { px: 12, base: 11, wt: 700 } };
-  const txDot = (s, x, y, o) => MC.text.draw(String(s), x, y, o || {});
+  const HT = { on: false, L: [], id: -1 }, HF = { body: { px: 12, base: 11, wt: 400 }, small: { px: 10, base: 9, wt: 400 }, bold: { px: 12, base: 11, wt: 700 }, mid: { px: 11, base: 10, wt: 400 } }, DOTF = { bold: 'body', mid: 'small' };   // [12-23 W2] mid = 수 셋이 드는 줄(도트 글꼴에는 굵은 판 · 가운데 크기가 없다 → DOTF)
+  const txDot = (s, x, y, o) => MC.text.draw(String(s), x, y, o && DOTF[o.font] ? Object.assign({}, o, { font: DOTF[o.font] }) : o || {});
   const tx = (s, x, y, o) => {
     o = o || {}; s = String(s);
     if (!HT.on || !s) return txDot(s, x, y, o);
@@ -137037,15 +137214,20 @@ window.P2_ART = {
     HT.L.push({ s, x: dx, y, w, f, col: o.color || CREAM, a: 1 }); return dx + w;
   };
   const coverT = (x, y, w, h, dim) => { if (!HT.on || !HT.L.length) return; HT.L = HT.L.filter(t => { if (t.x + t.w <= x || t.x >= x + w || t.y + 11 <= y || t.y + 2 >= y + h) return true; /* 조금이라도 겹치면 가린다(알림 띠 뒤로 줄 글이 비쳤다) */ if (dim) { t.a *= 1 - dim; return t.a > 0.02; } return false; }); };
+  // [12-23 W2] 대사 창이 위에 떠 있어도 화면 글은 고해상 그대로 두고, 창이 덮는 세로 칸의 글만 뺀다(전에는 대사가 뜰 때마다 약점판 · 곳 이름이 도트 글꼴로 바뀌었다). null = 다른 화면이 덮음
+  function under() {
+    const k = MC.scene.stack || [], t = k[k.length - 1]; if (t === SC) return { z: null };
+    return t && t.name === 'dialogue' && k[k.length - 2] === SC && D() && D().capZone ? { z: D().capZone() } : null;
+  }
   (function wrapPresent() {
     const g = G(); if (!g || g.__p2pw) return; g.__p2pw = true; const orig = g.present;
     g.present = function () {
       orig.apply(this, arguments);
       try {
-        if (!HT.L.length || HT.id !== g.renderId || !(MC.scene.top && MC.scene.top() === SC)) return;
+        const u = HT.L.length && HT.id === g.renderId ? under() : null; if (!u) return;
         const s = g.sctx, k = g.S || 1, PF = (P2.ui && P2.ui.PF) || 'sans-serif';
         s.save(); s.textBaseline = 'alphabetic'; s.textAlign = 'left';
-        for (const t of HT.L) { s.font = t.f.wt + ' ' + (t.f.px * k) + 'px ' + PF; s.fillStyle = t.col; s.globalAlpha = t.a; s.fillText(t.s, Math.round(t.x * k), Math.round((t.y + t.f.base) * k)); }
+        for (const t of HT.L) { if (u.z && t.y + 13 > u.z.top - 2 && t.y < u.z.bottom + 2) continue; s.font = t.f.wt + ' ' + (t.f.px * k) + 'px ' + PF; s.fillStyle = t.col; s.globalAlpha = t.a; s.fillText(t.s, Math.round(t.x * k), Math.round((t.y + t.f.base) * k)); }
         s.restore();
       } catch (e) { HT.L = []; MC.core.error(e, 'p2.paris.hi'); }
     };
@@ -137073,19 +137255,37 @@ window.P2_ART = {
   function show() { if (MC.scene.stack.indexOf(SC) < 0) { try { MC.fx.fade(0, 0); } catch (_) {} MC.scene.push(SC); } }
   function hide() { try { MC.scene.remove(SC); } catch (_) {} }
   let rErr = 0;
-  SC.render = function () { const g = G(); HT.L = []; HT.id = g.renderId; HT.on = !!(MC.scene.top && MC.scene.top() === SC && P2.ui && P2.ui.PF && !(V.mode !== 'pick' && V.card)); try { if (V.mode === 'pick') renderPick(g, g.W, g.H); else renderPlay(g, g.W, g.H); } catch (e) { if (rErr++ < 3) MC.core.error(e, 'p2.paris.render'); } };
+  SC.render = function () { const g = G(); HT.L = []; HT.id = g.renderId; HT.on = !!(under() && P2.ui && P2.ui.PF && !(V.mode !== 'pick' && V.card)); try { if (V.foes) renderFoes(g, g.W, g.H); else if (V.mode === 'pick') renderPick(g, g.W, g.H); else renderPlay(g, g.W, g.H); } catch (e) { if (rErr++ < 3) MC.core.error(e, 'p2.paris.render'); } };
   SC.onInput = function (ev) { if (ev.type === 'tap' && ev.x != null) tap(ev.x, ev.y); return true; };
-  SC.onBack = () => true;
+  SC.onBack = () => { if (!V.busy && V.mode === 'pick') { if (V.ask) V.ask = false; else if (V.foes) closeFoes(); else V.sheet = null; } return true; };   // [12-23 W2] 뒤로 = 떠 있는 종이 · 약점판을 닫음
+
+  // [12-23 W2] 칸 하나(약점 하나 또는 조각 하나): 빈 칸 · 반(조각 하나) · 참(증거 카드). hl = 방금 찬 칸(깜빡임)
+  const RED = '#e08a78', BRASS = '#a8843a', MARK2 = '#6f5722';
+  function cell(x, y, s, v, hl) {
+    const g = G(), on = hl && Math.floor(MC.time.real / 260) % 2 === 0;
+    g.rect(x, y, s, s, on ? '#fff3c4' : '#5a5c68'); g.rect(x + 1, y + 1, s - 2, s - 2, '#16171d');
+    if (v >= 2) g.rect(x + 2, y + 2, s - 4, s - 4, on ? '#fff3c4' : GOLD); else if (v === 1) { const h = Math.max(2, (s - 4) >> 1); g.rect(x + 2, y + s - 2 - h, s - 4, h, on ? '#fff3c4' : BRASS); }
+  }
+  const mark = (x, y, m) => { const g = G(); g.rect(x, y, 7, 7, '#15161c'); g.rect(x + 1, y + 1, 5, 5, m === 2 ? GOLD : MARK2); };   // 아직 얻을 조각이 있는 곳(어두우면 지금은 문이 닫힘)
 
   // 「이번 주」 — 판 180×330(360×660) 기준. 누르는 자리는 모두 판 22 이상(화면 44 px 이상)
   function renderPick(g, W, H) {
     const pw = st(), n = V.n, cx = W >> 1, safeB = (g.safe && g.safe.bottom) || 0, WK = (FL.a5 && FL.a5.WEEKS && FL.a5.WEEKS[n]) || null;
     V.hits = [];
     g.clear(DARK);
-    tx('1838년 ' + (WK ? WK[0] : ''), cx, 6, { align: 'center', color: CREAM });
-    const star = N.SHOW_STAR && n <= N.STAR_LAST && pw.star.length ? ' · ★ ' + pw.star.length : '';   // ★은 주 줄에(돈 줄은 150,000이면 폭이 꽉 참 — 12-21 마 화면에서 잘림 확인)
-    tx('파리 · ' + n + '/10주' + star, cx, 22, { align: 'center', color: DIM });
-    tx(fit('쓸 돈 ' + num(left()) + ' · 명성 ' + pw.fame, W - 12), cx, 38, { align: 'center', color: GOLD });
+    const S0 = calc(), S1 = pw.picks.length ? calc(pw.picks) : S0;     // [12-23 W2] 지금까지 · 고른 것까지
+    tx('1838년 ' + (WK ? WK[0] : '') + ' · ' + n + '/10주', cx, 5, { align: 'center', color: CREAM });
+    // [12-23 W2] 목표 한 줄(칸 하나 = 약점 하나, 원수마다 셋) + 쓸 돈 · 명성 · 조사 — 두 줄이 한 단추(누르면 약점판)
+    box(8, 19, W - 16, 35, '#191a21', MC.time.real - V.bandT < 2700 && Math.floor(MC.time.real / 300) % 2 === 0 ? GOLD : '#5a5c68');   // 약점판을 닫은 뒤 잠깐 깜빡임 — 어디서 다시 여는지
+    {
+      const aw = tw('약점'), nw = tw(S0.cards + '/9', 'bold'), x0 = Math.round(cx - (aw + 5 + 96 + 4 + nw + 9) / 2); let x = x0;
+      tx('약점', x, 22, { color: GOLD }); x += aw + 5;
+      WKS.forEach((w, i) => { cell(x, 24, 9, S0.f[w.k]); x += 10 + (i % 3 === 2 ? 3 : 0); });
+      tx(S0.cards + '/9', x + 1, 22, { color: GOLD, font: 'bold' }); triR(x + nw + 6, 24, '#8a8478');
+      const q = S0.q, b = '조사 ' + q; let a = '쓸 돈 ' + num(left()) + ' · 명성 ' + pw.fame + ' · '; if (tw(a, 'mid') + tw(b, 'mid') > W - 18) a = a.slice(2);   // 가장 긴 판(150,000 · 100 · 100)은 「돈」으로
+      x = Math.round(cx - (tw(a, 'mid') + tw(b, 'mid')) / 2); tx(a, x, 38, { color: GOLD, font: 'mid' }); tx(b, x + tw(a, 'mid'), 38, { color: q > pw.fame ? RED : q + N.INQ.foe > pw.fame ? '#e8b060' : GOLD, font: 'mid' });
+      hit(8, 19, W - 16, 35, openFoes);
+    }
     // 행동 칸 둘
     for (let i = 0; i < N.ACTS; i++) {
       const sy = 56 + i * 24, pk = pw.picks[i], o = pk ? OPT_BY[pk.id] : null;
@@ -137100,26 +137300,31 @@ window.P2_ART = {
       const py = y0 + i * (rh + 1), L = placeLock(p, n, pw), picked = pw.picks.some(q => OPT_BY[q.id] && OPT_BY[q.id].p === p.k);
       box(8, py, W - 16, rh, '#23252e', picked ? GOLD : L ? '#2d2f38' : '#5a5c68');
       tx(p.name, 16, py + ((rh - 12) >> 1), { color: L ? '#6a6860' : picked ? GOLD : CREAM });
-      if (L && L.why === 'fame') tx('명성 ' + L.gate, W - 14, py + ((rh - 10) >> 1), { align: 'right', color: '#8a8478', font: 'small' });   // [12-21 아] 명성이 모자라 잠긴 곳 — 필요한 값
+      // [12-21 아] 명성이 모자라 잠긴 곳 — 필요한 값 · [12-23 W2] 조사 때문이면 붉게 · 아직 얻을 조각이 있으면 금빛 네모 · 오퇴유는 만찬까지 남은 주(⑨ 378 — 만찬 준비가 열리는 3주부터)
+      let rx = W - 14; const rt = (t, col) => { tx(t, rx, py + ((rh - 10) >> 1), { align: 'right', color: col, font: 'small' }); rx -= tw(t, 'small') + 5; };
+      if (L && L.why === 'fame') rt('명성 ' + L.gate, L.inq ? RED : '#8a8478');
+      else if (p.k === 'auteuil' && n >= 3 && n <= 9) rt((N.SHOW_STAR && pw.star.length && n <= N.STAR_LAST ? '★ ' + pw.star.length + ' · ' : '') + (n === 9 ? '이번 주 만찬' : '만찬까지 ' + (9 - n) + '주'), '#aea893');
+      const mk = L && L.why === 'week' ? 0 : markOf(p, S1, n, L); if (mk) mark(rx - 7, py + ((rh - 7) >> 1), mk);
       hit(8, py, W - 16, rh, () => placeTap(p));
     });
     // 주 넘기기
     box(8, by, W - 16, 24, '#3a2f18', GOLD);
     const lw = tw('주 넘기기'); tx('주 넘기기', cx - 4, by + 6, { align: 'center', color: GOLD }); triR(cx - 4 + (lw >> 1) + 6, by + 8, GOLD);
     hit(8, by, W - 16, 24, nextWeek);
-    if (V.sheet) renderSheet(g, W, H, safeB);
-    if (V.msg && MC.time.real - V.msgT < 2400) { const w = Math.min(W - 12, tw(V.msg) + 20), x = (W - w) >> 1, y = Math.round(H * 0.44); box(x, y, w, 22, 'rgba(14,15,20,0.94)', GOLD); tx(fit(V.msg, w - 10), W >> 1, y + 5, { align: 'center', color: GOLD }); }
+    if (V.sheet) renderSheet(g, W, H, safeB, S1);
+    drawMsg(W, H);
   }
   // 반쪽 종이(장부 결 — 종이 · 먹 글). 바깥을 누르면 닫힘
-  function renderSheet(g, W, H, safeB) {
+  // [12-23 W2] 줄마다 둘째 줄(작게 — 그 행동이 바꾸는 수)과 금빛 네모(조각)
+  function renderSheet(g, W, H, safeB, S1) {
     const pw = st(), n = V.n, cx = W >> 1, S0 = V.sheet;
     g.rect(0, 0, W, H, 'rgba(0,0,0,0.55)'); coverT(0, 0, W, H, 0.55);
     V.hits = [];
     hit(0, 0, W, H, () => { V.sheet = null; });
     let title, rows;
-    if (S0.gift) { title = S0.gift.label; rows = FAV[S0.gift.t].map(([it, lb]) => ({ label: lb, on: pw.picks.some(q => q.id === S0.gift.id && q.item === it), dim: false, cost: costOf(S0.gift, it), fn: () => choose(S0.gift, it) })); }   /* [12-23 M] 값 */
-    else { const p = S0.p; title = p.name; rows = optsOf(p, n).map(o => ({ label: o.label, on: pw.picks.some(q => q.id === o.id), dim: !!(o.gate && pw.fame < N.GATE[o.gate]), need: o.gate ? N.GATE[o.gate] : 0, cost: o.a === 'gift' && FAV[o.t] && KNOW[o.t](pw) ? 0 : costOf(o), fn: () => optTap(o) })); }   /* [12-23 M] 값 — 물건을 또 고르는 선물은 그 종이에서 */
-    const rh = 24, sh = 30 + (rows.length + 1) * (rh + 2) + 6, sy = Math.max(4, H - safeB - 8 - sh);
+    if (S0.gift) { title = S0.gift.label; rows = FAV[S0.gift.t].map(([it, lb]) => ({ label: lb, on: pw.picks.some(q => q.id === S0.gift.id && q.item === it), dim: false, cost: costOf(S0.gift, it), eff: effOf(S0.gift, it, S1, n), fn: () => choose(S0.gift, it) })); }   /* [12-23 M] 값 */
+    else { const p = S0.p; title = p.name; rows = optsOf(p, n).map(o => { const on = pw.picks.some(q => q.id === o.id), need = gateOf(o), S = on ? calc(pw.picks.filter(q => q.id !== o.id)) : S1, dim = pw.fame < need; return { label: o.label, on, dim, need, inq: !!o.gate && need > N.GATE[o.gate], cost: o.a === 'gift' && FAV[o.t] && KNOW[o.t](pw) ? 0 : costOf(o), eff: effOf(o, null, S, n), mk: pieceOf(o, S, n) ? (dim ? 1 : 2) : 0, fn: () => optTap(o) }; }); }   /* [12-23 M] 값 — 물건을 또 고르는 선물은 그 종이에서 */
+    const rh = 32, sh = 28 + rows.length * (rh + 2) + 26 + 4, sy = Math.max(4, H - safeB - 8 - sh);
     box(6, sy, W - 12, sh, PAPER, INK);
     hit(6, sy, W - 12, sh, () => {});                                  // 종이 위 빈 곳은 아무것도 하지 않음
     tx(fit(title, W - 24), cx, sy + 9, { align: 'center', color: INK });
@@ -137127,13 +137332,65 @@ window.P2_ART = {
     for (const r of rows) {
       box(12, ry, W - 24, rh, r.on ? '#efe0b0' : PAPER2, r.on ? '#8a6414' : PAPERD, r.on ? 2 : 1);
       const nd = r.dim && r.need ? '명성 ' + r.need : r.cost ? '−' + num(r.cost) : '';                     // [12-21 아] 명성이 모자란 줄은 오른쪽에 필요한 값(작게)
-      tx(fit(r.label, W - 40 - (nd ? tw(nd, 'small') + 6 : 0)), 20, ry + 6, { color: r.on ? '#8a6414' : r.dim ? INK2 : INK });
-      if (nd) tx(nd, W - 18, ry + 7, { align: 'right', color: INK2, font: 'small' });
+      if (r.mk) mark(17, ry + 7, r.mk);
+      tx(fit(r.label, W - 46 - (nd ? tw(nd, 'small') + 4 : 0)), 28, ry + 3, { color: r.on ? '#8a6414' : r.dim ? INK2 : INK });
+      if (nd) tx(nd, W - 18, ry + 4, { align: 'right', color: r.dim && r.inq ? '#a03828' : INK2, font: 'small' });
+      if (r.eff) tx(fit(r.eff, W - 48, 'small'), 28, ry + 18, { color: INK2, font: 'small' });
       hit(12, ry, W - 24, rh, r.fn);
       ry += rh + 2;
     }
-    box(12, ry, W - 24, rh, PAPER2, PAPERD); tx('닫기', cx, ry + 6, { align: 'center', color: INK2 });
-    hit(12, ry, W - 24, rh, () => { V.sheet = null; });
+    box(12, ry, W - 24, 24, PAPER2, PAPERD); tx('닫기', cx, ry + 6, { align: 'center', color: INK2 });
+    hit(12, ry, W - 24, 24, () => { V.sheet = null; });
+  }
+  /* ---------------------------------------------------------------- [12-23 W2] 약점판(06 UIX-PR-03) */
+  // V.foes = {} 「이번 주」에서 연 판(돈 쓰기 · 닫기) · { hl: 약점, w: 주 } 장면이 조각을 준 뒤 한 번 열리는 판(그 칸이 깜빡임 — 누르면 닫힘)
+  const openFoes = () => { V.foes = {}; V.sheet = null; V.ask = false; V.msg = ''; };
+  function closeFoes() { V.foes = null; V.ask = false; V.bandT = MC.time.real; const f = V.foesFin; V.foesFin = null; if (f) f(); }
+  function renderFoes(g, W, H) {
+    const pw = st(), n = V.n, cx = W >> 1, S = calc(), P = V.foes, hl = P.hl, safeB = (g.safe && g.safe.bottom) || 0, safeT = (g.safe && g.safe.top) || 0, y0 = 22 + safeT, yb = H - safeB - 52, bh = Math.min(92, Math.floor((yb - y0) / 3));
+    V.hits = []; g.clear(DARK);
+    const U = under(), uz = U && U.z; tx('약점 ' + S.cards + '/9', cx, 5 + safeT, { align: 'center', color: GOLD, font: 'bold' });
+    FOES.forEach((f, i) => {
+      const by = y0 + i * bh; box(6, by, W - 12, bh - 3, '#1d1f27', '#3b3d48');
+      if (g.ptc32) g.ptc32(f.pt, 11, by + 4, { cols: ['#2f323e', '#262934', '#1d1f27'], sc: SC });   // 받은 얼굴(없는 판이면 비워 둠)
+      tx(f.name, 49, by + 5, { color: CREAM, font: 'bold' }); tx(f.s, 49, by + 21, { color: DIM, font: 'small' });
+      const rh = Math.min(16, Math.floor((bh - 3 - 40) / 3));
+      WKS.filter(w => w.foe === i).forEach((w, k) => {
+        const v = S.f[w.k], ry = by + 39 + k * rh, on = hl === w.k, a = atOf(w.k, S, n); if (uz && ry + 13 > uz.top - 2 && ry < uz.bottom + 2) return;   // 첫 안내의 대사 창에 가리는 줄은 칸도 그리지 않는다(칸만 남아 보였다)
+        if (on && Math.floor(MC.time.real / 260) % 2 === 0) g.rect(9, ry - 1, W - 18, rh, 'rgba(227,195,106,0.16)');
+        cell(12, ry + 1, 9, v >= 1 ? 2 : 0, on && v === 1); cell(22, ry + 1, 9, v >= 2 ? 2 : 0, on && v >= 2);
+        tx(v ? w.name : '아직 모른다', 36, ry, { color: v >= N.NEED ? GOLD : v ? CREAM : '#8a887e', font: 'small' });
+        if (a) tx(a, W - 11, ry, { align: 'right', color: DIM, font: 'small' });
+      });
+    });
+    if (hl) {                                                        // 장면이 준 조각: 아래 두세 줄 · 아무 데나 누르면 닫힘
+      const w = WKS.find(x => x.k === hl), L = ['약점 조각 「' + w.name + '」']; if (S.f[hl] === N.NEED) L.push('증거 카드가 되었다 · ' + S.cards + '/9'); if (P.w === 8) L.push('조사 ' + S.q);
+      const f = L.length > 2 ? 14 : 17; L.forEach((s, i) => tx(fit(s, W - 12), cx, yb + 5 + i * f, { align: 'center', color: s[0] === '조' ? CREAM : GOLD })); if (Math.floor(MC.time.real / 500) % 2 === 0) triR(W - 14, H - safeB - 14, '#f6e2a8'); return;
+    }
+    const cost = brNext(n), can = left() >= cost && S.q > 0;
+    box(W - 87, yb, 80, 23, can ? '#3a2f18' : '#191a21', can ? GOLD : '#3b3d48'); tx('돈 쓰기 −' + num(cost), W - 47, yb + 7, { align: 'center', color: can ? GOLD : '#7a786f', font: 'small' });
+    tx('빌포르의 조사', 9, yb + 6, { color: DIM, font: 'small' }); tx(String(S.q), 12 + tw('빌포르의 조사', 'small'), yb + 4, { color: S.q > pw.fame ? RED : CREAM, font: 'bold' });
+    hit(W - 87, yb, 80, 23, () => { if (S.q <= 0) return; if (left() < cost) return msg('이번 주 쓸 돈이 모자란다'); V.ask = true; });
+    box(6, H - safeB - 27, W - 12, 23, '#191a21', '#5a5c68'); tx('닫기', cx, H - safeB - 22, { align: 'center', color: CREAM }); hit(6, H - safeB - 27, W - 12, 23, closeFoes);
+    if (V.ask) {                                                     // 확인 상자(대본 ⑭ 921 그대로)
+      const w = 156, h = 92, x = (W - w) >> 1, y = Math.round(H * 0.36), bw = 66;
+      g.rect(0, 0, W, H, 'rgba(0,0,0,0.55)'); coverT(0, 0, W, H, 0.55); V.hits = []; hit(0, 0, W, H, () => { V.ask = false; });
+      box(x, y, w, h, PAPER, INK); hit(x, y, w, h, () => {});
+      tx('검찰청에 돈을 쓴다', cx, y + 8, { align: 'center', color: INK, font: 'bold' }); tx('쓸 돈 −' + num(cost), cx, y + 27, { align: 'center', color: INK }); tx('조사 −' + N.BRIBE.d + ' → ' + clQ(S.q - N.BRIBE.d), cx, y + 43, { align: 'center', color: INK });
+      box(x + 8, y + h - 30, bw, 24, PAPER2, PAPERD); tx('취소', x + 8 + (bw >> 1), y + h - 24, { align: 'center', color: INK2 }); hit(x + 8, y + h - 30, bw, 24, () => { V.ask = false; });
+      box(x + w - 8 - bw, y + h - 30, bw, 24, '#3a2f18', GOLD); tx('돈 쓰기', x + w - 8 - (bw >> 1), y + h - 24, { align: 'center', color: GOLD }); hit(x + w - 8 - bw, y + h - 30, bw, 24, () => { V.ask = false; bribe(); });
+    }
+    drawMsg(W, H);
+  }
+  function drawMsg(W, H) { if (V.msg && MC.time.real - V.msgT < 2400) { const w = Math.min(W - 12, tw(V.msg) + 20), x = (W - w) >> 1, y = Math.round(H * 0.44); box(x, y, w, 22, 'rgba(14,15,20,0.94)', GOLD); tx(fit(V.msg, w - 10), W >> 1, y + 5, { align: 'center', color: GOLD }); } }
+  function bribe() {                                                 // 검찰청에 돈을 쓴다(04 ECO-A4-01 「조사 뇌물」) — 곧바로 빠지고 되돌릴 수 없다
+    const pw = st(), n = pw.w; if (left() < brNext(n)) return msg('이번 주 쓸 돈이 모자란다');
+    pw.br = pw.br && typeof pw.br === 'object' ? pw.br : {}; pw.br[n] = brN(n) + 1; V.warnQ = false; save(); snd('coin_plink', 0.4);
+  }
+  // 살핌이 조각이 되는 순간: 그림 위쪽의 작은 띠(3.2초)
+  function drawBan(W, safeT) {
+    const B = V.ban; if (!B || MC.time.real - B.t0 > 3200 || MC.time.real < B.t0) return;
+    const w = Math.max(tw('약점 조각', 'small'), tw(B.s)) + 30, x = (W - w) >> 1, y = 25 + safeT; box(x, y, w, 32, 'rgba(14,15,20,0.94)', GOLD); cell(x + 7, y + 11, 10, B.v, true); tx('약점 조각', x + 22, y + 4, { color: DIM, font: 'small' }); tx(B.s, x + 22, y + 15, { color: GOLD });
   }
   /* ---------------------------------------------------------------- [12-23 Q] 곳 그림 바탕 */
   // cut = 새 곳으로(검정에서 0.4초에 떠오름), 아니면 앞 그림에서 칸마다 바뀜(같은 집의 다른 방)
@@ -137169,6 +137426,7 @@ window.P2_ART = {
     const cx = W >> 1, now = MC.time.real, safeB = (g.safe && g.safe.bottom) || 0, safeT = (g.safe && g.safe.top) || 0;
     if (V.card) { const L = V.card, y = plate(g, W, H, safeB, L.length * 20 + 14); L.forEach((s, i) => tx(s, cx, y + 10 + i * 20, { align: 'center', color: i ? '#b8b0a0' : '#f0ece0' })); return; }
     if (V.place) { const w = tw(V.place, 'small') + 16; g.rect(cx - (w >> 1), 5 + safeT, w, 16, 'rgba(5,6,12,0.62)'); tx(V.place, cx, 8 + safeT, { align: 'center', color: '#e0d8c4', font: 'small' }); }
+    drawBan(W, safeT);
     if (V.dir) { const L = wrap(V.dir, W - 30), y = plate(g, W, H, safeB, L.length * 16 + 16); L.forEach((l, i) => tx(l, 14, y + 9 + i * 16, { color: '#e8e0cc' })); if (V.wait && now - V.wait.t0 > 700 && ST.art.nextMark) ST.art.nextMark(); }
     if (V.look) {
       const L = V.look, on = Math.floor(now / 450) % 2 === 0, t = wrap(L.cap, W - 24).slice(0, 2), w = Math.min(W - 8, Math.max.apply(null, t.map(l => tw(l))) + 24), h = 10 + t.length * 14, x = (W - w) >> 1, y = H - safeB - 40 - h, sp = L.spot, cl = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -137183,7 +137441,7 @@ window.P2_ART = {
   function drawSlip(g, W, H, now) {
     const L = V.slip, w = W - 16, h = 14 + L.length * 16 + 8, x = 8, y = Math.round(H * 0.36);
     box(x, y, w, h, PAPER, INK);
-    L.forEach((s, i) => tx(fit(s, w - 12), W >> 1, y + 10 + i * 16, { align: 'center', color: INK }));
+    L.forEach((s, i) => { const k = /^(약점 조각|증거 카드)/.test(s), f = k && tw(s, 'bold') <= w - 12 ? 'bold' : tw(s) > w - 12 ? 'small' : 'body'; tx(fit(s, w - 12, f), W >> 1, y + 10 + i * 16, { align: 'center', color: k ? '#7a5210' : INK, font: f }); });   // [12-23 W2] 조각 줄은 굵게(긴 이름은 작게)
     if (Math.floor(now / 500) % 2 === 0) triR(x + w - 12, y + h - 12, INK2);
   }
   // 그림이 없는 판(?cutart=0 · 아직 불러오는 중): 예전 행동 화면 — 검은 바탕 · 곳 카드 · 지문 글 · 살핌 단추 · 알림 종이
@@ -137192,6 +137450,7 @@ window.P2_ART = {
     g.clear('#000000');
     if (V.card) { const L = V.card, n = L.length, y0 = Math.round(H * 0.42) - (n - 1) * 10; L.forEach((s, i) => tx(s, cx, y0 + i * 20, { align: 'center', color: i === n - 1 ? '#f0ece0' : '#b8b0a0' })); return; }
     if (V.place) tx(V.place, cx, 8, { align: 'center', color: '#8a8478', font: 'small' });
+    if (!V.dir) drawBan(W, 0);
     if (V.dir) wrap(V.dir, W - 24).forEach((l, i) => tx(l, 12, 30 + i * 16, { color: '#c8c0b0' }));
     if (V.look) {
       const L = V.look, w = Math.min(W - 16, tw(L.t) + 28), h = 26, x = (W - w) >> 1, y = Math.round(H * 0.46), on = Math.floor(now / 450) % 2 === 0;
@@ -137235,7 +137494,7 @@ window.P2_ART = {
   }
   function optTap(o) {
     const pw = st();
-    if (o.gate && pw.fame < N.GATE[o.gate]) return refuse(o.a === 'invite' ? REFUSE.invite : REFUSE[o.gate], N.GATE[o.gate]);
+    if (o.gate && pw.fame < gateOf(o)) return refuse(o.a === 'invite' ? REFUSE.invite : REFUSE[o.gate], gateOf(o));
     const at = pw.picks.findIndex(q => q.id === o.id);
     if (at >= 0) { pw.picks.splice(at, 1); save(); V.sheet = null; V.warned = false; return; }   // 고른 것을 다시 누르면 뺀다
     if (o.a === 'gift' && FAV[o.t] && KNOW[o.t](pw)) { V.sheet = { gift: o }; return; }
@@ -137248,11 +137507,11 @@ window.P2_ART = {
     const rest = pw.picks.filter(q => q.id !== o.id && !(o.a === 'invite' && q.id.indexOf('i:') === 0));
     if (rest.length >= N.ACTS) return msg('이번 주 행동은 둘이다');
     let c = 0; for (const q of rest) { const oo = OPT_BY[q.id]; if (oo) c += costOf(oo, q.item); }
-    if (budget() - pw.spent - c - costOf(o, item) < 0) return msg('이번 주 쓸 돈이 모자란다');
+    if (budget() - pw.spent - c - costOf(o, item) - brPaid(pw.w) < 0) return msg('이번 주 쓸 돈이 모자란다');
     rest.push({ id: o.id, item: item || null });
-    pw.picks = rest; save(); V.sheet = null; V.warned = false;
+    pw.picks = rest; save(); V.sheet = null; V.warned = false; V.warnQ = false;
   }
-  function unpick(i) { const pw = st(); pw.picks.splice(i, 1); save(); V.warned = false; }
+  function unpick(i) { const pw = st(); pw.picks.splice(i, 1); save(); V.warned = false; V.warnQ = false; }
   async function refuse(R, gate) {
     if (V.busy) return; V.busy = true;
     try { await say(R.who, R.t); await closeDlg(); } finally { V.busy = false; }
@@ -137261,8 +137520,9 @@ window.P2_ART = {
   function nextWeek() {
     const pw = st();
     if (pw.picks.length < N.ACTS && !V.warned) { V.warned = true; return msg(pw.picks.length === 0 ? '행동 1이 비었다' : '행동 2가 비었다'); }   // ⑭ 넘기기 전 요약 「행동 2가 비었다」 — 한 번 알리고, 다시 누르면 넘김
+    if (V.n < 10 && !V.warnQ && calc().q <= pw.fame && shutNext(V.n)) { V.warnQ = true; return msg('조사가 명성을 넘는다'); }   // [12-23 W2] 이대로면 다음 주에 은행 · 빌포르가 닫힌다(⑭ 894) — 한 번 알리고, 다시 누르면 넘김
     pw.ph = 'go'; save();
-    V.mode = null; V.sheet = null;
+    V.mode = null; V.sheet = null; V.foes = null; V.ask = false;
     const d = V.done; V.done = null; if (d) d();
   }
   function autoPick(n) {                                             // 빠른 넘김: 앞에서부터 고를 수 있는 둘
@@ -137272,7 +137532,7 @@ window.P2_ART = {
       if (placeLock(p, n, pw)) continue;
       for (const o of optsOf(p, n)) {
         if (pw.picks.length >= N.ACTS) break;
-        if ((o.gate && pw.fame < N.GATE[o.gate]) || pw.picks.some(q => q.id === o.id) || (o.a === 'invite' && pw.picks.some(q => q.id.indexOf('i:') === 0))) continue;
+        if ((o.gate && pw.fame < gateOf(o)) || pw.picks.some(q => q.id === o.id) || (o.a === 'invite' && pw.picks.some(q => q.id.indexOf('i:') === 0))) continue;
         const item = o.a === 'gift' && FAV[o.t] && KNOW[o.t](pw) ? FAV[o.t][0][0] : null;
         if (costOf(o, item) > left()) continue;
         pw.picks.push({ id: o.id, item });
@@ -137282,23 +137542,44 @@ window.P2_ART = {
   }
   async function pick(n) {
     if (FL.fast) return autoPick(n);
-    V.n = n; V.sheet = null; V.warned = false; V.msg = ''; V.card = V.dir = V.look = V.slip = null;
-    await new Promise(res => { V.done = res; V.mode = 'pick'; show(); });
+    V.n = n; V.sheet = null; V.warned = false; V.warnQ = false; V.msg = ''; V.card = V.dir = V.look = V.slip = null; V.foes = V.ban = null; V.ask = false;
+    await new Promise(res => { V.done = res; V.mode = 'pick'; show(); if (!st().gd) guide(); });
     hide();
+  }
+  // [12-23 W2] 첫 안내(대본 ⑭ 712 · 718의 글 그대로 — 한 번만): 약점판이 먼저 열려 무엇을 위해 고르는지 보이고, 닫으면 어떻게 고르는지
+  async function guide() {
+    try {
+      V.busy = true; V.foes = {}; await MC.core.waitReal(500);
+      await say('think', '세 사람의 약점.\n조각 둘이면 한 장이 된다.'); await closeDlg(); V.busy = false;
+      await new Promise(res => { V.foesFin = res; });
+      if (V.mode !== 'pick') return;
+      V.busy = true; await say('ber', '한 주에 두 곳이십니다,\n각하. 곳을 누르십시오.'); await closeDlg();
+      st().gd = 1; save();
+    } catch (e) { MC.core.error(e, 'p2.paris.guide'); } finally { V.busy = false; }
+  }
+  // [12-23 W2] 그 주의 장면이 조각을 주었으면 약점판이 한 번 열려 그 칸이 찬다(누르면 닫힘). 이미 다 찬 약점이면 열지 않는다
+  async function tellScene(n) {
+    const pw = st(), s = SCN_PA[n]; if (!s || FL.fast || pw.told === n || pw.ph === 'done' || F().seen.indexOf(s[0]) < 0) return;
+    const had = Object.keys(SCN_A2).filter(id => SCN_A2[id] === s[1] && F().seen.indexOf(id) >= 0).length + [2, 4, 6, 8].filter(m => m < n && SCN_PA[m][1] === s[1] && F().seen.indexOf(SCN_PA[m][0]) >= 0).length;   // 이 장면 앞에 쥔 조각
+    pw.told = n; save(); if (had >= N.NEED) return;
+    V.n = n; V.mode = 'foes'; V.card = V.dir = V.look = V.slip = V.ban = null; V.foes = { hl: s[1], w: n }; show(); snd(calc().f[s[1]] === N.NEED ? 'discover' : 'clue', 0.5);
+    await waitTap(0); V.foes = null; V.mode = null;
   }
 
   /* ---------------------------------------------------------------- 행동 하나 */
   async function playSteps(steps) {
-    for (const s of steps) {
+    for (let j = 0; j < steps.length; j++) {
+      const s = steps[j];
       V.near = null;                                                 // [12-23 Q] 당겨 본 그림은 그 결과 글 동안만
       if (s[0] === 'a') { setArt(s[1]); continue; }
       if (s[0] === 'd') { await closeDlg(); V.dir = s[1]; await waitTap(N.DIR_MS); }
       else if (s[0] === 's') { V.dir = null; await say(s[1], s[2]); }          // [12-21 아] 대사 · 살핌이 시작되면 앞의 지문 글을 지운다(겹쳐 남았다)
       else if (s[0] === 'n') { V.dir = null; await say('narr', s[1]); }
-      else if (s[0] === 'l' || s[0] === 'lo') { await closeDlg(); V.dir = null; const ok = await lookAt(s[1], s[0] === 'lo'); if (ok) { const sp = spotOf(s[1]); V.near = sp && sp[2] !== 0 ? sp : null; await say('narr', s[2]); } }
+      else if (s[0] === 'l' || s[0] === 'lo') { await closeDlg(); V.dir = null; const ok = await lookAt(s[1], s[0] === 'lo'); if (ok) { const sp = spotOf(s[1]); if (s[1] === '옆방') V.side = true; if (j === V.wi) piece(V.want);   /* [12-23 W2] 그 살핌이 조각이 된다 */ V.near = sp && sp[2] !== 0 ? sp : null; await say('narr', s[2]); } }
     }
     await closeDlg();
   }
+  function piece(k) { const w = WKS.find(x => x.k === k); if (!w) return; const v = calc().f[k] + 1; V.ban = { t0: MC.time.real + 350, s: w.name, v }; setTimeout(() => snd(v >= N.NEED ? 'discover' : 'clue', 0.5), 350); }   // [12-23 W2] 셈은 행동 끝에(runAction) — 여기서는 보이기만
   function applyEff(o, pk, c, pw, n) {
     let d = 0, tie = 0, star = null; const cost = costOf(o, pk.item);
     if (o.a === 'visit') {
@@ -137308,10 +137589,10 @@ window.P2_ART = {
     else if (o.a === 'gift') { const fav = !!pk.item; d = fav ? N.GAIN.giftFav : N.GAIN.gift; tie = fav ? N.TIE.fav : N.TIE.plain; pw.tie[o.t] = (pw.tie[o.t] || 0) + tie; }
     else if (o.a === 'opera') d = N.GAIN.opera;
     else if (o.a === 'ball') d = N.GAIN.ball;
-    pw.fame += d; pw.spent += cost;
+    pw.fame = Math.min(N.FAME_MAX, pw.fame + d); pw.spent += cost;
     // 【얻음】 줄(⑭ 가-0 · 06 UIX-CP-07 「명성 +2 → 34」 꼴)
     const L = ['명성 +' + d + ' → ' + pw.fame];
-    if (cost) L.push('쓸 돈 −' + num(cost) + ' → ' + num(budget() - pw.spent));
+    if (cost) L.push('쓸 돈 −' + num(cost) + ' → ' + num(budget() - pw.spent - brPaid(pw.w)));
     if (tie) L.push('연줄 +' + tie);
     if (star) L.push('만찬 준비 ★ +1', star);                          // 이름은 따로 한 줄(한 줄에 두면 「자리표 — 부인과 드브레」가 폭 밖 — 12-21 마)
     return L;
@@ -137323,6 +137604,9 @@ window.P2_ART = {
       const first = o.a === 'visit' ? !(pw.vis[o.t] > 0) : o.a === 'invite' ? !(pw.inv[o.t] > 0) : true;
       const fc = F().c || {}, c = { n, first, letter: fc.letter || 'd', fame: pw.fame, grace2: Array.isArray(fc.grace) && fc.grace.indexOf('m2') >= 0 };
       const steps = stepsOf(o, pk, c);
+      // [12-23 W2] 이 행동이 줄 약점과, 장면 속 어느 살핌이 그것인가(여럿이면 뒤엣것 — 모르세르 7주부터는 칼이 아니라 「페르낭의 손」)
+      const c0 = calc(); V.want = low(c0, giveOf(o, c0, n, true)); V.side = false; V.ban = null; V.wi = -1;
+      if (steps && V.want) steps.forEach((s, j) => { if ((s[0] === 'l' || s[0] === 'lo') && (LOOK_OF[s[1]] || []).indexOf(V.want) >= 0) V.wi = j; });
       if (steps && !FL.fast) {
         const cd = cardOf(o);
         V.mode = 'play'; V.dir = null; V.slip = null; V.place = ''; V.card = cd; setArt(artOf(o, steps), true); show();
@@ -137330,8 +137614,9 @@ window.P2_ART = {
         V.card = null; V.place = cd[0];
         await playSteps(steps);
       }
-      const L = applyEff(o, pk, c, pw, n);
-      pw.i++; pw.log.push([n, pk.id, pk.item || '', pw.fame]); if (pw.log.length > 40) pw.log.shift();
+      const L = applyEff(o, pk, c, pw, n), miss = !!(steps && !FL.fast && !V.side && steps.some(s => s[1] === '옆방'));   // [12-23 W2] 옆방을 안 보고 지나갔으면 그 조각은 없다(log 다섯째 칸)
+      pw.i++; pw.log.push(miss ? [n, pk.id, pk.item || '', pw.fame, 1] : [n, pk.id, pk.item || '', pw.fame]); if (pw.log.length > 40) pw.log.shift();
+      L.splice.apply(L, [1, 0].concat(diffLines(c0, calc())));       // 명성 줄 바로 뒤: 조사 · 약점 조각 · 증거 카드
       save();
       if (!FL.fast) { V.mode = 'play'; V.dir = null; V.near = null; if (!steps) { V.place = cardOf(o)[0]; setArt(artOf(o, steps), true); } show(); V.slip = L; await waitTap(0); V.slip = null; }   // [12-23 Q] 장면 없는 행동(6주 오페라)도 그 곳 그림 위에
     } catch (e) {
@@ -137342,11 +137627,13 @@ window.P2_ART = {
   async function play(n) {
     const pw = st();
     try { while (pw.i < pw.picks.length) await runAction(pw.picks[pw.i], n); }
-    finally { V.mode = null; V.card = V.dir = V.look = V.slip = null; V.wait = null; await closeDlg(); hide(); V.art = V.artPrev = V.near = null; }
+    finally { V.mode = null; V.card = V.dir = V.look = V.slip = V.ban = null; V.wait = null; await closeDlg(); hide(); V.art = V.artPrev = V.near = null; }
     pw.ph = 'done'; save();
   }
 
   /* ---------------------------------------------------------------- 흐름표에 붙이기(p2_flow.js runRow의 row.pre · row.post) */
+  // [12-23 T2] 「이번 주」를 고르던 중에 첫 화면으로 나감(p2_flow.js FL.quit): 화면만 걷는다. 고른 것은 F.pw에 이미 적혀 있어 다시 열면 그 화면부터
+  PW.off = () => { V.mode = null; V.sheet = null; V.card = V.dir = V.look = V.slip = null; V.wait = null; V.done = null; V.art = V.artPrev = V.near = null; hide(); };
   async function pre(n) {
     if (!FL.on || !F() || n === 1) return;
     speakers();
@@ -137355,7 +137642,8 @@ window.P2_ART = {
     if (n === 10 && N.W10_FIRST && pw.ph === 'go') await play(n);
   }
   async function post(n) {
-    if (!FL.on || !F() || (n === 10 && N.W10_FIRST)) return;
+    if (!FL.on || !F()) return;
+    if (n === 10 && N.W10_FIRST) { F().out = outOf(); save(); return; }   // [12-23 W2] 빵과 소금이 끝났다 — 3부로 넘길 덩어리
     speakers();
     const pw = ensureWeek(n);
     if (n === 1 && N.NEWS1_W1 && pw.ph === 'pick' && !pw.news1) {
@@ -137363,9 +137651,37 @@ window.P2_ART = {
       if (nc && ST.playCard) { FL.cards = (FL.cards || []).concat([nc.lines]); await ST.playCard(nc.lines, FL.fast, { noList: true, ms: nc.ms, hi: nc.hi }); }
       pw.news1 = true; save();
     }
+    await tellScene(n);                                               // [12-23 W2]
     if (pw.ph === 'pick') await pick(n);
     if (pw.ph === 'go') await play(n);
   }
+  /* ---------------------------------------------------------------- [12-23 W2] 끝으로 잇기 */
+  // 3부로 넘길 한 덩어리(기획안 14절 · 09 TEC-HO-02) — 연습판에서는 저장 안 F.out에만 둔다
+  function outOf() {
+    const c = calc(), f = F(), S = (P2.view && P2.view.S) || {};
+    return { v: 1, at: Date.now(), cards: [0, 1, 2].map(i => heldOf(c, i)), frag: Object.assign({}, c.f), fame: f.pw.fame, inquiry: c.q, credit: S.credit || 0, shaken: f.c && f.c.shaken != null ? f.c.shaken : null, letter: (f.c && f.c.letter) || null, choices: JSON.parse(JSON.stringify(f.c || {})) };
+  }
+  // 마지막 장부(p2v_scenes.js endView2가 부른다): 파리 열 주를 마친 판만
+  PW.ledger = function () {
+    const f = F(); if (!FL.on || !f || !f.pw || (f.done || []).indexOf('pw10') < 0) return null;
+    const c = calc(), S = (P2.view && P2.view.S) || {};
+    return { title: '1838년 7월', rows: [['쥔 약점', c.cards + '/9'], ['당글라르 · 빌포르 · 페르낭', [0, 1, 2].map(i => heldOf(c, i)).join(' · ')], ['명성', String(f.pw.fame)], ['빌포르의 조사', String(c.q)], ['신용', String(S.credit || 0)], ['남은 자금', num(S.cash || 0)]], note: '이 기록은 다음 이야기로 이어진다.' };   // 끝 글 = 대본 ⑩ 끝(kit40 K.endLast)
+  };
+  // 만찬(din1~3)의 덧붙는 장면 = 앞의 여섯 가운데 쥔 것 · 빵과 소금(brs1 · brs2)의 속마음 = 페르낭 카드 수. 장면이 읽는 시험 주소 값(MC.cfg.q)에 넣었다가 장면 뒤 되돌린다(p2_story_play.js apply와 같은 길 · 주소에 값이 있으면 그대로)
+  const ap0 = ST.playApply;
+  if (ap0) ST.playApply = function (id, c) {
+    const undo0 = ap0.apply(this, arguments), q = (MC.cfg && MC.cfg.q) || {}, set = {}, none = k => q[k] == null || q[k] === '', undo = [];
+    try {
+      if (FL.on && F() && F().act >= 2 && F().pw && F().pw.w >= 1) {
+        if (/^din[123]$/.test(id) && none('dn')) { const a = calc(); set.dn = WKS.slice(0, 6).map((w, i) => (a.f[w.k] >= N.NEED ? i + 1 : 0)).filter(Boolean).join(',') || '0'; }
+        if (/^din[123]$/.test(id) && none('dns')) set.dns = st().star.map(s => ({ '공채 시세표': 1, '1815년 판화': 5, '이탈리아 약초 책': 6 })[s]).filter(Boolean).join(',');   // 만찬 준비 ★ — 그 장면에 물건 한 줄(⑩ 693 · 782 · 847)
+        if (/^brs[12]$/.test(id) && none('fc')) set.fc = String(heldOf(calc(), 2));
+      }
+      for (const k of Object.keys(set)) { const had = Object.prototype.hasOwnProperty.call(q, k), v0 = q[k]; q[k] = set[k]; undo.push(() => { if (had) q[k] = v0; else delete q[k]; }); }
+    } catch (e) { MC.core.error(e, 'p2.paris.apply'); }
+    return () => { for (const u of undo) u(); if (typeof undo0 === 'function') undo0(); };
+  };
+  PW.calc = extra => JSON.parse(JSON.stringify(calc(extra))); PW.WKS = WKS;   // 검사 · 셈용
   for (let n = 1; n <= 10; n++) {
     const row = FL.table.find(r => r.k === 'pw' + n); if (!row) continue;
     const c0 = row.card;
@@ -138231,6 +138547,368 @@ window.P2_ART = {
 })(window.MC);
 
 </script>
+<script>/* ==== monte2/src/p2_title.js ==== */
+// p2_title.js (v1 12-23 T2) — 첫 화면(이어서 · 처음부터 · 골라서 하기 · 이야기만 보기 · 설정 · 만든 방법)과 게임 안의 「차림표」(설정 · 첫 화면으로).
+// 여는 곳: p2_main.js — 주소에 full · play · scene · trade가 없으면 P2.front.start(). 게임 안에서는 차림표의 「첫 화면으로」 = P2.front.home().
+// 그리는 법: 판에 그리지 않고 g.present 맨 바깥에서 화면 캔버스에 기기 해상도로 얹는다(좌표는 교역 화면과 같은 두 배 판 px — 논리 화면 180×330이면 360×660).
+//   교역 화면의 글 · 누름 자리(U.vis · U.hits)와 장면 그리기는 읽기만 하므로, 차림표가 닫혀 있으면 그 화면들은 한 점도 달라지지 않는다. ?trade=1 · ?scene=에는 차림표도 없다.
+// 입력: MC.scene.input · back을 맨 바깥에서 감싼다. 첫 화면 · 차림표가 떠 있으면 모두 여기서 먹는다. 누름은 tap이 아니라 누른 자리에서 뗀 것으로 가린다(천천히 눌러도 · 페이지를 연 뒤 첫 누름도 먹게).
+// 저장: 여기서 새로 쓰는 열쇠는 없다 — 본 판 · 골라서 하기 · 앞 판은 p2_flow.js(FL.start의 slot · FL.peek · FL.peekBak), 이야기만은 p2_story_play.js. 설정은 1부 엔진의 것(mc34.settings — 1부와 함께 쓴다).
+// 그림: 새로 그리지 않는다. 바탕은 받은 그림 cut_title(있으면) → cut_p0_isle_evening. 움직임은 그림을 아주 천천히 당겼다 놓는 것 하나.
+// 음악: 첫 화면이 뜰 때 P2.music.go('title')을 부르는 자리만 있다(p2_music.js가 생기면 그때부터 난다).
+(function (MC) { 'use strict';
+  const P2 = MC.p2, ST = P2 && P2.story, FL = P2 && P2.flow, U = P2 && P2.ui; if (!ST || !FL || !U || P2.front) return;
+  const G = () => MC.gfx, V = () => P2.view, C = P2.C, now = () => performance.now(), PL = () => ST.playAll || {};
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), wait = ms => new Promise(r => setTimeout(r, ms));
+  const lessMotion = () => { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (_) { return false; } };
+  const snd = id => { try { MC.sfx.play(id); } catch (_) {} };
+  const T0 = (k, s) => { try { const t = MC.i18n && MC.i18n.tf ? MC.i18n.tf(k) : ''; return t && t !== k ? t : s; } catch (_) { return s; } };   // 1부에 이미 있는 글은 1부 글표에서(같은 말을 쓰게)
+  // on 첫 화면이 떠 있나 · page 'main' 'pick' 'story' 'set' 'made' · ask 되묻는 창 · list 「장면 골라 보기」 목록을 연 채인가(p2_story.js pickView · p2v_scenes.js topBar가 읽는다) · busy 넘어가는 중
+  const TI = P2.front = { on: false, page: 'main', ask: null, list: false, busy: false, scroll: 0, inf: {} };
+  const MN = TI.menu = { on: false, t0: 0 };
+
+  /* ================================================================ 그리는 연장(판 px → 기기 px) */
+  const D = { s: null, S: 2, k: 1, W: 360, H: 660, top: 0, bot: 0 };
+  function size() { const g = G(), sf = g.safe || {}; D.s = g.sctx; D.S = g.S || 1; D.k = D.S / 2; D.W = g.W * 2; D.H = g.H * 2; D.top = (sf.top || 0) * 2; D.bot = (sf.bottom || 0) * 2; }
+  const R = (x, y, w, h, c) => { const k = D.k, X = Math.round(x * k), Y = Math.round(y * k); D.s.fillStyle = c; D.s.fillRect(X, Y, Math.round((x + w) * k) - X, Math.round((y + h) * k) - Y); };
+  function box(x, y, w, h, fill, edge) {
+    const s = D.s, k = D.k, X = Math.round(x * k), Y = Math.round(y * k), W = Math.round((x + w) * k) - X, H = Math.round((y + h) * k) - Y, t = Math.max(1, Math.round(k));
+    if (fill) { s.fillStyle = fill; s.fillRect(X, Y, W, H); }
+    if (edge) { s.fillStyle = edge; s.fillRect(X, Y, W, t); s.fillRect(X, Y + H - t, W, t); s.fillRect(X, Y, t, H); s.fillRect(X + W - t, Y, t, H); }
+  }
+  // 글: 교역 화면과 같은 프리텐다드. f = 크기 이름, yc = 글 가운데 높이
+  const FN = { s: [400, 12], m: [400, 14], b: [700, 14], l: [700, 17], h: [700, 23] }, WM = new Map(); let wcx = null;
+  function tw(t, f) { const q = FN[f || 'm'], key = (f || 'm') + '|' + t; let w = WM.get(key); if (w != null) return w; wcx = wcx || document.createElement('canvas').getContext('2d'); wcx.font = q[0] + ' ' + q[1] * 6 + 'px ' + U.PF; w = wcx.measureText(t).width / 6; if (WM.size > 1500) WM.clear(); WM.set(key, w); return w; }
+  function fit(t, w, f) { t = String(t); if (tw(t, f) <= w) return t; while (t.length > 1 && tw(t + '…', f) > w) t = t.slice(0, -1); return t + '…'; }
+  function wrap(t, w, f) {
+    const out = [];
+    for (const para of String(t).split('\n')) {
+      let cur = '';
+      for (const word of para.split(' ')) {
+        const n = cur ? cur + ' ' + word : word; if (tw(n, f) <= w) { cur = n; continue; }
+        if (cur) out.push(cur); cur = word;
+        while (tw(cur, f) > w && cur.length > 1) { let i = cur.length - 1; while (i > 1 && tw(cur.slice(0, i), f) > w) i--; out.push(cur.slice(0, i)); cur = cur.slice(i); }
+      }
+      out.push(cur);
+    }
+    return out;
+  }
+  function TX(t, x, yc, o) {
+    o = o || {}; const f = o.f || 'm', q = FN[f], s = D.s, k = D.k; t = o.fit ? fit(t, o.fit, f) : String(t); const w = tw(t, f), X = o.al === 'c' ? x - w / 2 : o.al === 'r' ? x - w : x;
+    s.font = q[0] + ' ' + (q[1] * k) + 'px ' + U.PF; s.textBaseline = 'alphabetic'; s.textAlign = 'left'; s.fillStyle = o.col || C.CREAM; s.fillText(t, Math.round(X * k), Math.round((yc + q[1] * 0.36) * k)); return X + w;
+  }
+  const DIM = '#b9b29c', GOLD = C.GOLD;
+
+  /* ---------------------------------------------------------------- 누를 자리(그릴 때마다 새로 모은다) */
+  let HB = [], press = null, lastUp = { id: null, t: -1e9 };
+  const hit = (id, x, y, w, h, fn, o) => { HB.push(Object.assign({ id, x, y, w, h, fn }, o || {})); };
+  const at = (x, y) => { for (let i = HB.length - 1; i >= 0; i--) { const h = HB[i]; if (x >= h.x && x < h.x + h.w && y >= h.y && y < h.y + h.h) return h; } return null; };
+  const held = id => !!(press && press.id === id && press.on);
+  TI.hits = () => HB.map(h => ({ id: h.id, x: h.x, y: h.y, w: h.w, h: h.h }));   // 검사용(판 px)
+  function fire(h) { if (h.snd !== null) { try { MC.input.lock(90); } catch (_) {} snd(h.snd || 'ui_ok'); } try { h.fn(); } catch (e) { MC.core.error(e, 'p2.title.tap'); } }   // 잠금 = 화면이 바뀌는 누름 뒤에 겹쳐 온 누름을 버린다. 설정(snd: null)은 잠그지 않는다 — 잇달아 눌러도 다 먹게
+  function feed(ev) {
+    if (TI.busy) { press = null; return; }
+    if (ev.type === 'wheel' && ev.dy) { TI.scroll = clamp(TI.scroll + ev.dy * 2, 0, TI.scrollMax || 0); return; }
+    if (ev.key) { const h = ev.type === 'tap' && HB.filter(q => q.pri).pop(); if (h) fire(h); return; }   // PC의 Enter · Z = 금테 단추
+    if (ev.x == null) return; const x = ev.x * 2, y = ev.y * 2;
+    if (ev.type === 'down') { const h = at(x, y); press = { pid: ev.id, id: h ? h.id : null, on: !!h, x, y, s0: TI.scroll, drag: false }; if (h && h.slide) h.slide(x); return; }
+    if (ev.type === 'move' && press && press.pid === ev.id) {
+      const h = HB.find(q => q.id === press.id); if (h && h.slide) { h.slide(x); return; }
+      if (TI.on && TI.page === 'made' && !TI.ask && (TI.scrollMax || 0) > 0 && (press.drag || Math.abs(y - press.y) > 10)) { press.drag = true; press.on = false; TI.scroll = clamp(press.s0 - (y - press.y), 0, TI.scrollMax); return; }
+      const q = at(x, y); press.on = !!(q && q.id === press.id); return;
+    }
+    if (ev.type === 'cancel') { press = null; return; }
+    if (ev.type === 'up' && press && press.pid === ev.id) { const p = press; press = null; lastUp = { id: ev.id, t: now() }; if (p.drag) return; const h = at(x, y); if (h && h.id === p.id && h.fn) fire(h); return; }
+    if (ev.type === 'tap' && !(lastUp.id === ev.id && now() - lastUp.t < 400)) { const h = at(x, y); if (h && h.fn) fire(h); }   // 눌렀다 뗀 짝 없이 tap만 온 것(키보드 · 검사 도구)
+  }
+
+  /* ---------------------------------------------------------------- 단추 · 막 */
+  // o: primary 금테 · dark 낮은 단추 · sub 아래 작은 글 · subCol · f 글 크기 · off 흐림
+  function btn(id, x, y, w, h, label, fn, o) {
+    o = o || {}; const pri = !!o.primary && !o.off, on = held(id), cx = x + w / 2;
+    box(x, y, w, h, o.off ? 'rgba(22,23,30,0.8)' : pri ? (on ? '#5c4a22' : 'rgba(58,47,24,0.96)') : on ? '#444857' : o.dark ? 'rgba(17,18,25,0.84)' : 'rgba(34,36,46,0.93)', o.off ? '#2d2f38' : pri ? GOLD : o.dark ? '#4a4c58' : '#686a78');
+    const col = o.off ? '#6a6c78' : pri ? '#f3d98a' : C.CREAM;
+    if (o.sub) { TX(label, cx, y + h * 0.35, { f: o.f || 'l', col, al: 'c', fit: w - 12 }); TX(o.sub, cx, y + h * 0.7, { col: o.subCol || '#cdc3a6', al: 'c', fit: w - 14 }); }
+    else TX(label, cx, y + h / 2, { f: o.f || 'b', col, al: 'c', fit: w - 10 });
+    if (!o.off && fn) hit(id, x, y, w, h, fn, Object.assign(pri ? { pri: true } : {}, o.snd !== undefined ? { snd: o.snd } : null));
+  }
+  const BK = { from: 0, to: 0, t0: 0, ms: 1 };                       // 검은 막(첫 화면을 드나들 때)
+  const bk = () => BK.from + (BK.to - BK.from) * clamp((now() - BK.t0) / BK.ms, 0, 1);
+  function fade(to, ms) { BK.from = bk(); BK.to = to; BK.t0 = now(); BK.ms = Math.max(1, ms); return wait(ms + 30); }
+
+  /* ================================================================ 바탕 그림 · 제목 */
+  const PICS = [{ k: 'cut_title', fx: 0.5, fy: 0.45 }, { k: 'cut_p0_isle_evening', fx: 0.5, fy: 0.47 }];   // fx · fy = 당길 때 움직이지 않는 자리(그림 안 비율) — 섬
+  const BG = { i: 0, cv: null, w: 1, h: 1, p: PICS[0], t0: 0, ask: false };
+  function bgLoad() {
+    const p = PICS[BG.i]; if (!p) return; const A = window.P2_ART; if (A && !A[p.k]) { BG.i++; bgLoad(); return; }
+    const im = new Image();
+    im.onload = () => { const n = 3, c = document.createElement('canvas'); BG.w = im.naturalWidth; BG.h = im.naturalHeight; c.width = BG.w * n; c.height = BG.h * n; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(im, 0, 0, c.width, c.height); BG.p = p; BG.cv = c; BG.t0 = now(); };   // 세 배로 키워 두고 줄이거나 늘려 얹는다 — 천천히 당기는 동안 도트가 울렁이지 않게
+    im.onerror = () => { BG.i++; bgLoad(); };
+    im.src = A ? A[p.k] : '../monte2_v1/art/' + p.k + '.png';
+  }
+  function drawBg(veil) {
+    const s = D.s, Wd = Math.round(D.W * D.k), Hd = Math.round(D.H * D.k); s.fillStyle = '#0a0c14'; s.fillRect(0, 0, Wd, Hd);
+    if (BG.cv) {
+      const z = lessMotion() ? 1 : 1.03 - 0.03 * Math.cos((now() - BG.t0) / 70000 * 2 * Math.PI), c0 = Math.max(Wd / BG.w, Hd / BG.h), w0 = BG.w * c0, h0 = BG.h * c0, w = w0 * z, h = h0 * z;   // 35초에 걸쳐 6% 다가갔다가 35초에 걸쳐 물러난다
+      const X = clamp((Wd - w0) / 2 + BG.p.fx * (w0 - w), Wd - w, 0), Y = clamp((Hd - h0) / 2 + BG.p.fy * (h0 - h), Hd - h, 0);
+      s.imageSmoothingEnabled = true; s.drawImage(BG.cv, X, Y, w, h); s.imageSmoothingEnabled = false;
+    }
+    if (veil) { s.fillStyle = 'rgba(8,10,16,' + veil + ')'; s.fillRect(0, 0, Wd, Hd); return; }
+    let q = s.createLinearGradient(0, 0, 0, Hd * 0.36); q.addColorStop(0, 'rgba(10,12,22,0.66)'); q.addColorStop(0.55, 'rgba(10,12,22,0.4)'); q.addColorStop(1, 'rgba(10,12,22,0)'); s.fillStyle = q; s.fillRect(0, 0, Wd, Math.ceil(Hd * 0.36));   // 제목 · 단추가 읽히게 위아래만 어둡게
+    q = s.createLinearGradient(0, Hd * 0.52, 0, Hd); q.addColorStop(0, 'rgba(8,10,16,0)'); q.addColorStop(0.35, 'rgba(8,10,16,0.55)'); q.addColorStop(1, 'rgba(8,10,16,0.86)'); s.fillStyle = q; s.fillRect(0, Math.floor(Hd * 0.52), Wd, Math.ceil(Hd * 0.48));
+  }
+  // 제목 글: 9월 5일 끝의 제목 카드(p2_story_kit11.js p2end11)와 같은 도트 글꼴 · 색 · 어두운 테. 180칸에 한 줄로 안 들어 두 줄로. 배율이 바뀔 때만 다시 굽는다
+  const TT = { S: 0, cv: null, m: 0 };
+  function titleCv() {
+    const g = G(), S = Math.max(1, g.S | 0); if (TT.cv && TT.S === S) return TT;
+    const w = 180, h = 72, c = g.makeCanvas(w, h), keep = [g.ctx, g.ox, g.oy]; g.ctx = c.getContext('2d'); g.ox = 0; g.oy = 0;
+    const line = (t, y, f, col) => { for (const d of [[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1]]) MC.text.draw(t, 90 + d[0], y + d[1], { align: 'center', color: '#05060c', font: f }); MC.text.draw(t, 90, y, { align: 'center', color: col, font: f }); };
+    try { line('몬테크리스토', 4, 'big', '#f0e6cc'); line('백작', 35, 'big', '#f0e6cc'); } finally { g.ctx = keep[0]; g.ox = keep[1]; g.oy = keep[2]; }
+    const m = 8 * S, b = document.createElement('canvas'); b.width = w * S + 2 * m; b.height = h * S + 2 * m; const x = b.getContext('2d'); x.imageSmoothingEnabled = false; x.shadowColor = 'rgba(5,6,12,0.7)'; x.shadowBlur = 4 * S; x.drawImage(c, m, m, w * S, h * S);
+    TT.S = S; TT.cv = b; TT.m = m; return TT;
+  }
+
+  /* ================================================================ 저장 한 벌이 어디쯤인가(한 줄) */
+  const GRP = k => (ST.playGroups || []).find(g => g.k === k) || {}, rowBy = k => FL.table.find(r => r.k === k) || null;
+  const idsOf = r => (typeof r.ids === 'function' ? r.ids() : r.ids || []).filter(id => ST.scenes[id]);
+  const pn = pt => { const P = P2.PORTS[pt] || (P2.map2 && P2.map2.PORTS && P2.map2.PORTS[pt]); return (P && P.name) || ''; };
+  const sn = id => { const d = id && ST.scenes[id]; return (d && d.short) || ''; };
+  const J = (...a) => a.filter(Boolean).join(' · ');
+  TI.where = function (o) {
+    if (!o || !o.S || !o.F) return ''; const S = o.S, F = o.F, g = P2.countGroup(S), here = pn(g && g.at), done = k => F.done.indexOf(k) >= 0;
+    if (done('a2end')) return '끝까지 본 판';
+    const row = F.cur && !done(F.cur) ? rowBy(F.cur) : null, id = row ? (F.ck && F.ck.id) || idsOf(row).find(x => F.seen.indexOf(x) < 0) : null, t = sn(id);
+    if (F.act === 2) {
+      const wk = (row && /^pw(\d+)$/.exec(row.k)) || null; let n = wk ? +wk[1] : 0; if (!n && done('rm')) { n = 1; while (n < 10 && done('pw' + n)) n++; }
+      if (n) { const W = FL.a5 && FL.a5.WEEKS && FL.a5.WEEKS[n]; return J('파리 ' + n + '주', W && W[0]); }
+      if ((row && row.k === 'rm') || done('fw')) return J('1838년', t || '로마로 가는 길');
+      if (S.phase === 'end') return J('1837년 겨울', t || '장부');
+      return J(FL.seasonName(S.T), t || here);
+    }
+    if (F.open) return S.phase === 'end' ? J('1829년 9월 5일', t || '마르세유') : J('1829년 ' + P2.dayDate(S.day), t || here);
+    if (F.ft && F.ft.st !== 'done') return J(GRP('a1').y, here + ' 항구');                      // 첫 장사를 하던 중
+    const nx = row || FL.table.find(r => (r.on === 'start' || r.on === 'walk') && r.act === 1 && !done(r.k)); return J(GRP((nx && (nx.y || nx.card)) || 'a1').y, t || here);
+  };
+  const playInf = () => { const P = ST.playState ? ST.playState() : null; if (!P) return null; const id = P.done ? null : ST.playResolve(ST.orderAll[P.i] || '', P.c || {}); return { on: !P.done && (P.i > 0 || !!P.ck), done: !!P.done, t: (P.i + 1) + '번째 · ' + (sn(id) || '') }; };
+  // 골라서 하기 — 저마다 따로 저장(p2_flow.js slot). 새로 열면 그 때까지 다 지나온 것으로 친 새 판(FL.start의 pick)
+  const PICK = [
+    { k: 'first', t: '첫 장사부터', s: '1829년 5월 · 리보르노의 담배' },
+    { k: 'sum', t: '1829년 여름 장사부터', s: '6월 5일 · 마르세유' },
+    { k: 'aut', t: '1829년 가을부터', s: '작위와 신용 · 넓은 지도' },
+    { k: 'rome', t: '로마부터', s: '1838년 · 카니발' },
+    { k: 'paris', t: '파리부터', s: '1838년 5월 21일 · 열 주' }
+  ];
+  function refresh() {                                                // 쪽을 열 때 한 번만 저장을 읽는다
+    const I = TI.inf = { main: '', bak: '', play: null, slot: {} };
+    const at = o => { if (!o) return ''; try { return TI.where(o) || '하던 자리'; } catch (e) { MC.core.error(e, 'p2.title.where'); return '하던 자리'; } };   // 저장이 있으면 글이 비는 일은 없게 — 「이어서」가 사라지면 처음부터 눌러 덮는다
+    I.main = at(FL.peek('')); I.bak = at(FL.peekBak()); for (const p of PICK) I.slot[p.k] = at(FL.peek(p.k)); try { I.play = playInf(); } catch (e) { MC.core.error(e, 'p2.title.refresh'); }
+  }
+
+  /* ================================================================ 쪽 */
+  const go = p => { TI.page = p; TI.scroll = 0; TI.scrollMax = 0; TI.ask = null; refresh(); };
+  const goBack = () => { if (TI.ask) { TI.ask = null; snd('ui_cancel'); } else if (TI.page !== 'main') { go('main'); snd('ui_cancel'); } };
+  const wide = () => { const w = Math.min(D.W - 40, 384); return [(D.W - w) / 2, w]; };
+  function head(t) { const [x, w] = wide(), y = D.top + 34; TX(t, x, y, { f: 'h' }); R(x, y + 22, w, 1, C.LINE); return y + 34; }
+  function foot(label, fn) { const [x, w] = wide(), y = D.H - D.bot - 20 - 46; btn('back', x, y, w, 46, label || '뒤로', fn || (() => go('main')), { dark: true, snd: 'ui_cancel' }); return y; }
+
+  function pMain() {
+    const T = titleCv(), [x, w] = wide(), gap = 10, hw = (w - gap) / 2, I = TI.inf; drawBg(0);
+    const yt = D.top + clamp(Math.round(D.H * 0.036), 20, 60), s = D.s; s.drawImage(T.cv, Math.round((D.W * D.k - T.cv.width) / 2), Math.round(yt * D.k) - T.m);
+    s.shadowColor = 'rgba(5,6,12,0.9)'; s.shadowBlur = 5 * D.k; TX('N°34 · 2부 연습판', D.W / 2, yt + 138, { f: 'b', al: 'c', col: '#efe3c2' }); s.shadowBlur = 0; s.shadowColor = 'transparent';   // 제목 바로 아래 · 섬 꼭대기 위의 하늘(그림이 당겨져도 겹치지 않는 자리)
+    let y = D.H - D.bot - 20 - 44;
+    btn('set', x, y, hw, 44, '설정', () => go('set'), { dark: true }); btn('made', x + hw + gap, y, hw, 44, '만든 방법', () => go('made'), { dark: true });
+    y -= 50 + gap; btn('pick', x, y, hw, 50, '골라서 하기', () => go('pick')); btn('story', x + hw + gap, y, hw, 50, '이야기만 보기', () => go('story'));
+    if (I.main) {
+      y -= 50 + gap; btn('new', x, y, w, 50, '처음부터', askNew, { f: 'l' });
+      y -= 68 + gap; btn('cont', x, y, w, 68, '이어서', () => start('cont', ''), { primary: true, sub: I.main });
+    } else { y -= 60 + gap; btn('new', x, y, w, 60, '처음부터', () => start('new', ''), { primary: true, f: 'l' }); }
+  }
+  // 앞 판을 남기는 셈은 p2_flow.js keepBak — 첫 장면도 못 넘긴 판은 이미 남겨 둔 판이 있으면 그것을 덮지 않는다(FL.bakKeeps). 글이 그 셈과 늘 같게
+  const askNew = () => { const I = TI.inf, kp = FL.bakKeeps(); TI.ask = { t: '처음부터 할까요?', ls: (kp ? ['지금 판은 지우지 않고 한 벌 남겨 둡니다.', '*' + I.main, '「골라서 하기」에서 되살릴 수 있습니다.'] : ['지금 판은 지워집니다.', '*' + I.main]).concat(!I.bak ? [] : [kp ? '전에 남긴 판은 지워집니다.' : '전에 남긴 판은 그대로 있습니다.', '*' + I.bak]), btns: [['그만두기', null], ['처음부터', () => start('new', ''), true]] }; };
+
+  function pPick() {
+    drawBg(0.74); const [x, w] = wide(), I = TI.inf; let y = head('골라서 하기');
+    for (const l of wrap('여기서 한 것은 따로 저장합니다. 「이어서」의 판은 그대로입니다.', w, 'm')) { TX(l, x, y + 8, { col: DIM }); y += 20; } y += 6;
+    for (const p of PICK) { const sv = I.slot[p.k]; btn('p:' + p.k, x, y, w, 50, p.t, () => { if (sv) TI.ask = { t: p.t, ls: ['하던 자리가 있습니다.', '*' + sv], stack: true, btns: [['이어서 하기', () => start('cont', p.k), true], ['새로 하기', () => start('new', p.k)], ['그만두기', null]] }; else start('new', p.k); }, { sub: sv ? '하던 자리 · ' + sv : p.s, subCol: sv ? '#e8cf8c' : undefined, f: 'b' }); y += 56; }   // 싸움이 다섯으로 늘어도(두 줄) 「앞 판 되살리기」까지 640에 든다
+    const FT = [['crau', '크로 들판']].concat(Object.keys(ST.FIGHTS || {}).map(k => [k, ST.FIGHTS[k].name])), n = Math.min(3, FT.length), fw = (w - 8 * (n - 1)) / n;
+    y += 4; TX('싸움 연습', x, y + 8, { f: 'b', col: DIM }); y += 22;
+    FT.forEach((f, i) => btn('f:' + f[0], x + (i % n) * (fw + 8), y + Math.floor(i / n) * 48, fw, 42, f[1], () => fightGo(f[0]))); y += Math.ceil(FT.length / n) * 48 + 4;
+    const yb = foot(); if (I.bak && y + 48 <= yb) btn('bak', x, y, w, 46, '앞 판 되살리기', askBak, { dark: true, sub: I.bak, f: 'b' });
+  }
+  const askBak = () => { TI.ask = { t: '앞 판을 되살릴까요?', ls: ['「이어서」가 이 판으로 바뀝니다.', '*' + TI.inf.bak].concat(TI.inf.main ? ['지금 판은 지우지 않고 앞 판 자리에 둡니다.', '*' + TI.inf.main] : []), btns: [['그만두기', null], ['되살리기', () => { FL.swapBak(); go('main'); }, true]] }; };
+
+  function pStory() {
+    drawBg(0.74); const [x, w] = wide(), P = TI.inf.play; let y = head('이야기만 보기');
+    for (const l of wrap('장사 없이 이야기 장면만 처음부터 차례로 봅니다.', w, 'm')) { TX(l, x, y + 8, { col: DIM }); y += 20; } y += 10;
+    if (P && P.on) { btn('s:cont', x, y, w, 64, '이어 보기', () => play('cont'), { primary: true, sub: P.t }); y += 74; }
+    btn('s:new', x, y, w, 56, '처음부터 보기', () => { if (P && P.on) TI.ask = { t: '처음부터 볼까요?', ls: ['지금 자리는 지워집니다.', '*' + P.t], btns: [['그만두기', null], ['처음부터', () => play('new'), true]] }; else play('new'); }, { primary: !(P && P.on), f: 'l', sub: P && P.done ? '끝까지 보았습니다' : undefined }); y += 66;
+    btn('s:list', x, y, w, 50, '장면 골라 보기', sceneList); foot();
+  }
+
+  /* ---------------------------------------------------------------- 설정(1부 엔진의 값 그대로 — 바꾸는 즉시 먹고 저장된다) */
+  const setNow = () => (MC.save && MC.save.settings) || {}, setSave = () => { try { MC.save.saveSettings(); } catch (_) {} };
+  function setVol(k, v) { v = clamp(Math.round(v), 0, 10); if ((setNow()[k] | 0) === v) return; try { MC.audio.setVolume(k, v); } catch (_) { setNow()[k] = v; setSave(); } snd('ui_cursor'); }
+  function seg(id, x, y, w, h, opts, cur, fn) { const n = opts.length, cw = w / n; opts.forEach((o, i) => { const on = o[0] === cur; box(x + i * cw, y, cw + (i < n - 1 ? 1 : 0), h, on ? '#4a3c1c' : held(id + i) ? '#444857' : 'rgba(26,28,36,0.95)', on ? GOLD : '#4a4c58'); TX(o[1], x + (i + 0.5) * cw, y + h / 2, { f: on ? 'b' : 'm', col: on ? '#f3d98a' : '#c9c2ae', al: 'c' }); hit(id + i, x + i * cw, y - 4, cw, h + 8, () => { if (!on) fn(o[0]); }, { snd: null }); }); const i = opts.findIndex(o => o[0] === cur); if (i >= 0) box(x + i * cw, y, cw + (i < n - 1 ? 1 : 0), h, null, GOLD); }
+  function setRows(x, y, w) {
+    const s = setNow(), RH = 46, lab = (t, dim) => TX(t, x, y + RH / 2 - 2, { f: 'b', col: dim ? '#7d786a' : C.CREAM }), cx = x + 78, cw = w - 78, OO = [[true, T0('set.on', '켬')], [false, T0('set.off', '끔')]];
+    const flip = (v, f) => { f(v); snd(v ? 'ui_ok' : 'ui_cancel'); };
+    lab(T0('set.allSound', '모든 소리')); seg('mute', x + w - 132, y + 5, 132, 34, OO, !s.mute, v => flip(v, q => { try { MC.audio.setMute(!q); } catch (_) { s.mute = !q; setSave(); } })); y += RH;
+    for (const q of [['mus', T0('set.music', '음악')], ['sfx', T0('set.sfx', '효과음')]]) {
+      const k = q[0], v = s[k] | 0, bx = cx + 42, bw = cw - 84, n = 10, c = bw / n; lab(q[1], s.mute);
+      btn(k + '-', cx, y + 5, 36, 34, '−', () => setVol(k, v - 1), { f: 'l', snd: null, off: v <= 0 }); btn(k + '+', x + w - 36, y + 5, 36, 34, '+', () => setVol(k, v + 1), { f: 'l', snd: null, off: v >= 10 });
+      for (let i = 0; i < n; i++) R(bx + i * c + 1, y + 22 - (i < v ? 9 : 5), c - 2, i < v ? 18 : 10, i < v ? (s.mute ? '#6d6448' : GOLD) : '#4c4f60');
+      hit(k + ':bar', bx - 3, y, bw + 6, RH - 2, () => {}, { snd: null, slide: X => setVol(k, X <= bx ? 0 : Math.ceil((X - bx) / c)) }); y += RH;
+    }
+    lab(T0('set.voice', '대사음'), s.mute); seg('voice', x + w - 132, y + 5, 132, 34, OO, !!s.voice, v => flip(v, q => { try { MC.audio.setVoice(q); } catch (_) { s.voice = q; setSave(); } })); y += RH;
+    lab(T0('set.textSpeed', '대사 속도')); seg('spd', cx, y + 5, cw, 34, [[0, T0('set.slow', '느림')], [1, T0('set.normal', '보통')], [2, T0('set.fast', '빠름')], [3, T0('set.instant', '즉시')]], s.textSpeed == null ? 1 : s.textSpeed | 0, v => { s.textSpeed = v; setSave(); snd('ui_ok'); }); y += RH;
+    return y;
+  }
+  function pSet() { drawBg(0.74); const [x, w] = wide(); let y = setRows(x, head('설정') + 8, w) + 10; for (const l of wrap(T0('set.silentHint', '무음 모드에서는 소리가 나지 않아요'), w, 'm')) { TX(l, x, y + 8, { col: DIM }); y += 20; } foot(); }
+
+  /* ---------------------------------------------------------------- 만든 방법(1부 크레딧의 글 그대로 + 2부에 담은 글꼴 둘) */
+  let ML = null, MLw = 0;
+  function madeLines(w) {
+    if (ML && MLw === w) return ML; const L = [], LIC = MC.licenses || { head: {} }; MLw = w;
+    const put = (t, f, col, lh) => { for (const l of wrap(t, w, f)) L.push([l, f, col, l ? lh : 8]); }, h = t => { if (L.length) L.push(['', 'm', '', 14]); put(t, 'l', GOLD, 28); }, gap = n => L.push(['', 'm', '', n]);
+    h(T0('credits.original', '원작')); put(T0('credits.work', '알렉상드르 뒤마 『몬테크리스토 백작』(1844–1846)'), 'b', C.CREAM, 22); gap(4); put(T0('credits.pd', '원작은 저작권이 끝난 퍼블릭 도메인 작품입니다. 이 게임의 이야기와 대사는 원작을 바탕으로 새로 썼습니다.'), 'm', DIM, 21);
+    h('그림과 음악'); put(T0('credits.ai', '일부 그림과 음악은 AI 도구로 만든 원본을 바탕으로 했고, 그림은 도트로 다시 만들었습니다.'), 'm', DIM, 21);
+    h(T0('credits.made', '만든 사람')); put(T0('credits.maker', '베어러시'), 'b', C.CREAM, 22);
+    h(T0('credits.fonts', '글꼴')); put(T0('credits.fontsNote', '아래 글꼴을 고치지 않고 담았습니다. 라이선스 원문은 맨 아래에 있습니다.'), 'm', DIM, 21); gap(6);
+    put('Pretendard', 'b', C.CREAM, 22); put('© 2021 Kil Hyung-jin · SIL OFL 1.1', 'm', DIM, 21); gap(4); put('Galmuri 2.40.3', 'b', C.CREAM, 22); put('© 2019–2025 Lee Minseo · SIL OFL 1.1', 'm', DIM, 21);
+    if (P2.BUILD) { h('판'); put(String(P2.BUILD).replace(/\s*\(.*$/, ''), 'm', DIM, 21); }
+    h(T0('credits.licHead', '라이선스 원문')); const el = document.getElementById('pretendard-ofl'), pt = el && el.textContent ? el.textContent.trim() : '';
+    if (LIC.head && LIC.head.galmuri) { put(LIC.head.galmuri, 's', DIM, 17); gap(10); } if (pt) put(pt, 's', DIM, 17); else if (LIC.ofl) put(LIC.ofl, 's', DIM, 17);
+    return (ML = L);
+  }
+  function pMade() {
+    drawBg(0.82); const [x, w] = wide(), y0 = head('만든 방법') + 2, y1 = foot() - 12, L = madeLines(w - 8), s = D.s, k = D.k; let tot = 0; for (const l of L) tot += l[3]; TI.scrollMax = Math.max(0, tot - (y1 - y0) + 6); TI.scroll = clamp(TI.scroll, 0, TI.scrollMax);
+    s.save(); s.beginPath(); s.rect(0, Math.round(y0 * k), Math.round(D.W * k), Math.round((y1 - y0) * k)); s.clip(); let y = y0 - TI.scroll;
+    for (const l of L) { if (y > y1) break; if (l[0] && y + l[3] > y0) TX(l[0], x, y + l[3] / 2, { f: l[1], col: l[2] }); y += l[3]; } s.restore();
+    if (TI.scrollMax > 0) { const h = y1 - y0, th = Math.max(26, h * h / (h + TI.scrollMax)); R(x + w - 3, y0, 3, h, '#23252e'); R(x + w - 3, y0 + (h - th) * TI.scroll / TI.scrollMax, 3, th, '#8a8268'); }
+  }
+
+  /* ---------------------------------------------------------------- 되묻는 창 */
+  function drawAsk() {
+    const A = TI.ask; HB = []; R(0, 0, D.W, D.H, 'rgba(5,6,12,0.7)');
+    const w = Math.min(D.W - 32, 384), x = (D.W - w) / 2, L = [].concat(...A.ls.map(t => { const hi = t[0] === '*'; return wrap(hi ? t.slice(1) : t, w - 40, hi ? 'b' : 'm').map(l => [l, hi]); })), n = A.btns.length,   /* '*'로 시작하는 줄 = 어느 판인지(밝고 굵게) */ bh = 50, h = 58 + L.length * 22 + 16 + (A.stack ? n * (bh + 8) - 8 : n ? bh : 0) + 18, y = Math.round((D.H - h) / 2);
+    box(x, y, w, h, '#191a21', GOLD); TX(A.t, D.W / 2, y + 32, { f: 'l', al: 'c', fit: w - 24 }); let yy = y + 64; for (const l of L) { TX(l[0], D.W / 2, yy, l[1] ? { f: 'b', col: C.CREAM, al: 'c' } : { col: DIM, al: 'c' }); yy += 22; }
+    const by = y + h - 18 - (A.stack ? n * (bh + 8) - 8 : bh), bw = A.stack ? w - 36 : (w - 36 - 10 * (n - 1)) / Math.max(1, n);
+    A.btns.forEach((b, i) => btn('a' + i, x + 18 + (A.stack ? 0 : i * (bw + 10)), by + (A.stack ? i * (bh + 8) : 0), bw, bh, b[0], () => { TI.ask = null; if (b[1]) b[1](); }, { primary: !!b[2], dark: !b[1], f: 'l', snd: b[1] ? undefined : 'ui_cancel' }));
+  }
+
+  /* ================================================================ 드나들기 */
+  const SCN = { name: 'p2_title', opaque: true, blocking: true, render() { G().clear('#0a0c14'); }, onInput: () => true };
+  const root = () => { MC.scene.push(P2.root); try { MC.gfx.landCheck(); } catch (_) {} };
+  const bareUrl = () => { try { const q = new URLSearchParams(location.search); for (const k of ['full', 'play', 'scene', 'trade', 'wip']) q.delete(k); const s = q.toString(); return location.pathname + (s ? '?' + s : ''); } catch (_) { return location.pathname; } };
+  async function leave(fn) {                                         // 검게 덮은 뒤 다음 화면을 연다
+    if (TI.busy) return; TI.busy = 'go'; await fade(1, 240); TI.on = false; TI.ask = null; try { MC.scene.remove(SCN); } catch (_) {}
+    try { fn(); } catch (e) { MC.core.error(e, 'p2.title.go'); } await wait(60); BK.from = BK.to = 0; TI.busy = false;
+  }
+  const start = (mode, slot) => leave(() => { FL.start(mode, root, { slot, pick: slot || null }); });
+  const dummy = () => { P2.save = () => {}; V().S = P2.newGame(1); V().scr = 'scenes'; V().bld = null; V().sel = null; V().anim = null; };   // 장면 목록 화면은 교역 판이 있어야 그려진다 — 셈에 쓰지 않는 빈 판(저장하지 않는다)
+  const play = mode => leave(() => { dummy(); ST.playStart(mode, () => TI.show('main'), '첫 화면으로'); });
+  const sceneList = () => leave(() => { dummy(); TI.list = true; root(); });
+  TI.show = function (page) {
+    TI.on = true; TI.list = false; TI.page = page || 'main'; TI.ask = null; TI.scroll = 0; MN.on = false; press = null; WM.clear(); refresh(); if (!BG.ask) { BG.ask = true; bgLoad(); } BG.t0 = now();
+    try { if (MC.music) MC.music.stop(500); if (MC.amb) MC.amb.stop(500); if (MC.clip) MC.clip.stop(300); } catch (_) {}
+    try { if (ST.blackOff) ST.blackOff(); MC.scene.clear(); MC.fx.fade(0, 0); if (MC.ch1 && MC.ch1.resetLook) MC.ch1.resetLook(); } catch (e) { console.warn('[p2 title]', e); }
+    MC.scene.push(SCN); BK.from = BK.to = 1; fade(0, 550);
+    try { if (P2.music && P2.music.go) P2.music.go('title'); } catch (_) {}      // [M1] 곡을 트는 자리
+  };
+  TI.start = () => TI.show('main');
+  // 게임 안에서 첫 화면으로. 교역 판이면 지금 그대로, 장면 도중이면 마지막 마디까지 저장된 채로. 끊지 못하면(5초) 쪽을 다시 연다 — 저장은 이미 되어 있다
+  TI.home = async function () {
+    if (TI.busy || TI.on) return; TI.busy = 'home'; await fade(1, 220); MN.on = false; let ok = true;
+    try { if (PL().running) ok = await ST.playQuit(); else if (FL.on) ok = await FL.quit(); else if (ST.active) ok = false; } catch (e) { MC.core.error(e, 'p2.title.home'); ok = false; }
+    if (!ok) { try { location.replace(bareUrl()); } catch (_) {} return; }
+    await wait(60); try { if (location.pathname + location.search !== bareUrl()) history.replaceState(null, '', bareUrl()); } catch (_) {}   // 옛 주소(?full=new …)로 열었으면 새로 고쳐도 첫 화면이 뜨게
+    TI.busy = false; TI.show('main');
+  };
+
+  /* ---------------------------------------------------------------- 싸움 연습 — 싸움판을 바로 연다(저장 없음 · 잃는 것 없음) */
+  function fightDef(id) {
+    const seed = ((Date.now() ^ (now() * 1000)) >>> 0) % 1000000 + 1, O = { seed, tries: 0, cost: '', skipN: '연습을 그만둔다', skipT: '싸움 연습을 그만둘까?' };
+    if (id === 'crau') return Object.assign({ sc: 'crau', name: '크로 들판', first: 'meet', ours: P2.fightUI.cardOurs(P2.newGame(seed)), lines: null }, O);
+    const D0 = ST.FIGHTS[id], yes = () => true, Q = Object.assign({}, D0, D0.ali ? { ali: yes } : {}, D0.lasso ? { lasso: yes } : {}), keep = MC.state; let lines = null, first = 'meet';   // 알리가 있는 판 · 익힌 재주까지
+    try { if (ST.scenes[id] && ST.scenes[id].state) MC.state = ST.scenes[id].state(); if (Q.lines) lines = Q.lines(); if (D0.first && id !== 'vam1') first = D0.first(); } catch (_) {} finally { MC.state = keep; }   // 말 띠의 얼굴이 그 장면의 얼굴로 나오게
+    return Object.assign({ sc: Q.sc, name: Q.name, first: id === 'vam1' ? 'ours' : first, ours: ST.fightOurs(Q), lines }, O);
+  }
+  function fightGo(id) {
+    const FX = P2.fightUI; if (!FX || !FX.story || TI.busy) return; let def = null; try { def = fightDef(id); } catch (e) { MC.core.error(e, 'p2.title.fight'); return; } TI.busy = 'fight'; TI.fightT = now();
+    FX.story(def, o => {
+      FX.close(); TI.busy = false; const r = o && o.r; if (r === 's') return;
+      TI.ask = { t: r === 'w' ? '이겼습니다' : r === 'l' ? '졌습니다' : '싸움판을 열지 못했습니다', ls: [def.name + (r === 'w' || r === 'l' ? ' · ' + ((o && o.turn) || 0) + '차례' + (o.why ? ' · ' + o.why : '') : '')], btns: [['그만두기', null], ['한 번 더', () => fightGo(id), true]] };
+    });
+  }
+
+  /* ================================================================ 게임 안 차림표 */
+  // 단추가 놓일 자리 { x, y, w, h, kind }(없으면 null). 교역 화면(도시 · 지도)은 제목 줄 오른쪽 끝의 「차림표」 — 그 자리에 글이 닿으면 숨는다. 이야기 장면은 걷는 중 · 대사 중에만 오른쪽 위 작은 표시
+  function spot() {
+    if (TI.on || MN.on || TI.busy || (P2.fightUI && P2.fightUI.open)) return null; const top = MC.scene.top && MC.scene.top(), v = V(); if (!top) return null; if (G().land) return null;
+    if (top === P2.root) {
+      if (!FL.on || FL.busy || FL.running || FL.fadeOut || FL.fadeIn || !v.S || v.anim || v.fightAsk || v.stamp || v.iris) return null; const w = 62, h = 30, x = D.W - 12 - w; let y = null;
+      if (v.scr === 'city' && v.picK) y = 46 + v.picK.h + 9; else if (v.scr === 'map' && v.mapRect) y = v.mapRect[1] + v.mapRect[3] + 9; if (y == null) return null;
+      return (U.vis || []).some(t => t.y < y + h && t.y + t.sp.cell > y && t.x + t.w > x - 4 && t.x < x + w) ? null : { x, y, w, h, kind: 'label' };
+    }
+    if (!FL.on && !PL().running && !TI.list) return null;              // 주소 ?scene=으로 연 장면에는 두지 않는다(견줄 화면이 달라지지 않게)
+    let y = D.top + 3; const w = 32, h = 22, x = D.W - w - 5;
+    if (ST.active) {
+      if (!ST.active.running || (MC.fx.fadeLevel && MC.fx.fadeLevel() > 0.4)) return null;
+      if (top.name === 'p2_waittap') { /* 앉아서 볼 것을 고르는 동안 — 오래 머무는 자리 */ } else if (top.name === 'dialogue') { try { const L = MC.dialogue.boxRect(); if (L && L.pos === 'top') y = (L.y + L.h) * 2 + 6; } catch (_) {} } else if (!(top.name === 'field' && ST.guide && ST.guide.fieldFree && ST.guide.fieldFree())) return null;
+    } else if (!(top.name === 'p2_paris' && P2.paris && P2.paris.V && P2.paris.V.mode === 'pick' && !P2.paris.V.sheet)) return null;
+    return { x, y, w, h, kind: 'icon' };
+  }
+  function drawSpot() {
+    const q = MN.spot = spot(); if (!q) return; const on = !!(press && press.spot && press.on);
+    if (q.kind === 'label') { box(q.x, q.y, q.w, q.h, on ? '#444857' : '#191a21', '#5a5c68'); TX('차림표', q.x + q.w / 2, q.y + q.h / 2, { col: '#cfc8b4', al: 'c' }); return; }
+    D.s.globalAlpha = on ? 1 : 0.62; box(q.x, q.y, q.w, q.h, '#0e0f16', '#8a8068'); for (let i = 0; i < 3; i++) R(q.x + 9, q.y + 6 + i * 4.5, q.w - 18, 2, '#efe6cf'); D.s.globalAlpha = 1;
+  }
+  function spotInput(ev) {                                            // 단추 위에서 시작한 누름은 끝까지 여기서 — 밑의 화면(끌어 걷기 · 대사 넘김)에 새지 않게
+    if (press && press.spot) {
+      if (ev.id !== press.pid) return false; const q = press.spot, inn = ev.x * 2 >= q[0] && ev.x * 2 < q[0] + q[2] && ev.y * 2 >= q[1] && ev.y * 2 < q[1] + q[3];
+      if (ev.type === 'move') press.on = inn; else if (ev.type === 'cancel') press = null; else if (ev.type === 'up') { press = null; if (inn) openMenu(); else lastUp = { id: ev.id, t: now() }; } return true;
+    }
+    if (ev.type === 'tap' && lastUp.id === ev.id && now() - lastUp.t < 400) return true;
+    if (ev.type !== 'down' && ev.type !== 'tap') return false; const q = MN.spot; if (!q || ev.x == null) return false; const P = q.kind === 'icon' ? [q.x - 14, q.y - 6, q.w + 22, q.h + 18] : [q.x - 6, q.y - 5, q.w + 14, q.h + 9], x = ev.x * 2, y = ev.y * 2;
+    if (x < P[0] || x >= P[0] + P[2] || y < P[1] || y >= P[1] + P[3]) return false;
+    if (ev.type === 'down') { press = { pid: ev.id, spot: P, on: true }; return true; } openMenu(); return true;
+  }
+  function openMenu() {
+    try { MC.input.lock(90); } catch (_) {} snd('ui_ok'); press = null; const p = PL(); MN.on = true; MN.t0 = now();
+    const one = !!ST.active && !p.running && !FL.on;                   // 장면 목록에서 골라 연 장면
+    if (p.running) { const I = playInf(); MN.w = J('이야기만 보기', I && I.t); } else MN.w = FL.on ? TI.where({ S: V().S, F: FL.F }) : one ? J('장면 골라 보기', sn(ST.active.id)) : '';
+    MN.note = one ? '골라 본 장면은 저장하지 않습니다.' : ST.active ? '장면 도중에 나가면 조금 앞 대목부터 이어집니다.' : '지금까지 한 것은 저장돼 있습니다.';
+  }
+  function closeMenu() { MN.on = false; press = null; try { MC.input.lock(120); } catch (_) {} }
+  function drawMenu() {
+    HB = []; const a = clamp((now() - MN.t0) / 140, 0, 1); R(0, 0, D.W, D.H, 'rgba(5,6,12,' + (0.72 * a).toFixed(3) + ')'); if (a < 0.35) return;
+    try { MC.core.hitstop(120); } catch (_) {}                          // 뒤의 장면을 게임 시간으로 멈춰 둔다(대사 글자 · 쉼 · 걷기)
+    const w = Math.min(D.W - 28, 384), x = (D.W - w) / 2, L = wrap(MN.note || '', w - 36, 'm'), h = 72 + 5 * 46 + 10 + L.length * 20 + 12 + 50 + 8 + 46 + 18, y = Math.max(D.top + 8, Math.round((D.H - h) / 2));
+    box(x, y, w, h, '#191a21', C.LINE); TX('차림표', D.W / 2, y + 26, { f: 'l', al: 'c' }); if (MN.w) TX(MN.w, D.W / 2, y + 50, { col: DIM, al: 'c', fit: w - 28 });
+    let yy = setRows(x + 18, y + 68, w - 36) + 10; for (const l of L) { TX(l, D.W / 2, yy + 8, { col: DIM, al: 'c' }); yy += 20; } yy += 10;
+    btn('m:go', x + 18, yy, w - 36, 50, '계속하기', closeMenu, { primary: true, f: 'l', snd: 'ui_cancel' }); btn('m:home', x + 18, yy + 58, w - 36, 46, '첫 화면으로', () => TI.home(), { f: 'b' });
+  }
+
+  /* ================================================================ 엔진에 끼우기 */
+  const PAGES = { main: pMain, pick: pPick, story: pStory, set: pSet, made: pMade };
+  function drawTitle() {
+    HB = []; (PAGES[TI.page] || pMain)(); if (TI.ask) drawAsk();
+    if (TI.busy === 'fight' && !(P2.fightUI && P2.fightUI.open)) { HB = []; R(0, 0, D.W, D.H, 'rgba(5,6,12,0.7)'); TX('싸움판을 여는 중…', D.W / 2, D.H / 2, { f: 'l', al: 'c' }); }
+  }
+  { const g = G(), p0 = g.present; let bad = 0; g.present = function () {
+    p0.apply(this, arguments); if (P2.fightUI && P2.fightUI.open) return;   // 싸움판 겹이 화면을 다 덮었다
+    try { size(); const s = D.s; if (!s) return; s.save(); s.setTransform(1, 0, 0, 1, 0, 0); s.globalAlpha = 1; s.globalCompositeOperation = 'source-over'; s.imageSmoothingEnabled = false;
+      try { if (TI.on) { MN.spot = null; drawTitle(); } else if (MN.on) drawMenu(); else { HB = []; drawSpot(); } const a = bk(); if (a > 0.003) { s.fillStyle = 'rgba(0,0,0,' + a.toFixed(3) + ')'; s.fillRect(0, 0, s.canvas.width, s.canvas.height); } } finally { s.restore(); }
+    } catch (e) { if (bad++ < 3) MC.core.error(e, 'p2.title.draw'); }
+  }; }
+  const in0 = MC.scene.input, bk0 = MC.scene.back;
+  MC.scene.input = function (ev) { try { if (TI.on || MN.on || TI.busy) { feed(ev); return true; } if (spotInput(ev)) return true; } catch (e) { MC.core.error(e, 'p2.title.input'); } return in0.apply(this, arguments); };
+  MC.scene.back = function (ev) { try { if (TI.busy) return; if (TI.on) { goBack(); return; } if (MN.on) { closeMenu(); return; } if (MN.spot && (MC.scene.top() || {}).name !== 'dialogue') { openMenu(); return; } } catch (e) { MC.core.error(e, 'p2.title.back'); } return bk0.apply(this, arguments); };   // 뒤로(PC Esc · 폰 뒤로 단추): 쪽 → 첫 쪽, 게임 안에서는 차림표를 여닫는다. 대사 창에서는 1부 그대로(뒤로 = 넘김)
+  TI.fightDef = fightDef;                                            // 검사용
+  TI.state = () => ({ on: TI.on, page: TI.page, ask: TI.ask && TI.ask.t, busy: TI.busy, menu: MN.on, spot: MN.spot, inf: TI.inf, key: FL.key });   // 검사용
+})(window.MC);
+
+</script>
 <script>/* ==== monte2/src/p2_main.js ==== */
 // p2_main.js (v1 12-01) — 2부 연습판 v1 시작: 1부 화면을 걷어 내고 v1 화면(p2v_scenes)을 올린다. 저장은 v1 전용 키(mc34p2v1.game — 판 0 저장과 섞이지 않는다)
 (function (MC) { 'use strict';
@@ -138297,6 +138975,9 @@ window.P2_ART = {
     // [12-20 라] 주소 ?full=1(이어서 · 없으면 새 판) · ?full=new(새 판): 교역 + 이야기 「전체 판」(p2_flow.js — 저장 열쇠 mc34p2v1.full 하나, 옛 열쇠 g4 · story는 읽지도 쓰지도 않는다).
     //   인자가 없거나 ?full=0이면 아래 옛 길 그대로
     let full = null; try { full = new URLSearchParams(location.search).get('full'); } catch (_) {}
+    // [12-23 T2] 주소에 아무 갈래(full · play · scene · trade)도 없으면 첫 화면(p2_title.js). 예전의 「덧붙임 없음 = 리보르노 교역 판」은 ?trade=1(또는 ?full=0)
+    const bare = (() => { try { const q = new URLSearchParams(location.search); return !['full', 'play', 'scene', 'trade'].some(k => q.get(k)); } catch (_) { return false; } })();
+    if (bare && P2.front && P2.front.start) { window.P2 = P2; const goT = () => { if (goT.done) return; goT.done = true; P2.front.start(); }; (P2.ui.fontsReady || Promise.resolve()).then(goT, goT); return; }
     if (full && full !== '0' && P2.flow && P2.flow.start) {
       window.P2 = P2;
       const rootF = () => { MC.scene.push(P2.root); try { MC.gfx.landCheck(); } catch (_) {} };
